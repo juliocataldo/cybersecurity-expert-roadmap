@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="IA em português para quem desenvolve: como os LLMs funcionam, prompts, ferramentas, RAG, agentes, MCP e produção com segurança, numa trilha em 9 etapas com projetos para construir.">
+<title>IA Expert Guide</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a0a0a'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='17' font-weight='700' text-anchor='middle' fill='%23cf6a24'%3EJC%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../styles.css?v=49900d9a">
+<script src="../tema.js?v=733e83a3"></script>
+</head>
+<body>
+<header class="site">
+  <a class="wordmark" href="./">IA<span>/</span>EXPERT GUIDE</a>
+  <nav aria-label="Seções">
+    <a href="./" aria-current="page">Início</a>
+    <a href="trilha.html">Trilha</a>
+    <a href="fundamentos.html">Fundamentos</a>
+    <a href="prompts.html">Prompts</a>
+    <a href="agentes.html">Agentes</a>
+    <a href="rag.html">RAG</a>
+    <a href="producao.html">Produção</a>
+    <a href="projetos.html">Projetos</a>
+    <a href="sobre.html">Sobre</a>
+    <a href="../">Cyber Expert Guide</a>
+  </nav>
+</header>
+<main class="wrap">
+<section class="hero hero-tech">
+    <div class="hero-main">
+      <p class="eyebrow mono">// ia-expert-guide</p>
+      <h1>Aprenda IA construindo.<br>Do token ao agente em produção.</h1>
+      <p class="lead">Um estudo completo de IA para quem desenvolve: como um LLM funciona por dentro, como escrever prompts e dar contexto, como ligar ferramentas, montar RAG, construir agentes e servidores MCP e, no fim, colocar tudo em produção com avaliação, observabilidade e segurança. Em português, escrito do zero, com um projeto que atravessa a trilha inteira.</p>
+      <a class="byline" href="sobre.html"><img src="../assets/julio-mini.webp" width="44" height="44" alt=""><div><b>Por Julio Cataldo</b><span>Head de Segurança, DevOps e SRE · Instrutor universitário</span></div></a>
+      <div class="cta">
+        <a class="btn" href="trilha.html">Seguir a trilha</a>
+        <a class="btn sec" href="fundamentos.html">Começar pelos fundamentos</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>9</b><span>etapas</span></div>
+        <div class="stat"><b>6</b><span>projetos</span></div>
+        <div class="stat"><b>5</b><span>padrões de agente</span></div>
+        <div class="stat"><b>28</b><span>ferramentas, labs e cursos</span></div>
+      </div>
+    </div>
+    <aside class="term" aria-hidden="true">
+      <div class="term-bar"><span></span><span></span><span></span></div>
+      <pre class="term-body"><span class="term-p">dev@agente</span>:<span class="term-d">~</span>$ node triagem.ts alerta-4821.json
+<span class="term-o">[tool] buscar_runbook   "login suspeito"</span>
+<span class="term-o">[tool] reputacao_ip     203.0.113.7 → ruim</span>
+<span class="term-o">[tool] historico_user   3 falhas, 1 sucesso</span>
+<span class="term-o">[ok]   severidade alta · conta comprometida?</span>
+<span class="term-o">[hitl] bloquear sessão? aguardando analista</span>
+<span class="term-p">dev@agente</span>:<span class="term-d">~</span>$ npm run eval
+<span class="term-o">[ok]   48/50 casos · injeção 0 vazamentos</span>
+<span class="term-p">dev@agente</span>:<span class="term-d">~</span>$ <span class="cursor">&#9608;</span></pre>
+    </aside>
+  </section>
+  <section class="sec-g" id="explore">
+    <div class="sec-h"><h2>Por onde você quer ir?</h2></div>
+    <p class="sec-intro">Três caminhos: entender como a IA funciona, construir com ela, ou levar o que você construiu para produção sem abrir uma porta nova para o atacante.</p>
+    <div class="journeys">
+      <div class="journey">
+        <span class="j-step">Aprender</span>
+        <h3>Quero entender</h3>
+        <p>O que acontece entre o seu texto e a resposta do modelo, sem precisar de matemática pesada.</p>
+        <ol>
+          <li><a href="trilha.html"><div><b>Trilha de IA e agentes</b><span>9 etapas na ordem certa, com o que estudar, o que construir e quando seguir.</span></div></a></li>
+          <li><a href="fundamentos.html"><div><b>Fundamentos de LLM</b><span>Tokens, embeddings, atenção, janela de contexto, alucinação e custo.</span></div></a></li>
+          <li><a href="prompts.html"><div><b>Prompts e contexto</b><span>Estrutura, exemplos, raciocínio, saída estruturada e caching.</span></div></a></li>
+        </ol>
+      </div>
+      <div class="journey">
+        <span class="j-step">Construir</span>
+        <h3>Quero pôr para rodar</h3>
+        <p>Código comentado em TypeScript e projetos em ordem crescente de dificuldade.</p>
+        <ol>
+          <li><a href="agentes.html"><div><b>Agentes</b><span>O loop de tool use, os 5 padrões de workflow, memória, MCP e multiagente.</span></div></a></li>
+          <li><a href="rag.html"><div><b>RAG</b><span>Chunking, embeddings, busca híbrida, reranking e como avaliar.</span></div></a></li>
+          <li><a href="projetos.html"><div><b>Projetos e ferramentas</b><span>6 projetos, frameworks, bancos vetoriais e cursos gratuitos.</span></div></a></li>
+        </ol>
+      </div>
+      <div class="journey">
+        <span class="j-step">Produção</span>
+        <h3>Quero colocar no ar com segurança</h3>
+        <p>Medir, observar, controlar custo e defender o app contra o que é novo em IA.</p>
+        <ol>
+          <li><a href="producao.html"><div><b>IA em produção</b><span>Evals, OpenTelemetry, custo, guardrails, prompt injection e LGPD.</span></div></a></li>
+          <li><a href="../solucoes-ia.html"><div><b>IA e segurança ↗</b><span>OWASP Top 10 para LLM, ataques e normas, no Cyber Expert Guide.</span></div></a></li>
+          <li><a href="../devsecops/"><div><b>DevSecOps Expert Guide ↗</b><span>Pipeline seguro, deploy e SRE, para onde o seu app vai morar.</span></div></a></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="site-foot"><div class="wrap"><p>&copy; 2026 Julio Cataldo. <span class="foot-quote">&ldquo;Dedicado a proteger as fronteiras digitais, atravessar o mundo cyber com resiliência e defender a segurança como pilar do nosso futuro digital.&rdquo;</span></p></div></footer>
+</body>
+</html>

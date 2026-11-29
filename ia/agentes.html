@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Agentes em português: workflow x agente, o loop de tool use em TypeScript, os padrões de orquestração, desenho de ferramentas, memória, MCP, multiagente e humano no circuito.">
+<title>Agentes de IA &middot; IA Expert Guide</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a0a0a'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='17' font-weight='700' text-anchor='middle' fill='%23cf6a24'%3EJC%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../styles.css?v=49900d9a">
+<script src="../tema.js?v=733e83a3"></script>
+</head>
+<body>
+<header class="site">
+  <a class="wordmark" href="./">IA<span>/</span>EXPERT GUIDE</a>
+  <nav aria-label="Seções">
+    <a href="./">Início</a>
+    <a href="trilha.html">Trilha</a>
+    <a href="fundamentos.html">Fundamentos</a>
+    <a href="prompts.html">Prompts</a>
+    <a href="agentes.html" aria-current="page">Agentes</a>
+    <a href="rag.html">RAG</a>
+    <a href="producao.html">Produção</a>
+    <a href="projetos.html">Projetos</a>
+    <a href="sobre.html">Sobre</a>
+    <a href="../">Cyber Expert Guide</a>
+  </nav>
+</header>
+<main class="wrap">
+<p class="crumb"><a href="./">← IA</a></p>
+  <article class="sec-g prose int">
+    <p class="eyebrow"><a href="./">IA</a> · Agentes</p>
+    <h1>Agentes de IA</h1>
+    <p class="int-lead">Um <b>agente</b> é um modelo que usa ferramentas <b>em loop</b>, decidindo sozinho o próximo passo com base no resultado do anterior, até concluir a tarefa. É a parte mais poderosa da trilha e a que mais exige critério: cada volta custa tempo e dinheiro, e cada ferramenta é uma permissão que você entrega. Aqui está o mecanismo em código, os padrões de orquestração, o desenho de ferramentas, memória, MCP e multiagente.</p>
+    <nav class="ancoras" aria-label="Nesta página">
+      <a href="#a-oque">O que é</a><a href="#a-workflow">Workflow x agente</a><a href="#a-padroes">5 padrões</a><a href="#a-loop">O loop em código</a><a href="#a-ferramentas">Ferramentas</a><a href="#a-memoria">Memória</a><a href="#a-hitl">Humano no circuito</a><a href="#a-mcp">MCP</a><a href="#a-multi">Multiagente</a><a href="#a-perguntas">Perguntas</a>
+    </nav>
+
+    <section class="int-blk" id="a-oque">
+      <h3><span>01</span>O que é um agente</h3>
+<p>Tudo começa com <b>tool use</b> (ou <i>function calling</i>): você descreve ferramentas para o modelo (nome, para que serve, quais parâmetros). Quando ele precisa de uma, em vez de responder ao usuário, devolve um pedido estruturado: "chame <code>reputacao_ip</code> com <code>{ip: "203.0.113.7"}</code>". <b>O seu código</b> executa, devolve o resultado, e o modelo continua.</p>
+      <div class="int-code">
+        <p class="int-code-t">O loop do agente <span>o que acontece a cada volta</span></p>
+        <pre><code>  tarefa ──►┌──────────────────────────────┐
+            │ MODELO                       │
+            │ lê o contexto e decide:      │
+            │ responder ou usar ferramenta?│
+            └──────┬────────────────┬──────┘
+         tool_use  │                │  end_turn
+                   ▼                ▼
+   ┌──────────────────────────┐   resposta final
+   │ SEU CÓDIGO               │
+   │ 1. ferramenta permitida? │
+   │ 2. entrada válida?       │
+   │ 3. precisa de aprovação? │
+   │ 4. executa (menor        │
+   │    privilégio)           │
+   └──────────┬───────────────┘
+              │ tool_result (ou is_error)
+              └──────► volta para o modelo  (até o teto de voltas)</code></pre>
+      </div>
+      <p>O modelo <b>nunca executa nada</b>: ele só pede. Quem executa, com as credenciais do servidor, é o seu código. Por isso a segurança de um agente está quase toda no código entre o pedido e a execução.</p>
+    </section>
+
+    <section class="int-blk" id="a-workflow">
+      <h3><span>02</span>Workflow ou agente?</h3>
+<p>Há dois jeitos de montar um sistema com LLM e ferramentas, e confundi-los é o erro mais caro desta área.</p>
+      <ul class="int-req">
+        <li><b>Workflow</b> O <b>seu código</b> define o caminho: passo 1 chama o modelo para extrair, passo 2 consulta a base, passo 3 chama o modelo para resumir. Previsível, barato, fácil de testar.</li>
+        <li><b>Agente</b> O <b>modelo</b> define o caminho: recebe objetivo e ferramentas e decide o que fazer, em que ordem e quando parar. Flexível para tarefas abertas, mas mais caro, mais lento e mais difícil de prever.</li>
+      </ul>
+      <p class="int-note"><b>Comece pelo mais simples.</b> Uma chamada bem feita resolve muita coisa; um workflow resolve a maior parte do resto. Use agente quando a tarefa tem vários passos que não dá para prever de antemão, o resultado compensa o custo, o modelo é capaz dela e os erros podem ser pegos e desfeitos. Se uma dessas respostas for "não", fique num nível mais simples.</p>
+    </section>
+
+    <section class="int-blk" id="a-padroes">
+      <h3><span>03</span>Os 5 padrões de workflow</h3>
+<p>Antes de um agente totalmente autônomo, cinco padrões cobrem a maioria dos casos reais. Eles se combinam.</p>
+      <ol class="int-days">
+        <li><span>Padrão 1</span><b>Encadeamento (prompt chaining)</b>Divide a tarefa em passos fixos; a saída de um vira entrada do próximo, com verificações no meio. Ex.: extrair campos do alerta → checar no código se os campos fazem sentido → gerar o resumo.</li>
+        <li><span>Padrão 2</span><b>Roteamento (routing)</b>Uma chamada classifica a entrada e encaminha para o tratamento especializado. Ex.: alerta de phishing vai para um fluxo, de malware para outro; o simples vai para um modelo pequeno e barato.</li>
+        <li><span>Padrão 3</span><b>Paralelização</b>Várias chamadas ao mesmo tempo: partes diferentes da tarefa (<i>sectioning</i>) ou a mesma tarefa várias vezes para votação. Ex.: três revisões independentes de um diff, e o achado só vale se duas concordarem.</li>
+        <li><span>Padrão 4</span><b>Orquestrador e trabalhadores</b>Um modelo central quebra a tarefa em subtarefas que não dá para prever e distribui para trabalhadores; depois junta os resultados. Ex.: investigar um incidente olhando logs de cinco sistemas diferentes.</li>
+        <li><span>Padrão 5</span><b>Avaliador e otimizador</b>Um modelo produz, outro avalia contra critérios claros e devolve o que corrigir, em ciclo. Ex.: gerar uma regra de detecção e um avaliador que testa contra eventos conhecidos.</li>
+      </ol>
+      <p>Quando nada disso basta e a tarefa é realmente aberta, entra o <b>agente autônomo</b>: o loop da seção anterior, com bom conjunto de ferramentas, limites e um humano para as decisões que importam. O texto de referência sobre esses padrões é <a href="https://www.anthropic.com/engineering/building-effective-agents" target="_blank" rel="noopener noreferrer">Building effective agents ↗</a>.</p>
+    </section>
+
+    <section class="int-blk" id="a-loop">
+      <h3><span>04</span>O loop em código</h3>
+<p>Um agente de triagem completo em menos de cem linhas. Frameworks escondem esse loop, mas escrevê-lo uma vez mostra onde ficam os controles. Usa Node.js, o SDK oficial e Zod 4 (<code>npm install @anthropic-ai/sdk zod</code>).</p>
+      <div class="int-code">
+        <p class="int-code-t">ferramentas.ts <span>cada ferramenta: descrição, schema, efeito</span></p>
+        <pre><code>import { z } from "zod";
+import { isIP } from "node:net";
+
+type Ferramenta = {
+  descricao: string;          // o que o modelo lê para decidir quando usar
+  schema: z.ZodType;          // valida a entrada ANTES de executar
+  efeito: boolean;            // muda algo no mundo? então exige aprovação humana
+  executar: (input: any) =&gt; Promise&lt;string&gt;;
+};
+
+export const FERRAMENTAS: Record&lt;string, Ferramenta&gt; = {
+  reputacao_ip: {
+    descricao: "Consulta a reputação de um IP externo na base de threat intel. " +
+      "Retorna classificação (boa, suspeita, ruim) e as últimas detecções.",
+    schema: z.object({ ip: z.string().max(45).refine((s) =&gt; isIP(s) !== 0, "IP inválido") }),
+    efeito: false,
+    executar: async ({ ip }) =&gt; JSON.stringify(await threatIntel.consultar(ip)),
+  },
+  historico_usuario: {
+    descricao: "Lista os logins das últimas 24h de um usuário: horário, origem e resultado.",
+    schema: z.object({ usuario: z.string().regex(/^[a-z0-9._-]{3,64}$/) }),
+    efeito: false,
+    executar: async ({ usuario }) =&gt; JSON.stringify(await idp.logins(usuario, { horas: 24, limite: 50 })),
+  },
+  bloquear_sessao: {
+    descricao: "Encerra as sessões ativas de um usuário. Use só com indício forte de conta comprometida.",
+    schema: z.object({ usuario: z.string().regex(/^[a-z0-9._-]{3,64}$/), motivo: z.string().max(300) }),
+    efeito: true,
+    executar: async ({ usuario, motivo }) =&gt; (await idp.revogarSessoes(usuario, motivo), "sessões encerradas"),
+  },
+};</code></pre>
+      </div>
+      <div class="int-code">
+        <p class="int-code-t">agente.ts <span>o loop, com os controles</span></p>
+        <pre><code>import Anthropic from "@anthropic-ai/sdk";
+import { z } from "zod";
+import { FERRAMENTAS } from "./ferramentas";
+
+const client = new Anthropic({ timeout: 120_000 });
+const MODEL = process.env.MODEL ?? "claude-opus-5-5";
+const MAX_VOLTAS = 10;                       // teto: um agente sem limite é um custo sem limite
+
+const tools: Anthropic.Tool[] = Object.entries(FERRAMENTAS).map(([name, f]) =&gt; ({
+  name,
+  description: f.descricao,
+  input_schema: z.toJSONSchema(f.schema) as Anthropic.Tool.InputSchema,
+}));
+
+type Aprovador = (ferramenta: string, input: unknown) =&gt; Promise&lt;boolean&gt;;
+
+export async function investigar(alerta: string, aprovar: Aprovador): Promise&lt;string&gt; {
+  const messages: Anthropic.MessageParam[] = [
+    { role: "user", content: `&lt;alerta&gt;\n${alerta}\n&lt;/alerta&gt;` },
+  ];
+
+  for (let volta = 0; volta &lt; MAX_VOLTAS; volta++) {
+    const response = await client.messages.create({
+      model: MODEL, max_tokens: 8000, system: SYSTEM_PROMPT, tools, messages,
+    });
+    messages.push({ role: "assistant", content: response.content });
+
+    if (response.stop_reason === "end_turn") {
+      return response.content.flatMap((b) =&gt; (b.type === "text" ? [b.text] : [])).join("\n");
+    }
+    if (response.stop_reason !== "tool_use") {
+      throw new Error(`parada inesperada: ${response.stop_reason}`); // refusal, max_tokens...
+    }
+
+    // Todos os resultados da volta vão juntos, numa única mensagem.
+    const resultados: Anthropic.ToolResultBlockParam[] = [];
+    for (const bloco of response.content) {
+      if (bloco.type === "tool_use") resultados.push(await executar(bloco, aprovar));
+    }
+    messages.push({ role: "user", content: resultados });
+  }
+  throw new Error("teto de voltas atingido: escalar para um analista");
+}
+
+async function executar(bloco: Anthropic.ToolUseBlock, aprovar: Aprovador): Promise&lt;Anthropic.ToolResultBlockParam&gt; {
+  const erro = (msg: string): Anthropic.ToolResultBlockParam =&gt;
+    ({ type: "tool_result", tool_use_id: bloco.id, content: msg, is_error: true });
+
+  // 1. Allowlist. Object.hasOwn evita nomes como "constructor" ou "__proto__".
+  if (!Object.hasOwn(FERRAMENTAS, bloco.name)) return erro("ferramenta desconhecida");
+  const f = FERRAMENTAS[bloco.name];
+
+  // 2. A entrada veio do modelo, e o modelo leu o alerta: trate como entrada hostil.
+  const input = f.schema.safeParse(bloco.input);
+  if (!input.success) return erro(`entrada inválida: ${input.error.issues[0]?.message}`);
+
+  // 3. Ação com efeito só com aprovação humana (fail secure: na dúvida, não executa).
+  if (f.efeito &amp;&amp; !(await aprovar(bloco.name, input.data))) return erro("ação recusada pelo analista");
+
+  // 4. Executa. Erro vira resultado (o modelo pode tentar outro caminho), sem stack trace.
+  try {
+    return { type: "tool_result", tool_use_id: bloco.id, content: await f.executar(input.data) };
+  } catch {
+    return erro("falha ao executar a ferramenta");
+  }
+}</code></pre>
+      </div>
+      <ul class="int-req">
+        <li><b>Erro não derruba</b> Uma ferramenta que falha volta como <code>is_error: true</code>; o modelo lê e pode tentar outro caminho ou explicar o que faltou.</li>
+        <li><b>Sem stack trace</b> O que volta para o modelo pode acabar na resposta ao usuário. Detalhe técnico vai para o log do servidor, não para o contexto.</li>
+        <li><b>Tool Runner</b> O SDK tem um helper que roda esse loop para você (<code>client.beta.messages.toolRunner</code>). Use quando quiser menos código, mas mantenha a validação, a aprovação e o teto.</li>
+      </ul>
+    </section>
+
+    <section class="int-blk" id="a-ferramentas">
+      <h3><span>05</span>Como desenhar ferramentas</h3>
+<p>O agente é tão bom quanto as ferramentas que recebe. Ferramenta é uma interface para um usuário novo: o modelo.</p>
+      <ul class="int-req">
+        <li><b>Descrição como documentação</b> Diga o que a ferramenta faz, quando usar, quando <i>não</i> usar e o que ela retorna. É o que o modelo lê para decidir.</li>
+        <li><b>Poucas e com propósito</b> Uma <code>investigar_login(usuario)</code> que já junta o necessário é melhor que dez chamadas genéricas de API. Muitas ferramentas parecidas confundem o modelo.</li>
+        <li><b>Resultado enxuto e legível</b> Devolva o que importa, com nomes que façam sentido, e pagine resultados grandes. Um dump de 5 mil linhas enche o contexto e esconde o sinal.</li>
+        <li><b>Nada genérico demais</b> <code>executar_sql(query)</code> ou <code>rodar_comando(cmd)</code> entregam ao modelo (e a quem conseguir injetar instrução nele) o banco ou o servidor inteiro. Prefira ferramentas específicas, com queries parametrizadas por dentro.</li>
+        <li><b>Menor privilégio</b> Cada ferramenta roda com uma credencial que só pode fazer aquilo: a de leitura de logs não escreve; a de bloqueio não lê e-mail. E sempre no contexto do usuário que pediu, nunca com uma conta de serviço que vê tudo.</li>
+      </ul>
+      <p>Leitura recomendada: <a href="https://www.anthropic.com/engineering/writing-tools-for-agents" target="_blank" rel="noopener noreferrer">Writing tools for agents ↗</a>.</p>
+    </section>
+
+    <section class="int-blk" id="a-memoria">
+      <h3><span>06</span>Memória e contexto do agente</h3>
+<p>O modelo não guarda nada entre chamadas. Tudo o que o agente "lembra" é contexto que o seu código monta. Há três tipos:</p>
+      <ul class="int-req">
+        <li><b>Curto prazo</b> O histórico da tarefa atual: mensagens, pedidos de ferramenta e resultados. Em tarefas longas ele cresce rápido; resuma ou descarte resultados antigos que já não importam.</li>
+        <li><b>Longo prazo</b> Fatos que valem entre sessões (preferências, decisões, o que já foi investigado), guardados num banco ou em arquivos e recuperados quando relevantes, muitas vezes com a mesma técnica do <a href="rag.html">RAG</a>.</li>
+        <li><b>Estado de trabalho</b> Para tarefas que duram horas, o agente mantém um arquivo de progresso (o que fez, o que falta) e uma lista de pendências, para retomar sem depender de um contexto gigante.</li>
+      </ul>
+      <p class="int-note"><b>Memória é dado persistido.</b> Separe por usuário e por tenant, defina retenção, não guarde segredo nem dado pessoal desnecessário, e lembre que um texto malicioso salvo na memória volta a influenciar o agente em toda sessão futura (envenenamento de memória).</p>
+    </section>
+
+    <section class="int-blk" id="a-hitl">
+      <h3><span>07</span>Humano no circuito</h3>
+<p>Autonomia é um botão, não um sim ou não. Ajuste pelo impacto da ação, não pela confiança no modelo.</p>
+      <ul class="int-req">
+        <li><b>Leitura</b> Consultar logs, reputação, documentação: o agente faz sozinho.</li>
+        <li><b>Reversível e de baixo impacto</b> Abrir um chamado, adicionar um comentário: pode ser automático, com registro.</li>
+        <li><b>Com efeito real</b> Bloquear usuário, isolar máquina, mandar e-mail para fora, apagar dado, gastar dinheiro: <b>aprovação humana</b>, mostrando exatamente o que será feito e por quê.</li>
+        <li><b>Registro</b> Toda ação do agente fica num log de auditoria: quem pediu, o que o modelo propôs, quem aprovou, o resultado.</li>
+      </ul>
+    </section>
+
+    <section class="int-blk" id="a-mcp">
+      <h3><span>08</span>MCP: Model Context Protocol</h3>
+<p>Sem padrão, cada app reescreve a integração com cada sistema. O <b>MCP</b> é um protocolo aberto em que um <b>servidor</b> expõe ferramentas, recursos (dados para leitura) e prompts, e qualquer <b>cliente</b> compatível (Claude Desktop, Claude Code, IDEs ou o seu próprio agente) descobre e usa. Você escreve a integração uma vez.</p>
+      <div class="int-code">
+        <p class="int-code-t">servidor-mcp.ts <span>as ferramentas do assistente, via MCP</span></p>
+        <pre><code>import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
+import { z } from "zod";
+import { isIP } from "node:net";
+
+const server = new McpServer({ name: "triagem-soc", version: "1.0.0" });
+
+server.registerTool(
+  "reputacao_ip",
+  {
+    title: "Reputação de IP",
+    description: "Consulta a reputação de um IP externo na base de threat intel.",
+    inputSchema: { ip: z.string().max(45).refine((s) =&gt; isIP(s) !== 0, "IP inválido") },
+  },
+  async ({ ip }) =&gt; {
+    const r = await threatIntel.consultar(ip); // credencial lida do cofre, no servidor
+    return { content: [{ type: "text", text: JSON.stringify(r) }] };
+  },
+);
+
+// stdio: o cliente roda o servidor como processo local.
+// Para rede, use o transporte HTTP com autenticação (OAuth) e TLS.
+await server.connect(new StdioServerTransport());</code></pre>
+      </div>
+      <ul class="int-req">
+        <li><b>Teste antes de conectar</b> O <a href="https://github.com/modelcontextprotocol/inspector" target="_blank" rel="noopener noreferrer">MCP Inspector ↗</a> lista as ferramentas e deixa chamar cada uma à mão.</li>
+        <li><b>Servidor de terceiro é código de terceiro</b> Instalar um servidor MCP é como instalar uma dependência que roda com o seu acesso. Revise o código, fixe a versão e prefira fontes oficiais. A descrição das ferramentas entra no contexto do modelo e pode carregar instruções maliciosas (<i>tool poisoning</i>).</li>
+        <li><b>Servidor remoto</b> Exige autenticação, autorização por usuário e TLS, como qualquer API. Não repasse o token do usuário para outros serviços sem validar a audiência.</li>
+      </ul>
+      <p>Especificação e SDKs em <a href="https://modelcontextprotocol.io/" target="_blank" rel="noopener noreferrer">modelcontextprotocol.io ↗</a>.</p>
+    </section>
+
+    <section class="int-blk" id="a-multi">
+      <h3><span>09</span>Multiagente</h3>
+<p>Quando a tarefa tem muitas frentes independentes (investigar cinco sistemas, ler cem documentos), um agente só enche o contexto de leitura. A saída é dividir: um agente <b>líder</b> planeja e distribui; <b>subagentes</b>, cada um com contexto limpo e ferramentas próprias, executam e devolvem só o resumo.</p>
+      <ul class="int-req">
+        <li><b>Quando compensa</b> Trabalho paralelizável, em que cada parte cabe num contexto separado. Em tarefas sequenciais e muito acopladas, um agente só costuma ser melhor.</li>
+        <li><b>Custo</b> Multiagente multiplica tokens. Use modelos menores e mais baratos nos subagentes de leitura e o maior no líder.</li>
+        <li><b>Confiança entre agentes</b> A saída de um subagente é entrada não confiável para o líder: se ele leu um documento envenenado, pode repassar a instrução. Valide como qualquer outra entrada, e não dê a todos as mesmas permissões.</li>
+      </ul>
+    </section>
+
+    <section class="int-blk" id="a-perguntas">
+      <h3><span>10</span>Perguntas para fixar</h3>
+<p class="int-hint">Tente responder antes de abrir.</p>
+      <details class="int-q"><summary>O time quer um "agente" que, toda noite, lê os alertas do dia e gera um relatório em formato fixo. Precisa de agente?</summary><div><p>Provavelmente não. O caminho é previsível: buscar alertas, agrupar, resumir, formatar. Um workflow (encadeamento, talvez com paralelização por categoria) é mais barato, previsível e fácil de testar. Agente é para quando os passos não dá para prever.</p></div></details>
+      <details class="int-q"><summary>O agente tem uma ferramenta <code>executar_sql(query)</code> com a conta de serviço do banco. Qual o risco e como corrigir?</summary><div><p>Qualquer instrução que chegue ao modelo (inclusive por um texto injetado num alerta ou documento) vira acesso total ao banco: ler tudo, apagar tabelas. Troque por ferramentas específicas (<code>buscar_eventos(usuario, periodo)</code>) com queries parametrizadas, credencial só de leitura nas tabelas necessárias e filtro pelo usuário que pediu.</p></div></details>
+      <details class="int-q"><summary>O agente entrou em loop chamando a mesma ferramenta e a fatura disparou. Que controles faltaram?</summary><div><p>Teto de voltas e de tokens por tarefa, limite de chamadas por ferramenta, alerta de custo por usuário, e um resultado de ferramenta que diga claramente quando não há mais nada a buscar. Ao bater no teto, o agente para e escala para um humano (falha segura).</p></div></details>
+      <details class="int-q"><summary>Por que a aprovação humana fica no código do servidor e não numa instrução "peça confirmação antes de bloquear" no prompt?</summary><div><p>Porque o prompt é uma sugestão que o modelo pode não seguir, por erro ou por injeção. A checagem no código (<code>efeito: true</code> exige aprovação) é garantida independentemente do que o modelo decida.</p></div></details>
+      <details class="int-q"><summary>Um colega achou um servidor MCP popular no GitHub que integra com o seu SIEM. Pode instalar?</summary><div><p>Com revisão: é código que roda com o seu acesso, e as descrições das ferramentas entram no contexto do modelo. Revise o código e as permissões que pede, fixe a versão (commit ou hash), rode com credencial de menor privilégio e prefira o servidor oficial do fornecedor, quando houver.</p></div></details>
+    </section>
+
+    <p class="art-meta art-foot">Conteúdo próprio. Os exemplos seguem a documentação dos SDKs oficiais; confira as versões atuais antes de usar em produção. Próximo passo: <a href="rag.html">RAG</a>.</p>
+  </article>
+</main>
+<footer class="site-foot"><div class="wrap"><p>&copy; 2026 Julio Cataldo. <span class="foot-quote">&ldquo;Dedicado a proteger as fronteiras digitais, atravessar o mundo cyber com resiliência e defender a segurança como pilar do nosso futuro digital.&rdquo;</span></p></div></footer>
+</body>
+</html>

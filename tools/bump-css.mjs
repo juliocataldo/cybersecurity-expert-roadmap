@@ -27,8 +27,8 @@ export function versionar(html, raiz = RAIZ) {
 export function paginas() {
   const raiz = new URL('..', import.meta.url);
   const lista = readdirSync(raiz).filter(f => f.endsWith('.html')).map(f => new URL(f, raiz));
-  // subpastas com páginas: notas/ (gerada pela Teia) e devsecops/ (o DevSecOps Expert Guide)
-  for (const sub of ['notas/', 'devsecops/']) {
+  // subpastas com páginas: notas/ (gerada pela Teia), devsecops/ (o DevSecOps Expert Guide) e ia/ (o IA Expert Guide)
+  for (const sub of ['notas/', 'devsecops/', 'ia/']) {
     const d = new URL(sub, raiz);
     if (existsSync(d)) lista.push(...readdirSync(d).filter(f => f.endsWith('.html')).map(f => new URL(sub + f, raiz)));
   }

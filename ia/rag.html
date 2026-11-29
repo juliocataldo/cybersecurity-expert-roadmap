@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="RAG do zero: embeddings, chunking, busca vetorial e híbrida, reranking, contextual retrieval, como avaliar e como não vazar dados que o usuário não podia ver.">
+<title>RAG &middot; IA Expert Guide</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a0a0a'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='17' font-weight='700' text-anchor='middle' fill='%23cf6a24'%3EJC%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../styles.css?v=49900d9a">
+<script src="../tema.js?v=733e83a3"></script>
+</head>
+<body>
+<header class="site">
+  <a class="wordmark" href="./">IA<span>/</span>EXPERT GUIDE</a>
+  <nav aria-label="Seções">
+    <a href="./">Início</a>
+    <a href="trilha.html">Trilha</a>
+    <a href="fundamentos.html">Fundamentos</a>
+    <a href="prompts.html">Prompts</a>
+    <a href="agentes.html">Agentes</a>
+    <a href="rag.html" aria-current="page">RAG</a>
+    <a href="producao.html">Produção</a>
+    <a href="projetos.html">Projetos</a>
+    <a href="sobre.html">Sobre</a>
+    <a href="../">Cyber Expert Guide</a>
+  </nav>
+</header>
+<main class="wrap">
+<p class="crumb"><a href="./">← IA</a></p>
+  <article class="sec-g prose int">
+    <p class="eyebrow"><a href="./">IA</a> · RAG</p>
+    <h1>RAG: respostas com os seus documentos</h1>
+    <p class="int-lead"><b>RAG</b> (retrieval-augmented generation) é buscar os trechos certos dos seus documentos e colocá-los no contexto antes de o modelo responder. É assim que um assistente responde sobre os runbooks do seu time, cita a fonte e fica atualizado sem treinar modelo nenhum. Parece simples, e a parte difícil é quase sempre a <b>busca</b>, não o modelo.</p>
+    <nav class="ancoras" aria-label="Nesta página">
+      <a href="#r-quando">Quando usar</a><a href="#r-pipeline">O pipeline</a><a href="#r-chunking">Chunking</a><a href="#r-busca">Busca</a><a href="#r-contextual">Contextual retrieval</a><a href="#r-codigo">Em código</a><a href="#r-avaliar">Avaliar</a><a href="#r-seguranca">Segurança</a><a href="#r-perguntas">Perguntas</a>
+    </nav>
+
+    <section class="int-blk" id="r-quando">
+      <h3><span>01</span>Quando usar RAG</h3>
+      <ul class="int-req">
+        <li><b>Use</b> Quando a resposta depende de informação que o modelo não tem (interna, recente ou volumosa demais para o prompt) e você quer citar a fonte.</li>
+        <li><b>Talvez não precise</b> Se os documentos somam poucas dezenas de milhares de tokens e mudam pouco, colocar tudo no prompt com <a href="prompts.html#p-caching">caching</a> pode ser mais simples e dar resultado melhor. Comece por aí e só monte RAG quando não couber.</li>
+        <li><b>Não é para</b> Ensinar estilo ou formato (isso é prompt e exemplos) ou dados estruturados que uma query SQL responde com exatidão (isso é ferramenta).</li>
+      </ul>
+    </section>
+
+    <section class="int-blk" id="r-pipeline">
+      <h3><span>02</span>O pipeline</h3>
+<p>RAG tem duas metades: a <b>ingestão</b>, que roda quando os documentos mudam, e a <b>consulta</b>, que roda a cada pergunta.</p>
+      <div class="int-code">
+        <p class="int-code-t">Ingestão e consulta <span>as duas metades</span></p>
+        <pre><code>INGESTÃO (quando um documento muda)
+  documentos ─► extrair texto ─► dividir em chunks ─► gerar embedding ─► banco vetorial
+                                                     (+ metadados: fonte, data, quem pode ver)
+
+CONSULTA (a cada pergunta)
+  pergunta ─► embedding ─► buscar top-k ─► FILTRAR por permissão ─► reranking
+                                                                       │
+                     resposta com citação ◄── modelo ◄── contexto ◄────┘</code></pre>
+      </div>
+      <p>O filtro de permissão aparece no meio de propósito: ele acontece <b>na busca</b>, antes de qualquer texto chegar ao modelo. Mais sobre isso em <a href="#r-seguranca">Segurança</a>.</p>
+    </section>
+
+    <section class="int-blk" id="r-chunking">
+      <h3><span>03</span>Chunking: como dividir</h3>
+<p>Documentos inteiros não cabem (nem convém) no contexto. Eles são divididos em <b>chunks</b>, e cada chunk vira um vetor. O tamanho e o corte mudam muito a qualidade.</p>
+      <ul class="int-req">
+        <li><b>Respeite a estrutura</b> Corte por seção, título ou parágrafo, não no meio de uma frase. Em Markdown e HTML, os títulos são os cortes naturais.</li>
+        <li><b>Tamanho</b> Algumas centenas de tokens por chunk é um bom ponto de partida. Pequeno demais perde o sentido; grande demais mistura assuntos e dilui a busca.</li>
+        <li><b>Sobreposição</b> Repetir um pedaço do final de um chunk no começo do próximo evita perder a informação que caiu na fronteira.</li>
+        <li><b>Metadados</b> Guarde junto: documento de origem, seção, data, versão e <b>quem pode ver</b>. Servem para citar, filtrar e apagar.</li>
+      </ul>
+    </section>
+
+    <section class="int-blk" id="r-busca">
+      <h3><span>04</span>Busca: vetorial, híbrida e reranking</h3>
+      <ul class="int-req">
+        <li><b>Vetorial</b> Compara o embedding da pergunta com o dos chunks e devolve os mais próximos. Ótima para sinônimos e paráfrases ("conta invadida" encontra "credencial comprometida").</li>
+        <li><b>Por palavra-chave (BM25)</b> A busca textual clássica. Imbatível para termos exatos: o nome de um host, um código de erro, <code>CVE-2024-3094</code>. A vetorial costuma errar esses.</li>
+        <li><b>Híbrida</b> Roda as duas e junta os resultados. É o padrão recomendado para a maioria dos casos.</li>
+        <li><b>Reranking</b> Busca um conjunto maior (por exemplo, 50) e usa um modelo de reranking para reordenar e ficar com os 5 melhores. Melhora bastante a precisão por um custo pequeno.</li>
+        <li><b>Onde guardar</b> Se você já usa Postgres, <a href="https://github.com/pgvector/pgvector" target="_blank" rel="noopener noreferrer">pgvector ↗</a> resolve muita coisa, com o mesmo controle de acesso e backup do resto. Bancos dedicados como <a href="https://github.com/qdrant/qdrant" target="_blank" rel="noopener noreferrer">Qdrant ↗</a> e <a href="https://github.com/chroma-core/chroma" target="_blank" rel="noopener noreferrer">Chroma ↗</a> ajudam em volumes maiores.</li>
+      </ul>
+    </section>
+
+    <section class="int-blk" id="r-contextual">
+      <h3><span>05</span>Contextual retrieval</h3>
+<p>Um chunk isolado perde o contexto: "O prazo é de 4 horas" não diz prazo de quê. A técnica de <b>contextual retrieval</b> pede a um modelo, na ingestão, uma frase curta situando cada chunk no documento ("Do runbook de ransomware, seção de contenção: ...") e indexa o chunk com essa frase, tanto no vetor quanto no BM25. A Anthropic publicou o método e os ganhos em <a href="https://www.anthropic.com/news/contextual-retrieval" target="_blank" rel="noopener noreferrer">Contextual Retrieval ↗</a>; com <a href="prompts.html#p-caching">caching</a> do documento, o custo de ingestão fica baixo.</p>
+    </section>
+
+    <section class="int-blk" id="r-codigo">
+      <h3><span>06</span>Em código: Postgres e pgvector</h3>
+<p>O provedor do modelo de linguagem nem sempre oferece embeddings. Use um serviço de embeddings (por exemplo, o recomendado pelo seu provedor) ou um modelo aberto local, como o <code>nomic-embed-text</code> no <a href="https://github.com/ollama/ollama" target="_blank" rel="noopener noreferrer">Ollama ↗</a>, que mantém o texto no seu ambiente.</p>
+      <div class="int-code">
+        <p class="int-code-t">schema.sql <span>chunks com permissão</span></p>
+        <pre><code>CREATE EXTENSION IF NOT EXISTS vector;
+
+CREATE TABLE documentos (
+  id         bigserial PRIMARY KEY,
+  titulo     text NOT NULL,
+  grupo      text NOT NULL,          -- quem pode ver: soc, ir, gestao...
+  atualizado timestamptz NOT NULL DEFAULT now()
+);
+
+CREATE TABLE chunks (
+  id           bigserial PRIMARY KEY,
+  documento_id bigint NOT NULL REFERENCES documentos(id) ON DELETE CASCADE,
+  texto        text NOT NULL,
+  embedding    vector(768) NOT NULL  -- a dimensão do seu modelo de embedding
+);
+
+CREATE INDEX ON chunks USING hnsw (embedding vector_cosine_ops);</code></pre>
+      </div>
+      <div class="int-code">
+        <p class="int-code-t">buscar.ts <span>a ferramenta buscar_runbook</span></p>
+        <pre><code>import pg from "pg";
+import pgvector from "pgvector/pg";
+
+const pool = new pg.Pool(); // conexão por variáveis de ambiente; usuário só com SELECT
+pool.on("connect", (c) =&gt; pgvector.registerTypes(c));
+
+async function embedding(texto: string): Promise&lt;number[]&gt; {
+  const r = await fetch("http://localhost:11434/api/embed", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ model: "nomic-embed-text", input: texto }),
+    signal: AbortSignal.timeout(10_000),
+  });
+  if (!r.ok) throw new Error(`embedding falhou: ${r.status}`);
+  return (await r.json()).embeddings[0];
+}
+
+// gruposDoUsuario vem do token validado no servidor, NUNCA do modelo nem do prompt.
+export async function buscarRunbook(pergunta: string, gruposDoUsuario: string[]) {
+  const vetor = await embedding(pergunta.slice(0, 2000));
+  const { rows } = await pool.query(
+    `SELECT d.titulo, c.texto, 1 - (c.embedding &lt;=&gt; $1) AS similaridade
+       FROM chunks c JOIN documentos d ON d.id = c.documento_id
+      WHERE d.grupo = ANY($2::text[])           -- permissão aplicada NA busca
+      ORDER BY c.embedding &lt;=&gt; $1
+      LIMIT 5`,
+    [pgvector.toSql(vetor), gruposDoUsuario],   // parâmetros, nunca concatenação
+  );
+  return rows; // o modelo recebe título + trecho, e cita o título na resposta
+}</code></pre>
+      </div>
+      <p>Repare em três detalhes: a query é <b>parametrizada</b>; os grupos do usuário vêm da <b>autenticação</b>, não de algo que o modelo possa escolher; e o usuário do banco só tem <code>SELECT</code>.</p>
+    </section>
+
+    <section class="int-blk" id="r-avaliar">
+      <h3><span>07</span>Como avaliar um RAG</h3>
+<p>Avalie as duas metades separadamente. Quando a resposta está errada, você precisa saber se a busca não achou o trecho ou se o modelo não usou o que recebeu.</p>
+      <ul class="int-req">
+        <li><b>Busca</b> Monte de 20 a 50 perguntas com o documento que contém a resposta. Meça se ele aparece entre os k primeiros (<i>recall@k</i>). Teste chunking, busca híbrida e reranking contra esse número.</li>
+        <li><b>Fidelidade</b> A resposta se apoia só nos trechos recebidos, ou o modelo completou com a própria memória? Um avaliador (pessoa ou modelo com critérios claros) confere frase a frase.</li>
+        <li><b>Relevância e citação</b> A resposta responde à pergunta? Cita a fonte certa?</li>
+        <li><b>Recusa</b> Inclua perguntas cuja resposta <b>não está</b> nos documentos. O certo é "não encontrei nos runbooks", não uma invenção.</li>
+      </ul>
+    </section>
+
+    <section class="int-blk" id="r-seguranca">
+      <h3><span>08</span>Segurança do RAG</h3>
+      <ul class="int-req">
+        <li><b>Permissão na busca</b> O erro clássico é indexar tudo junto e pedir no prompt "não mostre documentos confidenciais". O modelo não é controle de acesso. Filtre na query, com a identidade do usuário, para que o trecho proibido nunca chegue ao contexto.</li>
+        <li><b>Documento é entrada hostil</b> Qualquer um que consiga pôr um texto na base (uma página da wiki, um e-mail, um ticket) pode esconder instruções ali: <i>prompt injection indireto</i>. Restrinja quem alimenta a base e não dê ao agente ferramentas perigosas na mesma sessão em que ele lê conteúdo externo. Veja <a href="producao.html#p-injecao">Produção</a>.</li>
+        <li><b>Embeddings não são anônimos</b> É possível reconstruir parte do texto original a partir do vetor. Proteja o banco vetorial como o dado original, com criptografia, acesso mínimo e backup.</li>
+        <li><b>Direito de apagar</b> Pela LGPD, apagar um documento com dado pessoal inclui seus chunks, vetores, caches e cópias. O <code>ON DELETE CASCADE</code> do schema ajuda; o processo precisa cobrir o resto.</li>
+      </ul>
+    </section>
+
+    <section class="int-blk" id="r-perguntas">
+      <h3><span>09</span>Perguntas para fixar</h3>
+<p class="int-hint">Tente responder antes de abrir.</p>
+      <details class="int-q"><summary>O assistente responde bem perguntas gerais, mas falha quando o analista cita um hostname ou o número de uma CVE. Por quê?</summary><div><p>Busca só vetorial é fraca em termos exatos e raros. Acrescente busca por palavra-chave (BM25) e combine os resultados (busca híbrida).</p></div></details>
+      <details class="int-q"><summary>A resposta estava errada. Como saber se o problema foi a busca ou o modelo?</summary><div><p>Olhe os trechos que a busca devolveu (por isso vale registrar no trace). Se o trecho certo não estava lá, é busca: chunking, híbrida, reranking, k. Se estava e o modelo ignorou ou contradisse, é geração: prompt, ordem do contexto, excesso de trechos irrelevantes.</p></div></details>
+      <details class="int-q"><summary>Um estagiário conseguiu ver, pelo chat, trechos do plano de resposta da diretoria. O prompt dizia "não revele documentos da diretoria". O que estava errado?</summary><div><p>A autorização estava no prompt. Os chunks da diretoria eram buscados e entravam no contexto, e daí basta jeito para extrair. A correção é filtrar por grupo do usuário na própria query de busca, com a identidade vinda do token validado, como no exemplo da seção 06.</p></div></details>
+      <details class="int-q"><summary>Os documentos somam 30 mil tokens e mudam uma vez por mês. Precisa de banco vetorial?</summary><div><p>Provavelmente não. Coloque tudo no prompt com caching: é mais simples, e o modelo enxerga o documento inteiro. RAG passa a valer quando o volume não cabe, o custo por chamada pesa ou você precisa filtrar por permissão.</p></div></details>
+    </section>
+
+    <p class="art-meta art-foot">Conteúdo próprio. Próximo passo: <a href="producao.html">IA em produção</a>.</p>
+  </article>
+</main>
+<footer class="site-foot"><div class="wrap"><p>&copy; 2026 Julio Cataldo. <span class="foot-quote">&ldquo;Dedicado a proteger as fronteiras digitais, atravessar o mundo cyber com resiliência e defender a segurança como pilar do nosso futuro digital.&rdquo;</span></p></div></footer>
+</body>
+</html>

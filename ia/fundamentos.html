@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Como um LLM funciona, sem matemática pesada: tokens, embeddings, transformer e atenção, janela de contexto, amostragem, alucinação, custo e como escolher o modelo.">
+<title>Fundamentos de LLM &middot; IA Expert Guide</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a0a0a'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='17' font-weight='700' text-anchor='middle' fill='%23cf6a24'%3EJC%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../styles.css?v=49900d9a">
+<script src="../tema.js?v=733e83a3"></script>
+</head>
+<body>
+<header class="site">
+  <a class="wordmark" href="./">IA<span>/</span>EXPERT GUIDE</a>
+  <nav aria-label="Seções">
+    <a href="./">Início</a>
+    <a href="trilha.html">Trilha</a>
+    <a href="fundamentos.html" aria-current="page">Fundamentos</a>
+    <a href="prompts.html">Prompts</a>
+    <a href="agentes.html">Agentes</a>
+    <a href="rag.html">RAG</a>
+    <a href="producao.html">Produção</a>
+    <a href="projetos.html">Projetos</a>
+    <a href="sobre.html">Sobre</a>
+    <a href="../">Cyber Expert Guide</a>
+  </nav>
+</header>
+<main class="wrap">
+<p class="crumb"><a href="./">← IA</a></p>
+  <article class="sec-g prose int">
+    <p class="eyebrow"><a href="./">IA</a> · Fundamentos</p>
+    <h1>Fundamentos de LLM</h1>
+    <p class="int-lead">Um <b>LLM</b> (large language model) é um programa treinado para uma tarefa só: <b>prever o próximo pedaço de texto</b>. Tudo o que parece raciocínio, conversa ou código sai dessa previsão repetida milhares de vezes. Entender esse mecanismo explica quase todos os comportamentos estranhos que você vai encontrar, e é a base do resto da trilha.</p>
+    <nav class="ancoras" aria-label="Nesta página">
+      <a href="#f-mapa">IA, ML e LLM</a><a href="#f-tokens">Tokens</a><a href="#f-embeddings">Embeddings</a><a href="#f-transformer">Transformer</a><a href="#f-treino">Treino</a><a href="#f-contexto">Contexto</a><a href="#f-amostragem">Amostragem</a><a href="#f-limites">Limites</a><a href="#f-custo">Custo e modelo</a><a href="#f-perguntas">Perguntas</a>
+    </nav>
+
+    <section class="int-blk" id="f-mapa">
+      <h3><span>01</span>IA, machine learning e LLM</h3>
+<p>Os termos se encaixam um dentro do outro, e confundi-los gera expectativa errada.</p>
+      <ul class="int-req">
+        <li><b>IA</b> O campo inteiro: fazer máquinas executarem tarefas que pareciam exigir inteligência. Inclui regras escritas à mão, busca, planejamento e aprendizado.</li>
+        <li><b>Machine learning</b> Em vez de escrever as regras, você mostra exemplos e o programa ajusta parâmetros até acertar. Um classificador de spam é ML clássico.</li>
+        <li><b>Deep learning</b> ML com redes neurais de muitas camadas. Reconhecimento de imagem e de voz vieram daqui.</li>
+        <li><b>LLM e IA generativa</b> Redes enormes (bilhões de parâmetros) treinadas com texto para gerar texto. Por serem gerais, a mesma rede resume, traduz, classifica, programa e conversa, conforme o que você pede.</li>
+      </ul>
+      <p class="int-note"><b>Nem todo problema é de LLM.</b> Detectar fraude em transações com dados tabulares, prever demanda ou classificar milhões de eventos por segundo costuma ser melhor (e muito mais barato) com ML clássico ou regra. Use LLM quando a entrada ou a saída for linguagem.</p>
+    </section>
+
+    <section class="int-blk" id="f-tokens">
+      <h3><span>02</span>Tokens: a unidade de tudo</h3>
+<p>O modelo não lê letras nem palavras: lê <b>tokens</b>, pedaços de texto de tamanho variável. "segurança" pode virar dois ou três tokens; palavras comuns em inglês costumam ser um só. Em português, o mesmo texto tende a gastar mais tokens que em inglês.</p>
+      <div class="int-code">
+        <p class="int-code-t">Como o texto chega ao modelo <span>ilustrativo</span></p>
+        <pre><code>"O firewall bloqueou o acesso"
+  → ["O", " fire", "wall", " bloque", "ou", " o", " acesso"]
+  → [   46,  3061,  16036,   97417,   283,   297,   38951 ]   ← ids</code></pre>
+      </div>
+      <ul class="int-req">
+        <li><b>Custo</b> Você paga por token de entrada e de saída, e a saída costuma custar várias vezes mais.</li>
+        <li><b>Limite</b> A janela de contexto e o tamanho máximo da resposta são medidos em tokens.</li>
+        <li><b>Esquisitices</b> Contar letras de uma palavra, inverter texto ou fazer conta com números longos é difícil justamente porque o modelo vê tokens, não caracteres.</li>
+      </ul>
+    </section>
+
+    <section class="int-blk" id="f-embeddings">
+      <h3><span>03</span>Embeddings: significado vira número</h3>
+<p>Cada token (e, com modelos próprios, cada frase ou documento) vira um <b>vetor</b>: uma lista de centenas ou milhares de números. Textos com significado parecido ficam com vetores próximos. É assim que "senha vazada" fica perto de "credencial exposta" mesmo sem nenhuma palavra em comum.</p>
+      <div class="int-code">
+        <p class="int-code-t">Proximidade por significado <span>ilustrativo, 2 dimensões</span></p>
+        <pre><code>          credencial exposta ●  ● senha vazada
+                                    ● token no GitHub
+
+  ● receita de bolo
+                     ● bolo de cenoura
+
+  distância pequena = assunto parecido  →  base da busca do RAG</code></pre>
+      </div>
+      <p>Embeddings são a base da busca semântica e do <a href="rag.html">RAG</a>. Guarde a ideia: <b>comparar significados vira calcular distância entre vetores</b>.</p>
+    </section>
+
+    <section class="int-blk" id="f-transformer">
+      <h3><span>04</span>Transformer e atenção</h3>
+<p>Quase todo LLM atual usa a arquitetura <b>transformer</b> (2017). A peça central é a <b>atenção</b>: para cada token, o modelo calcula o quanto cada um dos tokens anteriores importa para entender aquele ponto do texto.</p>
+      <ul class="int-req">
+        <li><b>Exemplo</b> Em "o analista fechou o chamado porque <i>ele</i> era falso positivo", a atenção liga "ele" a "chamado", não a "analista".</li>
+        <li><b>Camadas</b> O texto passa por dezenas de camadas de atenção. As primeiras captam gramática; as mais profundas, relações de sentido e de contexto.</li>
+        <li><b>Saída</b> No fim, o modelo produz uma probabilidade para cada token possível do vocabulário. Um é escolhido, entra no texto, e o processo recomeça para o próximo. Por isso a resposta aparece aos poucos (streaming).</li>
+      </ul>
+      <p>Para ver isso acontecendo, o <a href="https://poloclub.github.io/transformer-explainer/" target="_blank" rel="noopener noreferrer">Transformer Explainer ↗</a> roda um modelo pequeno no navegador e mostra cada passo.</p>
+    </section>
+
+    <section class="int-blk" id="f-treino">
+      <h3><span>05</span>Como um modelo é treinado</h3>
+      <ol class="int-days">
+        <li><span>Fase 1</span><b>Pré-treino</b>Prever o próximo token em uma quantidade gigantesca de texto. Aqui o modelo aprende língua, fatos e padrões de código. O resultado completa texto, mas não segue instruções.</li>
+        <li><span>Fase 2</span><b>Ajuste por instruções</b>Treino com exemplos de pergunta e boa resposta, para ele virar um assistente que segue pedidos.</li>
+        <li><span>Fase 3</span><b>Alinhamento por preferência</b>Pessoas (e outros modelos) comparam respostas, e o modelo é ajustado para preferir as úteis, honestas e seguras.</li>
+      </ol>
+      <p>Duas consequências práticas: o modelo tem uma <b>data de corte</b> (não sabe o que aconteceu depois do treino) e <b>não aprende com a sua conversa</b>. Para ele saber algo novo ou interno, você precisa colocar no contexto (prompt, RAG ou ferramenta). <i>Fine-tuning</i> existe, mas raramente é o primeiro passo: prompt, exemplos e RAG resolvem a maioria dos casos com muito menos custo.</p>
+    </section>
+
+    <section class="int-blk" id="f-contexto">
+      <h3><span>06</span>Janela de contexto</h3>
+<p>O contexto é <b>tudo o que o modelo enxerga numa chamada</b>: instruções de sistema, definição de ferramentas, histórico da conversa, documentos e a pergunta. Ele não tem memória entre chamadas: a "conversa" é o seu código reenviando o histórico a cada vez.</p>
+      <ul class="int-req">
+        <li><b>Tamanho</b> Os modelos atuais aceitam de centenas de milhares a cerca de um milhão de tokens, o que cabe vários livros. Mas caber não é o mesmo que ser bem usado.</li>
+        <li><b>Qualidade cai com volume</b> Quanto mais texto irrelevante, mais fácil o modelo se perder ou ignorar um detalhe importante. Contexto é recurso finito: escolha o que entra.</li>
+        <li><b>Custo cresce com volume</b> Cada chamada paga o contexto inteiro de novo (o <a href="prompts.html#p-caching">prompt caching</a> reduz isso).</li>
+        <li><b>Segurança</b> Tudo no contexto pode influenciar o modelo, inclusive um documento ou e-mail escrito por um atacante. Isso é a raiz do <a href="producao.html#p-injecao">prompt injection</a>.</li>
+      </ul>
+    </section>
+
+    <section class="int-blk" id="f-amostragem">
+      <h3><span>07</span>Amostragem: por que a resposta varia</h3>
+<p>A cada passo o modelo tem uma lista de tokens prováveis e <b>sorteia</b> um, com peso pela probabilidade. Por isso a mesma pergunta pode dar respostas diferentes. Parâmetros como <i>temperature</i> controlavam o quanto esse sorteio arrisca; em vários modelos atuais eles foram fixados pelo provedor, e o controle passa a ser feito pelo prompt, por exemplos e por saída estruturada.</p>
+      <p class="int-note"><b>Consequência para quem desenvolve:</b> não escreva teste que espera o texto exato. Teste propriedades (o JSON é válido? a severidade está entre as permitidas? a resposta cita a fonte?) e use <a href="producao.html#p-evals">evals</a> com vários casos.</p>
+    </section>
+
+    <section class="int-blk" id="f-limites">
+      <h3><span>08</span>Limites: alucinação e companhia</h3>
+      <ul class="int-req">
+        <li><b>Alucinação</b> O modelo gera o texto mais plausível, não o verdadeiro. Quando não sabe, pode inventar com total confiança: uma CVE que não existe, um parâmetro de API inventado, uma citação falsa. Mitigue com contexto (RAG), citação de fonte, permissão explícita para dizer "não sei" e verificação por código.</li>
+        <li><b>Conhecimento datado</b> Nada depois da data de corte, a menos que você forneça.</li>
+        <li><b>Bajulação</b> Tende a concordar com a premissa da pergunta. "Por que este código é seguro?" puxa para "é seguro"; prefira "avalie se este código é seguro".</li>
+        <li><b>Não é determinístico</b> Variação entre execuções (seção anterior).</li>
+        <li><b>Segue instruções de qualquer lugar</b> Não distingue com garantia a instrução do dono do app de um texto malicioso no meio de um documento. Trate a saída como entrada não confiável.</li>
+      </ul>
+    </section>
+
+    <section class="int-blk" id="f-custo">
+      <h3><span>09</span>Custo, latência e como escolher o modelo</h3>
+<p>Os provedores costumam oferecer famílias em três faixas: um modelo <b>grande</b> (mais capaz, mais caro e mais lento), um <b>intermediário</b> (bom equilíbrio) e um <b>pequeno</b> (rápido e barato). Há também modelos abertos que você roda na sua infraestrutura.</p>
+      <ul class="int-req">
+        <li><b>Comece pelo mais capaz</b> Prove que a tarefa é possível com o melhor modelo e um bom prompt. Só depois teste um menor contra o seu eval: se a qualidade se mantém, troque.</li>
+        <li><b>Esforço de raciocínio</b> Modelos atuais deixam ajustar quanto "pensam" antes de responder. Tarefa simples com esforço baixo é mais barata e rápida; problema difícil compensa esforço alto.</li>
+        <li><b>Conte por tarefa, não por chamada</b> Um modelo barato que precisa de três tentativas pode sair mais caro que um caro que acerta de primeira.</li>
+        <li><b>Modelo aberto local</b> Bom quando o dado não pode sair do ambiente ou o volume é enorme. O custo vira infraestrutura (GPU) e operação. <a href="https://github.com/ollama/ollama" target="_blank" rel="noopener noreferrer">Ollama ↗</a> é o jeito mais fácil de experimentar.</li>
+        <li><b>Preços mudam</b> Consulte a página de preços do provedor e meça com os seus dados: tokens de entrada, de saída e de cache aparecem no retorno de cada chamada.</li>
+      </ul>
+    </section>
+
+    <section class="int-blk" id="f-perguntas">
+      <h3><span>10</span>Perguntas para fixar</h3>
+<p class="int-hint">Tente responder antes de abrir.</p>
+      <details class="int-q"><summary>O chatbot "esqueceu" o que o usuário disse no início de uma conversa longa. Por quê?</summary><div><p>O modelo não tem memória: o app reenvia o histórico a cada chamada. Se o app corta o histórico para caber na janela ou para economizar, o começo some. E mesmo dentro da janela, muito texto irrelevante faz detalhes se perderem. Solução: resumir o histórico antigo, guardar fatos importantes numa memória explícita e manter o contexto enxuto.</p></div></details>
+      <details class="int-q"><summary>O modelo citou uma CVE com número, descrição e CVSS, mas ela não existe. Ele mentiu?</summary><div><p>Não há intenção: ele gerou o texto mais plausível para o padrão "CVE com descrição". É alucinação. Para fatos verificáveis, busque a informação numa fonte (ferramenta que consulta a base NVD ou OSV, por exemplo) e coloque no contexto, e valide por código o que for verificável.</p></div></details>
+      <details class="int-q"><summary>Vale fazer fine-tuning para o modelo conhecer a documentação interna?</summary><div><p>Quase nunca como primeiro passo. Fine-tuning ensina estilo e formato, mas é ruim para fatos que mudam: a cada atualização da documentação, treina de novo. RAG coloca o trecho atual no contexto, permite citar a fonte e respeitar permissão por documento.</p></div></details>
+      <details class="int-q"><summary>Por que o mesmo texto em português gasta mais tokens que em inglês, e por que isso importa?</summary><div><p>O vocabulário de tokens foi construído com muito mais texto em inglês, então palavras em português são quebradas em mais pedaços. Isso aumenta custo, latência e ocupa mais da janela de contexto para o mesmo conteúdo.</p></div></details>
+    </section>
+
+    <p class="art-meta art-foot">Conteúdo próprio. Próximo passo: <a href="prompts.html">Prompts e contexto</a>. Sentiu falta de algo? Conte na página de <a href="../sugestoes.html">Sugestões</a>.</p>
+  </article>
+</main>
+<footer class="site-foot"><div class="wrap"><p>&copy; 2026 Julio Cataldo. <span class="foot-quote">&ldquo;Dedicado a proteger as fronteiras digitais, atravessar o mundo cyber com resiliência e defender a segurança como pilar do nosso futuro digital.&rdquo;</span></p></div></footer>
+</body>
+</html>
