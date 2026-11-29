@@ -6,7 +6,8 @@
 
 export const SITE = 'https://www.juliocataldo.dev';
 export const OG_IMAGEM = `${SITE}/assets/og.png`;
-const RE_BLOCO = /<!-- seo -->[\s\S]*?<!-- \/seo -->\n?/;
+// \r? nos dois regex: no Windows (core.autocrlf) as páginas ficam com CRLF; sem isso o bloco era removido e não voltava.
+const RE_BLOCO = /<!-- seo -->[\s\S]*?<!-- \/seo -->\r?\n?/;
 
 /** 'index.html' -> https://.../ ; 'devsecops/index.html' -> https://.../devsecops/ ; 'notas/x.html' -> https://.../notas/x.html */
 export const urlDe = caminho => `${SITE}/${caminho.replace(/\\/g, '/').replace(/(^|\/)index\.html$/, '$1')}`;
@@ -44,7 +45,7 @@ export function blocoSeo(html, caminho) {
 export function aplicarSeo(html, caminho) {
   const limpo = html.replace(RE_BLOCO, '');
   if (foraDoIndice(limpo, caminho)) return limpo;
-  return limpo.replace(/(<title>[^<]*<\/title>\n)/, `$1${blocoSeo(limpo, caminho)}`);
+  return limpo.replace(/(<title>[^<]*<\/title>\r?\n)/, `$1${blocoSeo(limpo, caminho)}`);
 }
 
 /** sitemap.xml com as páginas indexáveis, em ordem estável. */
