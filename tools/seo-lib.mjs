@@ -3,6 +3,8 @@
 // O bloco fica entre <!-- seo --> e <!-- /seo --> logo depois do <title>, montado a partir do próprio <title> e da
 // meta description da página (uma única fonte de verdade). Idempotente: aplicar de novo só troca o bloco.
 // Os geradores chamam aplicarSeo() antes de gravar; para as páginas estáticas, rode: node tools/seo.mjs
+// Ele também põe o menu Guias no cabeçalho (guias-lib.mjs): é o ponto por onde toda página passa.
+import { aplicarGuias } from './guias-lib.mjs';
 
 export const SITE = 'https://www.juliocataldo.dev';
 export const OG_IMAGEM = `${SITE}/assets/og.png`;
@@ -41,9 +43,9 @@ export function blocoSeo(html, caminho) {
   ].join('\n') + '\n';
 }
 
-/** Insere (ou troca) o bloco de SEO. Redirecionamentos e a 404 ficam sem bloco. */
+/** Insere (ou troca) o bloco de SEO e o menu Guias. Redirecionamentos e a 404 ficam sem bloco de SEO. */
 export function aplicarSeo(html, caminho) {
-  const limpo = html.replace(RE_BLOCO, '');
+  const limpo = aplicarGuias(html.replace(RE_BLOCO, ''), caminho);
   if (foraDoIndice(limpo, caminho)) return limpo;
   return limpo.replace(/(<title>[^<]*<\/title>\r?\n)/, `$1${blocoSeo(limpo, caminho)}`);
 }

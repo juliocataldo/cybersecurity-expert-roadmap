@@ -573,6 +573,34 @@ table.plat td:first-child{font-weight:600;color:var(--tx);white-space:nowrap}
 .nav-menu a:hover{background:var(--s2);color:var(--tx)}
 .nav-menu a[aria-current=page]{color:var(--tx);background:var(--s2)}
 @media(max-width:640px){.nav-menu{right:auto;left:0}}
+/* menu Guias (guias-lib.mjs): troca entre Cyber, DevSecOps e IA */
+.nav-guias .nav-menu{min-width:300px}
+.nav-guias .nav-menu a{display:flex;flex-direction:column;gap:4px;white-space:normal;padding:10px 12px}
+.nav-guias .nav-menu b{font:700 12.5px/1.2 var(--mono);letter-spacing:.08em;color:var(--tx)}
+.nav-guias .nav-menu b span{color:var(--acc)}
+.nav-guias .nav-menu small{font-size:12.5px;line-height:1.35;color:var(--mut)}
+.nav-guias .nav-menu a[aria-current]{background:var(--s2);box-shadow:inset 2px 0 0 var(--acc)}
+/* celular: o menu se ancora no cabeçalho (sticky = contêiner) e ocupa a largura, onde quer que o botão caia */
+@media(max-width:640px){.site nav .nav-guias{position:static}.nav-guias .nav-menu{left:12px;right:12px;top:calc(100% - 4px);min-width:0}}
+
+/* home: os três guias */
+.guias-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media(max-width:900px){.guias-g{grid-template-columns:minmax(0,1fr)}}
+a.guia-c{display:flex;flex-direction:column;gap:10px;border:1px solid var(--line2);border-radius:var(--r);background:var(--s1);padding:20px;color:var(--tx);text-decoration:none;transition:border-color .2s,transform .2s}
+a.guia-c:hover{border-color:var(--acc);transform:translateY(-2px)}
+.guia-c.aqui{border-color:var(--acc2);background:linear-gradient(180deg,var(--accbg),var(--s1) 60%)}
+.guia-wm{display:flex;justify-content:space-between;align-items:center;gap:8px;font:700 13px/1.2 var(--mono);letter-spacing:.08em}
+.guia-wm i{font-style:normal;color:var(--acc)}
+.guia-tag{font-style:normal;font:600 11px/1 var(--mono);letter-spacing:.04em;color:var(--acc-hi);border:1px solid var(--acc2);border-radius:999px;padding:4px 8px;white-space:nowrap}
+.guia-c h3{margin:2px 0 0;font-size:19px;line-height:1.25}
+.guia-c p{margin:0;color:var(--tx2);font-size:15px;line-height:1.55}
+.guia-n{display:flex;gap:18px;margin:auto 0 0;padding-top:6px}
+.guia-n div{display:flex;flex-direction:column}
+.guia-n b{font:700 20px/1.1 var(--mono);color:var(--tx)}
+.guia-n span{font-size:12px;color:var(--mut)}
+.guia-go{font-weight:600;color:var(--acc-hi);font-size:14px}
+@media(prefers-reduced-motion:reduce){a.guia-c{transition:none}a.guia-c:hover{transform:none}}
+.guias-ponte{margin:18px 0 0;color:var(--tx2);font-size:15px;max-width:80ch}
 
 /* ===== HUB Sec ===== */
 .k.sub-36,.k.sub-28{display:block}

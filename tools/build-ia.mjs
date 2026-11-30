@@ -37,7 +37,7 @@ const PRATICA = TRILHAS.flatMap(t => t.pratica.map((x, i) => ({ ...x, id: `${t.i
 const fmtMin = AULAS.reduce((s, a) => s + a.min, 0);
 
 // ---------- moldura ----------
-const NAV_ITENS = [['./', 'Início'], ['trilha.html', 'Aulas'], ['praticar.html', 'Praticar'], ['casos.html', 'Na prática'], ['projetos.html', 'Projetos'], ['sobre.html', 'Sobre'], ['../', 'Cyber Expert Guide']];
+const NAV_ITENS = [['./', 'Início'], ['trilha.html', 'Aulas'], ['praticar.html', 'Praticar'], ['casos.html', 'Na prática'], ['projetos.html', 'Projetos'], ['sobre.html', 'Sobre']];
 const nav = atual => NAV_ITENS.map(([h, t]) => `    <a href="${h}"${h === atual ? ' aria-current="page"' : ''}>${t}</a>`).join('\n');
 
 function pagina({ arquivo, titulo, descricao, atual, corpo, wrap = 'wrap' }) {

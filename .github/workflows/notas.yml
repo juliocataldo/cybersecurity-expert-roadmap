@@ -74,6 +74,7 @@ jobs:
           node tests/validar-producao.mjs
           node tests/validar-teia-layout.mjs
           node tests/validar-seo.mjs
+          node tests/validar-guias.mjs
           node tests/validar-busca.mjs
       - name: Commit se houver mudanças
         run: |
