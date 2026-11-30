@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Prompt chaining, routing, parallelization, orchestrator-workers e evaluator-optimizer aplicados ao Vigia, e como escolher o mais simples que resolve.">
+<title>Os padrões de orquestração &middot; IA Expert Guide</title>
+<!-- seo -->
+<link rel="canonical" href="https://www.juliocataldo.dev/ia/padroes-de-orquestracao.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Cyber Expert Guide">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Os padrões de orquestração &middot; IA Expert Guide">
+<meta property="og:description" content="Prompt chaining, routing, parallelization, orchestrator-workers e evaluator-optimizer aplicados ao Vigia, e como escolher o mais simples que resolve.">
+<meta property="og:url" content="https://www.juliocataldo.dev/ia/padroes-de-orquestracao.html">
+<meta property="og:image" content="https://www.juliocataldo.dev/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cyber Expert Guide: roadmap de cibersegurança em português, por Julio Cataldo">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /seo -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a0a0a'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='17' font-weight='700' text-anchor='middle' fill='%23cf6a24'%3EJC%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../styles.css?v=4e6a09dc">
+<script src="../tema.js?v=733e83a3"></script>
+</head>
+<body>
+<header class="site">
+  <a class="wordmark" href="./">IA<span>/</span>EXPERT GUIDE</a>
+  <nav aria-label="Seções">
+    <a href="./">Início</a>
+    <a href="trilha.html" aria-current="page">Aulas</a>
+    <a href="praticar.html">Praticar</a>
+    <a href="casos.html">Na prática</a>
+    <a href="projetos.html">Projetos</a>
+    <a href="sobre.html">Sobre</a>
+    <a href="../">Cyber Expert Guide</a>
+  </nav>
+</header>
+<main class="wrap ia-wrap">
+<div class="ia-aula">
+  <nav class="ia-side" aria-label="Aulas do curso">
+    <p class="ia-side-prog mono" data-contador>28 aulas · o progresso fica só neste navegador</p>
+    <label class="sr" for="ia-filtro">Filtrar aulas</label>
+    <input type="text" id="ia-filtro" class="ia-filtro" placeholder="Filtrar aulas" autocomplete="off" hidden>
+    <details class="ia-side-t"><summary><span class="mono">01</span> Fundamentos</summary>
+    <ol class="ia-side-l">
+<li><a href="o-que-e-um-agente.html" data-aula="o-que-e-um-agente"><span class="ia-ck" aria-hidden="true"></span><span>O que é um agente (e o que não é)</span></a></li>
+<li><a href="como-o-llm-funciona.html" data-aula="como-o-llm-funciona"><span class="ia-ck" aria-hidden="true"></span><span>Como um LLM gera texto, e por que ele inventa</span></a></li>
+<li><a href="tokens-e-custo.html" data-aula="tokens-e-custo"><span class="ia-ck" aria-hidden="true"></span><span>Tokens, janela de contexto e custo de uma chamada</span></a></li>
+<li><a href="instrucoes-do-assistente.html" data-aula="instrucoes-do-assistente"><span class="ia-ck" aria-hidden="true"></span><span>Escrevendo as instruções do Vigia</span></a></li>
+<li><a href="variacao-e-temperatura.html" data-aula="variacao-e-temperatura"><span class="ia-ck" aria-hidden="true"></span><span>Por que a resposta muda a cada vez</span></a></li>
+<li><a href="saida-estruturada.html" data-aula="saida-estruturada"><span class="ia-ck" aria-hidden="true"></span><span>Saída estruturada: JSON validado com Zod</span></a></li>
+</ol>
+    </details>
+    <details class="ia-side-t"><summary><span class="mono">02</span> Construindo o agente</summary>
+    <ol class="ia-side-l">
+<li><a href="ferramentas-e-loop.html" data-aula="ferramentas-e-loop"><span class="ia-ck" aria-hidden="true"></span><span>Ferramentas e o loop de tool use</span></a></li>
+<li><a href="workflow-ou-agente.html" data-aula="workflow-ou-agente"><span class="ia-ck" aria-hidden="true"></span><span>Workflow ou agente</span></a></li>
+<li><a href="harness.html" data-aula="harness"><span class="ia-ck" aria-hidden="true"></span><span>O harness: o código em volta do modelo</span></a></li>
+<li><a href="contexto-e-memoria.html" data-aula="contexto-e-memoria"><span class="ia-ck" aria-hidden="true"></span><span>Contexto e memória</span></a></li>
+<li><a href="rag.html" data-aula="rag"><span class="ia-ck" aria-hidden="true"></span><span>Busca e RAG</span></a></li>
+<li><a href="busca-que-acerta.html" data-aula="busca-que-acerta"><span class="ia-ck" aria-hidden="true"></span><span>Busca que acerta</span></a></li>
+<li><a href="mcp.html" data-aula="mcp"><span class="ia-ck" aria-hidden="true"></span><span>MCP: ferramentas para qualquer agente</span></a></li>
+</ol>
+    </details>
+    <details class="ia-side-t" open><summary><span class="mono">03</span> Arquiteturas agênticas</summary>
+    <ol class="ia-side-l">
+<li><a href="padroes-de-orquestracao.html" data-aula="padroes-de-orquestracao" aria-current="page"><span class="ia-ck" aria-hidden="true"></span><span>Os padrões de orquestração</span></a></li>
+<li><a href="multiagente.html" data-aula="multiagente"><span class="ia-ck" aria-hidden="true"></span><span>Vários agentes: quando compensa</span></a></li>
+<li><a href="humano-no-loop.html" data-aula="humano-no-loop"><span class="ia-ck" aria-hidden="true"></span><span>Humano no loop e guardrails</span></a></li>
+<li><a href="prompt-injection.html" data-aula="prompt-injection"><span class="ia-ck" aria-hidden="true"></span><span>Segurança: prompt injection</span></a></li>
+<li><a href="agencia-e-saida-insegura.html" data-aula="agencia-e-saida-insegura"><span class="ia-ck" aria-hidden="true"></span><span>Agência excessiva e saída insegura</span></a></li>
+</ol>
+    </details>
+    <details class="ia-side-t"><summary><span class="mono">04</span> Confiança em produção</summary>
+    <ol class="ia-side-l">
+<li><a href="evals.html" data-aula="evals"><span class="ia-ck" aria-hidden="true"></span><span>Evals: conjunto de teste, rubrica e LLM juiz</span></a></li>
+<li><a href="prompt-em-producao.html" data-aula="prompt-em-producao"><span class="ia-ck" aria-hidden="true"></span><span>Prompt em produção: versão e regressão</span></a></li>
+<li><a href="rastros-e-falhas.html" data-aula="rastros-e-falhas"><span class="ia-ck" aria-hidden="true"></span><span>Rastros e modos de falha</span></a></li>
+<li><a href="custo-e-latencia.html" data-aula="custo-e-latencia"><span class="ia-ck" aria-hidden="true"></span><span>Custo e latência por execução</span></a></li>
+<li><a href="gateway.html" data-aula="gateway"><span class="ia-ck" aria-hidden="true"></span><span>Gateway: o portão entre os apps e o modelo</span></a></li>
+</ol>
+    </details>
+    <details class="ia-side-t"><summary><span class="mono">05</span> Do protótipo ao produto</summary>
+    <ol class="ia-side-l">
+<li><a href="metrica-de-sucesso.html" data-aula="metrica-de-sucesso"><span class="ia-ck" aria-hidden="true"></span><span>Métrica de sucesso de um produto com IA</span></a></li>
+<li><a href="quando-nao-usar.html" data-aula="quando-nao-usar"><span class="ia-ck" aria-hidden="true"></span><span>Quando não usar um agente</span></a></li>
+<li><a href="dados-e-lgpd.html" data-aula="dados-e-lgpd"><span class="ia-ck" aria-hidden="true"></span><span>Dados, LGPD e o modelo</span></a></li>
+<li><a href="lancar-e-operar.html" data-aula="lancar-e-operar"><span class="ia-ck" aria-hidden="true"></span><span>Lançar e operar</span></a></li>
+<li><a href="avaliar-fornecedor.html" data-aula="avaliar-fornecedor"><span class="ia-ck" aria-hidden="true"></span><span>Validar um agente de fornecedor</span></a></li>
+</ol>
+    </details>
+  </nav>
+  <article class="prose ia-art" data-aula="padroes-de-orquestracao">
+    <p class="eyebrow"><a href="trilha.html#t-arquiteturas">Trilha 03 · Arquiteturas agênticas</a></p>
+    <h1>Os padrões de orquestração</h1>
+    <p class="ia-meta mono"><span class="ia-nivel n2">Intermediário</span> 13 min · 8 passos · aula 14 de 28</p>
+    <p class="int-lead">Prompt chaining, routing, parallelization, orchestrator-workers e evaluator-optimizer aplicados ao Vigia, e como escolher o mais simples que resolve.</p>
+    <p class="ia-prereq">Ajuda ter visto: <a href="workflow-ou-agente.html">Workflow ou agente</a>, <a href="ferramentas-e-loop.html">Ferramentas e o loop de tool use</a></p>
+    <div class="ia-aprender"><p class="ia-chute-k mono">Você vai aprender</p><ul><li>Reconhecer os cinco padrões de orquestração e o problema que cada um resolve</li><li>Mapear cada padrão para um uso concreto na triagem do Vigia</li><li>Rotear em código quando a entrada já é estruturada</li><li>Escolher o padrão mais simples que atende e justificar a escolha</li></ul></div>
+    <figure class="ia-diag" id="diagrama">
+      <figcaption><span class="eyebrow">Diagrama</span> Os padrões num alerta do Vigia</figcaption>
+      <div class="ia-diag-fluxo" aria-hidden="true"><div class="ia-no" data-no="alerta"><b>Alerta</b><small>ALR-4821</small></div><span class="ia-seta" aria-hidden="true">→</span><div class="ia-no" data-no="rotear"><b>Roteador</b><small>tipo → runbook</small></div><span class="ia-seta" aria-hidden="true">→</span><div class="ia-no" data-no="investigar"><b>Investigação</b><small>em paralelo</small></div><span class="ia-seta" aria-hidden="true">→</span><div class="ia-no" data-no="revisar"><b>Avaliador</b><small>rubrica</small></div><span class="ia-seta" aria-hidden="true">→</span><div class="ia-no" data-no="parecer"><b>Parecer</b><small>JSON validado</small></div></div>
+      
+      <p class="ia-diag-leg" aria-live="polite"></p>
+      <ol class="ia-diag-txt"><li data-ativos="alerta rotear">Encadeamento: cada elo recebe a saída do anterior, com um portão em código no meio.</li><li data-ativos="rotear">Roteamento: o tipo do alerta escolhe o runbook; tipo desconhecido vai para um humano.</li><li data-ativos="investigar">Paralelização: partes independentes rodam ao mesmo tempo.</li><li data-ativos="investigar revisar">Avaliador e otimizador: um produz, outro confere contra critérios claros.</li><li data-ativos="revisar parecer">Só sai o parecer que passou no schema e na rubrica.</li></ol>
+    </figure>
+    <div class="ia-passos" data-total="8">
+    <section class="ia-passo" id="passo-1" data-quadro="0">
+      <h2><span class="mono">01</span>Comece pela escada, não pelo topo</h2>
+      
+      <p>Entre uma chamada única e um agente autônomo existe uma escada de padrões. Em um <b>workflow</b>, o seu código decide o caminho. Em um <b>agente</b>, o modelo decide. A recomendação de quem constrói esses sistemas é achar a solução mais simples possível e só subir um degrau quando o ganho aparecer na medição.</p><p>No Vigia, isso significa: antes de pensar em agente, pergunte se uma sequência fixa de chamadas já resolve a triagem do <code>ALR-4821</code>. Reveja a diferença em <a href="workflow-ou-agente.html">Workflow ou agente</a>.</p>
+      
+      <p class="ia-chave"><b>Ideia-chave</b> Cada degrau a mais custa tokens, latência e previsibilidade; suba só quando o eval mostrar ganho.</p>
+      <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://www.anthropic.com/engineering/building-effective-agents" target="_blank" rel="noopener noreferrer">Anthropic, Building effective agents</a> <span class="mut">(dez/2024)</span> · <a href="https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/" target="_blank" rel="noopener noreferrer">OpenAI, A practical guide to building agents</a> <span class="mut">(jan/2026)</span></p>
+    </section>
+    <section class="ia-passo" id="passo-2" data-quadro="0">
+      <h2><span class="mono">02</span>Prompt chaining: elos com portão</h2>
+      
+      <p>No <b>prompt chaining</b> a tarefa vira uma fila de passos fixos, e a saída de um entra no próximo. A parte que mais rende é o <b>portão</b>: uma checagem em código entre dois elos que barra o fluxo quando algo não bate.</p><p>No Vigia: o elo 1 extrai campos do alerta, o portão confere com Zod e com o próprio alerta, o código busca o runbook e só então o elo 2 redige o parecer. Se o portão falhar, o alerta vai para um analista em vez de seguir com dado errado.</p>
+      <div class="int-code"><p class="int-code-t">cadeia.ts</p><pre><code>import { z } from &quot;zod&quot;;
+
+const Campos = z.object({
+  tipo: z.string().max(40),
+  usuario: z.string().regex(/^u-\d{4}$/).optional(),
+  ip: z.string().max(45).optional(),
+  houve_sucesso: z.boolean(),
+}).strict();
+
+export async function triagemEmCadeia(alerta: Alerta) {
+  // Elo 1: o modelo extrai os campos. A validação é o portão.
+  const campos = Campos.parse(await extrairCampos(alerta));
+  if (campos.tipo !== alerta.tipo) {
+    return { severidade: &quot;indefinida&quot;, encaminhar: &quot;humano&quot;, motivo: &quot;extração divergente&quot; };
+  }
+  // Passo em código, sem modelo: achar o runbook.
+  const runbook = runbookDoTipo(campos.tipo);
+  if (!runbook) return { severidade: &quot;indefinida&quot;, encaminhar: &quot;humano&quot;, motivo: &quot;sem runbook&quot; };
+  // Elo 2: o modelo redige o parecer seguindo o runbook.
+  return redigirParecer(alerta, campos, runbook);
+}</code></pre></div>
+      <p class="ia-chave"><b>Ideia-chave</b> Troque um pedido grande por elos menores e ponha uma checagem determinística entre eles.</p>
+      <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://www.anthropic.com/engineering/building-effective-agents" target="_blank" rel="noopener noreferrer">Anthropic, Building effective agents</a> <span class="mut">(dez/2024)</span> · <a href="https://zod.dev/" target="_blank" rel="noopener noreferrer">Zod, documentação</a> <span class="mut">(doc)</span></p>
+    </section>
+    <section class="ia-passo" id="passo-3" data-quadro="1">
+      <h2><span class="mono">03</span>Routing: mande cada alerta para o tratamento certo</h2>
+      <div class="ia-chute" data-certa="1" id="chute-3">
+        <p class="ia-chute-k mono">Chute antes de ver</p>
+        <p class="ia-chute-q">Para o ALR-4821, o Vigia precisa da reputação do IP 203.0.113.7 e do histórico de login do u-1042. As duas consultas não dependem uma da outra. Qual o melhor arranjo?</p>
+        <ol class="ia-chute-op"><li><button type="button" class="sec" data-i="0">Uma depois da outra, para o modelo raciocinar sobre a primeira antes de pedir a segunda</button></li><li><button type="button" class="sec" data-i="1">As duas ao mesmo tempo, juntando os resultados no fim</button></li><li><button type="button" class="sec" data-i="2">Um agente autônomo decide a ordem a cada volta</button></li></ol>
+        <p class="ia-chute-fb" aria-live="polite"></p>
+        <details class="ia-chute-r"><summary>Ver a resposta</summary><p><b>As duas ao mesmo tempo, juntando os resultados no fim</b>. Partes independentes podem rodar em paralelo: o tempo total cai para o da mais lenta, e nada se perde porque uma não precisa da outra.</p></details>
+      </div>
+      <p>No <b>routing</b>, uma etapa classifica a entrada e encaminha para um fluxo especializado. Um prompt que tenta servir para phishing, malware e bucket público ao mesmo tempo acaba mediano em tudo.</p><p>Um detalhe que economiza dinheiro: os alertas da Lumen já chegam com o campo <code>tipo</code>. Então o roteador do Vigia pode ser uma tabela em código, montada de <code>runbooks.json</code>. O modelo só entra para classificar quando o tipo é ausente ou ambíguo, e um tipo desconhecido (como no caso <code>CT-41</code>) vai direto para um humano.</p>
+      <div class="int-code"><p class="int-code-t">roteador.ts</p><pre><code>import { readFileSync } from &quot;node:fs&quot;;
+import { z } from &quot;zod&quot;;
+
+const Runbooks = z.array(z.object({ id: z.string(), tipos: z.array(z.string()) }).passthrough());
+const runbooks = Runbooks.parse(JSON.parse(readFileSync(&quot;ia/dados/runbooks.json&quot;, &quot;utf8&quot;)));
+
+// tipo do alerta -&gt; id do runbook (RB-01 cobre login_suspeito e mfa_fadiga, e assim por diante)
+const ROTA = new Map(runbooks.flatMap((rb) =&gt; rb.tipos.map((t) =&gt; [t, rb.id] as const)));
+
+export function rotear(alerta: { tipo?: string }) {
+  const rb = alerta.tipo ? ROTA.get(alerta.tipo) : undefined;
+  return rb ? { rota: &quot;runbook&quot; as const, runbook: rb } : { rota: &quot;humano&quot; as const };
+}</code></pre></div>
+      <p class="ia-chave"><b>Ideia-chave</b> Se a entrada já é estruturada, rotear em código é grátis, previsível e testável.</p>
+      <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://www.anthropic.com/engineering/building-effective-agents" target="_blank" rel="noopener noreferrer">Anthropic, Building effective agents</a> <span class="mut">(dez/2024)</span></p>
+    </section>
+    <section class="ia-passo" id="passo-4" data-quadro="2">
+      <h2><span class="mono">04</span>Parallelization: seções e votação</h2>
+      
+      <p>A <b>parallelization</b> tem duas formas. Em <b>sectioning</b>, partes diferentes da tarefa rodam juntas: o parecer do Vigia é redigido enquanto uma chamada separada, com modelo menor, só procura sinais de prompt injection no texto do alerta. Essa separação é melhor do que pedir as duas coisas num prompt só.</p><p>Em <b>voting</b>, a mesma pergunta roda várias vezes e você decide pela maioria. Serve para uma decisão sensível, como recomendar ou não um <code>bloquear_sessao</code>. Mesmo com maioria, a recomendação continua indo para aprovação humana (veja <a href="humano-no-loop.html">Humano no loop</a>).</p>
+      <div class="int-code"><p class="int-code-t">paralelo.ts</p><pre><code>// Sectioning: triagem e detector de injeção correm juntos.
+const [parecer, guarda] = await Promise.all([
+  redigirParecer(alerta, runbook),
+  detectarInjecao(alerta.detalhe),       // modelo menor, só devolve { suspeita: boolean }
+]);
+const final = { ...parecer, suspeita_injecao: parecer.suspeita_injecao || guarda.suspeita };
+
+// Voting: três opiniões independentes sobre propor um bloqueio.
+const votos = await Promise.all([0, 1, 2].map(() =&gt; recomendarBloqueio(alerta)));
+const propor = votos.filter((v) =&gt; v.bloquear).length &gt;= 2;
+// propor === true apenas abre um pedido de aprovação; nada é executado aqui.</code></pre></div>
+      <p class="ia-chave"><b>Ideia-chave</b> Paralelize o que é independente; vote quando uma decisão isolada for frágil demais.</p>
+      <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://www.anthropic.com/engineering/building-effective-agents" target="_blank" rel="noopener noreferrer">Anthropic, Building effective agents</a> <span class="mut">(dez/2024)</span></p>
+    </section>
+    <section class="ia-passo" id="passo-5" data-quadro="2">
+      <h2><span class="mono">05</span>Orchestrator-workers: quando as subtarefas não dá para prever</h2>
+      
+      <p>No <b>orchestrator-workers</b>, um modelo central lê a tarefa, decide quais subtarefas existem e distribui para trabalhadores. A diferença para a paralelização é que as subtarefas não estão definidas de antemão.</p><p>No Vigia: o <code>u-1042</code> aparece em <code>ALR-4821</code> (login da Romênia), <code>ALR-4827</code> (clique em phishing) e <code>ALR-4832</code> (acesso ao painel de transferências). Correlacionar isso pede um plano que depende do que for achado. O orquestrador pode mandar um trabalhador olhar logins e outro olhar e-mail. Esse é o ponto de partida da aula <a href="multiagente.html">Vários agentes</a>.</p>
+      
+      <p class="ia-chave"><b>Ideia-chave</b> Use orquestrador quando o plano depende da própria investigação; se o plano é fixo, é paralelização.</p>
+      <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://www.anthropic.com/engineering/building-effective-agents" target="_blank" rel="noopener noreferrer">Anthropic, Building effective agents</a> <span class="mut">(dez/2024)</span></p>
+    </section>
+    <section class="ia-passo" id="passo-6" data-quadro="3">
+      <h2><span class="mono">06</span>Evaluator-optimizer: um produz, outro confere</h2>
+      
+      <p>No <b>evaluator-optimizer</b>, uma chamada gera e outra avalia contra critérios claros, devolvendo o que corrigir. Ele compensa quando existe uma rubrica objetiva e uma revisão realmente melhora o resultado.</p><p>No Vigia, a rubrica vem do runbook: a severidade bate com a regra do <code>RB-01</code>? O parecer cita o runbook? Confira primeiro o que o código consegue checar sozinho e só depois chame o avaliador. Ponha teto de rodadas: se não convergir, o parecer vai para revisão humana.</p>
+      <div class="int-code"><p class="int-code-t">revisao.ts</p><pre><code>const MAX_RODADAS = 2;
+
+export async function parecerRevisado(alerta: Alerta, runbook: Runbook) {
+  let parecer = await redigirParecer(alerta, runbook);
+  for (let i = 0; i &lt; MAX_RODADAS; i++) {
+    const falhas = checarEmCodigo(parecer, runbook);        // schema, runbook citado, severidade permitida
+    const critica = falhas.length ? null : await avaliar(parecer, runbook); // rubrica no avaliador
+    const problemas = [...falhas, ...(critica?.problemas ?? [])];
+    if (problemas.length === 0) return parecer;
+    parecer = await redigirParecer(alerta, runbook, problemas);
+  }
+  return { ...parecer, revisar: &quot;humano&quot; };                 // não convergiu: falha segura
+}</code></pre></div>
+      <p class="ia-chave"><b>Ideia-chave</b> Avaliador só funciona com critério claro e teto de rodadas; o que der para checar em código, cheque em código.</p>
+      <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://www.anthropic.com/engineering/building-effective-agents" target="_blank" rel="noopener noreferrer">Anthropic, Building effective agents</a> <span class="mut">(dez/2024)</span> · <a href="https://arxiv.org/abs/2306.05685" target="_blank" rel="noopener noreferrer">Zheng et al., Judging LLM-as-a-judge with MT-Bench and Chatbot Arena</a> <span class="mut">(jun/2023)</span></p>
+    </section>
+    <section class="ia-passo" id="passo-7" data-quadro="4">
+      <h2><span class="mono">07</span>Os padrões se combinam, e os custos também</h2>
+      
+      <p>Na prática o Vigia mistura padrões: roteia em código, encadeia extração e parecer, roda o detector de injeção em paralelo e revisa com avaliador só os alertas de severidade alta. Cada padrão acrescenta chamadas, então acrescenta custo e latência.</p><p>Por isso a decisão não é estética: rode os casos de <code>casos-teste.jsonl</code> com e sem o padrão e compare acerto, custo e tempo. O método está em <a href="evals.html">Evals</a> e <a href="custo-e-latencia.html">Custo e latência</a>.</p>
+      
+      <p class="ia-chave"><b>Ideia-chave</b> Um padrão entra no Vigia quando o eval mostra ganho que paga as chamadas extras.</p>
+      <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://www.anthropic.com/engineering/building-effective-agents" target="_blank" rel="noopener noreferrer">Anthropic, Building effective agents</a> <span class="mut">(dez/2024)</span> · <a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents" target="_blank" rel="noopener noreferrer">Anthropic, Demystifying evals for AI agents</a> <span class="mut">(jan/2026)</span></p>
+    </section>
+    <section class="ia-passo" id="passo-8" data-quadro="4">
+      <h2><span class="mono">08</span>Escolha o mais simples que atende</h2>
+      
+      <p>Um roteiro curto para decidir:</p><ul><li>Os passos são sempre os mesmos? <b>Chaining</b>.</li><li>Entradas de tipos diferentes pedem tratamentos diferentes? <b>Routing</b>, em código se o tipo já vem pronto.</li><li>Há partes independentes, ou uma decisão que merece segunda opinião? <b>Parallelization</b>.</li><li>O plano só aparece durante a investigação? <b>Orchestrator-workers</b>.</li><li>Há rubrica clara e revisão melhora? <b>Evaluator-optimizer</b>.</li></ul><p>Um agente único com boas ferramentas costuma ir longe antes de precisar dividir o trabalho em vários.</p>
+      
+      <p class="ia-chave"><b>Ideia-chave</b> O padrão certo é o mais simples que passa no eval, não o mais sofisticado.</p>
+      <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://www.anthropic.com/engineering/building-effective-agents" target="_blank" rel="noopener noreferrer">Anthropic, Building effective agents</a> <span class="mut">(dez/2024)</span> · <a href="https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/" target="_blank" rel="noopener noreferrer">OpenAI, A practical guide to building agents</a> <span class="mut">(jan/2026)</span></p>
+    </section>
+    </div>
+    <section class="ia-lab" id="lab">
+      <h2><span class="mono">LAB</span>No laboratório: Monte o roteador e a cadeia do Vigia</h2>
+      <p>Use <code>ia/dados/alertas.json</code> e <code>ia/dados/runbooks.json</code>.</p><ul><li>Implemente <code>rotear()</code> como no passo 3 e rode nos 12 alertas. Anote o runbook escolhido para cada um.</li><li>Rode também o alerta do caso <code>CT-41</code> de <code>casos-teste.jsonl</code> e confirme que ele vai para <code>humano</code>.</li><li>Implemente a cadeia do passo 2 e force uma falha no portão: altere o <code>tipo</code> devolvido pela extração e veja o alerta ser encaminhado em vez de seguir.</li><li>Conte quantas chamadas ao modelo cada alerta gastou com e sem a revisão do passo 6.</li></ul>
+      
+      <p class="ia-chave"><b>Pronto quando</b> Os 12 alertas saem com runbook correto sem nenhuma chamada ao modelo no roteamento, o CT-41 vai para humano, o portão barra a extração divergente e você tem a contagem de chamadas com e sem revisão.</p>
+    </section>
+    <section class="ia-perg" id="perguntas">
+      <h2><span class="mono">?</span>Perguntas desta aula</h2>
+      <p class="int-hint">Tente responder antes de abrir.</p>
+      <details class="int-q"><summary>Os alertas já trazem o campo tipo. Vale usar o modelo para rotear?</summary><div><p>Na maioria das vezes, não. Uma tabela tipo → runbook em código é grátis, determinística e testável. O modelo só entra quando o tipo falta ou é ambíguo, e um tipo desconhecido vai para um analista.</p></div></details>
+      <details class="int-q"><summary>Qual a diferença entre parallelization e orchestrator-workers?</summary><div><p>Na paralelização você define as partes antes de rodar. No orchestrator-workers um modelo central decide as subtarefas a partir do que encontra, porque elas não dá para prever.</p></div></details>
+      <details class="int-q"><summary>Por que o evaluator-optimizer precisa de teto de rodadas?</summary><div><p>Sem teto, gerador e avaliador podem discordar para sempre e o custo cresce sem limite. Com teto, o caso que não converge vai para revisão humana, o que é uma falha segura.</p></div></details>
+      <details class="int-q"><summary>O relatório noturno de alertas tem sempre os mesmos passos. Que padrão usar?</summary><div><p>Prompt chaining, talvez com paralelização por categoria. Os passos são conhecidos, então um agente só traria custo e imprevisibilidade.</p></div></details>
+    </section>
+    <section class="ia-fontes" id="fontes">
+      <h2><span class="mono">5</span>Fontes desta aula</h2>
+      <ol><li><a href="https://www.anthropic.com/engineering/building-effective-agents" target="_blank" rel="noopener noreferrer">Anthropic, Building effective agents</a> <span class="mut">(dez/2024)</span></li><li><a href="https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/" target="_blank" rel="noopener noreferrer">OpenAI, A practical guide to building agents</a> <span class="mut">(jan/2026)</span></li><li><a href="https://zod.dev/" target="_blank" rel="noopener noreferrer">Zod, documentação</a> <span class="mut">(doc)</span></li><li><a href="https://arxiv.org/abs/2306.05685" target="_blank" rel="noopener noreferrer">Zheng et al., Judging LLM-as-a-judge with MT-Bench and Chatbot Arena</a> <span class="mut">(jun/2023)</span></li><li><a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents" target="_blank" rel="noopener noreferrer">Anthropic, Demystifying evals for AI agents</a> <span class="mut">(jan/2026)</span></li></ol>
+    </section>
+    <div class="ia-fim">
+      <button type="button" class="ia-feita" data-feita="padroes-de-orquestracao" hidden>Marcar aula como feita</button>
+      <p class="ia-nav-aulas"><a href="mcp.html">← MCP: ferramentas para qualquer agente</a><a href="multiagente.html">Vários agentes: quando compensa →</a></p>
+    </div>
+  </article>
+</div>
+</main>
+<footer class="site-foot"><div class="wrap"><p class="ia-foot">Exemplos com dados sintéticos: a Lumen Pagamentos e os alertas das aulas são inventados. Seu progresso fica só neste navegador (<a href="sobre.html#privacidade">privacidade</a>).</p><p>&copy; 2026 Julio Cataldo. <span class="foot-quote">&ldquo;Dedicado a proteger as fronteiras digitais, atravessar o mundo cyber com resiliência e defender a segurança como pilar do nosso futuro digital.&rdquo;</span></p></div></footer>
+<script src="../ia-catalogo.js?v=699fb75e"></script>
+<script src="../ia-curso.js?v=2c287a8c"></script>
+</body>
+</html>

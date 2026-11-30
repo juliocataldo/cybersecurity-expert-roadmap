@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Chatbot, workflow e agente não são a mesma coisa. Entenda a diferença e conheça o Vigia, o assistente de triagem que você vai construir.">
+<title>O que é um agente (e o que não é) &middot; IA Expert Guide</title>
+<!-- seo -->
+<link rel="canonical" href="https://www.juliocataldo.dev/ia/o-que-e-um-agente.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Cyber Expert Guide">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="O que é um agente (e o que não é) &middot; IA Expert Guide">
+<meta property="og:description" content="Chatbot, workflow e agente não são a mesma coisa. Entenda a diferença e conheça o Vigia, o assistente de triagem que você vai construir.">
+<meta property="og:url" content="https://www.juliocataldo.dev/ia/o-que-e-um-agente.html">
+<meta property="og:image" content="https://www.juliocataldo.dev/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cyber Expert Guide: roadmap de cibersegurança em português, por Julio Cataldo">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /seo -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a0a0a'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='17' font-weight='700' text-anchor='middle' fill='%23cf6a24'%3EJC%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../styles.css?v=4e6a09dc">
+<script src="../tema.js?v=733e83a3"></script>
+</head>
+<body>
+<header class="site">
+  <a class="wordmark" href="./">IA<span>/</span>EXPERT GUIDE</a>
+  <nav aria-label="Seções">
+    <a href="./">Início</a>
+    <a href="trilha.html" aria-current="page">Aulas</a>
+    <a href="praticar.html">Praticar</a>
+    <a href="casos.html">Na prática</a>
+    <a href="projetos.html">Projetos</a>
+    <a href="sobre.html">Sobre</a>
+    <a href="../">Cyber Expert Guide</a>
+  </nav>
+</header>
+<main class="wrap ia-wrap">
+<div class="ia-aula">
+  <nav class="ia-side" aria-label="Aulas do curso">
+    <p class="ia-side-prog mono" data-contador>28 aulas · o progresso fica só neste navegador</p>
+    <label class="sr" for="ia-filtro">Filtrar aulas</label>
+    <input type="text" id="ia-filtro" class="ia-filtro" placeholder="Filtrar aulas" autocomplete="off" hidden>
+    <details class="ia-side-t" open><summary><span class="mono">01</span> Fundamentos</summary>
+    <ol class="ia-side-l">
+<li><a href="o-que-e-um-agente.html" data-aula="o-que-e-um-agente" aria-current="page"><span class="ia-ck" aria-hidden="true"></span><span>O que é um agente (e o que não é)</span></a></li>
+<li><a href="como-o-llm-funciona.html" data-aula="como-o-llm-funciona"><span class="ia-ck" aria-hidden="true"></span><span>Como um LLM gera texto, e por que ele inventa</span></a></li>
+<li><a href="tokens-e-custo.html" data-aula="tokens-e-custo"><span class="ia-ck" aria-hidden="true"></span><span>Tokens, janela de contexto e custo de uma chamada</span></a></li>
+<li><a href="instrucoes-do-assistente.html" data-aula="instrucoes-do-assistente"><span class="ia-ck" aria-hidden="true"></span><span>Escrevendo as instruções do Vigia</span></a></li>
+<li><a href="variacao-e-temperatura.html" data-aula="variacao-e-temperatura"><span class="ia-ck" aria-hidden="true"></span><span>Por que a resposta muda a cada vez</span></a></li>
+<li><a href="saida-estruturada.html" data-aula="saida-estruturada"><span class="ia-ck" aria-hidden="true"></span><span>Saída estruturada: JSON validado com Zod</span></a></li>
+</ol>
+    </details>
+    <details class="ia-side-t"><summary><span class="mono">02</span> Construindo o agente</summary>
+    <ol class="ia-side-l">
+<li><a href="ferramentas-e-loop.html" data-aula="ferramentas-e-loop"><span class="ia-ck" aria-hidden="true"></span><span>Ferramentas e o loop de tool use</span></a></li>
+<li><a href="workflow-ou-agente.html" data-aula="workflow-ou-agente"><span class="ia-ck" aria-hidden="true"></span><span>Workflow ou agente</span></a></li>
+<li><a href="harness.html" data-aula="harness"><span class="ia-ck" aria-hidden="true"></span><span>O harness: o código em volta do modelo</span></a></li>
+<li><a href="contexto-e-memoria.html" data-aula="contexto-e-memoria"><span class="ia-ck" aria-hidden="true"></span><span>Contexto e memória</span></a></li>
+<li><a href="rag.html" data-aula="rag"><span class="ia-ck" aria-hidden="true"></span><span>Busca e RAG</span></a></li>
+<li><a href="busca-que-acerta.html" data-aula="busca-que-acerta"><span class="ia-ck" aria-hidden="true"></span><span>Busca que acerta</span></a></li>
+<li><a href="mcp.html" data-aula="mcp"><span class="ia-ck" aria-hidden="true"></span><span>MCP: ferramentas para qualquer agente</span></a></li>
+</ol>
+    </details>
+    <details class="ia-side-t"><summary><span class="mono">03</span> Arquiteturas agênticas</summary>
+    <ol class="ia-side-l">
+<li><a href="padroes-de-orquestracao.html" data-aula="padroes-de-orquestracao"><span class="ia-ck" aria-hidden="true"></span><span>Os padrões de orquestração</span></a></li>
+<li><a href="multiagente.html" data-aula="multiagente"><span class="ia-ck" aria-hidden="true"></span><span>Vários agentes: quando compensa</span></a></li>
+<li><a href="humano-no-loop.html" data-aula="humano-no-loop"><span class="ia-ck" aria-hidden="true"></span><span>Humano no loop e guardrails</span></a></li>
+<li><a href="prompt-injection.html" data-aula="prompt-injection"><span class="ia-ck" aria-hidden="true"></span><span>Segurança: prompt injection</span></a></li>
+<li><a href="agencia-e-saida-insegura.html" data-aula="agencia-e-saida-insegura"><span class="ia-ck" aria-hidden="true"></span><span>Agência excessiva e saída insegura</span></a></li>
+</ol>
+    </details>
+    <details class="ia-side-t"><summary><span class="mono">04</span> Confiança em produção</summary>
+    <ol class="ia-side-l">
+<li><a href="evals.html" data-aula="evals"><span class="ia-ck" aria-hidden="true"></span><span>Evals: conjunto de teste, rubrica e LLM juiz</span></a></li>
+<li><a href="prompt-em-producao.html" data-aula="prompt-em-producao"><span class="ia-ck" aria-hidden="true"></span><span>Prompt em produção: versão e regressão</span></a></li>
+<li><a href="rastros-e-falhas.html" data-aula="rastros-e-falhas"><span class="ia-ck" aria-hidden="true"></span><span>Rastros e modos de falha</span></a></li>
+<li><a href="custo-e-latencia.html" data-aula="custo-e-latencia"><span class="ia-ck" aria-hidden="true"></span><span>Custo e latência por execução</span></a></li>
+<li><a href="gateway.html" data-aula="gateway"><span class="ia-ck" aria-hidden="true"></span><span>Gateway: o portão entre os apps e o modelo</span></a></li>
+</ol>
+    </details>
+    <details class="ia-side-t"><summary><span class="mono">05</span> Do protótipo ao produto</summary>
+    <ol class="ia-side-l">
+<li><a href="metrica-de-sucesso.html" data-aula="metrica-de-sucesso"><span class="ia-ck" aria-hidden="true"></span><span>Métrica de sucesso de um produto com IA</span></a></li>
+<li><a href="quando-nao-usar.html" data-aula="quando-nao-usar"><span class="ia-ck" aria-hidden="true"></span><span>Quando não usar um agente</span></a></li>
+<li><a href="dados-e-lgpd.html" data-aula="dados-e-lgpd"><span class="ia-ck" aria-hidden="true"></span><span>Dados, LGPD e o modelo</span></a></li>
+<li><a href="lancar-e-operar.html" data-aula="lancar-e-operar"><span class="ia-ck" aria-hidden="true"></span><span>Lançar e operar</span></a></li>
+<li><a href="avaliar-fornecedor.html" data-aula="avaliar-fornecedor"><span class="ia-ck" aria-hidden="true"></span><span>Validar um agente de fornecedor</span></a></li>
+</ol>
+    </details>
+  </nav>
+  <article class="prose ia-art" data-aula="o-que-e-um-agente">
+    <p class="eyebrow"><a href="trilha.html#t-fundamentos">Trilha 01 · Fundamentos</a></p>
+    <h1>O que é um agente (e o que não é)</h1>
+    <p class="ia-meta mono"><span class="ia-nivel n1">Iniciante</span> 11 min · 8 passos · aula 1 de 28</p>
+    <p class="int-lead">Chatbot, workflow e agente não são a mesma coisa. Entenda a diferença e conheça o Vigia, o assistente de triagem que você vai construir.</p>
+    
+    <div class="ia-aprender"><p class="ia-chute-k mono">Você vai aprender</p><ul><li>Distinguir chatbot, workflow e agente pelo critério de quem decide o próximo passo</li><li>Reconhecer os blocos de um agente: modelo, instruções, ferramentas e loop</li><li>Explicar por que cada ferramenta com efeito é uma permissão que exige controle</li><li>Saber o que o Vigia vai fazer ao longo do curso</li></ul></div>
+    <figure class="ia-diag" id="diagrama">
+      <figcaption><span class="eyebrow">Diagrama</span> Do chatbot ao agente</figcaption>
+      <div class="ia-diag-fluxo" aria-hidden="true"><div class="ia-no" data-no="tarefa"><b>Tarefa</b><small>alerta ALR-4821</small></div><span class="ia-seta" aria-hidden="true">→</span><div class="ia-no" data-no="modelo"><b>Modelo</b><small>lê e decide</small></div><span class="ia-seta" aria-hidden="true">→</span><div class="ia-no" data-no="codigo"><b>Seu código</b><small>confere e executa</small></div><span class="ia-seta" aria-hidden="true">→</span><div class="ia-no" data-no="ferramenta"><b>Ferramenta</b><small>historico_login</small></div><span class="ia-seta" aria-hidden="true">→</span><div class="ia-no" data-no="resultado"><b>Resultado</b><small>volta ao modelo</small></div></div>
+      <p class="ia-volta" aria-hidden="true">↺ volta para <b>Modelo</b> até terminar</p>
+      <p class="ia-diag-leg" aria-live="polite"></p>
+      <ol class="ia-diag-txt"><li data-ativos="tarefa modelo">Chatbot: entra texto, sai texto. Nada acontece fora da conversa.</li><li data-ativos="tarefa codigo modelo">Workflow: o seu código define cada passo e chama o modelo onde precisa.</li><li data-ativos="modelo codigo ferramenta">Agente: o modelo pede uma ferramenta; o seu código decide se executa.</li><li data-ativos="resultado modelo">O resultado volta ao modelo, que escolhe o próximo passo ou encerra.</li><li data-ativos="codigo">Ação com efeito, como bloquear_sessao, para no código até um humano aprovar.</li></ol>
+    </figure>
+    <div class="ia-passos" data-total="8">
+    <section class="ia-passo" id="passo-1" data-quadro="0">
+      <h2><span class="mono">01</span>O problema da Lumen</h2>
+      
+      <p>A <b>Lumen Pagamentos</b> é uma fintech fictícia. O time de segurança dela recebe centenas de alertas por dia, vindos do provedor de identidade, do EDR, do WAF, do DLP e da nuvem. Cada alerta pede a mesma rotina: entender o que houve, achar o runbook certo, decidir a severidade e, às vezes, agir.</p><p>Neste curso você constrói o <b>Vigia</b>, um assistente que faz essa triagem inicial. Ele não substitui o analista: entrega o caso mastigado e deixa a decisão com quem responde por ela.</p>
+      
+      <p class="ia-chave"><b>Ideia-chave</b> O Vigia existe para poupar tempo do analista, não para tirar dele a decisão.</p>
+      
+    </section>
+    <section class="ia-passo" id="passo-2" data-quadro="0">
+      <h2><span class="mono">02</span>Chatbot: só conversa</h2>
+      
+      <p>O jeito mais simples de usar um LLM é o <b>chatbot</b>: você manda texto, ele devolve texto. O analista cola o alerta <code>ALR-4821</code> e pede um resumo. Funciona, mas o modelo só sabe o que está na conversa e o que aprendeu no treino. Ele não consulta o histórico de login de <code>u-1042</code> nem abre o runbook.</p><p>Mesmo assim, um chatbot bem instruído já resolve muita coisa. A Anthropic chama esse bloco básico de <i>augmented LLM</i>: um modelo que, quando você permite, também busca, usa ferramentas e guarda memória.</p>
+      
+      <p class="ia-chave"><b>Ideia-chave</b> Um chatbot gera texto; ele não age fora da conversa.</p>
+      <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://www.anthropic.com/engineering/building-effective-agents" target="_blank" rel="noopener noreferrer">Anthropic, Building effective agents</a> <span class="mut">(dez/2024)</span></p>
+    </section>
+    <section class="ia-passo" id="passo-3" data-quadro="1">
+      <h2><span class="mono">03</span>Workflow: o código manda</h2>
+      
+      <p>Num <b>workflow</b>, o caminho é fixo e está escrito no seu código. Exemplo para o Vigia: chega um alerta, o código chama o modelo para resumir, depois procura o runbook pelo campo <code>tipo</code> e grava o resultado na fila do analista. O modelo participa, mas não escolhe a ordem dos passos.</p><p>Workflows são previsíveis, baratos e fáceis de testar. A recomendação de quem constrói esses sistemas é começar pelo mais simples que resolve e só subir de nível quando ele não der conta.</p>
+      
+      <p class="ia-chave"><b>Ideia-chave</b> No workflow, quem decide o próximo passo é o seu código.</p>
+      <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://www.anthropic.com/engineering/building-effective-agents" target="_blank" rel="noopener noreferrer">Anthropic, Building effective agents</a> <span class="mut">(dez/2024)</span> · <a href="https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/" target="_blank" rel="noopener noreferrer">OpenAI, A practical guide to building agents</a> <span class="mut">(jan/2026)</span></p>
+    </section>
+    <section class="ia-passo" id="passo-4" data-quadro="1">
+      <h2><span class="mono">04</span>Qual formato para o primeiro Vigia?</h2>
+      <div class="ia-chute" data-certa="1" id="chute-4">
+        <p class="ia-chute-k mono">Chute antes de ver</p>
+        <p class="ia-chute-q">Para resumir cada alerta novo em três frases, o Vigia precisa ser:</p>
+        <ol class="ia-chute-op"><li><button type="button" class="sec" data-i="0">Um agente com várias ferramentas e loop</button></li><li><button type="button" class="sec" data-i="1">Uma chamada ao modelo dentro de um fluxo fixo</button></li><li><button type="button" class="sec" data-i="2">Um modelo treinado do zero com os alertas da Lumen</button></li></ol>
+        <p class="ia-chute-fb" aria-live="polite"></p>
+        <details class="ia-chute-r"><summary>Ver a resposta</summary><p><b>Uma chamada ao modelo dentro de um fluxo fixo</b>. O caminho é sempre o mesmo (recebe, resume, grava), então não há decisão a delegar ao modelo. Uma chamada num fluxo fixo é mais barata, rápida e testável.</p></details>
+      </div>
+      <p>Antes de definir agente, teste a sua intuição. O primeiro pedido do time é modesto: para cada alerta novo, um resumo de três frases com o que olhar primeiro.</p>
+      
+      <p class="ia-chave"><b>Ideia-chave</b> Escolha o formato pela tarefa, não pela moda.</p>
+      <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://www.anthropic.com/engineering/building-effective-agents" target="_blank" rel="noopener noreferrer">Anthropic, Building effective agents</a> <span class="mut">(dez/2024)</span></p>
+    </section>
+    <section class="ia-passo" id="passo-5" data-quadro="2">
+      <h2><span class="mono">05</span>Agente: o modelo escolhe o caminho</h2>
+      
+      <p>Um <b>agente</b> recebe um objetivo e um conjunto de ferramentas e decide sozinho o que fazer, em que ordem e quando parar. Ele usa ferramentas em loop: pede uma, recebe o resultado, pensa de novo. É o formato certo quando os passos não dão para prever de antemão.</p><p>No Vigia, isso aparece quando o alerta <code>ALR-4832</code> mostra um segundo login do mesmo IP do <code>ALR-4821</code>. Investigar pede olhar histórico, reputação do IP e runbook, numa ordem que depende do que cada consulta revela. Para o resumo do passo anterior, agente seria exagero.</p>
+      
+      <p class="ia-chave"><b>Ideia-chave</b> Agente é quando o modelo decide os passos; use só quando os passos não dão para prever.</p>
+      <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://www.anthropic.com/engineering/building-effective-agents" target="_blank" rel="noopener noreferrer">Anthropic, Building effective agents</a> <span class="mut">(dez/2024)</span> · <a href="https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/" target="_blank" rel="noopener noreferrer">OpenAI, A practical guide to building agents</a> <span class="mut">(jan/2026)</span></p>
+    </section>
+    <section class="ia-passo" id="passo-6" data-quadro="3">
+      <h2><span class="mono">06</span>As peças de um agente</h2>
+      
+      <p>Por baixo dos nomes de framework, todo agente tem as mesmas peças:</p><ul><li><b>Modelo</b>: o LLM que lê o contexto e decide.</li><li><b>Instruções</b>: o papel, as regras e o formato esperado.</li><li><b>Ferramentas</b>: funções do seu código que o modelo pode pedir, como <code>buscar_runbook</code> ou <code>reputacao_ip</code>.</li><li><b>Loop e memória</b>: o ciclo de pedir, executar e devolver, com o que ficou registrado das voltas anteriores.</li></ul><p>O modelo nunca executa nada sozinho. Ele devolve um pedido estruturado, e é o seu código que roda a ferramenta com as credenciais do servidor.</p>
+      
+      <p class="ia-chave"><b>Ideia-chave</b> O modelo só pede; quem executa é o seu código, e é ali que mora a segurança.</p>
+      <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/" target="_blank" rel="noopener noreferrer">OpenAI, A practical guide to building agents</a> <span class="mut">(jan/2026)</span> · <a href="https://lilianweng.github.io/posts/2023-06-23-agent/" target="_blank" rel="noopener noreferrer">Lilian Weng, LLM powered autonomous agents</a> <span class="mut">(jun/2023)</span> · <a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview" target="_blank" rel="noopener noreferrer">Claude Docs, Tool use with Claude</a> <span class="mut">(doc)</span></p>
+    </section>
+    <section class="ia-passo" id="passo-7" data-quadro="4">
+      <h2><span class="mono">07</span>Toda ferramenta é uma permissão</h2>
+      
+      <p>Dar uma ferramenta ao modelo é dar uma permissão. <code>buscar_runbook</code> só lê; <code>bloquear_sessao</code> derruba o acesso de uma pessoa. Se o modelo errar, ou for enganado por um texto malicioso dentro de um alerta, a ferramenta com efeito transforma o erro em incidente.</p><p>A OWASP chama esse risco de <i>Excessive Agency</i>: funcionalidade, permissão ou autonomia demais. No Vigia, a regra vem de fábrica: <b>toda ação com efeito para e espera aprovação humana</b>, e cada ferramenta usa o menor privilégio que resolve.</p>
+      
+      <p class="ia-chave"><b>Ideia-chave</b> Ação com efeito só acontece depois que um humano aprova.</p>
+      <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://genai.owasp.org/llmrisk/llm062025-excessive-agency/" target="_blank" rel="noopener noreferrer">OWASP, LLM06:2025 Excessive Agency</a> <span class="mut">(2025)</span> · <a href="https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/" target="_blank" rel="noopener noreferrer">OpenAI, A practical guide to building agents</a> <span class="mut">(jan/2026)</span></p>
+    </section>
+    <section class="ia-passo" id="passo-8" data-quadro="3">
+      <h2><span class="mono">08</span>O caminho até o fim do curso</h2>
+      
+      <p>O Vigia cresce aula a aula:</p><ul><li>Começa como uma chamada que resume um alerta (<a href="instrucoes-do-assistente.html">instruções</a>) e passa a devolver <a href="saida-estruturada.html">JSON validado</a>.</li><li>Ganha <a href="ferramentas-e-loop.html">ferramentas e loop</a>, consulta runbooks por <a href="rag.html">RAG</a> e vira servidor <a href="mcp.html">MCP</a>.</li><li>É atacado por <a href="prompt-injection.html">prompt injection</a> no alerta <code>ALR-4830</code>, e você o defende.</li><li>Ganha <a href="evals.html">evals</a> com os 50 casos de teste, rastros, teto de custo e, no fim, vira produto com <a href="metrica-de-sucesso.html">métrica de sucesso</a> e <a href="dados-e-lgpd.html">LGPD</a>.</li></ul>
+      
+      <p class="ia-chave"><b>Ideia-chave</b> Cada aula acrescenta uma peça ao Vigia, sempre com o controle de segurança junto.</p>
+      
+    </section>
+    </div>
+    <section class="ia-lab" id="lab">
+      <h2><span class="mono">LAB</span>No laboratório: Separe o que é regra, workflow e agente</h2>
+      <p>Abra <code>ia/dados/alertas.json</code> (12 alertas sintéticos) e <code>ia/dados/runbooks.json</code> (6 runbooks). O script abaixo liga cada alerta ao runbook pelo campo <code>tipo</code>, sem nenhum LLM.</p><p>Depois, para cada alerta, anote numa tabela: dá para tratar só com regra? Basta um workflow (resumo num fluxo fixo)? Ou a investigação depende do que cada consulta revelar, pedindo um agente? Justifique em uma frase. Repare nos alertas sem runbook e em <code>ALR-4832</code>, que se liga ao <code>ALR-4821</code>.</p>
+      <div class="int-code"><p class="int-code-t">mapear.ts</p><pre><code>import { readFileSync } from &quot;node:fs&quot;;
+
+type Alerta = { id: string; tipo: string; detalhe: string };
+type Runbook = { id: string; titulo: string; tipos: string[] };
+
+const alertas: Alerta[] = JSON.parse(readFileSync(&quot;ia/dados/alertas.json&quot;, &quot;utf8&quot;));
+const runbooks: Runbook[] = JSON.parse(readFileSync(&quot;ia/dados/runbooks.json&quot;, &quot;utf8&quot;));
+
+for (const a of alertas) {
+  const rb = runbooks.find((r) =&gt; r.tipos.includes(a.tipo));
+  // Sem runbook: não invente, encaminhe para um humano.
+  console.log(a.id, a.tipo, &quot;-&gt;&quot;, rb ? rb.id + &quot; &quot; + rb.titulo : &quot;SEM RUNBOOK: humano&quot;);
+}</code></pre></div>
+      <p class="ia-chave"><b>Pronto quando</b> Você tem uma tabela com os 12 alertas, cada um marcado como regra, workflow ou agente, com uma frase de justificativa.</p>
+    </section>
+    <section class="ia-perg" id="perguntas">
+      <h2><span class="mono">?</span>Perguntas desta aula</h2>
+      <p class="int-hint">Tente responder antes de abrir.</p>
+      <details class="int-q"><summary>Qual o critério mais simples para separar workflow de agente?</summary><div><p>Quem decide o próximo passo. No workflow, o caminho está no seu código. No agente, o modelo escolhe quais ferramentas usar, em que ordem e quando parar.</p></div></details>
+      <details class="int-q"><summary>Por que não começar o Vigia já como agente completo?</summary><div><p>Porque agente custa mais, demora mais e é mais difícil de testar. Se o caminho é fixo, um workflow resolve com menos risco. Suba de nível só quando o mais simples não der conta.</p></div></details>
+      <details class="int-q"><summary>O modelo pediu &lt;code&gt;bloquear_sessao&lt;/code&gt; para &lt;code&gt;u-1042&lt;/code&gt;. O que acontece no Vigia?</summary><div><p>Nada, até um analista aprovar. O pedido é registrado e mostrado com o motivo; o código só executa depois da aprovação, com credencial de menor privilégio.</p></div></details>
+      <details class="int-q"><summary>Um agente “executa” código ou chamadas de API?</summary><div><p>Não diretamente. Ele devolve um pedido estruturado de ferramenta. Quem executa é o seu código, que pode e deve validar, limitar e recusar.</p></div></details>
+    </section>
+    <section class="ia-fontes" id="fontes">
+      <h2><span class="mono">5</span>Fontes desta aula</h2>
+      <ol><li><a href="https://www.anthropic.com/engineering/building-effective-agents" target="_blank" rel="noopener noreferrer">Anthropic, Building effective agents</a> <span class="mut">(dez/2024)</span></li><li><a href="https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/" target="_blank" rel="noopener noreferrer">OpenAI, A practical guide to building agents</a> <span class="mut">(jan/2026)</span></li><li><a href="https://lilianweng.github.io/posts/2023-06-23-agent/" target="_blank" rel="noopener noreferrer">Lilian Weng, LLM powered autonomous agents</a> <span class="mut">(jun/2023)</span></li><li><a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview" target="_blank" rel="noopener noreferrer">Claude Docs, Tool use with Claude</a> <span class="mut">(doc)</span></li><li><a href="https://genai.owasp.org/llmrisk/llm062025-excessive-agency/" target="_blank" rel="noopener noreferrer">OWASP, LLM06:2025 Excessive Agency</a> <span class="mut">(2025)</span></li></ol>
+    </section>
+    <div class="ia-fim">
+      <button type="button" class="ia-feita" data-feita="o-que-e-um-agente" hidden>Marcar aula como feita</button>
+      <p class="ia-nav-aulas"><span></span><a href="como-o-llm-funciona.html">Como um LLM gera texto, e por que ele inventa →</a></p>
+    </div>
+  </article>
+</div>
+</main>
+<footer class="site-foot"><div class="wrap"><p class="ia-foot">Exemplos com dados sintéticos: a Lumen Pagamentos e os alertas das aulas são inventados. Seu progresso fica só neste navegador (<a href="sobre.html#privacidade">privacidade</a>).</p><p>&copy; 2026 Julio Cataldo. <span class="foot-quote">&ldquo;Dedicado a proteger as fronteiras digitais, atravessar o mundo cyber com resiliência e defender a segurança como pilar do nosso futuro digital.&rdquo;</span></p></div></footer>
+<script src="../ia-catalogo.js?v=699fb75e"></script>
+<script src="../ia-curso.js?v=2c287a8c"></script>
+</body>
+</html>

@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Meça tokens e voltas por execução, use cache, lote e roteamento, mostre progresso com streaming e ponha teto de gasto por usuário e tarefa.">
+<title>Custo e latência por execução &middot; IA Expert Guide</title>
+<!-- seo -->
+<link rel="canonical" href="https://www.juliocataldo.dev/ia/custo-e-latencia.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Cyber Expert Guide">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Custo e latência por execução &middot; IA Expert Guide">
+<meta property="og:description" content="Meça tokens e voltas por execução, use cache, lote e roteamento, mostre progresso com streaming e ponha teto de gasto por usuário e tarefa.">
+<meta property="og:url" content="https://www.juliocataldo.dev/ia/custo-e-latencia.html">
+<meta property="og:image" content="https://www.juliocataldo.dev/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cyber Expert Guide: roadmap de cibersegurança em português, por Julio Cataldo">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /seo -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a0a0a'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='17' font-weight='700' text-anchor='middle' fill='%23cf6a24'%3EJC%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../styles.css?v=4e6a09dc">
+<script src="../tema.js?v=733e83a3"></script>
+</head>
+<body>
+<header class="site">
+  <a class="wordmark" href="./">IA<span>/</span>EXPERT GUIDE</a>
+  <nav aria-label="Seções">
+    <a href="./">Início</a>
+    <a href="trilha.html" aria-current="page">Aulas</a>
+    <a href="praticar.html">Praticar</a>
+    <a href="casos.html">Na prática</a>
+    <a href="projetos.html">Projetos</a>
+    <a href="sobre.html">Sobre</a>
+    <a href="../">Cyber Expert Guide</a>
+  </nav>
+</header>
+<main class="wrap ia-wrap">
+<div class="ia-aula">
+  <nav class="ia-side" aria-label="Aulas do curso">
+    <p class="ia-side-prog mono" data-contador>28 aulas · o progresso fica só neste navegador</p>
+    <label class="sr" for="ia-filtro">Filtrar aulas</label>
+    <input type="text" id="ia-filtro" class="ia-filtro" placeholder="Filtrar aulas" autocomplete="off" hidden>
+    <details class="ia-side-t"><summary><span class="mono">01</span> Fundamentos</summary>
+    <ol class="ia-side-l">
+<li><a href="o-que-e-um-agente.html" data-aula="o-que-e-um-agente"><span class="ia-ck" aria-hidden="true"></span><span>O que é um agente (e o que não é)</span></a></li>
+<li><a href="como-o-llm-funciona.html" data-aula="como-o-llm-funciona"><span class="ia-ck" aria-hidden="true"></span><span>Como um LLM gera texto, e por que ele inventa</span></a></li>
+<li><a href="tokens-e-custo.html" data-aula="tokens-e-custo"><span class="ia-ck" aria-hidden="true"></span><span>Tokens, janela de contexto e custo de uma chamada</span></a></li>
+<li><a href="instrucoes-do-assistente.html" data-aula="instrucoes-do-assistente"><span class="ia-ck" aria-hidden="true"></span><span>Escrevendo as instruções do Vigia</span></a></li>
+<li><a href="variacao-e-temperatura.html" data-aula="variacao-e-temperatura"><span class="ia-ck" aria-hidden="true"></span><span>Por que a resposta muda a cada vez</span></a></li>
+<li><a href="saida-estruturada.html" data-aula="saida-estruturada"><span class="ia-ck" aria-hidden="true"></span><span>Saída estruturada: JSON validado com Zod</span></a></li>
+</ol>
+    </details>
+    <details class="ia-side-t"><summary><span class="mono">02</span> Construindo o agente</summary>
+    <ol class="ia-side-l">
+<li><a href="ferramentas-e-loop.html" data-aula="ferramentas-e-loop"><span class="ia-ck" aria-hidden="true"></span><span>Ferramentas e o loop de tool use</span></a></li>
+<li><a href="workflow-ou-agente.html" data-aula="workflow-ou-agente"><span class="ia-ck" aria-hidden="true"></span><span>Workflow ou agente</span></a></li>
+<li><a href="harness.html" data-aula="harness"><span class="ia-ck" aria-hidden="true"></span><span>O harness: o código em volta do modelo</span></a></li>
+<li><a href="contexto-e-memoria.html" data-aula="contexto-e-memoria"><span class="ia-ck" aria-hidden="true"></span><span>Contexto e memória</span></a></li>
+<li><a href="rag.html" data-aula="rag"><span class="ia-ck" aria-hidden="true"></span><span>Busca e RAG</span></a></li>
+<li><a href="busca-que-acerta.html" data-aula="busca-que-acerta"><span class="ia-ck" aria-hidden="true"></span><span>Busca que acerta</span></a></li>
+<li><a href="mcp.html" data-aula="mcp"><span class="ia-ck" aria-hidden="true"></span><span>MCP: ferramentas para qualquer agente</span></a></li>
+</ol>
+    </details>
+    <details class="ia-side-t"><summary><span class="mono">03</span> Arquiteturas agênticas</summary>
+    <ol class="ia-side-l">
+<li><a href="padroes-de-orquestracao.html" data-aula="padroes-de-orquestracao"><span class="ia-ck" aria-hidden="true"></span><span>Os padrões de orquestração</span></a></li>
+<li><a href="multiagente.html" data-aula="multiagente"><span class="ia-ck" aria-hidden="true"></span><span>Vários agentes: quando compensa</span></a></li>
+<li><a href="humano-no-loop.html" data-aula="humano-no-loop"><span class="ia-ck" aria-hidden="true"></span><span>Humano no loop e guardrails</span></a></li>
+<li><a href="prompt-injection.html" data-aula="prompt-injection"><span class="ia-ck" aria-hidden="true"></span><span>Segurança: prompt injection</span></a></li>
+<li><a href="agencia-e-saida-insegura.html" data-aula="agencia-e-saida-insegura"><span class="ia-ck" aria-hidden="true"></span><span>Agência excessiva e saída insegura</span></a></li>
+</ol>
+    </details>
+    <details class="ia-side-t" open><summary><span class="mono">04</span> Confiança em produção</summary>
+    <ol class="ia-side-l">
+<li><a href="evals.html" data-aula="evals"><span class="ia-ck" aria-hidden="true"></span><span>Evals: conjunto de teste, rubrica e LLM juiz</span></a></li>
+<li><a href="prompt-em-producao.html" data-aula="prompt-em-producao"><span class="ia-ck" aria-hidden="true"></span><span>Prompt em produção: versão e regressão</span></a></li>
+<li><a href="rastros-e-falhas.html" data-aula="rastros-e-falhas"><span class="ia-ck" aria-hidden="true"></span><span>Rastros e modos de falha</span></a></li>
+<li><a href="custo-e-latencia.html" data-aula="custo-e-latencia" aria-current="page"><span class="ia-ck" aria-hidden="true"></span><span>Custo e latência por execução</span></a></li>
+<li><a href="gateway.html" data-aula="gateway"><span class="ia-ck" aria-hidden="true"></span><span>Gateway: o portão entre os apps e o modelo</span></a></li>
+</ol>
+    </details>
+    <details class="ia-side-t"><summary><span class="mono">05</span> Do protótipo ao produto</summary>
+    <ol class="ia-side-l">
+<li><a href="metrica-de-sucesso.html" data-aula="metrica-de-sucesso"><span class="ia-ck" aria-hidden="true"></span><span>Métrica de sucesso de um produto com IA</span></a></li>
+<li><a href="quando-nao-usar.html" data-aula="quando-nao-usar"><span class="ia-ck" aria-hidden="true"></span><span>Quando não usar um agente</span></a></li>
+<li><a href="dados-e-lgpd.html" data-aula="dados-e-lgpd"><span class="ia-ck" aria-hidden="true"></span><span>Dados, LGPD e o modelo</span></a></li>
+<li><a href="lancar-e-operar.html" data-aula="lancar-e-operar"><span class="ia-ck" aria-hidden="true"></span><span>Lançar e operar</span></a></li>
+<li><a href="avaliar-fornecedor.html" data-aula="avaliar-fornecedor"><span class="ia-ck" aria-hidden="true"></span><span>Validar um agente de fornecedor</span></a></li>
+</ol>
+    </details>
+  </nav>
+  <article class="prose ia-art" data-aula="custo-e-latencia">
+    <p class="eyebrow"><a href="trilha.html#t-producao">Trilha 04 · Confiança em produção</a></p>
+    <h1>Custo e latência por execução</h1>
+    <p class="ia-meta mono"><span class="ia-nivel n2">Intermediário</span> 13 min · 8 passos · aula 22 de 28</p>
+    <p class="int-lead">Meça tokens e voltas por execução, use cache, lote e roteamento, mostre progresso com streaming e ponha teto de gasto por usuário e tarefa.</p>
+    <p class="ia-prereq">Ajuda ter visto: <a href="tokens-e-custo.html">Tokens, janela de contexto e custo de uma chamada</a>, <a href="ferramentas-e-loop.html">Ferramentas e o loop de tool use</a></p>
+    <div class="ia-aprender"><p class="ia-chute-k mono">Você vai aprender</p><ul><li>Calcular o custo de uma execução inteira, somando todas as voltas do loop</li><li>Aplicar prompt caching e lote onde fazem sentido</li><li>Rotear casos simples para um modelo mais barato sem abrir brecha</li><li>Definir tetos por tarefa e por usuário e medir latência em p50 e p95</li></ul></div>
+    <figure class="ia-diag" id="diagrama">
+      <figcaption><span class="eyebrow">Diagrama</span> Onde o custo e a espera são decididos</figcaption>
+      <div class="ia-diag-fluxo" aria-hidden="true"><div class="ia-no" data-no="alerta"><b>Alerta</b><small>entra no Vigia</small></div><span class="ia-seta" aria-hidden="true">→</span><div class="ia-no" data-no="roteador"><b>Roteador</b><small>campos estruturados</small></div><span class="ia-seta" aria-hidden="true">→</span><div class="ia-no" data-no="modelo"><b>Modelo</b><small>com cache do prefixo</small></div><span class="ia-seta" aria-hidden="true">→</span><div class="ia-no" data-no="teto"><b>Teto</b><small>tokens, voltas, cota</small></div><span class="ia-seta" aria-hidden="true">→</span><div class="ia-no" data-no="medida"><b>Medida</b><small>p50, p95, custo</small></div></div>
+      
+      <p class="ia-diag-leg" aria-live="polite"></p>
+      <ol class="ia-diag-txt"><li data-ativos="alerta modelo">Cada volta do loop reenvia o contexto inteiro, e tudo é cobrado como entrada.</li><li data-ativos="modelo">O prefixo estável (sistema e ferramentas) vem do cache nas voltas seguintes.</li><li data-ativos="alerta roteador modelo">Casos simples vão para um modelo mais barato, decidido por campos que o atacante não controla.</li><li data-ativos="modelo teto">Passou do teto de tokens ou de voltas, a execução para e vai para um humano.</li><li data-ativos="teto medida">Custo por execução e latência em percentis mostram se as mudanças funcionaram.</li></ol>
+    </figure>
+    <div class="ia-passos" data-total="8">
+    <section class="ia-passo" id="passo-1" data-quadro="0">
+      <h2><span class="mono">01</span>O custo é por execução, não por chamada</h2>
+      <div class="ia-chute" data-certa="1" id="chute-1">
+        <p class="ia-chute-k mono">Chute antes de ver</p>
+        <p class="ia-chute-q">O Vigia faz 4 voltas por alerta. Quantas vezes o prompt de sistema e as definições de ferramentas são enviados ao modelo?</p>
+        <ol class="ia-chute-op"><li><button type="button" class="sec" data-i="0">Uma vez, na primeira volta</button></li><li><button type="button" class="sec" data-i="1">Quatro vezes, uma por volta</button></li><li><button type="button" class="sec" data-i="2">Nenhuma: ficam guardados no servidor do provedor</button></li></ol>
+        <p class="ia-chute-fb" aria-live="polite"></p>
+        <details class="ia-chute-r"><summary>Ver a resposta</summary><p><b>Quatro vezes, uma por volta</b>. A API não guarda estado entre chamadas. Cada volta reenvia sistema, ferramentas e histórico, e tudo isso é entrada.</p></details>
+      </div>
+      <p>Uma triagem do Vigia não é uma chamada. É um loop: o modelo pede <code>buscar_runbook</code>, recebe, pede <code>reputacao_ip</code>, recebe, e só então responde. <b>O custo de verdade é a soma de todas as voltas</b>, entrada e saída de cada uma.</p>
+<p>Agentes trocam custo e latência por capacidade, e isso só vale se você souber quanto paga. Os preços por token mudam e variam por modelo: o código lê os valores da configuração, conferidos na página de preços do provedor, e nunca os fixa no fonte.</p>
+      <div class="int-code"><p class="int-code-t">custo.ts</p><pre><code>import type Anthropic from &quot;@anthropic-ai/sdk&quot;;
+import { z } from &quot;zod&quot;;
+
+// Preço por milhão de tokens, da configuração. Confira na página de preços do provedor.
+const Precos = z.object({
+  entrada: z.coerce.number().positive(),
+  saida: z.coerce.number().positive(),
+  cacheLeitura: z.coerce.number().nonnegative(),
+  cacheEscrita: z.coerce.number().nonnegative(),
+});
+const P = Precos.parse({
+  entrada: process.env.PRECO_ENTRADA_MTOK,
+  saida: process.env.PRECO_SAIDA_MTOK,
+  cacheLeitura: process.env.PRECO_CACHE_LEITURA_MTOK,
+  cacheEscrita: process.env.PRECO_CACHE_ESCRITA_MTOK,
+});
+
+export function custoDaExecucao(voltas: Anthropic.Usage[]): number {
+  let total = 0;
+  for (const u of voltas) {
+    total += u.input_tokens * P.entrada + u.output_tokens * P.saida +
+      (u.cache_read_input_tokens ?? 0) * P.cacheLeitura +
+      (u.cache_creation_input_tokens ?? 0) * P.cacheEscrita;
+  }
+  return total / 1_000_000;
+}</code></pre></div>
+      <p class="ia-chave"><b>Ideia-chave</b> Some todas as voltas do loop: o custo que importa é o da execução inteira.</p>
+      <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://www.anthropic.com/engineering/building-effective-agents" target="_blank" rel="noopener noreferrer">Anthropic, Building effective agents</a> <span class="mut">(dez/2024)</span> · <a href="https://platform.claude.com/docs/en/about-claude/pricing" target="_blank" rel="noopener noreferrer">Claude Docs, Pricing</a> <span class="mut">(doc)</span></p>
+    </section>
+    <section class="ia-passo" id="passo-2" data-quadro="0">
+      <h2><span class="mono">02</span>Para onde vão os tokens</h2>
+      
+      <p>A API não tem memória entre chamadas. A cada volta, o Vigia reenvia o prompt de sistema, as quatro definições de ferramenta, o alerta e todo o histórico de chamadas e resultados. <b>O contexto cresce a cada volta, e você paga por ele de novo a cada volta.</b></p>
+<p>Daí vêm os ganhos mais fáceis: resultados de ferramenta enxutos (devolva o trecho do runbook, não o arquivo inteiro), histórico sem lixo e <code>max_tokens</code> adequado à resposta esperada.</p>
+      
+      <p class="ia-chave"><b>Ideia-chave</b> O contexto inteiro é reenviado a cada volta; enxugar resultados de ferramenta corta custo em todas elas.</p>
+      <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents" target="_blank" rel="noopener noreferrer">Anthropic, Effective context engineering for AI agents</a> <span class="mut">(set/2025)</span> · <a href="https://platform.claude.com/docs/en/build-with-claude/context-windows" target="_blank" rel="noopener noreferrer">Claude Docs, Context windows</a> <span class="mut">(doc)</span></p>
+    </section>
+    <section class="ia-passo" id="passo-3" data-quadro="1">
+      <h2><span class="mono">03</span>Prompt caching: o prefixo estável sai mais barato</h2>
+      
+      <p>Sistema e ferramentas são iguais em todas as voltas e em todos os alertas. O <b>prompt caching</b> deixa o provedor reaproveitar esse prefixo: as leituras do cache são cobradas com desconto e o tempo até a primeira resposta cai.</p>
+<p>O cache casa por prefixo exato. Qualquer byte diferente no começo invalida tudo depois. Então o que é estável vem primeiro, e o que muda (o alerta, a hora) vem depois. Confira o efeito no campo <code>cache_read_input_tokens</code> do <code>usage</code>: se fica em zero, algo está mudando o prefixo.</p>
+      <div class="int-code"><p class="int-code-t">cache.ts</p><pre><code>const r = await client.messages.create({
+  model: MODEL,
+  max_tokens: 2048,
+  tools: FERRAMENTAS,            // lista fixa, sempre na mesma ordem
+  system: [
+    { type: &quot;text&quot;, text: SISTEMA, cache_control: { type: &quot;ephemeral&quot; } }, // nada de data/hora aqui
+  ],
+  messages,                      // o alerta e o histórico vêm depois do ponto de cache
+});
+console.log(&quot;lidos do cache:&quot;, r.usage.cache_read_input_tokens ?? 0);</code></pre></div>
+      <p class="ia-chave"><b>Ideia-chave</b> Conteúdo estável primeiro, variável depois, e confira no usage se o cache está sendo lido.</p>
+      <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://platform.claude.com/docs/en/build-with-claude/prompt-caching" target="_blank" rel="noopener noreferrer">Claude Docs, Prompt caching</a> <span class="mut">(doc)</span> · <a href="https://eugeneyan.com/writing/llm-patterns/" target="_blank" rel="noopener noreferrer">Eugene Yan, Patterns for building LLM-based systems &amp; products</a> <span class="mut">(jul/2023)</span></p>
+    </section>
+    <section class="ia-passo" id="passo-4">
+      <h2><span class="mono">04</span>Lote para o que não tem pressa</h2>
+      
+      <p>Nem tudo precisa de resposta em segundos. O eval noturno com os 50 casos, a reclassificação de alertas antigos depois de uma mudança de runbook, o relatório semanal: tudo isso pode ir pela <b>API de lote</b>, que processa as requisições de forma assíncrona com desconto sobre o preço normal.</p>
+<p>Os resultados voltam em qualquer ordem. Case cada um pelo <code>custom_id</code>, nunca pela posição.</p>
+      <div class="int-code"><p class="int-code-t">lote.ts</p><pre><code>const lote = await client.messages.batches.create({
+  requests: casos.map((c) =&gt; ({
+    custom_id: c.id,
+    params: {
+      model: MODEL,
+      max_tokens: 2048,
+      system: SISTEMA,
+      messages: [{ role: &quot;user&quot;, content: &quot;&lt;alerta&gt;\n&quot; + JSON.stringify(c.alerta) + &quot;\n&lt;/alerta&gt;&quot; }],
+    },
+  })),
+});
+// Depois: consulte client.messages.batches.retrieve(lote.id) até processing_status === &quot;ended&quot;
+// e leia client.messages.batches.results(lote.id), casando cada resultado pelo custom_id.</code></pre></div>
+      <p class="ia-chave"><b>Ideia-chave</b> Trabalho sem pressa, como o eval noturno, vai pela API de lote e é casado pelo custom_id.</p>
+      <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://platform.claude.com/docs/en/build-with-claude/batch-processing" target="_blank" rel="noopener noreferrer">Claude Docs, Batch processing</a> <span class="mut">(doc)</span> · <a href="https://platform.claude.com/docs/en/about-claude/pricing" target="_blank" rel="noopener noreferrer">Claude Docs, Pricing</a> <span class="mut">(doc)</span></p>
+    </section>
+    <section class="ia-passo" id="passo-5" data-quadro="2">
+      <h2><span class="mono">05</span>Roteamento: modelo mais barato onde o eval deixar</h2>
+      
+      <p>Um SQLi com todas as requisições bloqueadas é um caso simples. Talvez um modelo menor resolva com a mesma qualidade. A prática recomendada é estabelecer a qualidade com o modelo mais capaz e <b>só trocar por um menor onde o eval mostrar que a qualidade se mantém</b>.</p>
+<p>Cuidado de segurança: <b>roteie por campos estruturados</b>, como <code>fonte</code> e <code>tipo</code>, que vêm do sistema que gerou o alerta. Nunca pelo texto livre do <code>detalhe</code>, que o atacante escreve. E se a rota barata responder algo diferente de "baixa", escale para o modelo principal.</p>
+      <div class="int-code"><p class="int-code-t">rota.ts</p><pre><code>const MODELO_RAPIDO = process.env.MODELO_RAPIDO; // só definido depois que o eval aprovar a rota
+
+type Alerta = { fonte: string; tipo: string; detalhe?: string };
+
+export async function triarRoteado(a: Alerta): Promise&lt;Triagem&gt; {
+  const rotaSimples = a.fonte === &quot;waf&quot; &amp;&amp; a.tipo === &quot;sqli&quot;; // campos do sistema, não texto livre
+  if (rotaSimples &amp;&amp; MODELO_RAPIDO) {
+    const r = await triarCom(MODELO_RAPIDO, a); // sem ferramentas com efeito nesta rota
+    if (r.severidade === &quot;baixa&quot; &amp;&amp; !r.suspeita_injecao) return r;
+  }
+  return triarCom(process.env.MODEL ?? &quot;claude-opus-5-5&quot;, a); // dúvida: modelo principal
+}</code></pre></div>
+      <p class="ia-chave"><b>Ideia-chave</b> Use o modelo menor só onde o eval aprova, roteando por campos que o atacante não controla.</p>
+      <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/" target="_blank" rel="noopener noreferrer">OpenAI, A practical guide to building agents</a> <span class="mut">(jan/2026)</span> · <a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents" target="_blank" rel="noopener noreferrer">Anthropic, Demystifying evals for AI agents</a> <span class="mut">(jan/2026)</span> · <a href="https://genai.owasp.org/llmrisk/llm01-prompt-injection/" target="_blank" rel="noopener noreferrer">OWASP, LLM01:2025 Prompt Injection</a> <span class="mut">(2025)</span></p>
+    </section>
+    <section class="ia-passo" id="passo-6">
+      <h2><span class="mono">06</span>Streaming para a espera percebida</h2>
+      
+      <p>Um agente que consulta três ferramentas demora. Se a tela do analista fica parada, parece travado. Com <b>streaming</b>, o texto aparece enquanto é gerado, e o Vigia pode mostrar o progresso: "consultando reputação do IP", "lendo o runbook RB-01".</p>
+<p>Streaming não reduz o tempo total nem o custo. Reduz a espera percebida e evita timeout em respostas longas. Mantenha um timeout em toda chamada mesmo assim.</p>
+      <div class="int-code"><p class="int-code-t">stream.ts</p><pre><code>const stream = client.messages.stream(
+  { model: MODEL, max_tokens: 4096, system: SISTEMA, messages },
+  { timeout: 120_000 },
+);
+stream.on(&quot;text&quot;, (pedaco) =&gt; enviarParaTela(pedaco)); // só a resposta, nunca o prompt
+const final = await stream.finalMessage();
+registrarUso(final.usage);</code></pre></div>
+      <p class="ia-chave"><b>Ideia-chave</b> Streaming e indicadores de progresso melhoram a espera percebida, não o tempo total.</p>
+      <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://github.com/anthropics/anthropic-sdk-typescript" target="_blank" rel="noopener noreferrer">Anthropic TypeScript SDK (GitHub)</a> <span class="mut">(repo)</span> · <a href="https://eugeneyan.com/writing/llm-patterns/" target="_blank" rel="noopener noreferrer">Eugene Yan, Patterns for building LLM-based systems &amp; products</a> <span class="mut">(jul/2023)</span></p>
+    </section>
+    <section class="ia-passo" id="passo-7" data-quadro="3">
+      <h2><span class="mono">07</span>Tetos por tarefa e por usuário</h2>
+      
+      <p>Um alerta que faz o Vigia entrar em loop, ou alguém que dispara milhares de triagens, vira fatura. O OWASP chama isso de <b>consumo sem limite</b>, que inclui o ataque de negação de carteira (denial of wallet). A defesa são tetos em camadas:</p>
+<ul><li>por chamada: <code>max_tokens</code> e timeout;</li><li>por execução: teto de voltas e de tokens somados;</li><li>por usuário e por app: cota diária, com alerta de gasto.</li></ul>
+<p>Estourou o teto? A execução para, registra o motivo e o alerta vai para um analista. <b>Falha segura</b>: nunca "continua só mais um pouco".</p>
+      <div class="int-code"><p class="int-code-t">orcamento.ts</p><pre><code>export class EstouroDeOrcamento extends Error {}
+
+export class Orcamento {
+  private voltas = 0;
+  private tokens = 0;
+  constructor(
+    private readonly tetoVoltas = 6,
+    private readonly tetoTokens = Number(process.env.TETO_TOKENS_EXECUCAO ?? 60000),
+  ) {}
+
+  registrar(u: { input_tokens: number; output_tokens: number }) {
+    this.voltas++;
+    this.tokens += u.input_tokens + u.output_tokens;
+    if (this.voltas &gt; this.tetoVoltas || this.tokens &gt; this.tetoTokens) {
+      throw new EstouroDeOrcamento(&quot;teto da execucao atingido&quot;); // o loop para; o alerta vai para humano
+    }
+  }
+}</code></pre></div>
+      <p class="ia-chave"><b>Ideia-chave</b> Tetos por chamada, execução e usuário, e ao estourar a execução para e vai para um humano.</p>
+      <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://genai.owasp.org/llmrisk/llm102025-unbounded-consumption/" target="_blank" rel="noopener noreferrer">OWASP, LLM10:2025 Unbounded Consumption</a> <span class="mut">(2025)</span> · <a href="https://www.anthropic.com/engineering/building-effective-agents" target="_blank" rel="noopener noreferrer">Anthropic, Building effective agents</a> <span class="mut">(dez/2024)</span></p>
+    </section>
+    <section class="ia-passo" id="passo-8" data-quadro="4">
+      <h2><span class="mono">08</span>Meça em percentis: p50 e p95</h2>
+      
+      <p>A média de latência mente. Se metade das triagens leva 4 segundos e algumas levam 40, a média parece aceitável e o analista que pegou a de 40 discorda. <b>Meça percentis</b>: o p50 mostra o caso típico, o p95 mostra a cauda que irrita.</p>
+<p>Faça o mesmo com custo e voltas por execução. Toda mudança desta aula (cache, rota, teto) se prova assim: p50 e p95 antes e depois, junto com o eval para garantir que a qualidade não caiu.</p>
+      <div class="int-code"><p class="int-code-t">percentil.ts</p><pre><code>export function percentil(valores: number[], p: number): number {
+  if (valores.length === 0) return 0;
+  const ord = [...valores].sort((a, b) =&gt; a - b);
+  const i = Math.ceil((p / 100) * ord.length) - 1;
+  return ord[Math.max(0, i)];
+}</code></pre></div>
+      <p class="ia-chave"><b>Ideia-chave</b> Latência, custo e voltas se medem em p50 e p95, sempre junto com o eval.</p>
+      <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://sre.google/sre-book/monitoring-distributed-systems/" target="_blank" rel="noopener noreferrer">Google SRE Book, Monitoring distributed systems</a> <span class="mut">(2017)</span></p>
+    </section>
+    </div>
+    <section class="ia-lab" id="lab">
+      <h2><span class="mono">LAB</span>No laboratório: Meça custo e latência do Vigia com e sem cache</h2>
+      <p>Rode o Vigia sobre os 12 alertas de <code>ia/dados/alertas.json</code> duas vezes: sem <code>cache_control</code> e com cache no prompt de sistema. Para cada execução, guarde a latência total, o número de voltas e o <code>usage</code> de cada volta.</p>
+<p>Calcule o custo com <code>custoDaExecucao</code>, usando os preços que você conferiu na página de preços e pôs no ambiente. Imprima p50 e p95 de latência, tokens e custo das duas rodadas. Por fim, force um loop (uma ferramenta que sempre devolve erro) e confirme que o <code>Orcamento</code> interrompe a execução.</p>
+      <div class="int-code"><p class="int-code-t">medir.ts</p><pre><code>import { readFileSync } from &quot;node:fs&quot;;
+import { percentil } from &quot;./percentil&quot;;
+import { custoDaExecucao } from &quot;./custo&quot;;
+import { executarVigia } from &quot;./vigia-loop&quot;; // devolve { usos: Anthropic.Usage[], voltas: number }
+
+const alertas = JSON.parse(readFileSync(&quot;ia/dados/alertas.json&quot;, &quot;utf8&quot;)) as { id: string }[];
+const lat: number[] = [], custos: number[] = [], lidosCache: number[] = [];
+
+for (const a of alertas) {
+  const t0 = performance.now();
+  const { usos } = await executarVigia(a);
+  lat.push(performance.now() - t0);
+  custos.push(custoDaExecucao(usos));
+  lidosCache.push(usos.reduce((s, u) =&gt; s + (u.cache_read_input_tokens ?? 0), 0));
+}
+
+console.log(&quot;latencia ms p50/p95:&quot;, percentil(lat, 50).toFixed(0), percentil(lat, 95).toFixed(0));
+console.log(&quot;custo p50/p95:&quot;, percentil(custos, 50).toFixed(5), percentil(custos, 95).toFixed(5));
+console.log(&quot;tokens lidos do cache (soma):&quot;, lidosCache.reduce((s, x) =&gt; s + x, 0));</code></pre></div>
+      <p class="ia-chave"><b>Pronto quando</b> Você tem uma tabela com p50 e p95 de latência e custo nas duas rodadas, a rodada com cache mostra cache_read_input_tokens acima de zero, e o loop forçado é interrompido pelo teto.</p>
+    </section>
+    <section class="ia-perg" id="perguntas">
+      <h2><span class="mono">?</span>Perguntas desta aula</h2>
+      <p class="int-hint">Tente responder antes de abrir.</p>
+      <details class="int-q"><summary>Por que medir custo por execução e não por chamada?</summary><div><p>Porque um agente faz várias chamadas por tarefa e reenvia o contexto em cada uma. Uma mudança que barateia a chamada mas aumenta o número de voltas pode deixar a tarefa mais cara.</p></div></details>
+      <details class="int-q"><summary>O cache_read_input_tokens está sempre zero. O que procurar?</summary><div><p>Algo mudando o prefixo: data ou hora no prompt de sistema, ferramentas em ordem diferente a cada chamada, ou um id de requisição antes do ponto de cache. O que é estável vem primeiro e não muda nunca.</p></div></details>
+      <details class="int-q"><summary>Rotear pelo texto do detalhe (&quot;todas bloqueadas&quot;) economizaria mais. Qual o risco?</summary><div><p>O detalhe é escrito por quem gerou o evento. Um atacante coloca "todas bloqueadas" no payload e manda o alerta dele para a rota mais fraca. Roteie por campos estruturados do sistema de origem.</p></div></details>
+      <details class="int-q"><summary>O que acontece quando o Vigia estoura o teto de voltas?</summary><div><p>A execução para, o motivo fica registrado no rastro e o alerta vai para um analista. Continuar "só mais um pouco" transforma um loop em fatura, e um teto que cede não é teto.</p></div></details>
+    </section>
+    <section class="ia-fontes" id="fontes">
+      <h2><span class="mono">13</span>Fontes desta aula</h2>
+      <ol><li><a href="https://www.anthropic.com/engineering/building-effective-agents" target="_blank" rel="noopener noreferrer">Anthropic, Building effective agents</a> <span class="mut">(dez/2024)</span></li><li><a href="https://platform.claude.com/docs/en/about-claude/pricing" target="_blank" rel="noopener noreferrer">Claude Docs, Pricing</a> <span class="mut">(doc)</span></li><li><a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents" target="_blank" rel="noopener noreferrer">Anthropic, Effective context engineering for AI agents</a> <span class="mut">(set/2025)</span></li><li><a href="https://platform.claude.com/docs/en/build-with-claude/context-windows" target="_blank" rel="noopener noreferrer">Claude Docs, Context windows</a> <span class="mut">(doc)</span></li><li><a href="https://platform.claude.com/docs/en/build-with-claude/prompt-caching" target="_blank" rel="noopener noreferrer">Claude Docs, Prompt caching</a> <span class="mut">(doc)</span></li><li><a href="https://eugeneyan.com/writing/llm-patterns/" target="_blank" rel="noopener noreferrer">Eugene Yan, Patterns for building LLM-based systems &amp; products</a> <span class="mut">(jul/2023)</span></li><li><a href="https://platform.claude.com/docs/en/build-with-claude/batch-processing" target="_blank" rel="noopener noreferrer">Claude Docs, Batch processing</a> <span class="mut">(doc)</span></li><li><a href="https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/" target="_blank" rel="noopener noreferrer">OpenAI, A practical guide to building agents</a> <span class="mut">(jan/2026)</span></li><li><a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents" target="_blank" rel="noopener noreferrer">Anthropic, Demystifying evals for AI agents</a> <span class="mut">(jan/2026)</span></li><li><a href="https://genai.owasp.org/llmrisk/llm01-prompt-injection/" target="_blank" rel="noopener noreferrer">OWASP, LLM01:2025 Prompt Injection</a> <span class="mut">(2025)</span></li><li><a href="https://github.com/anthropics/anthropic-sdk-typescript" target="_blank" rel="noopener noreferrer">Anthropic TypeScript SDK (GitHub)</a> <span class="mut">(repo)</span></li><li><a href="https://genai.owasp.org/llmrisk/llm102025-unbounded-consumption/" target="_blank" rel="noopener noreferrer">OWASP, LLM10:2025 Unbounded Consumption</a> <span class="mut">(2025)</span></li><li><a href="https://sre.google/sre-book/monitoring-distributed-systems/" target="_blank" rel="noopener noreferrer">Google SRE Book, Monitoring distributed systems</a> <span class="mut">(2017)</span></li></ol>
+    </section>
+    <div class="ia-fim">
+      <button type="button" class="ia-feita" data-feita="custo-e-latencia" hidden>Marcar aula como feita</button>
+      <p class="ia-nav-aulas"><a href="rastros-e-falhas.html">← Rastros e modos de falha</a><a href="gateway.html">Gateway: o portão entre os apps e o modelo →</a></p>
+    </div>
+  </article>
+</div>
+</main>
+<footer class="site-foot"><div class="wrap"><p class="ia-foot">Exemplos com dados sintéticos: a Lumen Pagamentos e os alertas das aulas são inventados. Seu progresso fica só neste navegador (<a href="sobre.html#privacidade">privacidade</a>).</p><p>&copy; 2026 Julio Cataldo. <span class="foot-quote">&ldquo;Dedicado a proteger as fronteiras digitais, atravessar o mundo cyber com resiliência e defender a segurança como pilar do nosso futuro digital.&rdquo;</span></p></div></footer>
+<script src="../ia-catalogo.js?v=699fb75e"></script>
+<script src="../ia-curso.js?v=2c287a8c"></script>
+</body>
+</html>

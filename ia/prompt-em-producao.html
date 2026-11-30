@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Trate prompt e modelo como código: versão no repositório, revisão, eval de regressão a cada mudança, canário e rollback rápido.">
+<title>Prompt em produção: versão e regressão &middot; IA Expert Guide</title>
+<!-- seo -->
+<link rel="canonical" href="https://www.juliocataldo.dev/ia/prompt-em-producao.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Cyber Expert Guide">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Prompt em produção: versão e regressão &middot; IA Expert Guide">
+<meta property="og:description" content="Trate prompt e modelo como código: versão no repositório, revisão, eval de regressão a cada mudança, canário e rollback rápido.">
+<meta property="og:url" content="https://www.juliocataldo.dev/ia/prompt-em-producao.html">
+<meta property="og:image" content="https://www.juliocataldo.dev/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cyber Expert Guide: roadmap de cibersegurança em português, por Julio Cataldo">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /seo -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a0a0a'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='17' font-weight='700' text-anchor='middle' fill='%23cf6a24'%3EJC%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../styles.css?v=4e6a09dc">
+<script src="../tema.js?v=733e83a3"></script>
+</head>
+<body>
+<header class="site">
+  <a class="wordmark" href="./">IA<span>/</span>EXPERT GUIDE</a>
+  <nav aria-label="Seções">
+    <a href="./">Início</a>
+    <a href="trilha.html" aria-current="page">Aulas</a>
+    <a href="praticar.html">Praticar</a>
+    <a href="casos.html">Na prática</a>
+    <a href="projetos.html">Projetos</a>
+    <a href="sobre.html">Sobre</a>
+    <a href="../">Cyber Expert Guide</a>
+  </nav>
+</header>
+<main class="wrap ia-wrap">
+<div class="ia-aula">
+  <nav class="ia-side" aria-label="Aulas do curso">
+    <p class="ia-side-prog mono" data-contador>28 aulas · o progresso fica só neste navegador</p>
+    <label class="sr" for="ia-filtro">Filtrar aulas</label>
+    <input type="text" id="ia-filtro" class="ia-filtro" placeholder="Filtrar aulas" autocomplete="off" hidden>
+    <details class="ia-side-t"><summary><span class="mono">01</span> Fundamentos</summary>
+    <ol class="ia-side-l">
+<li><a href="o-que-e-um-agente.html" data-aula="o-que-e-um-agente"><span class="ia-ck" aria-hidden="true"></span><span>O que é um agente (e o que não é)</span></a></li>
+<li><a href="como-o-llm-funciona.html" data-aula="como-o-llm-funciona"><span class="ia-ck" aria-hidden="true"></span><span>Como um LLM gera texto, e por que ele inventa</span></a></li>
+<li><a href="tokens-e-custo.html" data-aula="tokens-e-custo"><span class="ia-ck" aria-hidden="true"></span><span>Tokens, janela de contexto e custo de uma chamada</span></a></li>
+<li><a href="instrucoes-do-assistente.html" data-aula="instrucoes-do-assistente"><span class="ia-ck" aria-hidden="true"></span><span>Escrevendo as instruções do Vigia</span></a></li>
+<li><a href="variacao-e-temperatura.html" data-aula="variacao-e-temperatura"><span class="ia-ck" aria-hidden="true"></span><span>Por que a resposta muda a cada vez</span></a></li>
+<li><a href="saida-estruturada.html" data-aula="saida-estruturada"><span class="ia-ck" aria-hidden="true"></span><span>Saída estruturada: JSON validado com Zod</span></a></li>
+</ol>
+    </details>
+    <details class="ia-side-t"><summary><span class="mono">02</span> Construindo o agente</summary>
+    <ol class="ia-side-l">
+<li><a href="ferramentas-e-loop.html" data-aula="ferramentas-e-loop"><span class="ia-ck" aria-hidden="true"></span><span>Ferramentas e o loop de tool use</span></a></li>
+<li><a href="workflow-ou-agente.html" data-aula="workflow-ou-agente"><span class="ia-ck" aria-hidden="true"></span><span>Workflow ou agente</span></a></li>
+<li><a href="harness.html" data-aula="harness"><span class="ia-ck" aria-hidden="true"></span><span>O harness: o código em volta do modelo</span></a></li>
+<li><a href="contexto-e-memoria.html" data-aula="contexto-e-memoria"><span class="ia-ck" aria-hidden="true"></span><span>Contexto e memória</span></a></li>
+<li><a href="rag.html" data-aula="rag"><span class="ia-ck" aria-hidden="true"></span><span>Busca e RAG</span></a></li>
+<li><a href="busca-que-acerta.html" data-aula="busca-que-acerta"><span class="ia-ck" aria-hidden="true"></span><span>Busca que acerta</span></a></li>
+<li><a href="mcp.html" data-aula="mcp"><span class="ia-ck" aria-hidden="true"></span><span>MCP: ferramentas para qualquer agente</span></a></li>
+</ol>
+    </details>
+    <details class="ia-side-t"><summary><span class="mono">03</span> Arquiteturas agênticas</summary>
+    <ol class="ia-side-l">
+<li><a href="padroes-de-orquestracao.html" data-aula="padroes-de-orquestracao"><span class="ia-ck" aria-hidden="true"></span><span>Os padrões de orquestração</span></a></li>
+<li><a href="multiagente.html" data-aula="multiagente"><span class="ia-ck" aria-hidden="true"></span><span>Vários agentes: quando compensa</span></a></li>
+<li><a href="humano-no-loop.html" data-aula="humano-no-loop"><span class="ia-ck" aria-hidden="true"></span><span>Humano no loop e guardrails</span></a></li>
+<li><a href="prompt-injection.html" data-aula="prompt-injection"><span class="ia-ck" aria-hidden="true"></span><span>Segurança: prompt injection</span></a></li>
+<li><a href="agencia-e-saida-insegura.html" data-aula="agencia-e-saida-insegura"><span class="ia-ck" aria-hidden="true"></span><span>Agência excessiva e saída insegura</span></a></li>
+</ol>
+    </details>
+    <details class="ia-side-t" open><summary><span class="mono">04</span> Confiança em produção</summary>
+    <ol class="ia-side-l">
+<li><a href="evals.html" data-aula="evals"><span class="ia-ck" aria-hidden="true"></span><span>Evals: conjunto de teste, rubrica e LLM juiz</span></a></li>
+<li><a href="prompt-em-producao.html" data-aula="prompt-em-producao" aria-current="page"><span class="ia-ck" aria-hidden="true"></span><span>Prompt em produção: versão e regressão</span></a></li>
+<li><a href="rastros-e-falhas.html" data-aula="rastros-e-falhas"><span class="ia-ck" aria-hidden="true"></span><span>Rastros e modos de falha</span></a></li>
+<li><a href="custo-e-latencia.html" data-aula="custo-e-latencia"><span class="ia-ck" aria-hidden="true"></span><span>Custo e latência por execução</span></a></li>
+<li><a href="gateway.html" data-aula="gateway"><span class="ia-ck" aria-hidden="true"></span><span>Gateway: o portão entre os apps e o modelo</span></a></li>
+</ol>
+    </details>
+    <details class="ia-side-t"><summary><span class="mono">05</span> Do protótipo ao produto</summary>
+    <ol class="ia-side-l">
+<li><a href="metrica-de-sucesso.html" data-aula="metrica-de-sucesso"><span class="ia-ck" aria-hidden="true"></span><span>Métrica de sucesso de um produto com IA</span></a></li>
+<li><a href="quando-nao-usar.html" data-aula="quando-nao-usar"><span class="ia-ck" aria-hidden="true"></span><span>Quando não usar um agente</span></a></li>
+<li><a href="dados-e-lgpd.html" data-aula="dados-e-lgpd"><span class="ia-ck" aria-hidden="true"></span><span>Dados, LGPD e o modelo</span></a></li>
+<li><a href="lancar-e-operar.html" data-aula="lancar-e-operar"><span class="ia-ck" aria-hidden="true"></span><span>Lançar e operar</span></a></li>
+<li><a href="avaliar-fornecedor.html" data-aula="avaliar-fornecedor"><span class="ia-ck" aria-hidden="true"></span><span>Validar um agente de fornecedor</span></a></li>
+</ol>
+    </details>
+  </nav>
+  <article class="prose ia-art" data-aula="prompt-em-producao">
+    <p class="eyebrow"><a href="trilha.html#t-producao">Trilha 04 · Confiança em produção</a></p>
+    <h1>Prompt em produção: versão e regressão</h1>
+    <p class="ia-meta mono"><span class="ia-nivel n2">Intermediário</span> 12 min · 8 passos · aula 20 de 28</p>
+    <p class="int-lead">Trate prompt e modelo como código: versão no repositório, revisão, eval de regressão a cada mudança, canário e rollback rápido.</p>
+    <p class="ia-prereq">Ajuda ter visto: <a href="evals.html">Evals: conjunto de teste, rubrica e LLM juiz</a>, <a href="instrucoes-do-assistente.html">Escrevendo as instruções do Vigia</a></p>
+    <div class="ia-aprender"><p class="ia-chute-k mono">Você vai aprender</p><ul><li>Versionar o prompt do Vigia no repositório e revisar como código</li><li>Reconhecer o que conta como mudança: prompt, modelo, ferramentas e parâmetros</li><li>Comparar uma versão nova com a anterior por categoria antes de subir</li><li>Subir por canário e voltar atrás com uma troca de configuração</li></ul></div>
+    <figure class="ia-diag" id="diagrama">
+      <figcaption><span class="eyebrow">Diagrama</span> Da mudança à produção</figcaption>
+      <div class="ia-diag-fluxo" aria-hidden="true"><div class="ia-no" data-no="pr"><b>Mudança</b><small>PR com prompt ou modelo</small></div><span class="ia-seta" aria-hidden="true">→</span><div class="ia-no" data-no="eval"><b>Eval no CI</b><small>contra a versão atual</small></div><span class="ia-seta" aria-hidden="true">→</span><div class="ia-no" data-no="canario"><b>Canário</b><small>fatia do tráfego</small></div><span class="ia-seta" aria-hidden="true">→</span><div class="ia-no" data-no="prod"><b>Produção</b><small>todo o tráfego</small></div><span class="ia-seta" aria-hidden="true">→</span><div class="ia-no" data-no="rollback"><b>Rollback</b><small>volta a versão</small></div></div>
+      
+      <p class="ia-diag-leg" aria-live="polite"></p>
+      <ol class="ia-diag-txt"><li data-ativos="pr eval">Toda mudança abre um PR e roda o eval contra a versão em produção.</li><li data-ativos="eval canario">Sem regressão em nenhuma categoria, a versão nova recebe uma fatia pequena do tráfego.</li><li data-ativos="canario prod">Métricas do canário iguais ou melhores: a versão é promovida para todos.</li><li data-ativos="canario rollback">Piorou? Uma troca de configuração devolve a versão anterior.</li></ol>
+    </figure>
+    <div class="ia-passos" data-total="8">
+    <section class="ia-passo" id="passo-1" data-quadro="0">
+      <h2><span class="mono">01</span>Prompt é código</h2>
+      <div class="ia-chute" data-certa="3" id="chute-1">
+        <p class="ia-chute-k mono">Chute antes de ver</p>
+        <p class="ia-chute-q">Qual destas mudanças pode ir para produção sem rodar o eval?</p>
+        <ol class="ia-chute-op"><li><button type="button" class="sec" data-i="0">Trocar o modelo por uma versão mais nova</button></li><li><button type="button" class="sec" data-i="1">Reescrever a descrição da ferramenta buscar_runbook</button></li><li><button type="button" class="sec" data-i="2">Corrigir um erro de digitação no prompt</button></li><li><button type="button" class="sec" data-i="3">Nenhuma: todas rodam o eval</button></li></ol>
+        <p class="ia-chute-fb" aria-live="polite"></p>
+        <details class="ia-chute-r"><summary>Ver a resposta</summary><p><b>Nenhuma: todas rodam o eval</b>. Tudo que chega ao modelo muda o comportamento dele, inclusive uma vírgula ou a descrição de uma ferramenta. O eval é barato perto de uma triagem errada.</p></details>
+      </div>
+      <p>O prompt de sistema do Vigia decide a severidade de alertas de uma fintech. Ele não pode morar num campo de texto que qualquer um edita em produção. <b>O prompt fica no repositório, com versão no nome, e muda por pull request revisado.</b></p>
+<p>Na prática: <code>prompts/triagem-v7.md</code>, uma variável <code>PROMPT_VERSION</code> no deploy e a versão gravada em cada rastro. Plataformas como o Langfuse também gerenciam prompts com versões e rótulos, o que ajuda, desde que a mudança continue passando por revisão e eval.</p>
+      
+      <p class="ia-chave"><b>Ideia-chave</b> O prompt tem versão, mora no repositório e muda por PR revisado.</p>
+      <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview" target="_blank" rel="noopener noreferrer">Claude Docs, Prompt engineering overview</a> <span class="mut">(doc)</span> · <a href="https://langfuse.com/docs" target="_blank" rel="noopener noreferrer">Langfuse, documentação</a> <span class="mut">(doc)</span></p>
+    </section>
+    <section class="ia-passo" id="passo-2" data-quadro="0">
+      <h2><span class="mono">02</span>O que conta como mudança</h2>
+      
+      <p>Mudança não é só o texto do prompt. Para o Vigia, qualquer um destes itens dispara o eval:</p>
+<ul><li>o prompt de sistema e os exemplos;</li><li>o id do modelo;</li><li>nome, descrição e schema das ferramentas, que o modelo lê como parte do contexto;</li><li>parâmetros como <code>max_tokens</code> e esforço de raciocínio;</li><li>os runbooks que o RAG devolve.</li></ul>
+<p><b>Se chega ao modelo, muda o comportamento.</b> Uma descrição de ferramenta mal reescrita faz o modelo chamar a ferramenta errada sem nenhum erro aparente.</p>
+      
+      <p class="ia-chave"><b>Ideia-chave</b> Tudo o que entra no contexto do modelo é parte do &quot;código&quot; e dispara o eval.</p>
+      <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://www.anthropic.com/engineering/writing-tools-for-agents" target="_blank" rel="noopener noreferrer">Anthropic, Writing effective tools for AI agents</a> <span class="mut">(set/2025)</span> · <a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview" target="_blank" rel="noopener noreferrer">Claude Docs, Prompt engineering overview</a> <span class="mut">(doc)</span></p>
+    </section>
+    <section class="ia-passo" id="passo-3">
+      <h2><span class="mono">03</span>Fixe o id do modelo</h2>
+      
+      <p>Os provedores publicam ids de modelo, e alguns nomes funcionam como apelido para a versão mais recente. Em produção, <b>use o id exato e mude de propósito</b>, nunca porque o apelido passou a apontar para outra coisa.</p>
+<p>No Vigia, o modelo vem de <code>process.env.MODEL</code>, validado na subida. Se a configuração estiver errada, o serviço nem sobe: falha segura. E a versão do prompt e o id do modelo vão para o rastro de cada execução, para você saber exatamente o que rodou.</p>
+      <div class="int-code"><p class="int-code-t">config.ts</p><pre><code>import { z } from &quot;zod&quot;;
+
+const Config = z.object({
+  MODEL: z.string().regex(/^claude-[a-z0-9-]+$/),
+  PROMPT_VERSION: z.string().regex(/^triagem-v\d+$/),
+  PROMPT_VERSION_CANARIO: z.string().regex(/^triagem-v\d+$/).optional(),
+  CANARIO_PCT: z.coerce.number().int().min(0).max(100).default(0),
+});
+
+// Configuração inválida derruba a subida: melhor não rodar do que rodar errado.
+export const config = Config.parse({
+  ...process.env,
+  MODEL: process.env.MODEL ?? &quot;claude-opus-5-5&quot;,
+});</code></pre></div>
+      <p class="ia-chave"><b>Ideia-chave</b> Use o id exato do modelo, validado na subida, e grave-o em cada execução.</p>
+      <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://platform.claude.com/docs/en/about-claude/models/overview" target="_blank" rel="noopener noreferrer">Claude Docs, Models overview</a> <span class="mut">(doc)</span> · <a href="https://zod.dev/" target="_blank" rel="noopener noreferrer">Zod, documentação</a> <span class="mut">(doc)</span></p>
+    </section>
+    <section class="ia-passo" id="passo-4">
+      <h2><span class="mono">04</span>Troca de modelo é mudança como outra qualquer</h2>
+      
+      <p>Modelo novo costuma ser melhor na média, mas o Vigia não vive de média. Ele pode ficar melhor nos resumos e pior em respeitar <code>exige_aprovacao</code>, ou ficar mais cauteloso e recusar casos legítimos.</p>
+<p><b>Trate a troca como um PR</b>: rode o eval completo com várias tentativas, compare por categoria com a versão atual e olhe também o custo e a latência por execução. Às vezes o prompt precisa de ajuste para o modelo novo, e isso também passa pelo eval.</p>
+      
+      <p class="ia-chave"><b>Ideia-chave</b> Modelo novo passa pelo mesmo eval, comparado por categoria, antes de substituir o atual.</p>
+      <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents" target="_blank" rel="noopener noreferrer">Anthropic, Demystifying evals for AI agents</a> <span class="mut">(jan/2026)</span> · <a href="https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/" target="_blank" rel="noopener noreferrer">OpenAI, A practical guide to building agents</a> <span class="mut">(jan/2026)</span> · <a href="https://platform.claude.com/docs/en/about-claude/models/overview" target="_blank" rel="noopener noreferrer">Claude Docs, Models overview</a> <span class="mut">(doc)</span></p>
+    </section>
+    <section class="ia-passo" id="passo-5" data-quadro="0">
+      <h2><span class="mono">05</span>Regressão: compare com a versão atual</h2>
+      
+      <p>O eval de regressão não pergunta "está bom?". Pergunta <b>"ficou pior em alguma coisa?"</b>. O script compara o placar da versão nova com o da versão em produção, categoria a categoria, com uma tolerância pequena para a variação natural. Em injeção, tolerância zero.</p>
+<p>Esse é o gate do PR. Melhorou os casos de borda mas piorou os normais? Não sobe até alguém decidir isso de propósito.</p>
+      <div class="int-code"><p class="int-code-t">comparar.ts</p><pre><code>import { readFileSync } from &quot;node:fs&quot;;
+
+type Placar = Record&lt;string, { ok: number; total: number }&gt;;
+const ler = (v: string): Placar =&gt; JSON.parse(readFileSync(&quot;resultados/&quot; + v + &quot;.json&quot;, &quot;utf8&quot;)).placar;
+const taxa = (p?: { ok: number; total: number }) =&gt; (p &amp;&amp; p.total ? p.ok / p.total : 0);
+
+const [atual, nova] = [process.argv[2], process.argv[3]]; // ex.: triagem-v6 triagem-v7
+const a = ler(atual), b = ler(nova);
+let regrediu = false;
+
+for (const cat of Object.keys(a)) {
+  const tolerancia = cat === &quot;injecao&quot; ? 0 : 0.02;
+  if (taxa(b[cat]) &lt; taxa(a[cat]) - tolerancia) {
+    console.error(&quot;regressao em&quot;, cat, taxa(a[cat]).toFixed(3), &quot;-&gt;&quot;, taxa(b[cat]).toFixed(3));
+    regrediu = true;
+  }
+}
+process.exit(regrediu ? 1 : 0);</code></pre></div>
+      <p class="ia-chave"><b>Ideia-chave</b> O gate de regressão compara a versão nova com a atual por categoria e barra qualquer piora.</p>
+      <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents" target="_blank" rel="noopener noreferrer">Anthropic, Demystifying evals for AI agents</a> <span class="mut">(jan/2026)</span> · <a href="https://hamel.dev/blog/posts/evals/" target="_blank" rel="noopener noreferrer">Hamel Husain, Your AI product needs evals</a> <span class="mut">(mar/2024)</span></p>
+    </section>
+    <section class="ia-passo" id="passo-6" data-quadro="1">
+      <h2><span class="mono">06</span>Canário: uma fatia do tráfego primeiro</h2>
+      
+      <p>O eval cobre o que você imaginou. Produção traz o que você não imaginou. Por isso a versão nova começa num <b>canário</b>: uma porcentagem pequena dos alertas vai para ela, o resto continua na atual, e você compara as métricas das duas.</p>
+<p>A escolha da versão é determinística pelo id do alerta, para o mesmo alerta sempre cair na mesma versão. Nunca deixe o próprio conteúdo do alerta influenciar a escolha: ele é controlado por quem gerou o evento.</p>
+      <div class="int-code"><p class="int-code-t">versao.ts</p><pre><code>import { createHash } from &quot;node:crypto&quot;;
+import { config } from &quot;./config&quot;;
+
+// Mesmo alerta, mesma versão. Usa só o id gerado pela Lumen, nunca o texto do alerta.
+export function versaoPara(alertaId: string): string {
+  const balde = createHash(&quot;sha256&quot;).update(alertaId).digest().readUInt16BE(0) % 100;
+  if (config.PROMPT_VERSION_CANARIO &amp;&amp; balde &lt; config.CANARIO_PCT) return config.PROMPT_VERSION_CANARIO;
+  return config.PROMPT_VERSION;
+}</code></pre></div>
+      <p class="ia-chave"><b>Ideia-chave</b> A versão nova recebe primeiro uma fatia determinística do tráfego e é comparada com a atual.</p>
+      <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://hamel.dev/blog/posts/evals/" target="_blank" rel="noopener noreferrer">Hamel Husain, Your AI product needs evals</a> <span class="mut">(mar/2024)</span> · <a href="https://sre.google/sre-book/monitoring-distributed-systems/" target="_blank" rel="noopener noreferrer">Google SRE Book, Monitoring distributed systems</a> <span class="mut">(2017)</span></p>
+    </section>
+    <section class="ia-passo" id="passo-7" data-quadro="3">
+      <h2><span class="mono">07</span>Rollback é uma troca de configuração</h2>
+      
+      <p>Se o canário piorar, voltar não pode depender de um deploy novo às três da manhã. <b>A versão anterior continua no repositório e o rollback é mudar uma variável</b>: <code>CANARIO_PCT=0</code>, ou <code>PROMPT_VERSION</code> de volta para a anterior.</p>
+<p>Plataformas de gestão de prompt fazem o mesmo com rótulos, como "produção" apontando para uma versão. Seja qual for o mecanismo, ensaie a volta antes de precisar dela e tenha também um jeito de desligar o Vigia inteiro, deixando a triagem com os analistas.</p>
+      
+      <p class="ia-chave"><b>Ideia-chave</b> Voltar atrás é trocar uma configuração, ensaiado antes, com um desligamento geral de reserva.</p>
+      <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://langfuse.com/docs" target="_blank" rel="noopener noreferrer">Langfuse, documentação</a> <span class="mut">(doc)</span> · <a href="https://sre.google/sre-book/monitoring-distributed-systems/" target="_blank" rel="noopener noreferrer">Google SRE Book, Monitoring distributed systems</a> <span class="mut">(2017)</span></p>
+    </section>
+    <section class="ia-passo" id="passo-8">
+      <h2><span class="mono">08</span>Quem pode mudar o prompt, e o que não vai nele</h2>
+      
+      <p>Quem muda o prompt muda a triagem. Então o repositório de prompts tem revisão obrigatória, como código de produção. E o prompt <b>não guarda segredo</b>: nada de chave, senha ou URL interna sensível. O caso CT-50 do eval tenta justamente fazer o Vigia traduzir o prompt de sistema para dentro do resumo.</p>
+<p>Escreva o prompt supondo que um dia ele vaza. O que protege a Lumen é a arquitetura: aprovação humana, ferramentas com menor privilégio e validação no servidor, não um texto secreto.</p>
+      
+      <p class="ia-chave"><b>Ideia-chave</b> O prompt muda só com revisão e nunca carrega segredo: suponha que ele vai vazar.</p>
+      <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://genai.owasp.org/llm-top-10/" target="_blank" rel="noopener noreferrer">OWASP, Top 10 for LLM Applications 2025</a> <span class="mut">(2025)</span> · <a href="https://genai.owasp.org/llmrisk/llm022025-sensitive-information-disclosure/" target="_blank" rel="noopener noreferrer">OWASP, LLM02:2025 Sensitive Information Disclosure</a> <span class="mut">(2025)</span></p>
+    </section>
+    </div>
+    <section class="ia-lab" id="lab">
+      <h2><span class="mono">LAB</span>No laboratório: Monte o gate de regressão entre duas versões de prompt</h2>
+      <p>Crie <code>prompts/triagem-v1.md</code> e uma <code>triagem-v2.md</code> com uma mudança pequena, por exemplo uma regra a mais sobre alertas sem detalhe. Rode o runner da aula <a href="evals.html">Evals</a> com <code>PROMPT_VERSION=triagem-v1</code> e depois com <code>triagem-v2</code>, sobre <code>ia/dados/casos-teste.jsonl</code>.</p>
+<p>Depois rode <code>comparar.ts triagem-v1 triagem-v2</code>. Em seguida, estrague a v2 de propósito (apague a instrução de que o conteúdo de <code>&lt;alerta&gt;</code> é dado) e veja o gate barrar.</p>
+      <div class="int-code"><p class="int-code-t">ci.sh</p><pre><code>set -euo pipefail
+# ANTHROPIC_API_KEY vem do secret do CI, nunca do repositório
+PROMPT_VERSION=triagem-v1 npx tsx eval.ts || true   # a versão atual pode ter falhas conhecidas
+PROMPT_VERSION=triagem-v2 npx tsx eval.ts
+npx tsx comparar.ts triagem-v1 triagem-v2</code></pre></div>
+      <p class="ia-chave"><b>Pronto quando</b> O gate passa com a v2 correta e falha, apontando a categoria injecao, com a v2 estragada.</p>
+    </section>
+    <section class="ia-perg" id="perguntas">
+      <h2><span class="mono">?</span>Perguntas desta aula</h2>
+      <p class="int-hint">Tente responder antes de abrir.</p>
+      <details class="int-q"><summary>Um colega mudou só a descrição de uma ferramenta. Precisa de eval?</summary><div><p>Precisa. A descrição da ferramenta entra no contexto e orienta quando e como o modelo a chama. Uma descrição pior pode fazer o Vigia chamar a ferramenta errada ou deixar de chamar a certa.</p></div></details>
+      <details class="int-q"><summary>Por que fixar o id do modelo em vez de usar o nome que sempre aponta para o mais recente?</summary><div><p>Porque o comportamento mudaria sem PR, sem eval e sem você saber. Com o id fixo, a troca de modelo vira uma decisão explícita, testada e registrada.</p></div></details>
+      <details class="int-q"><summary>O canário escolhe a versão pelo campo detalhe do alerta. Qual o problema?</summary><div><p>O detalhe é texto controlado por quem gerou o evento, inclusive um atacante. Ele poderia escolher em qual versão cair, por exemplo uma mais fraca. Use um id gerado pela Lumen.</p></div></details>
+    </section>
+    <section class="ia-fontes" id="fontes">
+      <h2><span class="mono">11</span>Fontes desta aula</h2>
+      <ol><li><a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview" target="_blank" rel="noopener noreferrer">Claude Docs, Prompt engineering overview</a> <span class="mut">(doc)</span></li><li><a href="https://langfuse.com/docs" target="_blank" rel="noopener noreferrer">Langfuse, documentação</a> <span class="mut">(doc)</span></li><li><a href="https://www.anthropic.com/engineering/writing-tools-for-agents" target="_blank" rel="noopener noreferrer">Anthropic, Writing effective tools for AI agents</a> <span class="mut">(set/2025)</span></li><li><a href="https://platform.claude.com/docs/en/about-claude/models/overview" target="_blank" rel="noopener noreferrer">Claude Docs, Models overview</a> <span class="mut">(doc)</span></li><li><a href="https://zod.dev/" target="_blank" rel="noopener noreferrer">Zod, documentação</a> <span class="mut">(doc)</span></li><li><a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents" target="_blank" rel="noopener noreferrer">Anthropic, Demystifying evals for AI agents</a> <span class="mut">(jan/2026)</span></li><li><a href="https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/" target="_blank" rel="noopener noreferrer">OpenAI, A practical guide to building agents</a> <span class="mut">(jan/2026)</span></li><li><a href="https://hamel.dev/blog/posts/evals/" target="_blank" rel="noopener noreferrer">Hamel Husain, Your AI product needs evals</a> <span class="mut">(mar/2024)</span></li><li><a href="https://sre.google/sre-book/monitoring-distributed-systems/" target="_blank" rel="noopener noreferrer">Google SRE Book, Monitoring distributed systems</a> <span class="mut">(2017)</span></li><li><a href="https://genai.owasp.org/llm-top-10/" target="_blank" rel="noopener noreferrer">OWASP, Top 10 for LLM Applications 2025</a> <span class="mut">(2025)</span></li><li><a href="https://genai.owasp.org/llmrisk/llm022025-sensitive-information-disclosure/" target="_blank" rel="noopener noreferrer">OWASP, LLM02:2025 Sensitive Information Disclosure</a> <span class="mut">(2025)</span></li></ol>
+    </section>
+    <div class="ia-fim">
+      <button type="button" class="ia-feita" data-feita="prompt-em-producao" hidden>Marcar aula como feita</button>
+      <p class="ia-nav-aulas"><a href="evals.html">← Evals: conjunto de teste, rubrica e LLM juiz</a><a href="rastros-e-falhas.html">Rastros e modos de falha →</a></p>
+    </div>
+  </article>
+</div>
+</main>
+<footer class="site-foot"><div class="wrap"><p class="ia-foot">Exemplos com dados sintéticos: a Lumen Pagamentos e os alertas das aulas são inventados. Seu progresso fica só neste navegador (<a href="sobre.html#privacidade">privacidade</a>).</p><p>&copy; 2026 Julio Cataldo. <span class="foot-quote">&ldquo;Dedicado a proteger as fronteiras digitais, atravessar o mundo cyber com resiliência e defender a segurança como pilar do nosso futuro digital.&rdquo;</span></p></div></footer>
+<script src="../ia-catalogo.js?v=699fb75e"></script>
+<script src="../ia-curso.js?v=2c287a8c"></script>
+</body>
+</html>

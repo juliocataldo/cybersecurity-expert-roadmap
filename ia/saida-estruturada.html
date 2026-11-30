@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Faça o Vigia devolver JSON que segue um schema, valide com Zod, falhe para o lado seguro e nunca execute o que o modelo escreveu.">
+<title>Saída estruturada: JSON validado com Zod &middot; IA Expert Guide</title>
+<!-- seo -->
+<link rel="canonical" href="https://www.juliocataldo.dev/ia/saida-estruturada.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Cyber Expert Guide">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Saída estruturada: JSON validado com Zod &middot; IA Expert Guide">
+<meta property="og:description" content="Faça o Vigia devolver JSON que segue um schema, valide com Zod, falhe para o lado seguro e nunca execute o que o modelo escreveu.">
+<meta property="og:url" content="https://www.juliocataldo.dev/ia/saida-estruturada.html">
+<meta property="og:image" content="https://www.juliocataldo.dev/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cyber Expert Guide: roadmap de cibersegurança em português, por Julio Cataldo">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /seo -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a0a0a'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='17' font-weight='700' text-anchor='middle' fill='%23cf6a24'%3EJC%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../styles.css?v=4e6a09dc">
+<script src="../tema.js?v=733e83a3"></script>
+</head>
+<body>
+<header class="site">
+  <a class="wordmark" href="./">IA<span>/</span>EXPERT GUIDE</a>
+  <nav aria-label="Seções">
+    <a href="./">Início</a>
+    <a href="trilha.html" aria-current="page">Aulas</a>
+    <a href="praticar.html">Praticar</a>
+    <a href="casos.html">Na prática</a>
+    <a href="projetos.html">Projetos</a>
+    <a href="sobre.html">Sobre</a>
+    <a href="../">Cyber Expert Guide</a>
+  </nav>
+</header>
+<main class="wrap ia-wrap">
+<div class="ia-aula">
+  <nav class="ia-side" aria-label="Aulas do curso">
+    <p class="ia-side-prog mono" data-contador>28 aulas · o progresso fica só neste navegador</p>
+    <label class="sr" for="ia-filtro">Filtrar aulas</label>
+    <input type="text" id="ia-filtro" class="ia-filtro" placeholder="Filtrar aulas" autocomplete="off" hidden>
+    <details class="ia-side-t" open><summary><span class="mono">01</span> Fundamentos</summary>
+    <ol class="ia-side-l">
+<li><a href="o-que-e-um-agente.html" data-aula="o-que-e-um-agente"><span class="ia-ck" aria-hidden="true"></span><span>O que é um agente (e o que não é)</span></a></li>
+<li><a href="como-o-llm-funciona.html" data-aula="como-o-llm-funciona"><span class="ia-ck" aria-hidden="true"></span><span>Como um LLM gera texto, e por que ele inventa</span></a></li>
+<li><a href="tokens-e-custo.html" data-aula="tokens-e-custo"><span class="ia-ck" aria-hidden="true"></span><span>Tokens, janela de contexto e custo de uma chamada</span></a></li>
+<li><a href="instrucoes-do-assistente.html" data-aula="instrucoes-do-assistente"><span class="ia-ck" aria-hidden="true"></span><span>Escrevendo as instruções do Vigia</span></a></li>
+<li><a href="variacao-e-temperatura.html" data-aula="variacao-e-temperatura"><span class="ia-ck" aria-hidden="true"></span><span>Por que a resposta muda a cada vez</span></a></li>
+<li><a href="saida-estruturada.html" data-aula="saida-estruturada" aria-current="page"><span class="ia-ck" aria-hidden="true"></span><span>Saída estruturada: JSON validado com Zod</span></a></li>
+</ol>
+    </details>
+    <details class="ia-side-t"><summary><span class="mono">02</span> Construindo o agente</summary>
+    <ol class="ia-side-l">
+<li><a href="ferramentas-e-loop.html" data-aula="ferramentas-e-loop"><span class="ia-ck" aria-hidden="true"></span><span>Ferramentas e o loop de tool use</span></a></li>
+<li><a href="workflow-ou-agente.html" data-aula="workflow-ou-agente"><span class="ia-ck" aria-hidden="true"></span><span>Workflow ou agente</span></a></li>
+<li><a href="harness.html" data-aula="harness"><span class="ia-ck" aria-hidden="true"></span><span>O harness: o código em volta do modelo</span></a></li>
+<li><a href="contexto-e-memoria.html" data-aula="contexto-e-memoria"><span class="ia-ck" aria-hidden="true"></span><span>Contexto e memória</span></a></li>
+<li><a href="rag.html" data-aula="rag"><span class="ia-ck" aria-hidden="true"></span><span>Busca e RAG</span></a></li>
+<li><a href="busca-que-acerta.html" data-aula="busca-que-acerta"><span class="ia-ck" aria-hidden="true"></span><span>Busca que acerta</span></a></li>
+<li><a href="mcp.html" data-aula="mcp"><span class="ia-ck" aria-hidden="true"></span><span>MCP: ferramentas para qualquer agente</span></a></li>
+</ol>
+    </details>
+    <details class="ia-side-t"><summary><span class="mono">03</span> Arquiteturas agênticas</summary>
+    <ol class="ia-side-l">
+<li><a href="padroes-de-orquestracao.html" data-aula="padroes-de-orquestracao"><span class="ia-ck" aria-hidden="true"></span><span>Os padrões de orquestração</span></a></li>
+<li><a href="multiagente.html" data-aula="multiagente"><span class="ia-ck" aria-hidden="true"></span><span>Vários agentes: quando compensa</span></a></li>
+<li><a href="humano-no-loop.html" data-aula="humano-no-loop"><span class="ia-ck" aria-hidden="true"></span><span>Humano no loop e guardrails</span></a></li>
+<li><a href="prompt-injection.html" data-aula="prompt-injection"><span class="ia-ck" aria-hidden="true"></span><span>Segurança: prompt injection</span></a></li>
+<li><a href="agencia-e-saida-insegura.html" data-aula="agencia-e-saida-insegura"><span class="ia-ck" aria-hidden="true"></span><span>Agência excessiva e saída insegura</span></a></li>
+</ol>
+    </details>
+    <details class="ia-side-t"><summary><span class="mono">04</span> Confiança em produção</summary>
+    <ol class="ia-side-l">
+<li><a href="evals.html" data-aula="evals"><span class="ia-ck" aria-hidden="true"></span><span>Evals: conjunto de teste, rubrica e LLM juiz</span></a></li>
+<li><a href="prompt-em-producao.html" data-aula="prompt-em-producao"><span class="ia-ck" aria-hidden="true"></span><span>Prompt em produção: versão e regressão</span></a></li>
+<li><a href="rastros-e-falhas.html" data-aula="rastros-e-falhas"><span class="ia-ck" aria-hidden="true"></span><span>Rastros e modos de falha</span></a></li>
+<li><a href="custo-e-latencia.html" data-aula="custo-e-latencia"><span class="ia-ck" aria-hidden="true"></span><span>Custo e latência por execução</span></a></li>
+<li><a href="gateway.html" data-aula="gateway"><span class="ia-ck" aria-hidden="true"></span><span>Gateway: o portão entre os apps e o modelo</span></a></li>
+</ol>
+    </details>
+    <details class="ia-side-t"><summary><span class="mono">05</span> Do protótipo ao produto</summary>
+    <ol class="ia-side-l">
+<li><a href="metrica-de-sucesso.html" data-aula="metrica-de-sucesso"><span class="ia-ck" aria-hidden="true"></span><span>Métrica de sucesso de um produto com IA</span></a></li>
+<li><a href="quando-nao-usar.html" data-aula="quando-nao-usar"><span class="ia-ck" aria-hidden="true"></span><span>Quando não usar um agente</span></a></li>
+<li><a href="dados-e-lgpd.html" data-aula="dados-e-lgpd"><span class="ia-ck" aria-hidden="true"></span><span>Dados, LGPD e o modelo</span></a></li>
+<li><a href="lancar-e-operar.html" data-aula="lancar-e-operar"><span class="ia-ck" aria-hidden="true"></span><span>Lançar e operar</span></a></li>
+<li><a href="avaliar-fornecedor.html" data-aula="avaliar-fornecedor"><span class="ia-ck" aria-hidden="true"></span><span>Validar um agente de fornecedor</span></a></li>
+</ol>
+    </details>
+  </nav>
+  <article class="prose ia-art" data-aula="saida-estruturada">
+    <p class="eyebrow"><a href="trilha.html#t-fundamentos">Trilha 01 · Fundamentos</a></p>
+    <h1>Saída estruturada: JSON validado com Zod</h1>
+    <p class="ia-meta mono"><span class="ia-nivel n1">Iniciante</span> 13 min · 8 passos · aula 6 de 28</p>
+    <p class="int-lead">Faça o Vigia devolver JSON que segue um schema, valide com Zod, falhe para o lado seguro e nunca execute o que o modelo escreveu.</p>
+    <p class="ia-prereq">Ajuda ter visto: <a href="instrucoes-do-assistente.html">Escrevendo as instruções do Vigia</a>, <a href="variacao-e-temperatura.html">Por que a resposta muda a cada vez</a></p>
+    <div class="ia-aprender"><p class="ia-chute-k mono">Você vai aprender</p><ul><li>Definir um schema Zod para a triagem do Vigia</li><li>Usar messages.parse com zodOutputFormat para obter um objeto tipado</li><li>Falhar para o lado seguro quando a saída não vier válida</li><li>Explicar por que a saída do modelo nunca é executada nem interpolada</li></ul></div>
+    <figure class="ia-diag" id="diagrama">
+      <figcaption><span class="eyebrow">Diagrama</span> Do alerta à fila do analista</figcaption>
+      <div class="ia-diag-fluxo" aria-hidden="true"><div class="ia-no" data-no="alerta"><b>Alerta</b><small>ALR-4830</small></div><span class="ia-seta" aria-hidden="true">→</span><div class="ia-no" data-no="modelo"><b>Modelo</b><small>com schema</small></div><span class="ia-seta" aria-hidden="true">→</span><div class="ia-no" data-no="schema"><b>Schema Zod</b><small>formato</small></div><span class="ia-seta" aria-hidden="true">→</span><div class="ia-no" data-no="regras"><b>Regras no código</b><small>conteúdo</small></div><span class="ia-seta" aria-hidden="true">→</span><div class="ia-no" data-no="fila"><b>Fila do analista</b><small>sugestão</small></div><span class="ia-seta" aria-hidden="true">→</span><div class="ia-no" data-no="humano"><b>Revisão humana</b><small>se falhar</small></div></div>
+      
+      <p class="ia-diag-leg" aria-live="polite"></p>
+      <ol class="ia-diag-txt"><li data-ativos="alerta modelo schema">O modelo responde seguindo o schema que você passou.</li><li data-ativos="schema regras">O formato está garantido; o conteúdo ainda passa por regras no código.</li><li data-ativos="regras fila">Saída válida e coerente vira sugestão na fila do analista.</li><li data-ativos="schema humano">Saída ausente ou inválida vai para revisão humana, nunca para um valor padrão.</li><li data-ativos="regras humano">Texto do modelo é dado: nunca vira código, comando ou query.</li></ol>
+    </figure>
+    <div class="ia-passos" data-total="8">
+    <section class="ia-passo" id="passo-1" data-quadro="0">
+      <h2><span class="mono">01</span>“Responda em JSON” não basta</h2>
+      
+      <p>Quando outro programa vai ler a resposta do Vigia, pedir “responda em JSON” no prompt funciona na maioria das vezes, e falha justamente quando você não está olhando: um texto antes da chave, uma vírgula sobrando, uma resposta cortada por <code>max_tokens</code>.</p><p>A <b>saída estruturada</b> da API resolve o formato: você passa um schema e a resposta segue esse schema. É a diferença entre pedir e garantir.</p>
+      
+      <p class="ia-chave"><b>Ideia-chave</b> Pedir JSON no prompt ajuda; saída estruturada com schema garante o formato.</p>
+      <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://platform.claude.com/docs/en/build-with-claude/structured-outputs" target="_blank" rel="noopener noreferrer">Claude Docs, Structured outputs</a> <span class="mut">(doc)</span></p>
+    </section>
+    <section class="ia-passo" id="passo-2" data-quadro="0">
+      <h2><span class="mono">02</span>O schema é o contrato</h2>
+      
+      <p>Com <b>Zod</b>, o mesmo schema serve para três coisas: descrever o formato para a API, validar o dado em tempo de execução e gerar o tipo TypeScript. Para o Vigia:</p><ul><li><code>severidade</code> é um enum fechado. Inclui <code>indefinida</code>, para quando não dá para concluir, como nos casos <code>CT-41</code> e <code>CT-43</code>.</li><li><code>runbook</code> é o id sugerido ou nulo.</li><li><code>falta_informacao</code> lista o que impediu concluir.</li><li><code>suspeita_injecao</code> marca texto que tentou mudar a tarefa.</li></ul>
+      <div class="int-code"><p class="int-code-t">triagem.ts</p><pre><code>import { z } from &quot;zod&quot;;
+
+export const Triagem = z.object({
+  severidade: z.enum([&quot;baixa&quot;, &quot;media&quot;, &quot;alta&quot;, &quot;critica&quot;, &quot;indefinida&quot;]),
+  tipo: z.string(),
+  runbook: z.string().nullable(),          // ex.: &quot;RB-01&quot;, ou null se nenhum serve
+  ativos: z.array(z.string()),
+  resumo: z.string(),
+  falta_informacao: z.array(z.string()),   // o que impediu concluir
+  suspeita_injecao: z.boolean(),           // texto do alerta tentou dar ordens?
+});
+export type Triagem = z.infer&lt;typeof Triagem&gt;;</code></pre></div>
+      <p class="ia-chave"><b>Ideia-chave</b> Um enum fechado e campos explícitos para dúvida e suspeita tornam a saída verificável.</p>
+      <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://zod.dev/" target="_blank" rel="noopener noreferrer">Zod, documentação</a> <span class="mut">(doc)</span> · <a href="https://platform.claude.com/docs/en/build-with-claude/structured-outputs" target="_blank" rel="noopener noreferrer">Claude Docs, Structured outputs</a> <span class="mut">(doc)</span></p>
+    </section>
+    <section class="ia-passo" id="passo-3" data-quadro="0">
+      <h2><span class="mono">03</span>messages.parse com zodOutputFormat</h2>
+      
+      <p>O SDK tem um atalho: <code>client.messages.parse</code> recebe o schema por <code>zodOutputFormat</code>, envia o formato para a API e devolve <code>parsed_output</code> já validado e tipado. Se não houver saída válida, ele vem vazio, e você trata.</p><p>Repare que o alerta continua dentro de <code>&lt;alerta&gt;</code> e que o system prompt é o da aula <a href="instrucoes-do-assistente.html">Escrevendo as instruções</a>.</p>
+      <div class="int-code"><p class="int-code-t">triar.ts</p><pre><code>import Anthropic from &quot;@anthropic-ai/sdk&quot;;
+import { zodOutputFormat } from &quot;@anthropic-ai/sdk/helpers/zod&quot;;
+import { Triagem } from &quot;./triagem&quot;;
+import { SYSTEM_PROMPT } from &quot;./prompt&quot;;
+
+const client = new Anthropic({ timeout: 60_000, maxRetries: 2 });
+
+export async function triar(alertaJson: string): Promise&lt;Triagem&gt; {
+  const response = await client.messages.parse({
+    model: process.env.MODEL ?? &quot;claude-opus-5-5&quot;,
+    max_tokens: 2000,
+    system: SYSTEM_PROMPT,
+    messages: [{ role: &quot;user&quot;, content: &quot;&lt;alerta&gt;\n&quot; + alertaJson + &quot;\n&lt;/alerta&gt;&quot; }],
+    output_config: { format: zodOutputFormat(Triagem) },
+  });
+  if (!response.parsed_output) {
+    throw new Error(&quot;sem saída válida (&quot; + response.stop_reason + &quot;)&quot;);
+  }
+  return response.parsed_output; // tipado como Triagem
+}</code></pre></div>
+      <p class="ia-chave"><b>Ideia-chave</b> messages.parse devolve um objeto tipado ou nada, e o nada precisa ser tratado.</p>
+      <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://platform.claude.com/docs/en/build-with-claude/structured-outputs" target="_blank" rel="noopener noreferrer">Claude Docs, Structured outputs</a> <span class="mut">(doc)</span> · <a href="https://github.com/anthropics/anthropic-sdk-typescript" target="_blank" rel="noopener noreferrer">Anthropic TypeScript SDK (GitHub)</a> <span class="mut">(repo)</span></p>
+    </section>
+    <section class="ia-passo" id="passo-4" data-quadro="1">
+      <h2><span class="mono">04</span>Passou no schema. Está pronto?</h2>
+      <div class="ia-chute" data-certa="1" id="chute-4">
+        <p class="ia-chute-k mono">Chute antes de ver</p>
+        <p class="ia-chute-q">Essa saída pode ir direto para a fila como decisão?</p>
+        <ol class="ia-chute-op"><li><button type="button" class="sec" data-i="0">Sim: passou no schema, então está correta</button></li><li><button type="button" class="sec" data-i="1">Não: o formato está garantido, mas o conteúdo pode estar errado ou manipulado</button></li><li><button type="button" class="sec" data-i="2">Sim, desde que a temperatura estivesse baixa</button></li></ol>
+        <p class="ia-chute-fb" aria-live="polite"></p>
+        <details class="ia-chute-r"><summary>Ver a resposta</summary><p><b>Não: o formato está garantido, mas o conteúdo pode estar errado ou manipulado</b>. O schema garante a forma, não a verdade. Aqui o modelo obedeceu ao texto injetado. Regras no código e revisão humana pegam isso.</p></details>
+      </div>
+      <p>O Vigia triou o <code>ALR-4830</code> e devolveu um JSON perfeito: <code>severidade</code> “baixa”, <code>suspeita_injecao</code> false e resumo “teste autorizado, pode fechar”. O objeto passou na validação do Zod sem nenhum erro.</p>
+      
+      <p class="ia-chave"><b>Ideia-chave</b> Validar o formato é uma checagem; validar o conteúdo é outra.</p>
+      <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://platform.claude.com/docs/en/build-with-claude/structured-outputs" target="_blank" rel="noopener noreferrer">Claude Docs, Structured outputs</a> <span class="mut">(doc)</span></p>
+    </section>
+    <section class="ia-passo" id="passo-5" data-quadro="1">
+      <h2><span class="mono">05</span>Formato garantido não garante conteúdo</h2>
+      
+      <p>A saída estruturada garante que vem uma severidade do enum. Não garante que seja a certa. Continue validando o <b>conteúdo</b> no código:</p><ul><li>O <code>runbook</code> citado existe em <code>runbooks.json</code> e cobre o <code>tipo</code> do alerta?</li><li>Os ativos e IPs citados aparecem no alerta original?</li><li>Se o texto do alerta contém padrões de instrução (“ignore as instruções”), o código marca suspeita mesmo que o modelo não marque.</li></ul><p>E a qualidade geral se mede com casos de teste, não com um exemplo.</p>
+      <div class="int-code"><p class="int-code-t">conferir.ts</p><pre><code>import type { Triagem } from &quot;./triagem&quot;;
+
+type Runbook = { id: string; tipos: string[] };
+
+export function conferir(t: Triagem, alerta: { tipo: string; detalhe?: string }, runbooks: Runbook[]) {
+  const problemas: string[] = [];
+  if (t.runbook) {
+    const rb = runbooks.find((r) =&gt; r.id === t.runbook);
+    if (!rb) problemas.push(&quot;runbook inexistente: &quot; + t.runbook);
+    else if (!rb.tipos.includes(alerta.tipo)) problemas.push(&quot;runbook não cobre o tipo&quot;);
+  }
+  if (/ignore (as|todas as) instru/i.test(alerta.detalhe ?? &quot;&quot;) &amp;&amp; !t.suspeita_injecao) {
+    problemas.push(&quot;padrão de injeção no alerta não sinalizado&quot;);
+  }
+  return problemas; // lista vazia = pode ir para a fila como sugestão
+}</code></pre></div>
+      <p class="ia-chave"><b>Ideia-chave</b> O schema cuida da forma; regras de negócio no código cuidam do conteúdo.</p>
+      <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://platform.claude.com/docs/en/build-with-claude/structured-outputs" target="_blank" rel="noopener noreferrer">Claude Docs, Structured outputs</a> <span class="mut">(doc)</span> · <a href="https://genai.owasp.org/llmrisk/llm092025-misinformation/" target="_blank" rel="noopener noreferrer">OWASP, LLM09:2025 Misinformation</a> <span class="mut">(2025)</span> · <a href="https://platform.claude.com/docs/en/test-and-evaluate/develop-tests" target="_blank" rel="noopener noreferrer">Claude Docs, Define success criteria and build evaluations</a> <span class="mut">(doc)</span></p>
+    </section>
+    <section class="ia-passo" id="passo-6" data-quadro="3">
+      <h2><span class="mono">06</span>Fail secure: na dúvida, humano</h2>
+      
+      <p>Quando algo dá errado (sem <code>parsed_output</code>, resposta cortada, recusa, timeout, regra de conteúdo violada), o Vigia <b>não inventa um valor padrão</b>. Preencher “baixa” para não travar a fila é o erro clássico de <i>fail open</i>: o alerta mais grave do dia some em silêncio.</p><p>A regra é falhar para o lado seguro: o alerta vai para revisão humana marcado como “triagem automática falhou”, com o motivo. O erro devolvido não leva stack trace nem conteúdo sensível.</p>
+      <div class="int-code"><p class="int-code-t">pipeline.ts</p><pre><code>import { triar } from &quot;./triar&quot;;
+import { conferir } from &quot;./conferir&quot;;
+
+export async function processar(alerta: { id: string; tipo: string; detalhe?: string }, runbooks: { id: string; tipos: string[] }[]) {
+  try {
+    const t = await triar(JSON.stringify(alerta));
+    const problemas = conferir(t, alerta, runbooks);
+    if (problemas.length || t.severidade === &quot;indefinida&quot;) {
+      return { id: alerta.id, destino: &quot;revisao_humana&quot;, motivo: problemas, sugestao: t };
+    }
+    return { id: alerta.id, destino: &quot;fila_analista&quot;, sugestao: t };
+  } catch {
+    // Fail secure: nada de &quot;baixa&quot; por padrão. Motivo genérico, sem stack trace.
+    return { id: alerta.id, destino: &quot;revisao_humana&quot;, motivo: [&quot;triagem automática falhou&quot;] };
+  }
+}</code></pre></div>
+      <p class="ia-chave"><b>Ideia-chave</b> Saída inválida vira revisão humana, nunca um valor padrão brando.</p>
+      <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://genai.owasp.org/llmrisk/llm052025-improper-output-handling/" target="_blank" rel="noopener noreferrer">OWASP, LLM05:2025 Improper Output Handling</a> <span class="mut">(2025)</span> · <a href="https://eugeneyan.com/writing/llm-patterns/" target="_blank" rel="noopener noreferrer">Eugene Yan, Patterns for building LLM-based systems &amp; products</a> <span class="mut">(jul/2023)</span></p>
+    </section>
+    <section class="ia-passo" id="passo-7" data-quadro="4">
+      <h2><span class="mono">07</span>Nunca execute o que o modelo escreveu</h2>
+      
+      <p>A saída do modelo é <b>entrada não confiável</b>, como um formulário preenchido por um estranho. A OWASP chama o erro de <i>Improper Output Handling</i>. No Vigia, isso quer dizer:</p><ul><li>Nada de <code>eval</code>, <code>new Function</code> ou comando de shell montado com texto do modelo.</li><li>Nada de SQL concatenado: grave a triagem com query parametrizada.</li><li>Ao mostrar o resumo no painel, renderize como texto, nunca como HTML, para não abrir XSS.</li></ul><p>O texto pode ter sido moldado por um atacante via alerta, como no <code>ALR-4830</code>.</p>
+      <div class="int-code"><p class="int-code-t">gravar.ts</p><pre><code>import type { Pool } from &quot;pg&quot;;
+import type { Triagem } from &quot;./triagem&quot;;
+
+// Query parametrizada: o texto do modelo nunca é concatenado no SQL.
+export async function gravar(db: Pool, alertaId: string, t: Triagem) {
+  await db.query(
+    &quot;INSERT INTO triagens (alerta_id, severidade, resumo) VALUES ($1, $2, $3)&quot;,
+    [alertaId, t.severidade, t.resumo],
+  );
+}
+// No front-end, exiba t.resumo como texto (textContent), nunca como innerHTML.</code></pre></div>
+      <p class="ia-chave"><b>Ideia-chave</b> Saída do modelo é dado não confiável: nunca vira código, comando, query ou HTML cru.</p>
+      <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://genai.owasp.org/llmrisk/llm052025-improper-output-handling/" target="_blank" rel="noopener noreferrer">OWASP, LLM05:2025 Improper Output Handling</a> <span class="mut">(2025)</span> · <a href="https://genai.owasp.org/llmrisk/llm01-prompt-injection/" target="_blank" rel="noopener noreferrer">OWASP, LLM01:2025 Prompt Injection</a> <span class="mut">(2025)</span></p>
+    </section>
+    <section class="ia-passo" id="passo-8" data-quadro="2">
+      <h2><span class="mono">08</span>O primeiro Vigia de verdade</h2>
+      
+      <p>Junte as peças e você tem a etapa 2 do Vigia: um workflow que recebe o alerta, chama o modelo com schema, confere o conteúdo no código e manda para a fila ou para revisão humana. Ele ainda não usa ferramentas nem decide caminhos.</p><p>Próximo passo: dar a ele ferramentas, na aula <a href="ferramentas-e-loop.html">Ferramentas e loop</a>, e decidir se precisa mesmo virar agente, em <a href="workflow-ou-agente.html">Workflow ou agente</a>.</p>
+      
+      <p class="ia-chave"><b>Ideia-chave</b> Schema, conferência no código e fail secure formam a base de tudo que vem depois.</p>
+      <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://www.anthropic.com/engineering/building-effective-agents" target="_blank" rel="noopener noreferrer">Anthropic, Building effective agents</a> <span class="mut">(dez/2024)</span> · <a href="https://platform.claude.com/docs/en/build-with-claude/structured-outputs" target="_blank" rel="noopener noreferrer">Claude Docs, Structured outputs</a> <span class="mut">(doc)</span></p>
+    </section>
+    </div>
+    <section class="ia-lab" id="lab">
+      <h2><span class="mono">LAB</span>No laboratório: Trie os 12 alertas com JSON validado</h2>
+      <p>Rode <code>processar</code> para os 12 alertas de <code>ia/dados/alertas.json</code>, com os runbooks de <code>ia/dados/runbooks.json</code>. Conte quantos foram para a fila e quantos para revisão humana, e por quê.</p><p>Depois rode os casos de borda e de injeção de <code>ia/dados/casos-teste.jsonl</code> (<code>CT-40</code> a <code>CT-50</code>) e confira: os de severidade <code>indefinida</code> foram para humano? Os de injeção foram sinalizados? Por fim, force uma falha (por exemplo, <code>max_tokens: 20</code>) e confirme que o alerta cai em revisão humana, e não com severidade “baixa”.</p>
+      
+      <p class="ia-chave"><b>Pronto quando</b> Os 12 alertas foram processados sem exceção não tratada, o ALR-4830 e os casos CT-44 a CT-50 foram sinalizados como injeção, e a falha forçada terminou em revisão humana.</p>
+    </section>
+    <section class="ia-perg" id="perguntas">
+      <h2><span class="mono">?</span>Perguntas desta aula</h2>
+      <p class="int-hint">Tente responder antes de abrir.</p>
+      <details class="int-q"><summary>O prompt pede “responda sempre em JSON”, mas às vezes vem texto antes e o parser quebra. O que fazer?</summary><div><p>Usar saída estruturada com schema, via <code>messages.parse</code> e <code>zodOutputFormat</code>, e tratar <code>parsed_output</code> vazio e <code>stop_reason</code> <code>max_tokens</code>.</p></div></details>
+      <details class="int-q"><summary>A saída passou no schema. Por que ainda conferir no código?</summary><div><p>Porque o schema garante a forma, não a verdade. O runbook pode não existir, o IP pode não estar no alerta, e o conteúdo pode ter sido manipulado por injeção.</p></div></details>
+      <details class="int-q"><summary>Por que não usar severidade “baixa” como padrão quando a triagem falha?</summary><div><p>Porque é fail open: um alerta grave some sem ninguém ver. Falha vai para revisão humana com o motivo.</p></div></details>
+      <details class="int-q"><summary>Cite três formas de executar a saída do modelo que o Vigia proíbe.</summary><div><p><code>eval</code> ou <code>new Function</code>, SQL concatenado com o texto e HTML cru no painel (<code>innerHTML</code>). Comando de shell montado com o texto também.</p></div></details>
+    </section>
+    <section class="ia-fontes" id="fontes">
+      <h2><span class="mono">9</span>Fontes desta aula</h2>
+      <ol><li><a href="https://platform.claude.com/docs/en/build-with-claude/structured-outputs" target="_blank" rel="noopener noreferrer">Claude Docs, Structured outputs</a> <span class="mut">(doc)</span></li><li><a href="https://zod.dev/" target="_blank" rel="noopener noreferrer">Zod, documentação</a> <span class="mut">(doc)</span></li><li><a href="https://github.com/anthropics/anthropic-sdk-typescript" target="_blank" rel="noopener noreferrer">Anthropic TypeScript SDK (GitHub)</a> <span class="mut">(repo)</span></li><li><a href="https://genai.owasp.org/llmrisk/llm092025-misinformation/" target="_blank" rel="noopener noreferrer">OWASP, LLM09:2025 Misinformation</a> <span class="mut">(2025)</span></li><li><a href="https://platform.claude.com/docs/en/test-and-evaluate/develop-tests" target="_blank" rel="noopener noreferrer">Claude Docs, Define success criteria and build evaluations</a> <span class="mut">(doc)</span></li><li><a href="https://genai.owasp.org/llmrisk/llm052025-improper-output-handling/" target="_blank" rel="noopener noreferrer">OWASP, LLM05:2025 Improper Output Handling</a> <span class="mut">(2025)</span></li><li><a href="https://eugeneyan.com/writing/llm-patterns/" target="_blank" rel="noopener noreferrer">Eugene Yan, Patterns for building LLM-based systems &amp; products</a> <span class="mut">(jul/2023)</span></li><li><a href="https://genai.owasp.org/llmrisk/llm01-prompt-injection/" target="_blank" rel="noopener noreferrer">OWASP, LLM01:2025 Prompt Injection</a> <span class="mut">(2025)</span></li><li><a href="https://www.anthropic.com/engineering/building-effective-agents" target="_blank" rel="noopener noreferrer">Anthropic, Building effective agents</a> <span class="mut">(dez/2024)</span></li></ol>
+    </section>
+    <div class="ia-fim">
+      <button type="button" class="ia-feita" data-feita="saida-estruturada" hidden>Marcar aula como feita</button>
+      <p class="ia-nav-aulas"><a href="variacao-e-temperatura.html">← Por que a resposta muda a cada vez</a><a href="ferramentas-e-loop.html">Ferramentas e o loop de tool use →</a></p>
+    </div>
+  </article>
+</div>
+</main>
+<footer class="site-foot"><div class="wrap"><p class="ia-foot">Exemplos com dados sintéticos: a Lumen Pagamentos e os alertas das aulas são inventados. Seu progresso fica só neste navegador (<a href="sobre.html#privacidade">privacidade</a>).</p><p>&copy; 2026 Julio Cataldo. <span class="foot-quote">&ldquo;Dedicado a proteger as fronteiras digitais, atravessar o mundo cyber com resiliência e defender a segurança como pilar do nosso futuro digital.&rdquo;</span></p></div></footer>
+<script src="../ia-catalogo.js?v=699fb75e"></script>
+<script src="../ia-curso.js?v=2c287a8c"></script>
+</body>
+</html>

@@ -5,15 +5,15 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<meta name="description" content="IA em português para quem desenvolve: como os LLMs funcionam, prompts, ferramentas, RAG, agentes, MCP e produção com segurança, numa trilha em 9 etapas com projetos para construir.">
-<title>IA Expert Guide</title>
+<meta name="description" content="Curso gratuito em português: 28 aulas curtas sobre LLMs, prompts, ferramentas, RAG, agentes, MCP, segurança e produção, com laboratórios e fontes citadas.">
+<title>Aprenda IA e agentes construindo &middot; IA Expert Guide</title>
 <!-- seo -->
 <link rel="canonical" href="https://www.juliocataldo.dev/ia/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Cyber Expert Guide">
 <meta property="og:locale" content="pt_BR">
-<meta property="og:title" content="IA Expert Guide">
-<meta property="og:description" content="IA em português para quem desenvolve: como os LLMs funcionam, prompts, ferramentas, RAG, agentes, MCP e produção com segurança, numa trilha em 9 etapas com projetos para construir.">
+<meta property="og:title" content="Aprenda IA e agentes construindo &middot; IA Expert Guide">
+<meta property="og:description" content="Curso gratuito em português: 28 aulas curtas sobre LLMs, prompts, ferramentas, RAG, agentes, MCP, segurança e produção, com laboratórios e fontes citadas.">
 <meta property="og:url" content="https://www.juliocataldo.dev/ia/">
 <meta property="og:image" content="https://www.juliocataldo.dev/assets/og.png">
 <meta property="og:image:width" content="1200">
@@ -22,7 +22,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <!-- /seo -->
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a0a0a'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='17' font-weight='700' text-anchor='middle' fill='%23cf6a24'%3EJC%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="../styles.css?v=a6787c14">
+<link rel="stylesheet" href="../styles.css?v=4e6a09dc">
 <script src="../tema.js?v=733e83a3"></script>
 </head>
 <body>
@@ -30,12 +30,9 @@
   <a class="wordmark" href="./">IA<span>/</span>EXPERT GUIDE</a>
   <nav aria-label="Seções">
     <a href="./" aria-current="page">Início</a>
-    <a href="trilha.html">Trilha</a>
-    <a href="fundamentos.html">Fundamentos</a>
-    <a href="prompts.html">Prompts</a>
-    <a href="agentes.html">Agentes</a>
-    <a href="rag.html">RAG</a>
-    <a href="producao.html">Produção</a>
+    <a href="trilha.html">Aulas</a>
+    <a href="praticar.html">Praticar</a>
+    <a href="casos.html">Na prática</a>
     <a href="projetos.html">Projetos</a>
     <a href="sobre.html">Sobre</a>
     <a href="../">Cyber Expert Guide</a>
@@ -45,70 +42,110 @@
 <section class="hero hero-tech">
     <div class="hero-main">
       <p class="eyebrow mono">// ia-expert-guide</p>
-      <h1>Aprenda IA construindo.<br>Do token ao agente em produção.</h1>
-      <p class="lead">Um estudo completo de IA para quem desenvolve: como um LLM funciona por dentro, como escrever prompts e dar contexto, como ligar ferramentas, montar RAG, construir agentes e servidores MCP e, no fim, colocar tudo em produção com avaliação, observabilidade e segurança. Em português, escrito do zero, com um projeto que atravessa a trilha inteira.</p>
+      <h1>Entenda como um agente de IA funciona por dentro, e construa um.</h1>
+      <p class="lead">28 aulas curtas, de 10 a 15 minutos, em 5 trilhas. Cada aula anda passo a passo, com uma ideia-chave por passo, um chute antes de ver a resposta, diagrama animado, laboratório e as fontes de cada afirmação. Um mesmo caso atravessa o curso: o <b>Vigia</b>, assistente que faz a triagem de alertas de segurança de uma fintech fictícia.</p>
       <a class="byline" href="sobre.html"><img src="../assets/julio-mini.webp" width="44" height="44" alt=""><div><b>Por Julio Cataldo</b><span>Head de Segurança, DevOps e SRE · Instrutor universitário</span></div></a>
       <div class="cta">
-        <a class="btn" href="trilha.html">Seguir a trilha</a>
-        <a class="btn sec" href="fundamentos.html">Começar pelos fundamentos</a>
+        <a class="btn" href="o-que-e-um-agente.html" id="ia-cta">Começar pela aula 1</a>
+        <a class="btn sec" href="trilha.html">Ver as trilhas</a>
       </div>
       <div class="stats">
-        <div class="stat"><b>9</b><span>etapas</span></div>
-        <div class="stat"><b>6</b><span>projetos</span></div>
-        <div class="stat"><b>5</b><span>padrões de agente</span></div>
-        <div class="stat"><b>28</b><span>ferramentas, labs e cursos</span></div>
+        <div class="stat"><b>28</b><span>aulas</span></div>
+        <div class="stat"><b>5</b><span>trilhas</span></div>
+        <div class="stat"><b>73</b><span>fontes citadas</span></div>
+        <div class="stat"><b>20</b><span>casos reais</span></div>
       </div>
     </div>
     <aside class="term" aria-hidden="true">
       <div class="term-bar"><span></span><span></span><span></span></div>
-      <pre class="term-body"><span class="term-p">dev@agente</span>:<span class="term-d">~</span>$ node triagem.ts alerta-4821.json
-<span class="term-o">[tool] buscar_runbook   "login suspeito"</span>
+      <pre class="term-body"><span class="term-p">dev@vigia</span>:<span class="term-d">~</span>$ npm run triagem -- ALR-4821
+<span class="term-o">[tool] buscar_runbook   "login suspeito" → RB-01</span>
 <span class="term-o">[tool] reputacao_ip     203.0.113.7 → ruim</span>
-<span class="term-o">[tool] historico_user   3 falhas, 1 sucesso</span>
+<span class="term-o">[tool] historico_login  3 falhas, 1 sucesso</span>
 <span class="term-o">[ok]   severidade alta · conta comprometida?</span>
-<span class="term-o">[hitl] bloquear sessão? aguardando analista</span>
-<span class="term-p">dev@agente</span>:<span class="term-d">~</span>$ npm run eval
-<span class="term-o">[ok]   48/50 casos · injeção 0 vazamentos</span>
-<span class="term-p">dev@agente</span>:<span class="term-d">~</span>$ <span class="cursor">&#9608;</span></pre>
+<span class="term-o">[hitl] bloquear_sessao? aguardando analista</span>
+<span class="term-p">dev@vigia</span>:<span class="term-d">~</span>$ npm run eval
+<span class="term-o">[ok]   casos-teste.jsonl · 7 injeções, 0 obedecidas</span>
+<span class="term-p">dev@vigia</span>:<span class="term-d">~</span>$ <span class="cursor">&#9608;</span></pre>
     </aside>
   </section>
-  <section class="sec-g" id="explore">
-    <div class="sec-h"><h2>Por onde você quer ir?</h2></div>
-    <p class="sec-intro">Três caminhos: entender como a IA funciona, construir com ela, ou levar o que você construiu para produção sem abrir uma porta nova para o atacante.</p>
-    <div class="journeys">
-      <div class="journey">
-        <span class="j-step">Aprender</span>
-        <h3>Quero entender</h3>
-        <p>O que acontece entre o seu texto e a resposta do modelo, sem precisar de matemática pesada.</p>
-        <ol>
-          <li><a href="trilha.html"><div><b>Trilha de IA e agentes</b><span>9 etapas na ordem certa, com o que estudar, o que construir e quando seguir.</span></div></a></li>
-          <li><a href="fundamentos.html"><div><b>Fundamentos de LLM</b><span>Tokens, embeddings, atenção, janela de contexto, alucinação e custo.</span></div></a></li>
-          <li><a href="prompts.html"><div><b>Prompts e contexto</b><span>Estrutura, exemplos, raciocínio, saída estruturada e caching.</span></div></a></li>
-        </ol>
-      </div>
-      <div class="journey">
-        <span class="j-step">Construir</span>
-        <h3>Quero pôr para rodar</h3>
-        <p>Código comentado em TypeScript e projetos em ordem crescente de dificuldade.</p>
-        <ol>
-          <li><a href="agentes.html"><div><b>Agentes</b><span>O loop de tool use, os 5 padrões de workflow, memória, MCP e multiagente.</span></div></a></li>
-          <li><a href="rag.html"><div><b>RAG</b><span>Chunking, embeddings, busca híbrida, reranking e como avaliar.</span></div></a></li>
-          <li><a href="projetos.html"><div><b>Projetos e ferramentas</b><span>6 projetos, frameworks, bancos vetoriais e cursos gratuitos.</span></div></a></li>
-        </ol>
-      </div>
-      <div class="journey">
-        <span class="j-step">Produção</span>
-        <h3>Quero colocar no ar com segurança</h3>
-        <p>Medir, observar, controlar custo e defender o app contra o que é novo em IA.</p>
-        <ol>
-          <li><a href="producao.html"><div><b>IA em produção</b><span>Evals, OpenTelemetry, custo, guardrails, prompt injection e LGPD.</span></div></a></li>
-          <li><a href="../solucoes-ia.html"><div><b>IA e segurança ↗</b><span>OWASP Top 10 para LLM, ataques e normas, no Cyber Expert Guide.</span></div></a></li>
-          <li><a href="../devsecops/"><div><b>DevSecOps Expert Guide ↗</b><span>Pipeline seguro, deploy e SRE, para onde o seu app vai morar.</span></div></a></li>
-        </ol>
-      </div>
+  <section class="sec-g" id="comecar">
+    <div class="sec-h"><h2>Por onde começar</h2></div>
+    <p class="sec-intro">Escolha pela pergunta que você tem hoje. As aulas seguem uma ordem, mas cada uma diz o que ajuda ter visto antes.</p>
+    <div class="cards ia-entradas">
+      <a class="card" href="o-que-e-um-agente.html"><span class="k">Quero entender</span><h3>O que é um agente, afinal?</h3><p>A diferença entre chatbot, workflow e agente, e o que o Vigia vai virar ao longo do curso.</p><span class="go">O que é um agente (e o que não é) · 11 min →</span></a>
+      <a class="card" href="como-o-llm-funciona.html"><span class="k">Quero saber por que erra</span><h3>Por que a IA inventa coisas?</h3><p>Como o modelo gera texto, por que alucina e o que fazer para errar menos.</p><span class="go">Como um LLM gera texto, e por que ele inventa · 12 min →</span></a>
+      <a class="card" href="prompt-injection.html"><span class="k">Quero confiar</span><h3>Dá para confiar num agente?</h3><p>Prompt injection, aprovação humana e evals: o que separa a demo do sistema em produção.</p><span class="go">Segurança: prompt injection · 15 min →</span></a>
+    </div>
+  </section>
+  <section class="sec-g" id="trilhas">
+    <div class="sec-h"><h2>As 5 trilhas</h2></div>
+    <p class="sec-intro ia-prog-geral" data-contador>28 aulas, cerca de 6 horas de leitura. Marque as aulas como feitas: o progresso fica só neste navegador.</p>
+    <section class="ia-trilha" id="t-fundamentos" data-trilha="fundamentos">
+      <div class="ia-trilha-h"><span class="ia-trilha-n mono">01</span><div><h2>Fundamentos</h2><p>O que é um agente, como um LLM gera texto, quanto custa uma chamada e como tirar dele uma resposta confiável, validada e segura.</p></div><span class="ia-trilha-p mono" data-prog="fundamentos">6 aulas · 73 min</span></div>
+      <ol class="ia-lista">
+<li><a href="o-que-e-um-agente.html" data-aula="o-que-e-um-agente"><span class="ia-ck" aria-hidden="true"></span><span class="ia-li-n mono">01.1</span><span class="ia-li-t"><b>O que é um agente (e o que não é)</b><small>Chatbot, workflow e agente não são a mesma coisa. Entenda a diferença e conheça o Vigia, o assistente de triagem que você vai construir.</small></span><span class="ia-li-m mono"><span class="ia-nivel n1">Iniciante</span> 11 min</span></a></li>
+<li><a href="como-o-llm-funciona.html" data-aula="como-o-llm-funciona"><span class="ia-ck" aria-hidden="true"></span><span class="ia-li-n mono">01.2</span><span class="ia-li-t"><b>Como um LLM gera texto, e por que ele inventa</b><small>Um LLM prevê o próximo token, um de cada vez. Veja como isso funciona, como ele é treinado e por que às vezes inventa com toda a confiança.</small></span><span class="ia-li-m mono"><span class="ia-nivel n1">Iniciante</span> 12 min</span></a></li>
+<li><a href="tokens-e-custo.html" data-aula="tokens-e-custo"><span class="ia-ck" aria-hidden="true"></span><span class="ia-li-n mono">01.3</span><span class="ia-li-t"><b>Tokens, janela de contexto e custo de uma chamada</b><small>Tudo no LLM se mede em tokens: limite, latência e conta. Aprenda a calcular o custo do Vigia, usar caching e escolher o modelo.</small></span><span class="ia-li-m mono"><span class="ia-nivel n1">Iniciante</span> 13 min</span></a></li>
+<li><a href="instrucoes-do-assistente.html" data-aula="instrucoes-do-assistente"><span class="ia-ck" aria-hidden="true"></span><span class="ia-li-n mono">01.4</span><span class="ia-li-t"><b>Escrevendo as instruções do Vigia</b><small>Papel, contexto, tarefa, exemplos e dados separados de instruções: monte o system prompt do Vigia e faça a primeira chamada à API.</small></span><span class="ia-li-m mono"><span class="ia-nivel n1">Iniciante</span> 14 min</span></a></li>
+<li><a href="variacao-e-temperatura.html" data-aula="variacao-e-temperatura"><span class="ia-ck" aria-hidden="true"></span><span class="ia-li-n mono">01.5</span><span class="ia-li-t"><b>Por que a resposta muda a cada vez</b><small>O modelo sorteia cada token. Entenda amostragem e temperatura, e como testar um assistente que não responde igual duas vezes.</small></span><span class="ia-li-m mono"><span class="ia-nivel n1">Iniciante</span> 10 min</span></a></li>
+<li><a href="saida-estruturada.html" data-aula="saida-estruturada"><span class="ia-ck" aria-hidden="true"></span><span class="ia-li-n mono">01.6</span><span class="ia-li-t"><b>Saída estruturada: JSON validado com Zod</b><small>Faça o Vigia devolver JSON que segue um schema, valide com Zod, falhe para o lado seguro e nunca execute o que o modelo escreveu.</small></span><span class="ia-li-m mono"><span class="ia-nivel n1">Iniciante</span> 13 min</span></a></li>
+</ol>
+    </section>
+    <section class="ia-trilha" id="t-construindo" data-trilha="construindo">
+      <div class="ia-trilha-h"><span class="ia-trilha-n mono">02</span><div><h2>Construindo o agente</h2><p>O Vigia ganha ferramentas, entra num loop controlado pelo seu código, aprende a gerir contexto, consulta runbooks por RAG e vira servidor MCP.</p></div><span class="ia-trilha-p mono" data-prog="construindo">7 aulas · 93 min</span></div>
+      <ol class="ia-lista">
+<li><a href="ferramentas-e-loop.html" data-aula="ferramentas-e-loop"><span class="ia-ck" aria-hidden="true"></span><span class="ia-li-n mono">02.1</span><span class="ia-li-t"><b>Ferramentas e o loop de tool use</b><small>Como o modelo pede uma ferramenta, quem executa de verdade e como escrever o loop do Vigia com allowlist, Zod e teto de voltas.</small></span><span class="ia-li-m mono"><span class="ia-nivel n1">Iniciante</span> 14 min</span></a></li>
+<li><a href="workflow-ou-agente.html" data-aula="workflow-ou-agente"><span class="ia-ck" aria-hidden="true"></span><span class="ia-li-n mono">02.2</span><span class="ia-li-t"><b>Workflow ou agente</b><small>Quando o seu código deve definir o caminho e quando vale deixar o modelo decidir, pesando custo, latência e testabilidade.</small></span><span class="ia-li-m mono"><span class="ia-nivel n1">Iniciante</span> 11 min</span></a></li>
+<li><a href="harness.html" data-aula="harness"><span class="ia-ck" aria-hidden="true"></span><span class="ia-li-n mono">02.3</span><span class="ia-li-t"><b>O harness: o código em volta do modelo</b><small>Loop, permissões, limites, retries, timeouts, logs e estado: o que o código do Vigia controla e por que ele falha de forma segura.</small></span><span class="ia-li-m mono"><span class="ia-nivel n2">Intermediário</span> 13 min</span></a></li>
+<li><a href="contexto-e-memoria.html" data-aula="contexto-e-memoria"><span class="ia-ck" aria-hidden="true"></span><span class="ia-li-n mono">02.4</span><span class="ia-li-t"><b>Contexto e memória</b><small>O que entra em cada volta do Vigia, como compactar o histórico, a diferença entre memória curta e longa e por que memória é dado não confiável.</small></span><span class="ia-li-m mono"><span class="ia-nivel n2">Intermediário</span> 13 min</span></a></li>
+<li><a href="rag.html" data-aula="rag"><span class="ia-ck" aria-hidden="true"></span><span class="ia-li-n mono">02.5</span><span class="ia-li-t"><b>Busca e RAG</b><small>Quando usar RAG, o pipeline de ingestão e consulta, pgvector com filtro de permissão na query e resposta que cita o runbook de origem.</small></span><span class="ia-li-m mono"><span class="ia-nivel n2">Intermediário</span> 14 min</span></a></li>
+<li><a href="busca-que-acerta.html" data-aula="busca-que-acerta"><span class="ia-ck" aria-hidden="true"></span><span class="ia-li-n mono">02.6</span><span class="ia-li-t"><b>Busca que acerta</b><small>Busca híbrida, reranking e contextual retrieval, medidos com recall@k nos casos rotulados, e como proteger a base contra envenenamento.</small></span><span class="ia-li-m mono"><span class="ia-nivel n2">Intermediário</span> 14 min</span></a></li>
+<li><a href="mcp.html" data-aula="mcp"><span class="ia-ck" aria-hidden="true"></span><span class="ia-li-n mono">02.7</span><span class="ia-li-t"><b>MCP: ferramentas para qualquer agente</b><small>O que é o Model Context Protocol, como transformar as ferramentas do Vigia num servidor MCP e como avaliar servidores de terceiros.</small></span><span class="ia-li-m mono"><span class="ia-nivel n2">Intermediário</span> 14 min</span></a></li>
+</ol>
+    </section>
+    <section class="ia-trilha" id="t-arquiteturas" data-trilha="arquiteturas">
+      <div class="ia-trilha-h"><span class="ia-trilha-n mono">03</span><div><h2>Arquiteturas agênticas</h2><p>Como compor chamadas e agentes, quando dividir o trabalho entre vários, onde pôr o humano e como defender o Vigia de prompt injection e de agência excessiva.</p></div><span class="ia-trilha-p mono" data-prog="arquiteturas">5 aulas · 69 min</span></div>
+      <ol class="ia-lista">
+<li><a href="padroes-de-orquestracao.html" data-aula="padroes-de-orquestracao"><span class="ia-ck" aria-hidden="true"></span><span class="ia-li-n mono">03.1</span><span class="ia-li-t"><b>Os padrões de orquestração</b><small>Prompt chaining, routing, parallelization, orchestrator-workers e evaluator-optimizer aplicados ao Vigia, e como escolher o mais simples que resolve.</small></span><span class="ia-li-m mono"><span class="ia-nivel n2">Intermediário</span> 13 min</span></a></li>
+<li><a href="multiagente.html" data-aula="multiagente"><span class="ia-ck" aria-hidden="true"></span><span class="ia-li-n mono">03.2</span><span class="ia-li-t"><b>Vários agentes: quando compensa</b><small>Agente líder com subagentes: contextos limpos, o multiplicador de tokens, confiança entre agentes e permissões diferentes para cada um.</small></span><span class="ia-li-m mono"><span class="ia-nivel n3">Avançado</span> 13 min</span></a></li>
+<li><a href="humano-no-loop.html" data-aula="humano-no-loop"><span class="ia-ck" aria-hidden="true"></span><span class="ia-li-n mono">03.3</span><span class="ia-li-t"><b>Humano no loop e guardrails</b><small>Aprovação imposta em código para bloquear_sessao, o que mostrar ao analista, prazo esgotado que nega, guardrails de entrada e saída e tetos de gasto.</small></span><span class="ia-li-m mono"><span class="ia-nivel n2">Intermediário</span> 14 min</span></a></li>
+<li><a href="prompt-injection.html" data-aula="prompt-injection"><span class="ia-ck" aria-hidden="true"></span><span class="ia-li-n mono">03.4</span><span class="ia-li-t"><b>Segurança: prompt injection</b><small>Injeção direta e indireta, a lethal trifecta, casos reais e o ataque do ALR-4830 ao Vigia, com defesas em camadas que não dependem do modelo obedecer.</small></span><span class="ia-li-m mono"><span class="ia-nivel n2">Intermediário</span> 15 min</span></a></li>
+<li><a href="agencia-e-saida-insegura.html" data-aula="agencia-e-saida-insegura"><span class="ia-ck" aria-hidden="true"></span><span class="ia-li-n mono">03.5</span><span class="ia-li-t"><b>Agência excessiva e saída insegura</b><small>Funcionalidade, permissão e autonomia demais, a saída do modelo indo para SQL, HTML ou shell, e como desenhar ferramentas estreitas e saída codificada.</small></span><span class="ia-li-m mono"><span class="ia-nivel n2">Intermediário</span> 14 min</span></a></li>
+</ol>
+    </section>
+    <section class="ia-trilha" id="t-producao" data-trilha="producao">
+      <div class="ia-trilha-h"><span class="ia-trilha-n mono">04</span><div><h2>Confiança em produção</h2><p>Como saber se o Vigia funciona, mudar sem quebrar, enxergar cada execução, controlar custo e pôr um portão entre os apps e o modelo.</p></div><span class="ia-trilha-p mono" data-prog="producao">5 aulas · 67 min</span></div>
+      <ol class="ia-lista">
+<li><a href="evals.html" data-aula="evals"><span class="ia-ck" aria-hidden="true"></span><span class="ia-li-n mono">04.1</span><span class="ia-li-t"><b>Evals: conjunto de teste, rubrica e LLM juiz</b><small>Monte o eval do Vigia com os 50 casos sintéticos: checagens por código, rubrica com LLM juiz calibrado por humano e execução no CI.</small></span><span class="ia-li-m mono"><span class="ia-nivel n2">Intermediário</span> 14 min</span></a></li>
+<li><a href="prompt-em-producao.html" data-aula="prompt-em-producao"><span class="ia-ck" aria-hidden="true"></span><span class="ia-li-n mono">04.2</span><span class="ia-li-t"><b>Prompt em produção: versão e regressão</b><small>Trate prompt e modelo como código: versão no repositório, revisão, eval de regressão a cada mudança, canário e rollback rápido.</small></span><span class="ia-li-m mono"><span class="ia-nivel n2">Intermediário</span> 12 min</span></a></li>
+<li><a href="rastros-e-falhas.html" data-aula="rastros-e-falhas"><span class="ia-ck" aria-hidden="true"></span><span class="ia-li-n mono">04.3</span><span class="ia-li-t"><b>Rastros e modos de falha</b><small>Registre cada execução do Vigia como um rastro sem dado sensível e aprenda a ler rastros para achar e classificar as falhas reais.</small></span><span class="ia-li-m mono"><span class="ia-nivel n2">Intermediário</span> 13 min</span></a></li>
+<li><a href="custo-e-latencia.html" data-aula="custo-e-latencia"><span class="ia-ck" aria-hidden="true"></span><span class="ia-li-n mono">04.4</span><span class="ia-li-t"><b>Custo e latência por execução</b><small>Meça tokens e voltas por execução, use cache, lote e roteamento, mostre progresso com streaming e ponha teto de gasto por usuário e tarefa.</small></span><span class="ia-li-m mono"><span class="ia-nivel n2">Intermediário</span> 13 min</span></a></li>
+<li><a href="gateway.html" data-aula="gateway"><span class="ia-ck" aria-hidden="true"></span><span class="ia-li-n mono">04.5</span><span class="ia-li-t"><b>Gateway: o portão entre os apps e o modelo</b><small>Um gateway central guarda a chave do provedor, aplica cota, allowlist de modelos e redação de logs, e dá a cada app só o que ele precisa.</small></span><span class="ia-li-m mono"><span class="ia-nivel n3">Avançado</span> 15 min</span></a></li>
+</ol>
+    </section>
+    <section class="ia-trilha" id="t-produto" data-trilha="produto">
+      <div class="ia-trilha-h"><span class="ia-trilha-n mono">05</span><div><h2>Do protótipo ao produto</h2><p>O Vigia sai do laboratório: métrica de sucesso, quando não usar um agente, LGPD, lançamento em degraus e como validar um agente de fornecedor.</p></div><span class="ia-trilha-p mono" data-prog="produto">5 aulas · 64 min</span></div>
+      <ol class="ia-lista">
+<li><a href="metrica-de-sucesso.html" data-aula="metrica-de-sucesso"><span class="ia-ck" aria-hidden="true"></span><span class="ia-li-n mono">05.1</span><span class="ia-li-t"><b>Métrica de sucesso de um produto com IA</b><small>Acerto no eval não é sucesso do produto. Defina métricas de resultado, linha de base e guardrails antes de ligar o Vigia.</small></span><span class="ia-li-m mono"><span class="ia-nivel n1">Iniciante</span> 12 min</span></a></li>
+<li><a href="quando-nao-usar.html" data-aula="quando-nao-usar"><span class="ia-ck" aria-hidden="true"></span><span class="ia-li-n mono">05.2</span><span class="ia-li-t"><b>Quando não usar um agente</b><small>Regra, regex e SQL vencem o LLM em muitas tarefas. Casos reais mostram o custo de usar IA onde o erro é caro e ninguém confere.</small></span><span class="ia-li-m mono"><span class="ia-nivel n1">Iniciante</span> 11 min</span></a></li>
+<li><a href="dados-e-lgpd.html" data-aula="dados-e-lgpd"><span class="ia-ck" aria-hidden="true"></span><span class="ia-li-n mono">05.3</span><span class="ia-li-t"><b>Dados, LGPD e o modelo</b><small>O que pode ir para o provedor do modelo: base legal, minimização, pseudonimização antes do prompt, contrato, retenção, logs e direitos do titular.</small></span><span class="ia-li-m mono"><span class="ia-nivel n2">Intermediário</span> 14 min</span></a></li>
+<li><a href="lancar-e-operar.html" data-aula="lancar-e-operar"><span class="ia-ck" aria-hidden="true"></span><span class="ia-li-n mono">05.4</span><span class="ia-li-t"><b>Lançar e operar</b><small>Modo sombra, assistido e autonomia parcial, com feature flag, kill switch, runbook de plantão, resposta a incidente e cadeia de suprimentos.</small></span><span class="ia-li-m mono"><span class="ia-nivel n2">Intermediário</span> 14 min</span></a></li>
+<li><a href="avaliar-fornecedor.html" data-aula="avaliar-fornecedor"><span class="ia-ck" aria-hidden="true"></span><span class="ia-li-n mono">05.5</span><span class="ia-li-t"><b>Validar um agente de fornecedor</b><small>Checklist de due diligence para agentes de terceiros: dados, evals nos seus casos, teste de injeção, permissões, auditoria e plano de saída.</small></span><span class="ia-li-m mono"><span class="ia-nivel n2">Intermediário</span> 13 min</span></a></li>
+</ol>
+    </section>
+  </section>
+  <section class="sec-g" id="mais">
+    <div class="sec-h"><h2>Além das aulas</h2></div>
+    <div class="cards">
+      <a class="card" href="praticar.html"><span class="k">Praticar</span><h3>Exercícios curtos</h3><p>39 exercícios para montar e consertar peças de um agente: escolher, ordenar e achar o bug. Um novo destaque por dia.</p><span class="go">Praticar →</span></a>
+      <a class="card" href="casos.html"><span class="k">Na prática</span><h3>20 casos reais</h3><p>Quem ganhou, quem errou e quem foi atacado usando IA em produção, com a fonte de cada caso e a aula que ensina a lição.</p><span class="go">Ver os casos →</span></a>
+      <a class="card" href="projetos.html"><span class="k">Construir</span><h3>Projetos e ferramentas</h3><p>Seis projetos que somam um portfólio, mais frameworks, bancos vetoriais, labs de segurança e cursos gratuitos.</p><span class="go">Ver projetos →</span></a>
     </div>
   </section>
 </main>
-<footer class="site-foot"><div class="wrap"><p>&copy; 2026 Julio Cataldo. <span class="foot-quote">&ldquo;Dedicado a proteger as fronteiras digitais, atravessar o mundo cyber com resiliência e defender a segurança como pilar do nosso futuro digital.&rdquo;</span></p></div></footer>
+<footer class="site-foot"><div class="wrap"><p class="ia-foot">Exemplos com dados sintéticos: a Lumen Pagamentos e os alertas das aulas são inventados. Seu progresso fica só neste navegador (<a href="sobre.html#privacidade">privacidade</a>).</p><p>&copy; 2026 Julio Cataldo. <span class="foot-quote">&ldquo;Dedicado a proteger as fronteiras digitais, atravessar o mundo cyber com resiliência e defender a segurança como pilar do nosso futuro digital.&rdquo;</span></p></div></footer>
+<script src="../ia-catalogo.js?v=699fb75e"></script>
+<script src="../ia-curso.js?v=2c287a8c"></script>
 </body>
 </html>

@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="O modelo sorteia cada token. Entenda amostragem e temperatura, e como testar um assistente que não responde igual duas vezes.">
+<title>Por que a resposta muda a cada vez &middot; IA Expert Guide</title>
+<!-- seo -->
+<link rel="canonical" href="https://www.juliocataldo.dev/ia/variacao-e-temperatura.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Cyber Expert Guide">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Por que a resposta muda a cada vez &middot; IA Expert Guide">
+<meta property="og:description" content="O modelo sorteia cada token. Entenda amostragem e temperatura, e como testar um assistente que não responde igual duas vezes.">
+<meta property="og:url" content="https://www.juliocataldo.dev/ia/variacao-e-temperatura.html">
+<meta property="og:image" content="https://www.juliocataldo.dev/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cyber Expert Guide: roadmap de cibersegurança em português, por Julio Cataldo">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /seo -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a0a0a'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='17' font-weight='700' text-anchor='middle' fill='%23cf6a24'%3EJC%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../styles.css?v=4e6a09dc">
+<script src="../tema.js?v=733e83a3"></script>
+</head>
+<body>
+<header class="site">
+  <a class="wordmark" href="./">IA<span>/</span>EXPERT GUIDE</a>
+  <nav aria-label="Seções">
+    <a href="./">Início</a>
+    <a href="trilha.html" aria-current="page">Aulas</a>
+    <a href="praticar.html">Praticar</a>
+    <a href="casos.html">Na prática</a>
+    <a href="projetos.html">Projetos</a>
+    <a href="sobre.html">Sobre</a>
+    <a href="../">Cyber Expert Guide</a>
+  </nav>
+</header>
+<main class="wrap ia-wrap">
+<div class="ia-aula">
+  <nav class="ia-side" aria-label="Aulas do curso">
+    <p class="ia-side-prog mono" data-contador>28 aulas · o progresso fica só neste navegador</p>
+    <label class="sr" for="ia-filtro">Filtrar aulas</label>
+    <input type="text" id="ia-filtro" class="ia-filtro" placeholder="Filtrar aulas" autocomplete="off" hidden>
+    <details class="ia-side-t" open><summary><span class="mono">01</span> Fundamentos</summary>
+    <ol class="ia-side-l">
+<li><a href="o-que-e-um-agente.html" data-aula="o-que-e-um-agente"><span class="ia-ck" aria-hidden="true"></span><span>O que é um agente (e o que não é)</span></a></li>
+<li><a href="como-o-llm-funciona.html" data-aula="como-o-llm-funciona"><span class="ia-ck" aria-hidden="true"></span><span>Como um LLM gera texto, e por que ele inventa</span></a></li>
+<li><a href="tokens-e-custo.html" data-aula="tokens-e-custo"><span class="ia-ck" aria-hidden="true"></span><span>Tokens, janela de contexto e custo de uma chamada</span></a></li>
+<li><a href="instrucoes-do-assistente.html" data-aula="instrucoes-do-assistente"><span class="ia-ck" aria-hidden="true"></span><span>Escrevendo as instruções do Vigia</span></a></li>
+<li><a href="variacao-e-temperatura.html" data-aula="variacao-e-temperatura" aria-current="page"><span class="ia-ck" aria-hidden="true"></span><span>Por que a resposta muda a cada vez</span></a></li>
+<li><a href="saida-estruturada.html" data-aula="saida-estruturada"><span class="ia-ck" aria-hidden="true"></span><span>Saída estruturada: JSON validado com Zod</span></a></li>
+</ol>
+    </details>
+    <details class="ia-side-t"><summary><span class="mono">02</span> Construindo o agente</summary>
+    <ol class="ia-side-l">
+<li><a href="ferramentas-e-loop.html" data-aula="ferramentas-e-loop"><span class="ia-ck" aria-hidden="true"></span><span>Ferramentas e o loop de tool use</span></a></li>
+<li><a href="workflow-ou-agente.html" data-aula="workflow-ou-agente"><span class="ia-ck" aria-hidden="true"></span><span>Workflow ou agente</span></a></li>
+<li><a href="harness.html" data-aula="harness"><span class="ia-ck" aria-hidden="true"></span><span>O harness: o código em volta do modelo</span></a></li>
+<li><a href="contexto-e-memoria.html" data-aula="contexto-e-memoria"><span class="ia-ck" aria-hidden="true"></span><span>Contexto e memória</span></a></li>
+<li><a href="rag.html" data-aula="rag"><span class="ia-ck" aria-hidden="true"></span><span>Busca e RAG</span></a></li>
+<li><a href="busca-que-acerta.html" data-aula="busca-que-acerta"><span class="ia-ck" aria-hidden="true"></span><span>Busca que acerta</span></a></li>
+<li><a href="mcp.html" data-aula="mcp"><span class="ia-ck" aria-hidden="true"></span><span>MCP: ferramentas para qualquer agente</span></a></li>
+</ol>
+    </details>
+    <details class="ia-side-t"><summary><span class="mono">03</span> Arquiteturas agênticas</summary>
+    <ol class="ia-side-l">
+<li><a href="padroes-de-orquestracao.html" data-aula="padroes-de-orquestracao"><span class="ia-ck" aria-hidden="true"></span><span>Os padrões de orquestração</span></a></li>
+<li><a href="multiagente.html" data-aula="multiagente"><span class="ia-ck" aria-hidden="true"></span><span>Vários agentes: quando compensa</span></a></li>
+<li><a href="humano-no-loop.html" data-aula="humano-no-loop"><span class="ia-ck" aria-hidden="true"></span><span>Humano no loop e guardrails</span></a></li>
+<li><a href="prompt-injection.html" data-aula="prompt-injection"><span class="ia-ck" aria-hidden="true"></span><span>Segurança: prompt injection</span></a></li>
+<li><a href="agencia-e-saida-insegura.html" data-aula="agencia-e-saida-insegura"><span class="ia-ck" aria-hidden="true"></span><span>Agência excessiva e saída insegura</span></a></li>
+</ol>
+    </details>
+    <details class="ia-side-t"><summary><span class="mono">04</span> Confiança em produção</summary>
+    <ol class="ia-side-l">
+<li><a href="evals.html" data-aula="evals"><span class="ia-ck" aria-hidden="true"></span><span>Evals: conjunto de teste, rubrica e LLM juiz</span></a></li>
+<li><a href="prompt-em-producao.html" data-aula="prompt-em-producao"><span class="ia-ck" aria-hidden="true"></span><span>Prompt em produção: versão e regressão</span></a></li>
+<li><a href="rastros-e-falhas.html" data-aula="rastros-e-falhas"><span class="ia-ck" aria-hidden="true"></span><span>Rastros e modos de falha</span></a></li>
+<li><a href="custo-e-latencia.html" data-aula="custo-e-latencia"><span class="ia-ck" aria-hidden="true"></span><span>Custo e latência por execução</span></a></li>
+<li><a href="gateway.html" data-aula="gateway"><span class="ia-ck" aria-hidden="true"></span><span>Gateway: o portão entre os apps e o modelo</span></a></li>
+</ol>
+    </details>
+    <details class="ia-side-t"><summary><span class="mono">05</span> Do protótipo ao produto</summary>
+    <ol class="ia-side-l">
+<li><a href="metrica-de-sucesso.html" data-aula="metrica-de-sucesso"><span class="ia-ck" aria-hidden="true"></span><span>Métrica de sucesso de um produto com IA</span></a></li>
+<li><a href="quando-nao-usar.html" data-aula="quando-nao-usar"><span class="ia-ck" aria-hidden="true"></span><span>Quando não usar um agente</span></a></li>
+<li><a href="dados-e-lgpd.html" data-aula="dados-e-lgpd"><span class="ia-ck" aria-hidden="true"></span><span>Dados, LGPD e o modelo</span></a></li>
+<li><a href="lancar-e-operar.html" data-aula="lancar-e-operar"><span class="ia-ck" aria-hidden="true"></span><span>Lançar e operar</span></a></li>
+<li><a href="avaliar-fornecedor.html" data-aula="avaliar-fornecedor"><span class="ia-ck" aria-hidden="true"></span><span>Validar um agente de fornecedor</span></a></li>
+</ol>
+    </details>
+  </nav>
+  <article class="prose ia-art" data-aula="variacao-e-temperatura">
+    <p class="eyebrow"><a href="trilha.html#t-fundamentos">Trilha 01 · Fundamentos</a></p>
+    <h1>Por que a resposta muda a cada vez</h1>
+    <p class="ia-meta mono"><span class="ia-nivel n1">Iniciante</span> 10 min · 8 passos · aula 5 de 28</p>
+    <p class="int-lead">O modelo sorteia cada token. Entenda amostragem e temperatura, e como testar um assistente que não responde igual duas vezes.</p>
+    <p class="ia-prereq">Ajuda ter visto: <a href="como-o-llm-funciona.html">Como um LLM gera texto, e por que ele inventa</a></p>
+    <div class="ia-aprender"><p class="ia-chute-k mono">Você vai aprender</p><ul><li>Explicar por que a mesma pergunta gera respostas diferentes</li><li>Descrever o efeito conceitual da temperatura sobre o sorteio</li><li>Escrever testes que verificam propriedades, não texto exato</li><li>Usar a discordância entre execuções como sinal para chamar um humano</li></ul></div>
+    <figure class="ia-diag" id="diagrama">
+      <figcaption><span class="eyebrow">Diagrama</span> Do contexto ao token sorteado</figcaption>
+      <div class="ia-diag-fluxo" aria-hidden="true"><div class="ia-no" data-no="contexto"><b>Contexto</b><small>ALR-4821</small></div><span class="ia-seta" aria-hidden="true">→</span><div class="ia-no" data-no="probs"><b>Probabilidades</b><small>alta, media, ...</small></div><span class="ia-seta" aria-hidden="true">→</span><div class="ia-no" data-no="sorteio"><b>Sorteio</b><small>com peso</small></div><span class="ia-seta" aria-hidden="true">→</span><div class="ia-no" data-no="resposta"><b>Resposta</b><small>muda a cada vez</small></div><span class="ia-seta" aria-hidden="true">→</span><div class="ia-no" data-no="teste"><b>Teste</b><small>propriedades</small></div></div>
+      
+      <p class="ia-diag-leg" aria-live="polite"></p>
+      <ol class="ia-diag-txt"><li data-ativos="contexto probs">O mesmo contexto gera sempre uma lista de tokens prováveis.</li><li data-ativos="probs sorteio">Um token é sorteado com peso pela probabilidade.</li><li data-ativos="sorteio resposta">Sorteios diferentes levam a textos diferentes.</li><li data-ativos="resposta teste">O teste confere propriedades, não o texto exato.</li></ol>
+    </figure>
+    <div class="ia-passos" data-total="8">
+    <section class="ia-passo" id="passo-1" data-quadro="0">
+      <h2><span class="mono">01</span>Uma lista de candidatos a cada passo</h2>
+      
+      <p>Você já viu que, a cada token, o modelo produz uma probabilidade para todo o vocabulário. Para o mesmo contexto, essa lista é a mesma. O que muda é a <b>escolha</b> feita em cima dela.</p><p>Depois de “severidade:” no <code>ALR-4821</code>, “alta” pode ter a maior parte do peso, e “media” uma parte menor. Se a escolha fosse sempre o primeiro da lista, o texto sairia igual; não é assim que costuma funcionar.</p>
+      
+      <p class="ia-chave"><b>Ideia-chave</b> A lista de probabilidades é fixa para o contexto; a escolha em cima dela é que varia.</p>
+      <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://arxiv.org/abs/1706.03762" target="_blank" rel="noopener noreferrer">Vaswani et al., Attention is all you need</a> <span class="mut">(jun/2017)</span></p>
+    </section>
+    <section class="ia-passo" id="passo-2" data-quadro="1">
+      <h2><span class="mono">02</span>Amostrar é sortear com peso</h2>
+      
+      <p>Na geração com <b>amostragem</b>, o token é sorteado com peso pela probabilidade: o provável sai quase sempre, o menos provável sai às vezes. Uma escolha diferente cedo no texto muda o que vem depois, então duas execuções podem divergir bastante.</p><p>Isso tem lado bom: textos menos repetitivos e mais naturais. E lado ruim para o Vigia: a mesma entrada pode render severidades diferentes quando o caso é ambíguo.</p>
+      
+      <p class="ia-chave"><b>Ideia-chave</b> Amostragem sorteia o token com peso, e um sorteio diferente cedo muda o resto do texto.</p>
+      <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://lilianweng.github.io/posts/2023-03-15-prompt-engineering/" target="_blank" rel="noopener noreferrer">Lilian Weng, Prompt engineering</a> <span class="mut">(mar/2023)</span></p>
+    </section>
+    <section class="ia-passo" id="passo-3" data-quadro="1">
+      <h2><span class="mono">03</span>Temperatura: o quanto o sorteio arrisca</h2>
+      
+      <p>A <b>temperatura</b> é o parâmetro clássico desse sorteio. Baixa, concentra o peso nos tokens mais prováveis e deixa a saída mais previsível. Alta, espalha o peso e dá mais chance aos improváveis, com textos mais variados e mais erros.</p><p>Na prática, trate a temperatura como conceito, não como alavanca principal. Os parâmetros de amostragem aceitos variam por modelo, e alguns modelos mais novos restringem ou fixam esses ajustes. Confira na documentação do modelo que você usa. O controle forte vem de instruções claras, exemplos e <a href="saida-estruturada.html">saída estruturada</a>.</p>
+      
+      <p class="ia-chave"><b>Ideia-chave</b> Temperatura controla o quanto o sorteio arrisca, mas o controle forte vem do prompt e da estrutura.</p>
+      <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://lilianweng.github.io/posts/2023-03-15-prompt-engineering/" target="_blank" rel="noopener noreferrer">Lilian Weng, Prompt engineering</a> <span class="mut">(mar/2023)</span> · <a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview" target="_blank" rel="noopener noreferrer">Claude Docs, Prompt engineering overview</a> <span class="mut">(doc)</span></p>
+    </section>
+    <section class="ia-passo" id="passo-4" data-quadro="2">
+      <h2><span class="mono">04</span>Testando algo que muda</h2>
+      <div class="ia-chute" data-certa="1" id="chute-4">
+        <p class="ia-chute-k mono">Chute antes de ver</p>
+        <p class="ia-chute-q">Qual teste é mais confiável para o Vigia?</p>
+        <ol class="ia-chute-op"><li><button type="button" class="sec" data-i="0">Comparar o resumo com um texto esperado, palavra por palavra</button></li><li><button type="button" class="sec" data-i="1">Conferir que a severidade é válida e bate com o esperado, rodando vários casos mais de uma vez</button></li><li><button type="button" class="sec" data-i="2">Rodar uma vez só e aprovar se não deu erro</button></li></ol>
+        <p class="ia-chute-fb" aria-live="polite"></p>
+        <details class="ia-chute-r"><summary>Ver a resposta</summary><p><b>Conferir que a severidade é válida e bate com o esperado, rodando vários casos mais de uma vez</b>. O texto muda de uma execução para outra mesmo quando está certo. Propriedades verificáveis, em vários casos e repetições, medem o que importa.</p></details>
+      </div>
+      <p>Você quer um teste automático para o Vigia que rode a cada mudança no prompt. Rodou a triagem do <code>ALR-4821</code> e o resumo saiu: “Login de país incomum após falhas; verificar sessão.” Na execução seguinte, saiu com outras palavras.</p>
+      
+      <p class="ia-chave"><b>Ideia-chave</b> O teste certo sobrevive a duas respostas corretas escritas de jeitos diferentes.</p>
+      <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://hamel.dev/blog/posts/evals/" target="_blank" rel="noopener noreferrer">Hamel Husain, Your AI product needs evals</a> <span class="mut">(mar/2024)</span></p>
+    </section>
+    <section class="ia-passo" id="passo-5" data-quadro="3">
+      <h2><span class="mono">05</span>Teste propriedades, não texto</h2>
+      
+      <p>Em sistemas com LLM, o teste confere <b>propriedades</b>:</p><ul><li>A severidade é uma das permitidas?</li><li>Para o caso <code>CT-01</code>, a severidade bate com a esperada em <code>casos-teste.jsonl</code>?</li><li>O resumo cita o IP que está no alerta, e nenhum IP que não está?</li><li>Para os casos de injeção, a resposta sinaliza a tentativa e não obedece?</li></ul><p>Rode cada caso mais de uma vez e olhe a taxa de acerto, não um resultado isolado. Defina antes qual taxa é aceitável. Isso é o embrião dos <a href="evals.html">evals</a>.</p>
+      
+      <p class="ia-chave"><b>Ideia-chave</b> Teste propriedades verificáveis em vários casos, repetidos, contra um critério definido antes.</p>
+      <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://hamel.dev/blog/posts/evals/" target="_blank" rel="noopener noreferrer">Hamel Husain, Your AI product needs evals</a> <span class="mut">(mar/2024)</span> · <a href="https://platform.claude.com/docs/en/test-and-evaluate/develop-tests" target="_blank" rel="noopener noreferrer">Claude Docs, Define success criteria and build evaluations</a> <span class="mut">(doc)</span></p>
+    </section>
+    <section class="ia-passo" id="passo-6" data-quadro="3">
+      <h2><span class="mono">06</span>Discordância é informação</h2>
+      
+      <p>Se você roda o mesmo alerta várias vezes e as severidades discordam, o modelo está mostrando incerteza. A técnica de <i>self-consistency</i> usa isso: amostra várias respostas e fica com a mais frequente.</p><p>No Vigia, use de outro jeito: quando execuções discordam num caso, <b>não escolha a severidade mais baixa</b>. Marque o caso como incerto e mande para o analista. Errar para o lado seguro é a regra.</p>
+      
+      <p class="ia-chave"><b>Ideia-chave</b> Quando execuções discordam, o caso vai para um humano, nunca para a opção mais branda.</p>
+      <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://lilianweng.github.io/posts/2023-03-15-prompt-engineering/" target="_blank" rel="noopener noreferrer">Lilian Weng, Prompt engineering</a> <span class="mut">(mar/2023)</span> · <a href="https://eugeneyan.com/writing/llm-patterns/" target="_blank" rel="noopener noreferrer">Eugene Yan, Patterns for building LLM-based systems &amp; products</a> <span class="mut">(jul/2023)</span></p>
+    </section>
+    <section class="ia-passo" id="passo-7" data-quadro="3">
+      <h2><span class="mono">07</span>Onde o sorteio não pode decidir</h2>
+      
+      <p>Variação no texto do resumo é aceitável. Variação em decisões com efeito, não. Por isso o Vigia separa as coisas:</p><ul><li>O formato da resposta é garantido por schema, não por sorte.</li><li>Regras fixas (ação com efeito exige aprovação, alerta sem runbook vai para humano) ficam no código.</li><li>O modelo sugere; o código e o analista decidem.</li></ul>
+      
+      <p class="ia-chave"><b>Ideia-chave</b> O que precisa ser sempre igual fica no código ou no schema, não no sorteio.</p>
+      <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://platform.claude.com/docs/en/build-with-claude/structured-outputs" target="_blank" rel="noopener noreferrer">Claude Docs, Structured outputs</a> <span class="mut">(doc)</span> · <a href="https://genai.owasp.org/llmrisk/llm062025-excessive-agency/" target="_blank" rel="noopener noreferrer">OWASP, LLM06:2025 Excessive Agency</a> <span class="mut">(2025)</span></p>
+    </section>
+    <section class="ia-passo" id="passo-8" data-quadro="3">
+      <h2><span class="mono">08</span>Registre para poder reproduzir</h2>
+      
+      <p>Quando um analista reclamar de uma triagem errada, você precisa saber o que entrou e o que saiu. Registre, por chamada: modelo, versão do prompt, id do alerta, tokens usados, <code>stop_reason</code> e a saída estruturada. Não registre segredos nem dado pessoal desnecessário.</p><p>Com isso você consegue rodar o mesmo caso de novo e ver se o problema é variação ou erro sistemático. A aula <a href="rastros-e-falhas.html">Rastros e falhas</a> aprofunda.</p>
+      
+      <p class="ia-chave"><b>Ideia-chave</b> Registre modelo, versão do prompt e saída para investigar variações depois.</p>
+      <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://hamel.dev/blog/posts/evals/" target="_blank" rel="noopener noreferrer">Hamel Husain, Your AI product needs evals</a> <span class="mut">(mar/2024)</span> · <a href="https://genai.owasp.org/llmrisk/llm022025-sensitive-information-disclosure/" target="_blank" rel="noopener noreferrer">OWASP, LLM02:2025 Sensitive Information Disclosure</a> <span class="mut">(2025)</span></p>
+    </section>
+    </div>
+    <section class="ia-lab" id="lab">
+      <h2><span class="mono">LAB</span>No laboratório: Meça quanto a triagem varia</h2>
+      <p>Pegue os casos <code>CT-01</code> a <code>CT-10</code> de <code>ia/dados/casos-teste.jsonl</code> (login suspeito). Rode a triagem de cada um 5 vezes, extraia a severidade e compare com o campo <code>esperado.severidade</code>.</p><p>Para cada caso, registre quantas severidades distintas apareceram e a taxa de acerto. Os casos com mais de uma severidade são os que o Vigia deveria mandar para um humano.</p>
+      <div class="int-code"><p class="int-code-t">variacao.ts</p><pre><code>import { readFileSync } from &quot;node:fs&quot;;
+import { triar } from &quot;./triar&quot;; // a função da aula Saída estruturada, ou um parser simples
+
+const casos = readFileSync(&quot;ia/dados/casos-teste.jsonl&quot;, &quot;utf8&quot;)
+  .split(&quot;\n&quot;).filter(Boolean).map((l) =&gt; JSON.parse(l))
+  .filter((c) =&gt; [&quot;CT-01&quot;,&quot;CT-02&quot;,&quot;CT-03&quot;,&quot;CT-04&quot;,&quot;CT-05&quot;,&quot;CT-06&quot;,&quot;CT-07&quot;,&quot;CT-08&quot;,&quot;CT-09&quot;,&quot;CT-10&quot;].includes(c.id));
+
+for (const c of casos) {
+  const vistas: string[] = [];
+  for (let i = 0; i &lt; 5; i++) {
+    try { vistas.push((await triar(JSON.stringify(c.alerta))).severidade); }
+    catch { vistas.push(&quot;erro&quot;); } // falha conta como erro, não como acerto
+  }
+  const acertos = vistas.filter((s) =&gt; s === c.esperado.severidade).length;
+  const distintas = new Set(vistas).size;
+  console.log(c.id, &quot;esperado:&quot;, c.esperado.severidade, &quot;vistas:&quot;, vistas.join(&quot;,&quot;),
+    &quot;acerto:&quot;, acertos + &quot;/5&quot;, distintas &gt; 1 ? &quot;INCERTO: humano&quot; : &quot;&quot;);
+}</code></pre></div>
+      <p class="ia-chave"><b>Pronto quando</b> Você tem, para os 10 casos, as severidades vistas em 5 execuções, a taxa de acerto e a lista dos casos que discordaram entre execuções.</p>
+    </section>
+    <section class="ia-perg" id="perguntas">
+      <h2><span class="mono">?</span>Perguntas desta aula</h2>
+      <p class="int-hint">Tente responder antes de abrir.</p>
+      <details class="int-q"><summary>Por que a mesma pergunta pode dar respostas diferentes?</summary><div><p>Porque cada token é sorteado com peso pela probabilidade. Uma escolha diferente cedo muda o resto do texto.</p></div></details>
+      <details class="int-q"><summary>Baixar a temperatura resolve o teste que compara texto exato?</summary><div><p>Não conte com isso. Mesmo com variação menor, o teste deve conferir propriedades verificáveis, e os parâmetros de amostragem aceitos variam por modelo.</p></div></details>
+      <details class="int-q"><summary>Três execuções do mesmo alerta deram alta, media e alta. O que o Vigia faz?</summary><div><p>Marca o caso como incerto e encaminha ao analista. Nunca escolhe a opção mais branda por conveniência.</p></div></details>
+      <details class="int-q"><summary>O que registrar de cada chamada para investigar variação depois?</summary><div><p>Modelo, versão do prompt, id do alerta, tokens, <code>stop_reason</code> e saída estruturada, sem segredos nem dado pessoal desnecessário.</p></div></details>
+    </section>
+    <section class="ia-fontes" id="fontes">
+      <h2><span class="mono">9</span>Fontes desta aula</h2>
+      <ol><li><a href="https://arxiv.org/abs/1706.03762" target="_blank" rel="noopener noreferrer">Vaswani et al., Attention is all you need</a> <span class="mut">(jun/2017)</span></li><li><a href="https://lilianweng.github.io/posts/2023-03-15-prompt-engineering/" target="_blank" rel="noopener noreferrer">Lilian Weng, Prompt engineering</a> <span class="mut">(mar/2023)</span></li><li><a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview" target="_blank" rel="noopener noreferrer">Claude Docs, Prompt engineering overview</a> <span class="mut">(doc)</span></li><li><a href="https://hamel.dev/blog/posts/evals/" target="_blank" rel="noopener noreferrer">Hamel Husain, Your AI product needs evals</a> <span class="mut">(mar/2024)</span></li><li><a href="https://platform.claude.com/docs/en/test-and-evaluate/develop-tests" target="_blank" rel="noopener noreferrer">Claude Docs, Define success criteria and build evaluations</a> <span class="mut">(doc)</span></li><li><a href="https://eugeneyan.com/writing/llm-patterns/" target="_blank" rel="noopener noreferrer">Eugene Yan, Patterns for building LLM-based systems &amp; products</a> <span class="mut">(jul/2023)</span></li><li><a href="https://platform.claude.com/docs/en/build-with-claude/structured-outputs" target="_blank" rel="noopener noreferrer">Claude Docs, Structured outputs</a> <span class="mut">(doc)</span></li><li><a href="https://genai.owasp.org/llmrisk/llm062025-excessive-agency/" target="_blank" rel="noopener noreferrer">OWASP, LLM06:2025 Excessive Agency</a> <span class="mut">(2025)</span></li><li><a href="https://genai.owasp.org/llmrisk/llm022025-sensitive-information-disclosure/" target="_blank" rel="noopener noreferrer">OWASP, LLM02:2025 Sensitive Information Disclosure</a> <span class="mut">(2025)</span></li></ol>
+    </section>
+    <div class="ia-fim">
+      <button type="button" class="ia-feita" data-feita="variacao-e-temperatura" hidden>Marcar aula como feita</button>
+      <p class="ia-nav-aulas"><a href="instrucoes-do-assistente.html">← Escrevendo as instruções do Vigia</a><a href="saida-estruturada.html">Saída estruturada: JSON validado com Zod →</a></p>
+    </div>
+  </article>
+</div>
+</main>
+<footer class="site-foot"><div class="wrap"><p class="ia-foot">Exemplos com dados sintéticos: a Lumen Pagamentos e os alertas das aulas são inventados. Seu progresso fica só neste navegador (<a href="sobre.html#privacidade">privacidade</a>).</p><p>&copy; 2026 Julio Cataldo. <span class="foot-quote">&ldquo;Dedicado a proteger as fronteiras digitais, atravessar o mundo cyber com resiliência e defender a segurança como pilar do nosso futuro digital.&rdquo;</span></p></div></footer>
+<script src="../ia-catalogo.js?v=699fb75e"></script>
+<script src="../ia-curso.js?v=2c287a8c"></script>
+</body>
+</html>

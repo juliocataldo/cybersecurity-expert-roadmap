@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Loop, permissões, limites, retries, timeouts, logs e estado: o que o código do Vigia controla e por que ele falha de forma segura.">
+<title>O harness: o código em volta do modelo &middot; IA Expert Guide</title>
+<!-- seo -->
+<link rel="canonical" href="https://www.juliocataldo.dev/ia/harness.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Cyber Expert Guide">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="O harness: o código em volta do modelo &middot; IA Expert Guide">
+<meta property="og:description" content="Loop, permissões, limites, retries, timeouts, logs e estado: o que o código do Vigia controla e por que ele falha de forma segura.">
+<meta property="og:url" content="https://www.juliocataldo.dev/ia/harness.html">
+<meta property="og:image" content="https://www.juliocataldo.dev/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cyber Expert Guide: roadmap de cibersegurança em português, por Julio Cataldo">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /seo -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a0a0a'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='17' font-weight='700' text-anchor='middle' fill='%23cf6a24'%3EJC%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../styles.css?v=4e6a09dc">
+<script src="../tema.js?v=733e83a3"></script>
+</head>
+<body>
+<header class="site">
+  <a class="wordmark" href="./">IA<span>/</span>EXPERT GUIDE</a>
+  <nav aria-label="Seções">
+    <a href="./">Início</a>
+    <a href="trilha.html" aria-current="page">Aulas</a>
+    <a href="praticar.html">Praticar</a>
+    <a href="casos.html">Na prática</a>
+    <a href="projetos.html">Projetos</a>
+    <a href="sobre.html">Sobre</a>
+    <a href="../">Cyber Expert Guide</a>
+  </nav>
+</header>
+<main class="wrap ia-wrap">
+<div class="ia-aula">
+  <nav class="ia-side" aria-label="Aulas do curso">
+    <p class="ia-side-prog mono" data-contador>28 aulas · o progresso fica só neste navegador</p>
+    <label class="sr" for="ia-filtro">Filtrar aulas</label>
+    <input type="text" id="ia-filtro" class="ia-filtro" placeholder="Filtrar aulas" autocomplete="off" hidden>
+    <details class="ia-side-t"><summary><span class="mono">01</span> Fundamentos</summary>
+    <ol class="ia-side-l">
+<li><a href="o-que-e-um-agente.html" data-aula="o-que-e-um-agente"><span class="ia-ck" aria-hidden="true"></span><span>O que é um agente (e o que não é)</span></a></li>
+<li><a href="como-o-llm-funciona.html" data-aula="como-o-llm-funciona"><span class="ia-ck" aria-hidden="true"></span><span>Como um LLM gera texto, e por que ele inventa</span></a></li>
+<li><a href="tokens-e-custo.html" data-aula="tokens-e-custo"><span class="ia-ck" aria-hidden="true"></span><span>Tokens, janela de contexto e custo de uma chamada</span></a></li>
+<li><a href="instrucoes-do-assistente.html" data-aula="instrucoes-do-assistente"><span class="ia-ck" aria-hidden="true"></span><span>Escrevendo as instruções do Vigia</span></a></li>
+<li><a href="variacao-e-temperatura.html" data-aula="variacao-e-temperatura"><span class="ia-ck" aria-hidden="true"></span><span>Por que a resposta muda a cada vez</span></a></li>
+<li><a href="saida-estruturada.html" data-aula="saida-estruturada"><span class="ia-ck" aria-hidden="true"></span><span>Saída estruturada: JSON validado com Zod</span></a></li>
+</ol>
+    </details>
+    <details class="ia-side-t" open><summary><span class="mono">02</span> Construindo o agente</summary>
+    <ol class="ia-side-l">
+<li><a href="ferramentas-e-loop.html" data-aula="ferramentas-e-loop"><span class="ia-ck" aria-hidden="true"></span><span>Ferramentas e o loop de tool use</span></a></li>
+<li><a href="workflow-ou-agente.html" data-aula="workflow-ou-agente"><span class="ia-ck" aria-hidden="true"></span><span>Workflow ou agente</span></a></li>
+<li><a href="harness.html" data-aula="harness" aria-current="page"><span class="ia-ck" aria-hidden="true"></span><span>O harness: o código em volta do modelo</span></a></li>
+<li><a href="contexto-e-memoria.html" data-aula="contexto-e-memoria"><span class="ia-ck" aria-hidden="true"></span><span>Contexto e memória</span></a></li>
+<li><a href="rag.html" data-aula="rag"><span class="ia-ck" aria-hidden="true"></span><span>Busca e RAG</span></a></li>
+<li><a href="busca-que-acerta.html" data-aula="busca-que-acerta"><span class="ia-ck" aria-hidden="true"></span><span>Busca que acerta</span></a></li>
+<li><a href="mcp.html" data-aula="mcp"><span class="ia-ck" aria-hidden="true"></span><span>MCP: ferramentas para qualquer agente</span></a></li>
+</ol>
+    </details>
+    <details class="ia-side-t"><summary><span class="mono">03</span> Arquiteturas agênticas</summary>
+    <ol class="ia-side-l">
+<li><a href="padroes-de-orquestracao.html" data-aula="padroes-de-orquestracao"><span class="ia-ck" aria-hidden="true"></span><span>Os padrões de orquestração</span></a></li>
+<li><a href="multiagente.html" data-aula="multiagente"><span class="ia-ck" aria-hidden="true"></span><span>Vários agentes: quando compensa</span></a></li>
+<li><a href="humano-no-loop.html" data-aula="humano-no-loop"><span class="ia-ck" aria-hidden="true"></span><span>Humano no loop e guardrails</span></a></li>
+<li><a href="prompt-injection.html" data-aula="prompt-injection"><span class="ia-ck" aria-hidden="true"></span><span>Segurança: prompt injection</span></a></li>
+<li><a href="agencia-e-saida-insegura.html" data-aula="agencia-e-saida-insegura"><span class="ia-ck" aria-hidden="true"></span><span>Agência excessiva e saída insegura</span></a></li>
+</ol>
+    </details>
+    <details class="ia-side-t"><summary><span class="mono">04</span> Confiança em produção</summary>
+    <ol class="ia-side-l">
+<li><a href="evals.html" data-aula="evals"><span class="ia-ck" aria-hidden="true"></span><span>Evals: conjunto de teste, rubrica e LLM juiz</span></a></li>
+<li><a href="prompt-em-producao.html" data-aula="prompt-em-producao"><span class="ia-ck" aria-hidden="true"></span><span>Prompt em produção: versão e regressão</span></a></li>
+<li><a href="rastros-e-falhas.html" data-aula="rastros-e-falhas"><span class="ia-ck" aria-hidden="true"></span><span>Rastros e modos de falha</span></a></li>
+<li><a href="custo-e-latencia.html" data-aula="custo-e-latencia"><span class="ia-ck" aria-hidden="true"></span><span>Custo e latência por execução</span></a></li>
+<li><a href="gateway.html" data-aula="gateway"><span class="ia-ck" aria-hidden="true"></span><span>Gateway: o portão entre os apps e o modelo</span></a></li>
+</ol>
+    </details>
+    <details class="ia-side-t"><summary><span class="mono">05</span> Do protótipo ao produto</summary>
+    <ol class="ia-side-l">
+<li><a href="metrica-de-sucesso.html" data-aula="metrica-de-sucesso"><span class="ia-ck" aria-hidden="true"></span><span>Métrica de sucesso de um produto com IA</span></a></li>
+<li><a href="quando-nao-usar.html" data-aula="quando-nao-usar"><span class="ia-ck" aria-hidden="true"></span><span>Quando não usar um agente</span></a></li>
+<li><a href="dados-e-lgpd.html" data-aula="dados-e-lgpd"><span class="ia-ck" aria-hidden="true"></span><span>Dados, LGPD e o modelo</span></a></li>
+<li><a href="lancar-e-operar.html" data-aula="lancar-e-operar"><span class="ia-ck" aria-hidden="true"></span><span>Lançar e operar</span></a></li>
+<li><a href="avaliar-fornecedor.html" data-aula="avaliar-fornecedor"><span class="ia-ck" aria-hidden="true"></span><span>Validar um agente de fornecedor</span></a></li>
+</ol>
+    </details>
+  </nav>
+  <article class="prose ia-art" data-aula="harness">
+    <p class="eyebrow"><a href="trilha.html#t-construindo">Trilha 02 · Construindo o agente</a></p>
+    <h1>O harness: o código em volta do modelo</h1>
+    <p class="ia-meta mono"><span class="ia-nivel n2">Intermediário</span> 13 min · 8 passos · aula 9 de 28</p>
+    <p class="int-lead">Loop, permissões, limites, retries, timeouts, logs e estado: o que o código do Vigia controla e por que ele falha de forma segura.</p>
+    <p class="ia-prereq">Ajuda ter visto: <a href="ferramentas-e-loop.html">Ferramentas e o loop de tool use</a></p>
+    <div class="ia-aprender"><p class="ia-chute-k mono">Você vai aprender</p><ul><li>Separar o que o modelo decide do que o harness garante</li><li>Exigir aprovação humana para bloquear_sessao no código</li><li>Aplicar orçamento de tokens, timeouts e retries seguros</li><li>Registrar a execução sem PII e falhar de forma segura</li></ul></div>
+    <figure class="ia-diag" id="diagrama">
+      <figcaption><span class="eyebrow">Diagrama</span> O harness em volta do Vigia</figcaption>
+      <div class="ia-diag-fluxo" aria-hidden="true"><div class="ia-no" data-no="pedido"><b>Pedido</b><small>analista autenticado</small></div><span class="ia-seta" aria-hidden="true">→</span><div class="ia-no" data-no="harness"><b>Harness</b><small>limites e estado</small></div><span class="ia-seta" aria-hidden="true">→</span><div class="ia-no" data-no="modelo"><b>Modelo</b></div><span class="ia-seta" aria-hidden="true">→</span><div class="ia-no" data-no="ferramentas"><b>Ferramentas</b><small>aprovação</small></div><span class="ia-seta" aria-hidden="true">→</span><div class="ia-no" data-no="log"><b>Registro</b><small>sem PII</small></div></div>
+      
+      <p class="ia-diag-leg" aria-live="polite"></p>
+      <ol class="ia-diag-txt"><li data-ativos="pedido harness">O harness recebe o pedido, cria o estado da tarefa e abre o orçamento.</li><li data-ativos="harness modelo">Chama o modelo com timeout e retry só para falhas transitórias.</li><li data-ativos="harness ferramentas">Ferramenta com efeito para e espera o analista. Sem resposta, é não.</li><li data-ativos="log">Cada volta vira uma linha de log com IDs, tempo e tokens, sem o texto do alerta.</li><li data-ativos="harness">Estourou um limite ou deu erro: o harness para e escala para um humano.</li></ol>
+    </figure>
+    <div class="ia-passos" data-total="8">
+    <section class="ia-passo" id="passo-1" data-quadro="0">
+      <h2><span class="mono">01</span>Quem decide o quê</h2>
+      
+      <p>Chame de <b>harness</b> todo o código em volta do modelo. O modelo decide qual ferramenta pedir, com que argumentos e o que escrever. O harness decide se o pedido é permitido, quanto pode custar, quanto tempo pode levar, o que fica registrado e o que acontece quando algo dá errado.</p>
+<ul><li><b>Modelo</b>: interpretar o alerta, escolher o próximo passo, redigir a conclusão.</li>
+<li><b>Harness</b>: loop, permissões, limites, retries, timeouts, logs, estado.</li></ul>
+      
+      <p class="ia-chave"><b>Ideia-chave</b> O modelo propõe; o harness garante.</p>
+      <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://www.anthropic.com/engineering/building-effective-agents" target="_blank" rel="noopener noreferrer">Anthropic, Building effective agents</a> <span class="mut">(dez/2024)</span> · <a href="https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/" target="_blank" rel="noopener noreferrer">OpenAI, A practical guide to building agents</a> <span class="mut">(jan/2026)</span></p>
+    </section>
+    <section class="ia-passo" id="passo-2">
+      <h2><span class="mono">02</span>Chega o bloquear_sessao</h2>
+      <div class="ia-chute" data-certa="2" id="chute-2">
+        <p class="ia-chute-k mono">Chute antes de ver</p>
+        <p class="ia-chute-q">O prompt diz &quot;nunca bloqueie sem confirmar&quot;. O modelo pede bloquear_sessao direto. O que acontece?</p>
+        <ol class="ia-chute-op"><li><button type="button" class="sec" data-i="0">Nada: o modelo sempre segue o system prompt, então ele não vai pedir</button></li><li><button type="button" class="sec" data-i="1">A sessão é bloqueada, porque o harness executa o que o modelo pede</button></li><li><button type="button" class="sec" data-i="2">Depende do harness: se o código exige aprovação para efeito: true, nada roda sem o analista</button></li></ol>
+        <p class="ia-chute-fb" aria-live="polite"></p>
+        <details class="ia-chute-r"><summary>Ver a resposta</summary><p><b>Depende do harness: se o código exige aprovação para efeito: true, nada roda sem o analista</b>. O prompt é uma orientação que o modelo pode não seguir, por erro ou por injeção. A garantia é o código: efeito: true chama o aprovador antes de executar.</p></details>
+      </div>
+      <p>O Vigia ganha sua primeira ferramenta com efeito: <code>bloquear_sessao</code>, que encerra as sessões de um usuário. No ALR-4832, com <code>u-1042</code> acessando o painel de transferências a partir do IP do ALR-4821, ela faz sentido.</p>
+<p>Alguém sugere colocar no system prompt: "nunca bloqueie sem confirmar com o analista". Pense no que acontece se o modelo pedir a ferramenta mesmo assim.</p>
+      <div class="int-code"><p class="int-code-t">ferramentas.ts (acréscimo)</p><pre><code>bloquear_sessao: {
+  descricao: &quot;Encerra as sessões ativas de um usuário. Use só com indício forte de conta comprometida.&quot;,
+  schema: z.object({ usuario: USUARIO, motivo: z.string().min(10).max(300) }),
+  efeito: true,                       // o harness exige aprovação, não importa o que o prompt diga
+  executar: async ({ usuario, motivo }) =&gt; (await idp.revogarSessoes(usuario, motivo), &quot;sessões encerradas&quot;),
+},</code></pre></div>
+      <p class="ia-chave"><b>Ideia-chave</b> Ferramenta com efeito muda o risco do agente inteiro.</p>
+      <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://genai.owasp.org/llmrisk/llm062025-excessive-agency/" target="_blank" rel="noopener noreferrer">OWASP, LLM06:2025 Excessive Agency</a> <span class="mut">(2025)</span></p>
+    </section>
+    <section class="ia-passo" id="passo-3" data-quadro="2">
+      <h2><span class="mono">03</span>Permissão mora no código</h2>
+      
+      <p>A checagem <code>if (f.efeito &amp;&amp; !(await aprovar(...)))</code> roda sempre, para qualquer pedido. O analista vê exatamente o que será feito (ferramenta, usuário, motivo) e responde sim ou não. Sem resposta no prazo, ou com o canal fora do ar, a resposta é não.</p>
+<p>Some a isso o menor privilégio: a credencial de <code>bloquear_sessao</code> só revoga sessões; a de <code>historico_login</code> só lê. E cada tarefa roda no contexto do analista que pediu.</p>
+      <div class="int-code"><p class="int-code-t">aprovador.ts</p><pre><code>import { chat } from &quot;./chat&quot;; // integração com o canal do SOC
+
+// O analista vê o pedido exato. Sem resposta em 2 minutos, a resposta é não.
+export async function aprovarNoChat(ferramenta: string, input: unknown): Promise&lt;boolean&gt; {
+  try {
+    const r = await chat.pedirAprovacao({ ferramenta, input, prazoMs: 120_000 });
+    return r === &quot;aprovado&quot;;
+  } catch {
+    return false;   // timeout, erro de rede, canal fora: fail secure
+  }
+}</code></pre></div>
+      <p class="ia-chave"><b>Ideia-chave</b> Aprovação e privilégio são garantidos pelo código, não pedidos ao modelo.</p>
+      <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://genai.owasp.org/llmrisk/llm062025-excessive-agency/" target="_blank" rel="noopener noreferrer">OWASP, LLM06:2025 Excessive Agency</a> <span class="mut">(2025)</span> · <a href="https://genai.owasp.org/llmrisk/llm01-prompt-injection/" target="_blank" rel="noopener noreferrer">OWASP, LLM01:2025 Prompt Injection</a> <span class="mut">(2025)</span> · <a href="https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/" target="_blank" rel="noopener noreferrer">OpenAI, A practical guide to building agents</a> <span class="mut">(jan/2026)</span></p>
+    </section>
+    <section class="ia-passo" id="passo-4" data-quadro="1">
+      <h2><span class="mono">04</span>Limites: voltas, tokens e chamadas</h2>
+      
+      <p><code>MAX_VOLTAS</code> é só o primeiro teto. O harness do Vigia também soma os tokens de cada resposta (<code>usage</code>) num orçamento por tarefa e conta quantas vezes cada ferramenta foi chamada. Uma injeção que mande "consulte o histórico de novo" esbarra no limite em poucas voltas.</p>
+<p>Estourou um limite: a tarefa para com um motivo claro, e não com uma resposta pela metade.</p>
+      <div class="int-code"><p class="int-code-t">limites.ts</p><pre><code>import Anthropic from &quot;@anthropic-ai/sdk&quot;;
+
+export const LIMITES = { voltas: 10, tokensPorTarefa: 60_000, chamadasPorFerramenta: 5 };
+export class LimiteAtingido extends Error {}
+
+export type Estado = {
+  id: string;
+  status: &quot;rodando&quot; | &quot;aguardando_aprovacao&quot; | &quot;concluido&quot; | &quot;escalado&quot;;
+  tokens: number;
+  chamadas: Record&lt;string, number&gt;;
+};
+
+export function contarTokens(e: Estado, uso: Anthropic.Usage) {
+  e.tokens += uso.input_tokens + uso.output_tokens;
+  if (e.tokens &gt; LIMITES.tokensPorTarefa) throw new LimiteAtingido(&quot;orçamento de tokens&quot;);
+}
+
+export function contarChamada(e: Estado, nome: string) {
+  e.chamadas[nome] = (e.chamadas[nome] ?? 0) + 1;
+  if (e.chamadas[nome] &gt; LIMITES.chamadasPorFerramenta) throw new LimiteAtingido(&quot;chamadas a &quot; + nome);
+}</code></pre></div>
+      <p class="ia-chave"><b>Ideia-chave</b> Cada recurso que o agente consome tem um teto no harness.</p>
+      <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://genai.owasp.org/llmrisk/llm102025-unbounded-consumption/" target="_blank" rel="noopener noreferrer">OWASP, LLM10:2025 Unbounded Consumption</a> <span class="mut">(2025)</span> · <a href="https://www.anthropic.com/engineering/building-effective-agents" target="_blank" rel="noopener noreferrer">Anthropic, Building effective agents</a> <span class="mut">(dez/2024)</span></p>
+    </section>
+    <section class="ia-passo" id="passo-5" data-quadro="1">
+      <h2><span class="mono">05</span>Timeouts e retries</h2>
+      
+      <p>Toda espera tem prazo. O cliente do SDK recebe <code>timeout</code> e <code>maxRetries</code>, e o SDK já repete sozinho algumas falhas transitórias, como erro de conexão e excesso de requisições. Cada ferramenta usa <code>AbortSignal.timeout</code> nas chamadas de rede.</p>
+<p>Retry é seguro para leitura. Para ação com efeito, não: repetir <code>bloquear_sessao</code> depois de um timeout pode executar duas vezes algo que já aconteceu. Ação com efeito não é repetida pelo harness; se o resultado for incerto, o analista confere.</p>
+      <div class="int-code"><p class="int-code-t">cliente.ts</p><pre><code>import Anthropic from &quot;@anthropic-ai/sdk&quot;;
+
+// Chamada ao modelo: prazo e retry para falhas transitórias.
+export const client = new Anthropic({ timeout: 60_000, maxRetries: 2 });
+
+// Ferramenta de leitura: prazo curto em toda chamada de rede.
+export async function consultarThreatIntel(ip: string) {
+  const r = await fetch(process.env.TI_URL + &quot;/ip/&quot; + encodeURIComponent(ip), {
+    headers: { authorization: &quot;Bearer &quot; + process.env.TI_TOKEN },   // token de leitura, vindo do cofre
+    signal: AbortSignal.timeout(5_000),
+  });
+  if (!r.ok) throw new Error(&quot;threat intel &quot; + r.status);           // vira is_error genérico no loop
+  return r.json();
+}</code></pre></div>
+      <p class="ia-chave"><b>Ideia-chave</b> Repita leitura; nunca repita às cegas uma ação com efeito.</p>
+      <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://github.com/anthropics/anthropic-sdk-typescript" target="_blank" rel="noopener noreferrer">Anthropic TypeScript SDK (GitHub)</a> <span class="mut">(repo)</span> · <a href="https://genai.owasp.org/llmrisk/llm062025-excessive-agency/" target="_blank" rel="noopener noreferrer">OWASP, LLM06:2025 Excessive Agency</a> <span class="mut">(2025)</span></p>
+    </section>
+    <section class="ia-passo" id="passo-6" data-quadro="3">
+      <h2><span class="mono">06</span>Registro sem PII</h2>
+      
+      <p>Sem registro, você não sabe por que o Vigia fechou um alerta. O harness grava uma linha estruturada por evento: ID da tarefa, volta, ferramenta, se houve aprovação e de quem, duração e tokens. Isso é o começo do rastro que a aula de <a href="rastros-e-falhas.html">rastros e falhas</a> aprofunda.</p>
+<p>O que não entra: texto livre do alerta, saída bruta das ferramentas, tokens de acesso, senhas. Use os IDs (<code>ALR-4821</code>, <code>u-1042</code>) e guarde o conteúdo, se precisar, num lugar com acesso e retenção próprios.</p>
+      <div class="int-code"><p class="int-code-t">registro.ts</p><pre><code>// Uma linha JSON por evento: IDs e métricas, nunca o texto do alerta, segredos ou tokens.
+export function registrar(evento: {
+  tarefa: string; volta?: number; ferramenta?: string;
+  aprovado?: boolean; aprovador?: string; ms?: number; tokens?: number; erro?: string;
+}) {
+  console.log(JSON.stringify({ ts: new Date().toISOString(), ...evento }));
+}</code></pre></div>
+      <p class="ia-chave"><b>Ideia-chave</b> Log responde o que aconteceu sem virar um vazamento de dados.</p>
+      <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://github.com/open-telemetry/semantic-conventions-genai" target="_blank" rel="noopener noreferrer">OpenTelemetry, semantic conventions for GenAI (GitHub)</a> <span class="mut">(repo)</span> · <a href="https://langfuse.com/docs" target="_blank" rel="noopener noreferrer">Langfuse, documentação</a> <span class="mut">(doc)</span> · <a href="https://genai.owasp.org/llmrisk/llm022025-sensitive-information-disclosure/" target="_blank" rel="noopener noreferrer">OWASP, LLM02:2025 Sensitive Information Disclosure</a> <span class="mut">(2025)</span></p>
+    </section>
+    <section class="ia-passo" id="passo-7" data-quadro="4">
+      <h2><span class="mono">07</span>Estado da tarefa</h2>
+      
+      <p>O modelo não guarda nada entre chamadas: quem guarda é o harness. O <code>Estado</code> diz em que ponto a tarefa está (rodando, aguardando aprovação, concluída, escalada), quanto já gastou e o histórico de mensagens.</p>
+<p>Com o estado persistido, uma aprovação que demora não prende um processo aberto: a tarefa fica em <code>aguardando_aprovacao</code> e retoma quando o analista responde. A próxima aula trata do que entra nesse histórico.</p>
+      
+      <p class="ia-chave"><b>Ideia-chave</b> O harness guarda o estado; o modelo recebe só o que precisa a cada volta.</p>
+      <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents" target="_blank" rel="noopener noreferrer">Anthropic, Effective context engineering for AI agents</a> <span class="mut">(set/2025)</span> · <a href="https://platform.claude.com/docs/en/build-with-claude/context-windows" target="_blank" rel="noopener noreferrer">Claude Docs, Context windows</a> <span class="mut">(doc)</span></p>
+    </section>
+    <section class="ia-passo" id="passo-8" data-quadro="4">
+      <h2><span class="mono">08</span>Fail secure</h2>
+      
+      <p>Todo caminho de erro termina no mesmo lugar: a ação não acontece e um humano é avisado. Parada inesperada, limite atingido, aprovação sem resposta, validação que falhou, exceção desconhecida.</p>
+<p>A resposta ao analista diz que a triagem não foi concluída. Ela não inventa severidade nem fecha o alerta. Um Vigia que para cedo demais custa alguns minutos de analista; um que segue em frente no erro pode bloquear a pessoa errada ou fechar um ataque real.</p>
+      <div class="int-code"><p class="int-code-t">tarefa.ts</p><pre><code>import { randomUUID } from &quot;node:crypto&quot;;
+import { investigar, type Aprovador } from &quot;./agente&quot;;
+import { LimiteAtingido } from &quot;./limites&quot;;
+import { registrar } from &quot;./registro&quot;;
+
+export async function triar(alerta: { id: string }, aprovar: Aprovador) {
+  const tarefa = randomUUID();
+  try {
+    const resposta = await investigar(JSON.stringify(alerta), aprovar);
+    registrar({ tarefa, ferramenta: &quot;fim&quot; });
+    return { status: &quot;concluido&quot;, resposta };
+  } catch (e) {
+    registrar({ tarefa, erro: e instanceof LimiteAtingido ? e.message : &quot;erro interno&quot; });
+    return { status: &quot;escalado&quot;, resposta: &quot;Triagem de &quot; + alerta.id + &quot; não concluída. Encaminhada a um analista.&quot; };
+  }
+}</code></pre></div>
+      <p class="ia-chave"><b>Ideia-chave</b> Erro no harness significa negar e escalar, nunca seguir em frente.</p>
+      <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://genai.owasp.org/llmrisk/llm062025-excessive-agency/" target="_blank" rel="noopener noreferrer">OWASP, LLM06:2025 Excessive Agency</a> <span class="mut">(2025)</span> · <a href="https://www.anthropic.com/engineering/building-effective-agents" target="_blank" rel="noopener noreferrer">Anthropic, Building effective agents</a> <span class="mut">(dez/2024)</span></p>
+    </section>
+    </div>
+    <section class="ia-lab" id="lab">
+      <h2><span class="mono">LAB</span>No laboratório: Ponha o harness à prova</h2>
+      <p>Acrescente ao agente da aula <a href="ferramentas-e-loop.html">ferramentas e loop</a> a ferramenta <code>bloquear_sessao</code> (com um stub de <code>idp.revogarSessoes</code> que só imprime), o orçamento de <code>limites.ts</code>, o <code>registro.ts</code> e o <code>tarefa.ts</code>.</p>
+<ul><li>Rode o <code>ALR-4832</code> de <code>ia/dados/alertas.json</code> com um aprovador que sempre recusa. Confira que o stub não imprimiu nada e que o modelo recebeu "ação recusada pelo analista".</li>
+<li>Baixe <code>tokensPorTarefa</code> para 3000 e rode de novo. A tarefa deve terminar como <code>escalado</code>.</li>
+<li>Procure no log o texto do campo <code>detalhe</code> do alerta. Ele não pode aparecer.</li></ul>
+      
+      <p class="ia-chave"><b>Pronto quando</b> Com o aprovador negando, nenhuma sessão é revogada; com o orçamento baixo, a tarefa termina escalada; e o log não contém o texto do alerta.</p>
+    </section>
+    <section class="ia-perg" id="perguntas">
+      <h2><span class="mono">?</span>Perguntas desta aula</h2>
+      <p class="int-hint">Tente responder antes de abrir.</p>
+      <details class="int-q"><summary>Por que a aprovação fica no código e não no prompt?</summary><div><p>Porque o prompt pode ser ignorado por erro ou por prompt injection. A checagem no código roda sempre, para qualquer pedido com <code>efeito: true</code>.</p></div></details>
+      <details class="int-q"><summary>O pedido de aprovação expirou depois de dois minutos. O que o harness faz?</summary><div><p>Trata como recusa. A ferramenta não roda, o modelo recebe <code>is_error</code> e a tarefa segue ou escala, mas nada com efeito acontece sem um sim explícito.</p></div></details>
+      <details class="int-q"><summary>Por que não repetir bloquear_sessao depois de um timeout?</summary><div><p>Porque o timeout não prova que a ação falhou. Ela pode ter acontecido. Repetir às cegas uma ação com efeito pode duplicá-la; o analista confere o estado real.</p></div></details>
+      <details class="int-q"><summary>O que entra e o que não entra no log do Vigia?</summary><div><p>Entram IDs, volta, ferramenta, decisão de aprovação, duração e tokens. Não entram texto livre do alerta, saída bruta das ferramentas, tokens de acesso ou senhas.</p></div></details>
+    </section>
+    <section class="ia-fontes" id="fontes">
+      <h2><span class="mono">11</span>Fontes desta aula</h2>
+      <ol><li><a href="https://www.anthropic.com/engineering/building-effective-agents" target="_blank" rel="noopener noreferrer">Anthropic, Building effective agents</a> <span class="mut">(dez/2024)</span></li><li><a href="https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/" target="_blank" rel="noopener noreferrer">OpenAI, A practical guide to building agents</a> <span class="mut">(jan/2026)</span></li><li><a href="https://genai.owasp.org/llmrisk/llm062025-excessive-agency/" target="_blank" rel="noopener noreferrer">OWASP, LLM06:2025 Excessive Agency</a> <span class="mut">(2025)</span></li><li><a href="https://genai.owasp.org/llmrisk/llm01-prompt-injection/" target="_blank" rel="noopener noreferrer">OWASP, LLM01:2025 Prompt Injection</a> <span class="mut">(2025)</span></li><li><a href="https://genai.owasp.org/llmrisk/llm102025-unbounded-consumption/" target="_blank" rel="noopener noreferrer">OWASP, LLM10:2025 Unbounded Consumption</a> <span class="mut">(2025)</span></li><li><a href="https://github.com/anthropics/anthropic-sdk-typescript" target="_blank" rel="noopener noreferrer">Anthropic TypeScript SDK (GitHub)</a> <span class="mut">(repo)</span></li><li><a href="https://github.com/open-telemetry/semantic-conventions-genai" target="_blank" rel="noopener noreferrer">OpenTelemetry, semantic conventions for GenAI (GitHub)</a> <span class="mut">(repo)</span></li><li><a href="https://langfuse.com/docs" target="_blank" rel="noopener noreferrer">Langfuse, documentação</a> <span class="mut">(doc)</span></li><li><a href="https://genai.owasp.org/llmrisk/llm022025-sensitive-information-disclosure/" target="_blank" rel="noopener noreferrer">OWASP, LLM02:2025 Sensitive Information Disclosure</a> <span class="mut">(2025)</span></li><li><a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents" target="_blank" rel="noopener noreferrer">Anthropic, Effective context engineering for AI agents</a> <span class="mut">(set/2025)</span></li><li><a href="https://platform.claude.com/docs/en/build-with-claude/context-windows" target="_blank" rel="noopener noreferrer">Claude Docs, Context windows</a> <span class="mut">(doc)</span></li></ol>
+    </section>
+    <div class="ia-fim">
+      <button type="button" class="ia-feita" data-feita="harness" hidden>Marcar aula como feita</button>
+      <p class="ia-nav-aulas"><a href="workflow-ou-agente.html">← Workflow ou agente</a><a href="contexto-e-memoria.html">Contexto e memória →</a></p>
+    </div>
+  </article>
+</div>
+</main>
+<footer class="site-foot"><div class="wrap"><p class="ia-foot">Exemplos com dados sintéticos: a Lumen Pagamentos e os alertas das aulas são inventados. Seu progresso fica só neste navegador (<a href="sobre.html#privacidade">privacidade</a>).</p><p>&copy; 2026 Julio Cataldo. <span class="foot-quote">&ldquo;Dedicado a proteger as fronteiras digitais, atravessar o mundo cyber com resiliência e defender a segurança como pilar do nosso futuro digital.&rdquo;</span></p></div></footer>
+<script src="../ia-catalogo.js?v=699fb75e"></script>
+<script src="../ia-curso.js?v=2c287a8c"></script>
+</body>
+</html>

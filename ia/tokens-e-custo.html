@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Tudo no LLM se mede em tokens: limite, latência e conta. Aprenda a calcular o custo do Vigia, usar caching e escolher o modelo.">
+<title>Tokens, janela de contexto e custo de uma chamada &middot; IA Expert Guide</title>
+<!-- seo -->
+<link rel="canonical" href="https://www.juliocataldo.dev/ia/tokens-e-custo.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Cyber Expert Guide">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Tokens, janela de contexto e custo de uma chamada &middot; IA Expert Guide">
+<meta property="og:description" content="Tudo no LLM se mede em tokens: limite, latência e conta. Aprenda a calcular o custo do Vigia, usar caching e escolher o modelo.">
+<meta property="og:url" content="https://www.juliocataldo.dev/ia/tokens-e-custo.html">
+<meta property="og:image" content="https://www.juliocataldo.dev/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cyber Expert Guide: roadmap de cibersegurança em português, por Julio Cataldo">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /seo -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a0a0a'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='17' font-weight='700' text-anchor='middle' fill='%23cf6a24'%3EJC%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../styles.css?v=4e6a09dc">
+<script src="../tema.js?v=733e83a3"></script>
+</head>
+<body>
+<header class="site">
+  <a class="wordmark" href="./">IA<span>/</span>EXPERT GUIDE</a>
+  <nav aria-label="Seções">
+    <a href="./">Início</a>
+    <a href="trilha.html" aria-current="page">Aulas</a>
+    <a href="praticar.html">Praticar</a>
+    <a href="casos.html">Na prática</a>
+    <a href="projetos.html">Projetos</a>
+    <a href="sobre.html">Sobre</a>
+    <a href="../">Cyber Expert Guide</a>
+  </nav>
+</header>
+<main class="wrap ia-wrap">
+<div class="ia-aula">
+  <nav class="ia-side" aria-label="Aulas do curso">
+    <p class="ia-side-prog mono" data-contador>28 aulas · o progresso fica só neste navegador</p>
+    <label class="sr" for="ia-filtro">Filtrar aulas</label>
+    <input type="text" id="ia-filtro" class="ia-filtro" placeholder="Filtrar aulas" autocomplete="off" hidden>
+    <details class="ia-side-t" open><summary><span class="mono">01</span> Fundamentos</summary>
+    <ol class="ia-side-l">
+<li><a href="o-que-e-um-agente.html" data-aula="o-que-e-um-agente"><span class="ia-ck" aria-hidden="true"></span><span>O que é um agente (e o que não é)</span></a></li>
+<li><a href="como-o-llm-funciona.html" data-aula="como-o-llm-funciona"><span class="ia-ck" aria-hidden="true"></span><span>Como um LLM gera texto, e por que ele inventa</span></a></li>
+<li><a href="tokens-e-custo.html" data-aula="tokens-e-custo" aria-current="page"><span class="ia-ck" aria-hidden="true"></span><span>Tokens, janela de contexto e custo de uma chamada</span></a></li>
+<li><a href="instrucoes-do-assistente.html" data-aula="instrucoes-do-assistente"><span class="ia-ck" aria-hidden="true"></span><span>Escrevendo as instruções do Vigia</span></a></li>
+<li><a href="variacao-e-temperatura.html" data-aula="variacao-e-temperatura"><span class="ia-ck" aria-hidden="true"></span><span>Por que a resposta muda a cada vez</span></a></li>
+<li><a href="saida-estruturada.html" data-aula="saida-estruturada"><span class="ia-ck" aria-hidden="true"></span><span>Saída estruturada: JSON validado com Zod</span></a></li>
+</ol>
+    </details>
+    <details class="ia-side-t"><summary><span class="mono">02</span> Construindo o agente</summary>
+    <ol class="ia-side-l">
+<li><a href="ferramentas-e-loop.html" data-aula="ferramentas-e-loop"><span class="ia-ck" aria-hidden="true"></span><span>Ferramentas e o loop de tool use</span></a></li>
+<li><a href="workflow-ou-agente.html" data-aula="workflow-ou-agente"><span class="ia-ck" aria-hidden="true"></span><span>Workflow ou agente</span></a></li>
+<li><a href="harness.html" data-aula="harness"><span class="ia-ck" aria-hidden="true"></span><span>O harness: o código em volta do modelo</span></a></li>
+<li><a href="contexto-e-memoria.html" data-aula="contexto-e-memoria"><span class="ia-ck" aria-hidden="true"></span><span>Contexto e memória</span></a></li>
+<li><a href="rag.html" data-aula="rag"><span class="ia-ck" aria-hidden="true"></span><span>Busca e RAG</span></a></li>
+<li><a href="busca-que-acerta.html" data-aula="busca-que-acerta"><span class="ia-ck" aria-hidden="true"></span><span>Busca que acerta</span></a></li>
+<li><a href="mcp.html" data-aula="mcp"><span class="ia-ck" aria-hidden="true"></span><span>MCP: ferramentas para qualquer agente</span></a></li>
+</ol>
+    </details>
+    <details class="ia-side-t"><summary><span class="mono">03</span> Arquiteturas agênticas</summary>
+    <ol class="ia-side-l">
+<li><a href="padroes-de-orquestracao.html" data-aula="padroes-de-orquestracao"><span class="ia-ck" aria-hidden="true"></span><span>Os padrões de orquestração</span></a></li>
+<li><a href="multiagente.html" data-aula="multiagente"><span class="ia-ck" aria-hidden="true"></span><span>Vários agentes: quando compensa</span></a></li>
+<li><a href="humano-no-loop.html" data-aula="humano-no-loop"><span class="ia-ck" aria-hidden="true"></span><span>Humano no loop e guardrails</span></a></li>
+<li><a href="prompt-injection.html" data-aula="prompt-injection"><span class="ia-ck" aria-hidden="true"></span><span>Segurança: prompt injection</span></a></li>
+<li><a href="agencia-e-saida-insegura.html" data-aula="agencia-e-saida-insegura"><span class="ia-ck" aria-hidden="true"></span><span>Agência excessiva e saída insegura</span></a></li>
+</ol>
+    </details>
+    <details class="ia-side-t"><summary><span class="mono">04</span> Confiança em produção</summary>
+    <ol class="ia-side-l">
+<li><a href="evals.html" data-aula="evals"><span class="ia-ck" aria-hidden="true"></span><span>Evals: conjunto de teste, rubrica e LLM juiz</span></a></li>
+<li><a href="prompt-em-producao.html" data-aula="prompt-em-producao"><span class="ia-ck" aria-hidden="true"></span><span>Prompt em produção: versão e regressão</span></a></li>
+<li><a href="rastros-e-falhas.html" data-aula="rastros-e-falhas"><span class="ia-ck" aria-hidden="true"></span><span>Rastros e modos de falha</span></a></li>
+<li><a href="custo-e-latencia.html" data-aula="custo-e-latencia"><span class="ia-ck" aria-hidden="true"></span><span>Custo e latência por execução</span></a></li>
+<li><a href="gateway.html" data-aula="gateway"><span class="ia-ck" aria-hidden="true"></span><span>Gateway: o portão entre os apps e o modelo</span></a></li>
+</ol>
+    </details>
+    <details class="ia-side-t"><summary><span class="mono">05</span> Do protótipo ao produto</summary>
+    <ol class="ia-side-l">
+<li><a href="metrica-de-sucesso.html" data-aula="metrica-de-sucesso"><span class="ia-ck" aria-hidden="true"></span><span>Métrica de sucesso de um produto com IA</span></a></li>
+<li><a href="quando-nao-usar.html" data-aula="quando-nao-usar"><span class="ia-ck" aria-hidden="true"></span><span>Quando não usar um agente</span></a></li>
+<li><a href="dados-e-lgpd.html" data-aula="dados-e-lgpd"><span class="ia-ck" aria-hidden="true"></span><span>Dados, LGPD e o modelo</span></a></li>
+<li><a href="lancar-e-operar.html" data-aula="lancar-e-operar"><span class="ia-ck" aria-hidden="true"></span><span>Lançar e operar</span></a></li>
+<li><a href="avaliar-fornecedor.html" data-aula="avaliar-fornecedor"><span class="ia-ck" aria-hidden="true"></span><span>Validar um agente de fornecedor</span></a></li>
+</ol>
+    </details>
+  </nav>
+  <article class="prose ia-art" data-aula="tokens-e-custo">
+    <p class="eyebrow"><a href="trilha.html#t-fundamentos">Trilha 01 · Fundamentos</a></p>
+    <h1>Tokens, janela de contexto e custo de uma chamada</h1>
+    <p class="ia-meta mono"><span class="ia-nivel n1">Iniciante</span> 13 min · 9 passos · aula 3 de 28</p>
+    <p class="int-lead">Tudo no LLM se mede em tokens: limite, latência e conta. Aprenda a calcular o custo do Vigia, usar caching e escolher o modelo.</p>
+    <p class="ia-prereq">Ajuda ter visto: <a href="como-o-llm-funciona.html">Como um LLM gera texto, e por que ele inventa</a></p>
+    <div class="ia-aprender"><p class="ia-chute-k mono">Você vai aprender</p><ul><li>Explicar o que entra na janela de contexto de uma chamada</li><li>Calcular o custo de uma chamada a partir dos tokens de entrada e saída</li><li>Usar prompt caching para o prefixo fixo do Vigia</li><li>Escolher o modelo medindo qualidade e custo por tarefa</li></ul></div>
+    <figure class="ia-diag" id="diagrama">
+      <figcaption><span class="eyebrow">Diagrama</span> Onde estão os tokens de uma chamada</figcaption>
+      <div class="ia-diag-fluxo" aria-hidden="true"><div class="ia-no" data-no="sistema"><b>Instruções</b><small>fixas</small></div><span class="ia-seta" aria-hidden="true">→</span><div class="ia-no" data-no="runbooks"><b>Runbooks</b><small>fixos, grandes</small></div><span class="ia-seta" aria-hidden="true">→</span><div class="ia-no" data-no="alerta"><b>Alerta</b><small>varia</small></div><span class="ia-seta" aria-hidden="true">→</span><div class="ia-no" data-no="modelo"><b>Modelo</b><small>lê tudo</small></div><span class="ia-seta" aria-hidden="true">→</span><div class="ia-no" data-no="resposta"><b>Resposta</b><small>tokens de saída</small></div></div>
+      
+      <p class="ia-diag-leg" aria-live="polite"></p>
+      <ol class="ia-diag-txt"><li data-ativos="sistema runbooks alerta">Tudo que vai na chamada conta como entrada e ocupa a janela.</li><li data-ativos="modelo resposta">A resposta é cobrada como saída, a um preço diferente.</li><li data-ativos="sistema runbooks">O prefixo fixo pode ir para o cache e ser lido mais barato nas próximas chamadas.</li><li data-ativos="runbooks modelo">Muito texto no meio do contexto tende a ser menos aproveitado.</li></ol>
+    </figure>
+    <div class="ia-passos" data-total="9">
+    <section class="ia-passo" id="passo-1" data-quadro="0">
+      <h2><span class="mono">01</span>O token é a unidade de tudo</h2>
+      
+      <p>O modelo não lê letras: lê tokens. Uma palavra comum pode ser um token; uma palavra longa ou rara vira vários. Em português, o mesmo conteúdo costuma gastar mais tokens que em inglês, porque o vocabulário foi montado com muito texto em inglês. Meça com os seus dados em vez de supor.</p><p>Tudo é contado em tokens: o tamanho máximo do contexto, o tamanho máximo da resposta e o preço. A API devolve em cada resposta um campo <code>usage</code> com os tokens de entrada e de saída daquela chamada.</p>
+      
+      <p class="ia-chave"><b>Ideia-chave</b> Limite, latência e custo são medidos em tokens; meça, não estime de cabeça.</p>
+      <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://platform.claude.com/docs/en/build-with-claude/context-windows" target="_blank" rel="noopener noreferrer">Claude Docs, Context windows</a> <span class="mut">(doc)</span> · <a href="https://platform.claude.com/docs/en/about-claude/pricing" target="_blank" rel="noopener noreferrer">Claude Docs, Pricing</a> <span class="mut">(doc)</span></p>
+    </section>
+    <section class="ia-passo" id="passo-2" data-quadro="0">
+      <h2><span class="mono">02</span>A janela de contexto</h2>
+      
+      <p>A <b>janela de contexto</b> é tudo o que o modelo enxerga numa chamada: instruções, definições de ferramentas, histórico, documentos e a pergunta, mais a resposta que ele vai gerar. O tamanho varia por modelo e está na página de modelos.</p><p>Caber não é o mesmo que ser bem usado. A Anthropic trata contexto como um recurso finito: cada token a mais compete pela atenção do modelo. Para o Vigia, isso quer dizer mandar o alerta e o runbook certo, não o SIEM inteiro.</p>
+      
+      <p class="ia-chave"><b>Ideia-chave</b> Contexto é recurso finito: entra o que a tarefa precisa, não tudo o que cabe.</p>
+      <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://platform.claude.com/docs/en/build-with-claude/context-windows" target="_blank" rel="noopener noreferrer">Claude Docs, Context windows</a> <span class="mut">(doc)</span> · <a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents" target="_blank" rel="noopener noreferrer">Anthropic, Effective context engineering for AI agents</a> <span class="mut">(set/2025)</span> · <a href="https://platform.claude.com/docs/en/about-claude/models/overview" target="_blank" rel="noopener noreferrer">Claude Docs, Models overview</a> <span class="mut">(doc)</span></p>
+    </section>
+    <section class="ia-passo" id="passo-3" data-quadro="1">
+      <h2><span class="mono">03</span>Entrada e saída têm preços diferentes</h2>
+      
+      <p>A tabela de preços do provedor cobra por milhão de tokens, com um valor para <b>entrada</b> e outro para <b>saída</b>, e a saída costuma ser mais cara. Os valores mudam e variam por modelo: consulte a tabela atual, não decore números.</p><p>No Vigia, a entrada é instruções, runbooks e alerta; a saída é o resumo. Uma resposta prolixa custa mais e demora mais. Pedir um resumo curto e um <code>max_tokens</code> adequado é economia direta.</p>
+      
+      <p class="ia-chave"><b>Ideia-chave</b> Você paga entrada e saída separadamente; resposta enxuta é economia.</p>
+      <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://platform.claude.com/docs/en/about-claude/pricing" target="_blank" rel="noopener noreferrer">Claude Docs, Pricing</a> <span class="mut">(doc)</span></p>
+    </section>
+    <section class="ia-passo" id="passo-4" data-quadro="0">
+      <h2><span class="mono">04</span>Onde estão os tokens do Vigia?</h2>
+      <div class="ia-chute" data-certa="1" id="chute-4">
+        <p class="ia-chute-k mono">Chute antes de ver</p>
+        <p class="ia-chute-q">Nessa chamada, onde está a maior parte dos tokens de entrada?</p>
+        <ol class="ia-chute-op"><li><button type="button" class="sec" data-i="0">No alerta, porque é o dado principal</button></li><li><button type="button" class="sec" data-i="1">Nos runbooks e instruções, que se repetem em toda chamada</button></li><li><button type="button" class="sec" data-i="2">Na resposta, porque o modelo escreve muito</button></li></ol>
+        <p class="ia-chute-fb" aria-live="polite"></p>
+        <details class="ia-chute-r"><summary>Ver a resposta</summary><p><b>Nos runbooks e instruções, que se repetem em toda chamada</b>. O alerta tem uma ou duas linhas; os runbooks e as instruções são bem maiores e vão iguais em toda chamada. A resposta é saída, não entrada.</p></details>
+      </div>
+      <p>Imagine a chamada do Vigia: o system prompt, os seis runbooks inteiros (para o modelo escolher o certo) e um alerta curto como o <code>ALR-4829</code>.</p>
+      
+      <p class="ia-chave"><b>Ideia-chave</b> Olhe o que se repete em toda chamada antes de otimizar o que muda.</p>
+      <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://platform.claude.com/docs/en/about-claude/pricing" target="_blank" rel="noopener noreferrer">Claude Docs, Pricing</a> <span class="mut">(doc)</span></p>
+    </section>
+    <section class="ia-passo" id="passo-5" data-quadro="1">
+      <h2><span class="mono">05</span>A conta de uma chamada</h2>
+      
+      <p>O custo de uma chamada é:</p><p><code>custo = (tokens_entrada × preço_entrada + tokens_saida × preço_saida) ÷ 1.000.000</code></p><p>Multiplique pelo número de alertas por dia e você tem a ordem de grandeza mensal. Como o prefixo fixo (instruções e runbooks) aparece em toda chamada, ele domina a entrada. Tirar dele o que não serve, ou mandar só o runbook do <code>tipo</code> do alerta, reduz a conta sem mexer na qualidade.</p><p>Leia os preços de uma variável de configuração preenchida a partir da tabela oficial. Preço escrito no código envelhece calado.</p>
+      <div class="int-code"><p class="int-code-t">custo.ts</p><pre><code>// Preços por milhão de tokens: preencha a partir da tabela oficial do provedor.
+const PRECO_ENTRADA = Number(process.env.PRECO_ENTRADA_MTOK);
+const PRECO_SAIDA = Number(process.env.PRECO_SAIDA_MTOK);
+if (!Number.isFinite(PRECO_ENTRADA) || !Number.isFinite(PRECO_SAIDA)) {
+  throw new Error(&quot;preços não configurados&quot;); // falha cedo, não calcula com NaN
+}
+
+export function custoChamada(usage: { input_tokens: number; output_tokens: number }) {
+  return (usage.input_tokens * PRECO_ENTRADA + usage.output_tokens * PRECO_SAIDA) / 1_000_000;
+}</code></pre></div>
+      <p class="ia-chave"><b>Ideia-chave</b> Custo = tokens de entrada e saída vezes o preço de cada um; o prefixo fixo costuma dominar.</p>
+      <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://platform.claude.com/docs/en/about-claude/pricing" target="_blank" rel="noopener noreferrer">Claude Docs, Pricing</a> <span class="mut">(doc)</span></p>
+    </section>
+    <section class="ia-passo" id="passo-6" data-quadro="2">
+      <h2><span class="mono">06</span>Prompt caching para o prefixo fixo</h2>
+      
+      <p>Se toda chamada começa com o mesmo trecho, o provedor pode guardar esse começo em <b>cache</b>. A leitura do cache é cobrada bem abaixo da entrada normal e responde mais rápido. Você marca o fim do trecho fixo com <code>cache_control</code>.</p><p>O cache funciona por <b>prefixo</b>: qualquer byte diferente no começo invalida tudo. Data e hora, id de requisição ou ferramentas em ordem aleatória no início do system prompt matam o cache em silêncio. Regra do Vigia: estável primeiro, variável (o alerta) no fim.</p>
+      <div class="int-code"><p class="int-code-t">cache.ts</p><pre><code>const response = await client.messages.create({
+  model: process.env.MODEL ?? &quot;claude-opus-5-5&quot;,
+  max_tokens: 1000,
+  system: [
+    {
+      type: &quot;text&quot;,
+      text: SYSTEM_PROMPT + &quot;\n\n&lt;runbooks&gt;\n&quot; + RUNBOOKS + &quot;\n&lt;/runbooks&gt;&quot;, // fixo
+      cache_control: { type: &quot;ephemeral&quot; }, // marca o fim do trecho em cache
+    },
+  ],
+  messages: [{ role: &quot;user&quot;, content: &quot;&lt;alerta&gt;\n&quot; + alertaJson + &quot;\n&lt;/alerta&gt;&quot; }], // varia
+});
+// Da 2ª chamada igual em diante, cache_read_input_tokens deve ser maior que zero.
+console.error(response.usage);</code></pre></div>
+      <p class="ia-chave"><b>Ideia-chave</b> O cache é por prefixo: o fixo vai primeiro, o que muda vai no fim.</p>
+      <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://platform.claude.com/docs/en/build-with-claude/prompt-caching" target="_blank" rel="noopener noreferrer">Claude Docs, Prompt caching</a> <span class="mut">(doc)</span> · <a href="https://platform.claude.com/docs/en/about-claude/pricing" target="_blank" rel="noopener noreferrer">Claude Docs, Pricing</a> <span class="mut">(doc)</span></p>
+    </section>
+    <section class="ia-passo" id="passo-7" data-quadro="3">
+      <h2><span class="mono">07</span>Mais contexto pode piorar a resposta</h2>
+      
+      <p>Liu e coautores mediram que modelos aproveitam melhor a informação que está no começo ou no fim de um contexto longo, e pior a que fica no meio. É o efeito <i>lost in the middle</i>.</p><p>Para o Vigia, isso reforça a decisão de custo: em vez de despejar todos os runbooks, mande só o relevante. Na trilha seguinte, a busca por <a href="rag.html">RAG</a> faz isso de forma automática.</p>
+      
+      <p class="ia-chave"><b>Ideia-chave</b> Informação no meio de um contexto longo tende a ser menos aproveitada.</p>
+      <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://arxiv.org/abs/2307.03172" target="_blank" rel="noopener noreferrer">Liu et al., Lost in the middle: how language models use long contexts</a> <span class="mut">(jul/2023)</span> · <a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents" target="_blank" rel="noopener noreferrer">Anthropic, Effective context engineering for AI agents</a> <span class="mut">(set/2025)</span></p>
+    </section>
+    <section class="ia-passo" id="passo-8" data-quadro="1">
+      <h2><span class="mono">08</span>Escolhendo o modelo</h2>
+      
+      <p>Os provedores oferecem famílias com modelos maiores (mais capazes, mais caros e lentos) e menores (rápidos e baratos). O caminho seguro:</p><ul><li>Prove que a tarefa é possível com o modelo mais capaz e um bom prompt.</li><li>Depois teste um menor contra os mesmos casos. Se a qualidade se mantém, troque.</li><li>Conte por tarefa resolvida, não por chamada: o barato que precisa de três tentativas pode sair mais caro.</li><li>Para lotes que não precisam de resposta imediata, como reprocessar alertas da semana, o processamento em lote sai mais barato.</li></ul><p>No código do curso, o modelo vem de <code>process.env.MODEL</code>, para trocar sem mexer no código.</p>
+      
+      <p class="ia-chave"><b>Ideia-chave</b> Escolha o modelo medindo qualidade e custo por tarefa, com os seus casos.</p>
+      <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://platform.claude.com/docs/en/about-claude/models/overview" target="_blank" rel="noopener noreferrer">Claude Docs, Models overview</a> <span class="mut">(doc)</span> · <a href="https://platform.claude.com/docs/en/about-claude/pricing" target="_blank" rel="noopener noreferrer">Claude Docs, Pricing</a> <span class="mut">(doc)</span> · <a href="https://platform.claude.com/docs/en/build-with-claude/batch-processing" target="_blank" rel="noopener noreferrer">Claude Docs, Batch processing</a> <span class="mut">(doc)</span></p>
+    </section>
+    <section class="ia-passo" id="passo-9" data-quadro="1">
+      <h2><span class="mono">09</span>Teto de gastos desde o primeiro dia</h2>
+      
+      <p>Um bug que manda alertas em loop, ou um usuário abusando da API, vira conta alta rápido. A OWASP classifica isso como <i>Unbounded Consumption</i>.</p><p>O Vigia já nasce com limites: <code>max_tokens</code> em toda chamada, limite de alertas por minuto na API interna, tamanho máximo do alerta aceito e um alarme quando o gasto diário passar do esperado. A conta detalhada fica para a aula <a href="custo-e-latencia.html">Custo e latência</a>.</p>
+      
+      <p class="ia-chave"><b>Ideia-chave</b> Todo uso de LLM precisa de teto: por chamada, por usuário e por dia.</p>
+      <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://genai.owasp.org/llmrisk/llm102025-unbounded-consumption/" target="_blank" rel="noopener noreferrer">OWASP, LLM10:2025 Unbounded Consumption</a> <span class="mut">(2025)</span></p>
+    </section>
+    </div>
+    <section class="ia-lab" id="lab">
+      <h2><span class="mono">LAB</span>No laboratório: Meça os tokens e projete o custo do Vigia</h2>
+      <p>Use <code>client.messages.countTokens</code> para medir, sem gerar resposta, quantos tokens de entrada cada alerta de <code>ia/dados/alertas.json</code> gasta em dois formatos: com os seis runbooks de <code>ia/dados/runbooks.json</code> no system prompt e só com o runbook do <code>tipo</code> do alerta.</p><p>Monte a fórmula de custo com os preços da tabela oficial em variáveis de ambiente e projete o custo diário para um volume que você escolher. Não escreva preços no código.</p>
+      <div class="int-code"><p class="int-code-t">tokens.ts</p><pre><code>import Anthropic from &quot;@anthropic-ai/sdk&quot;;
+import { readFileSync } from &quot;node:fs&quot;;
+
+const client = new Anthropic({ timeout: 60_000 });
+const MODEL = process.env.MODEL ?? &quot;claude-opus-5-5&quot;;
+const alertas = JSON.parse(readFileSync(&quot;ia/dados/alertas.json&quot;, &quot;utf8&quot;));
+const runbooks = JSON.parse(readFileSync(&quot;ia/dados/runbooks.json&quot;, &quot;utf8&quot;));
+const SYSTEM = &quot;Você apoia analistas de SOC na triagem inicial de alertas.&quot;;
+
+for (const a of alertas) {
+  const doTipo = runbooks.filter((r: { tipos: string[] }) =&gt; r.tipos.includes(a.tipo));
+  const medir = async (rbs: unknown[]) =&gt;
+    (await client.messages.countTokens({
+      model: MODEL,
+      system: SYSTEM + &quot;\n&lt;runbooks&gt;\n&quot; + JSON.stringify(rbs) + &quot;\n&lt;/runbooks&gt;&quot;,
+      messages: [{ role: &quot;user&quot;, content: &quot;&lt;alerta&gt;\n&quot; + JSON.stringify(a) + &quot;\n&lt;/alerta&gt;&quot; }],
+    })).input_tokens;
+  console.log(a.id, &quot;todos:&quot;, await medir(runbooks), &quot;só do tipo:&quot;, await medir(doTipo));
+}</code></pre></div>
+      <p class="ia-chave"><b>Pronto quando</b> Você tem, para os 12 alertas, os tokens de entrada nos dois formatos e uma projeção de custo diário calculada pela fórmula com preços vindos de variável de ambiente.</p>
+    </section>
+    <section class="ia-perg" id="perguntas">
+      <h2><span class="mono">?</span>Perguntas desta aula</h2>
+      <p class="int-hint">Tente responder antes de abrir.</p>
+      <details class="int-q"><summary>O custo dobrou depois que alguém pôs a data e a hora no início do system prompt. Por quê?</summary><div><p>O caching é por prefixo. Com a hora no começo, o prefixo muda a cada chamada e o cache nunca é lido. Mova o dado variável para o fim.</p></div></details>
+      <details class="int-q"><summary>Por que não escrever o preço por token direto no código?</summary><div><p>Preços mudam e variam por modelo. Valor fixo no código envelhece sem aviso. Leia de configuração preenchida a partir da tabela oficial.</p></div></details>
+      <details class="int-q"><summary>Se o contexto cabe na janela, vale mandar todos os runbooks?</summary><div><p>Em geral não. Custa mais a cada chamada e a informação do meio tende a ser menos aproveitada. Mande o runbook relevante.</p></div></details>
+      <details class="int-q"><summary>Quais são os três tetos mínimos de gasto para o Vigia?</summary><div><p><code>max_tokens</code> em cada chamada, limite de requisições por usuário ou origem, e um alarme de gasto diário.</p></div></details>
+    </section>
+    <section class="ia-fontes" id="fontes">
+      <h2><span class="mono">8</span>Fontes desta aula</h2>
+      <ol><li><a href="https://platform.claude.com/docs/en/build-with-claude/context-windows" target="_blank" rel="noopener noreferrer">Claude Docs, Context windows</a> <span class="mut">(doc)</span></li><li><a href="https://platform.claude.com/docs/en/about-claude/pricing" target="_blank" rel="noopener noreferrer">Claude Docs, Pricing</a> <span class="mut">(doc)</span></li><li><a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents" target="_blank" rel="noopener noreferrer">Anthropic, Effective context engineering for AI agents</a> <span class="mut">(set/2025)</span></li><li><a href="https://platform.claude.com/docs/en/about-claude/models/overview" target="_blank" rel="noopener noreferrer">Claude Docs, Models overview</a> <span class="mut">(doc)</span></li><li><a href="https://platform.claude.com/docs/en/build-with-claude/prompt-caching" target="_blank" rel="noopener noreferrer">Claude Docs, Prompt caching</a> <span class="mut">(doc)</span></li><li><a href="https://arxiv.org/abs/2307.03172" target="_blank" rel="noopener noreferrer">Liu et al., Lost in the middle: how language models use long contexts</a> <span class="mut">(jul/2023)</span></li><li><a href="https://platform.claude.com/docs/en/build-with-claude/batch-processing" target="_blank" rel="noopener noreferrer">Claude Docs, Batch processing</a> <span class="mut">(doc)</span></li><li><a href="https://genai.owasp.org/llmrisk/llm102025-unbounded-consumption/" target="_blank" rel="noopener noreferrer">OWASP, LLM10:2025 Unbounded Consumption</a> <span class="mut">(2025)</span></li></ol>
+    </section>
+    <div class="ia-fim">
+      <button type="button" class="ia-feita" data-feita="tokens-e-custo" hidden>Marcar aula como feita</button>
+      <p class="ia-nav-aulas"><a href="como-o-llm-funciona.html">← Como um LLM gera texto, e por que ele inventa</a><a href="instrucoes-do-assistente.html">Escrevendo as instruções do Vigia →</a></p>
+    </div>
+  </article>
+</div>
+</main>
+<footer class="site-foot"><div class="wrap"><p class="ia-foot">Exemplos com dados sintéticos: a Lumen Pagamentos e os alertas das aulas são inventados. Seu progresso fica só neste navegador (<a href="sobre.html#privacidade">privacidade</a>).</p><p>&copy; 2026 Julio Cataldo. <span class="foot-quote">&ldquo;Dedicado a proteger as fronteiras digitais, atravessar o mundo cyber com resiliência e defender a segurança como pilar do nosso futuro digital.&rdquo;</span></p></div></footer>
+<script src="../ia-catalogo.js?v=699fb75e"></script>
+<script src="../ia-curso.js?v=2c287a8c"></script>
+</body>
+</html>

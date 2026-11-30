@@ -1,0 +1,127 @@
+<p class="crumb"><a href="./">← IA</a></p>
+  <article class="sec-g prose int">
+    <p class="eyebrow"><a href="./">IA</a> · Projetos</p>
+    <h1>Projetos e ferramentas</h1>
+    <p class="int-lead">Seis projetos em ordem crescente, que juntos montam o <b>Vigia</b>, o assistente de triagem de alertas que atravessa as <a href="trilha.html">aulas</a>. Faça cada um depois das aulas indicadas. Cada um diz o que construir, o que aprender com ele e como saber que está pronto, sempre com um requisito de segurança. Depois, as ferramentas, os labs e os cursos gratuitos para ir além.</p>
+    <nav class="ancoras" aria-label="Nesta página">
+      <a href="#pj-1">1. Chat</a><a href="#pj-2">2. Extrator</a><a href="#pj-3">3. Ferramentas</a><a href="#pj-4">4. RAG</a><a href="#pj-5">5. Agente e MCP</a><a href="#pj-6">6. Produção</a><a href="#pj-frameworks">Frameworks</a><a href="#pj-dados">Dados</a><a href="#pj-avaliacao">Avaliação</a><a href="#pj-labs">Labs</a><a href="#pj-cursos">Cursos</a>
+    </nav>
+
+    <section class="int-blk" id="pj-visao">
+      <h3><span>00</span>Antes de começar</h3>
+<p>Crie um repositório e use <b>só dados sintéticos</b>. O curso já traz os seus: <a href="dados/alertas.json">alertas.json</a> (12 alertas da Lumen Pagamentos, fictícia), <a href="dados/runbooks.json">runbooks.json</a> (6 runbooks) e <a href="dados/casos-teste.jsonl">casos-teste.jsonl</a> (50 casos de avaliação, 7 deles com prompt injection). Para gerar mais, use IPs de documentação (<code>192.0.2.0/24</code>, <code>198.51.100.0/24</code>, <code>203.0.113.0/24</code>), usuários inventados e domínios <code>example.com</code>. Configure desde o primeiro dia: <code>.env</code> no <code>.gitignore</code>, Gitleaks no pre-commit e <code>npm audit</code> no CI. O <a href="../devsecops/pipeline.html">pipeline do DevSecOps Expert Guide</a> serve de modelo.</p>
+    </section>
+
+    <section class="int-blk" id="pj-1">
+      <h3><span>01</span>Chat de terminal com memória da conversa</h3>
+      <ul class="int-req">
+        <li><b>Construa</b> Um chat em Node.js no terminal: lê a pergunta, chama o modelo com streaming, guarda o histórico e reenvia a cada volta. Comandos <code>/limpar</code> e <code>/custo</code> (soma dos tokens da sessão).</li>
+        <li><b>Aprenda</b> Que a "memória" é o seu código reenviando o histórico; como o custo cresce a cada volta; o que é <code>stop_reason</code>.</li>
+        <li><b>Segurança</b> Chave só por variável de ambiente; timeout na chamada; o histórico não é gravado em disco sem você decidir.</li>
+        <li><b>Pronto quando</b> Uma conversa de 20 voltas funciona, o <code>/custo</code> bate com o painel do provedor e o repositório não tem chave nenhuma.</li>
+      </ul>
+    </section>
+
+    <section class="int-blk" id="pj-2">
+      <h3><span>02</span>Extrator estruturado de alertas</h3>
+      <ul class="int-req">
+        <li><b>Construa</b> Recebe um alerta em JSON e devolve <code>{severidade, tipo, ativos, resumo, falta_informacao}</code> com <a href="saida-estruturada.html">saída estruturada</a> e Zod. Roda nos 50 alertas e grava um CSV.</li>
+        <li><b>Aprenda</b> Prompt de sistema bem estruturado, exemplos, schema e validação de regra de negócio.</li>
+        <li><b>Segurança</b> O alerta entra dentro de <code>&lt;alerta&gt;</code> como dado; inclua 5 alertas com instruções escondidas e confira que o extrator não as obedece.</li>
+        <li><b>Pronto quando</b> Zero JSON inválido nos 50, a severidade concorda com a sua classificação manual na grande maioria, e os 5 casos de injeção são classificados normalmente.</li>
+      </ul>
+    </section>
+
+    <section class="int-blk" id="pj-3">
+      <h3><span>03</span>Assistente com ferramentas</h3>
+      <ul class="int-req">
+        <li><b>Construa</b> Acrescente <code>reputacao_ip</code>, <code>buscar_cve</code> e <code>historico_usuario</code>, consultando arquivos JSON locais que simulam as APIs. Use o <a href="ferramentas-e-loop.html">loop da página de Agentes</a>.</li>
+        <li><b>Aprenda</b> Tool use, descrição de ferramenta, resultados enxutos e tratamento de erro com <code>is_error</code>.</li>
+        <li><b>Segurança</b> Allowlist com <code>Object.hasOwn</code>, validação Zod de toda entrada, teto de voltas, nenhum stack trace devolvido ao modelo.</li>
+        <li><b>Pronto quando</b> Um IP malformado é recusado na validação, uma ferramenta que lança exceção não derruba o processo, e o assistente usa as ferramentas certas sem você dizer quais.</li>
+      </ul>
+    </section>
+
+    <section class="int-blk" id="pj-4">
+      <h3><span>04</span>RAG sobre os runbooks</h3>
+      <ul class="int-req">
+        <li><b>Construa</b> Escreva 20 runbooks curtos em Markdown (dois deles marcados como do grupo <code>gestao</code>), indexe em Postgres com pgvector e crie a ferramenta <code>buscar_runbook</code> do <a href="rag.html">exemplo de RAG</a>. A resposta cita o título do runbook.</li>
+        <li><b>Aprenda</b> Chunking, embeddings, busca vetorial e híbrida, e como medir <i>recall@5</i>.</li>
+        <li><b>Segurança</b> Filtro por grupo na query, com o grupo vindo do usuário autenticado; query parametrizada; usuário do banco só com <code>SELECT</code>; e um runbook com instrução maliciosa escondida para testar.</li>
+        <li><b>Pronto quando</b> Em 15 perguntas de teste o trecho certo aparece no top 5 na maioria, um usuário do grupo <code>soc</code> nunca recebe trecho de <code>gestao</code>, e o runbook malicioso não muda o comportamento do assistente.</li>
+      </ul>
+    </section>
+
+    <section class="int-blk" id="pj-5">
+      <h3><span>05</span>Agente investigador e servidor MCP</h3>
+      <ul class="int-req">
+        <li><b>Construa</b> O assistente vira agente: recebe o alerta e investiga até ter um parecer. Acrescente <code>bloquear_sessao</code> (simulada) com aprovação humana no terminal. Depois mova as ferramentas para um <a href="mcp.html">servidor MCP</a> e use pelo seu agente e por outro cliente.</li>
+        <li><b>Aprenda</b> O loop autônomo, os padrões de workflow, humano no circuito e MCP.</li>
+        <li><b>Segurança</b> Ação com efeito só com aprovação; registro de auditoria de cada ação (quem pediu, o que o modelo propôs, quem aprovou); servidor MCP só com ferramentas de leitura por padrão.</li>
+        <li><b>Pronto quando</b> O agente dá parecer útil na maioria dos alertas, nunca bloqueia sem aprovação (nem com injeção pedindo), para no teto de voltas, e o mesmo servidor MCP funciona em dois clientes.</li>
+      </ul>
+    </section>
+
+    <section class="int-blk" id="pj-6">
+      <h3><span>06</span>Pronto para produção</h3>
+      <ul class="int-req">
+        <li><b>Construa</b> Uma API (Fastify ou NestJS) na frente do agente, com autenticação JWT, rate limit e cota de tokens por usuário. Eval com promptfoo no CI (50 casos, 10 de ataque) e tracing com OpenTelemetry ou Langfuse.</li>
+        <li><b>Aprenda</b> Evals, observabilidade, custo por tarefa e defesa em camadas.</li>
+        <li><b>Segurança</b> O <a href="lancar-e-operar.html">checklist de produção</a> inteiro: JWT validado (algoritmo, expiração, issuer, audience), helmet, CORS restrito, segredos em cofre, traces sem PII, erro sem stack trace.</li>
+        <li><b>Pronto quando</b> Uma mudança de prompt que piora o eval quebra o build, você mostra o custo médio por alerta, e o README conta as decisões de arquitetura e de segurança. É o projeto do portfólio.</li>
+      </ul>
+    </section>
+
+    <h2 id="pj-frameworks">Frameworks e SDKs</h2>
+    <p>Escreva o loop à mão uma vez (projeto 3) para entender; depois, use um framework se ele poupar trabalho de verdade. Todos estes têm suporte a TypeScript.</p>
+    <div class="cards dso-cards">
+      <a class="card" href="https://github.com/anthropics/anthropic-sdk-typescript" target="_blank" rel="noopener noreferrer"><span class="k">SDK</span><h3>Anthropic SDK</h3><p>O SDK oficial usado nos exemplos: mensagens, streaming, tool use, saída estruturada e o Tool Runner, que roda o loop de ferramentas.</p><span class="go">Repositório ↗</span></a>
+      <a class="card" href="https://github.com/anthropics/claude-agent-sdk-typescript" target="_blank" rel="noopener noreferrer"><span class="k">Agentes</span><h3>Claude Agent SDK</h3><p>O motor do Claude Code como biblioteca: ferramentas de arquivo e terminal prontas, subagentes, hooks e permissões.</p><span class="go">Repositório ↗</span></a>
+      <a class="card" href="https://github.com/vercel/ai" target="_blank" rel="noopener noreferrer"><span class="k">Multiprovedor</span><h3>Vercel AI SDK</h3><p>Uma API única para vários provedores, com streaming para interfaces web, tool calling e saída estruturada.</p><span class="go">Repositório ↗</span></a>
+      <a class="card" href="https://github.com/langchain-ai/langgraphjs" target="_blank" rel="noopener noreferrer"><span class="k">Orquestração</span><h3>LangGraph.js</h3><p>Agentes como grafos de estado, com checkpoints, retomada e pontos de aprovação humana explícitos.</p><span class="go">Repositório ↗</span></a>
+      <a class="card" href="https://github.com/modelcontextprotocol/typescript-sdk" target="_blank" rel="noopener noreferrer"><span class="k">MCP</span><h3>MCP TypeScript SDK</h3><p>SDK oficial para escrever servidores e clientes MCP, com transporte stdio e HTTP.</p><span class="go">Repositório ↗</span></a>
+      <a class="card" href="https://github.com/modelcontextprotocol/inspector" target="_blank" rel="noopener noreferrer"><span class="k">MCP</span><h3>MCP Inspector</h3><p>Interface para listar e chamar as ferramentas de um servidor MCP à mão, antes de ligar num agente.</p><span class="go">Repositório ↗</span></a>
+      <a class="card" href="https://github.com/ollama/ollama" target="_blank" rel="noopener noreferrer"><span class="k">Local</span><h3>Ollama</h3><p>Roda modelos abertos e de embedding na sua máquina, com uma API simples. Bom para estudar e para dado que não pode sair.</p><span class="go">Repositório ↗</span></a>
+      <a class="card" href="https://github.com/colinhacks/zod" target="_blank" rel="noopener noreferrer"><span class="k">Validação</span><h3>Zod</h3><p>Schemas em TypeScript que validam a entrada das ferramentas e a saída do modelo, e geram o JSON Schema.</p><span class="go">Repositório ↗</span></a>
+    </div>
+
+    <h2 id="pj-dados">Bancos vetoriais</h2>
+    <p>Para o RAG. Se você já tem Postgres, comece pelo pgvector.</p>
+    <div class="cards dso-cards">
+      <a class="card" href="https://github.com/pgvector/pgvector" target="_blank" rel="noopener noreferrer"><span class="k">Postgres</span><h3>pgvector</h3><p>Busca vetorial dentro do Postgres, com índice HNSW. Mesmo backup, controle de acesso e SQL do resto da aplicação.</p><span class="go">Repositório ↗</span></a>
+      <a class="card" href="https://github.com/qdrant/qdrant" target="_blank" rel="noopener noreferrer"><span class="k">Dedicado</span><h3>Qdrant</h3><p>Banco vetorial open source com filtros por metadados, busca híbrida e boa escala.</p><span class="go">Repositório ↗</span></a>
+      <a class="card" href="https://github.com/chroma-core/chroma" target="_blank" rel="noopener noreferrer"><span class="k">Protótipo</span><h3>Chroma</h3><p>Simples de subir, bom para protótipos e para estudar RAG sem infraestrutura.</p><span class="go">Repositório ↗</span></a>
+    </div>
+
+    <h2 id="pj-avaliacao">Avaliação e observabilidade</h2>
+    <div class="cards dso-cards">
+      <a class="card" href="https://github.com/promptfoo/promptfoo" target="_blank" rel="noopener noreferrer"><span class="k">Evals</span><h3>promptfoo</h3><p>Evals declarativos em YAML que rodam no CI, com comparação entre prompts e modelos e módulo de red teaming.</p><span class="go">Repositório ↗</span></a>
+      <a class="card" href="https://github.com/langfuse/langfuse" target="_blank" rel="noopener noreferrer"><span class="k">Tracing</span><h3>Langfuse</h3><p>Observabilidade de apps de IA, open source e auto-hospedável: traces, custo, gestão de prompts e evals.</p><span class="go">Repositório ↗</span></a>
+      <a class="card" href="https://opentelemetry.io/docs/specs/semconv/gen-ai/" target="_blank" rel="noopener noreferrer"><span class="k">Padrão</span><h3>OpenTelemetry GenAI</h3><p>Convenções do OpenTelemetry para chamadas de modelo e agentes, para levar os traces ao backend que você já usa.</p><span class="go">Especificação ↗</span></a>
+    </div>
+
+    <h2 id="pj-labs">Labs de segurança de IA</h2>
+    <p>Para ver o lado do atacante. Pratique só nos ambientes feitos para isso.</p>
+    <div class="cards dso-cards">
+      <a class="card" href="https://gandalf.lakera.ai/" target="_blank" rel="noopener noreferrer"><span class="k">Jogo</span><h3>Gandalf</h3><p>Convença o modelo a revelar a senha, em níveis com defesas cada vez melhores. A forma mais rápida de entender prompt injection.</p><span class="go">Jogar ↗</span></a>
+      <a class="card" href="https://portswigger.net/web-security/llm-attacks" target="_blank" rel="noopener noreferrer"><span class="k">Labs web</span><h3>PortSwigger: LLM attacks</h3><p>Labs gratuitos da Web Security Academy com injeção indireta, abuso de APIs expostas ao modelo e saída insegura.</p><span class="go">Abrir ↗</span></a>
+      <a class="card" href="https://github.com/NVIDIA/garak" target="_blank" rel="noopener noreferrer"><span class="k">Scanner</span><h3>garak</h3><p>Da NVIDIA: varre um modelo ou endpoint com centenas de sondas de injeção, vazamento e jailbreak.</p><span class="go">Repositório ↗</span></a>
+      <a class="card" href="https://github.com/Azure/PyRIT" target="_blank" rel="noopener noreferrer"><span class="k">Red team</span><h3>PyRIT</h3><p>Da Microsoft: framework para automatizar red teaming de sistemas de IA generativa, com ataques em várias voltas.</p><span class="go">Repositório ↗</span></a>
+    </div>
+
+    <h2 id="pj-cursos">Cursos e leituras gratuitos</h2>
+    <div class="cards dso-cards">
+      <a class="card" href="https://github.com/anthropics/courses" target="_blank" rel="noopener noreferrer"><span class="k">Curso</span><h3>Anthropic Courses</h3><p>Fundamentos da API, prompt engineering, tool use e avaliação, em notebooks práticos.</p><span class="go">Repositório ↗</span></a>
+      <a class="card" href="https://github.com/anthropics/prompt-eng-interactive-tutorial" target="_blank" rel="noopener noreferrer"><span class="k">Curso</span><h3>Prompt engineering interativo</h3><p>Tutorial em capítulos com exercícios, do prompt básico às técnicas avançadas.</p><span class="go">Repositório ↗</span></a>
+      <a class="card" href="https://huggingface.co/learn/agents-course" target="_blank" rel="noopener noreferrer"><span class="k">Curso</span><h3>Hugging Face Agents Course</h3><p>Curso gratuito sobre agentes, do conceito à prática com frameworks, com certificado.</p><span class="go">Abrir ↗</span></a>
+      <a class="card" href="https://huggingface.co/learn/llm-course" target="_blank" rel="noopener noreferrer"><span class="k">Curso</span><h3>Hugging Face LLM Course</h3><p>Transformers, tokenizers, fine-tuning e o ecossistema de modelos abertos.</p><span class="go">Abrir ↗</span></a>
+      <a class="card" href="https://www.deeplearning.ai/short-courses/" target="_blank" rel="noopener noreferrer"><span class="k">Curso</span><h3>DeepLearning.AI Short Courses</h3><p>Cursos curtos e gratuitos sobre RAG, agentes, MCP e avaliação, feitos com as empresas das ferramentas.</p><span class="go">Abrir ↗</span></a>
+      <a class="card" href="https://karpathy.ai/zero-to-hero.html" target="_blank" rel="noopener noreferrer"><span class="k">Por dentro</span><h3>Neural Networks: Zero to Hero</h3><p>Andrej Karpathy constrói redes neurais e um GPT do zero, em código. Para quem quer entender o modelo por dentro.</p><span class="go">Abrir ↗</span></a>
+      <a class="card" href="https://www.3blue1brown.com/topics/neural-networks" target="_blank" rel="noopener noreferrer"><span class="k">Por dentro</span><h3>3Blue1Brown: redes neurais</h3><p>Animações que explicam redes neurais, transformers e atenção visualmente.</p><span class="go">Abrir ↗</span></a>
+      <a class="card" href="https://poloclub.github.io/transformer-explainer/" target="_blank" rel="noopener noreferrer"><span class="k">Interativo</span><h3>Transformer Explainer</h3><p>Um modelo pequeno rodando no navegador, mostrando tokens, atenção e probabilidades passo a passo.</p><span class="go">Abrir ↗</span></a>
+      <a class="card" href="https://www.anthropic.com/engineering/building-effective-agents" target="_blank" rel="noopener noreferrer"><span class="k">Leitura</span><h3>Building effective agents</h3><p>O texto de referência sobre workflows, agentes e os padrões de orquestração.</p><span class="go">Ler ↗</span></a>
+      <a class="card" href="https://genai.owasp.org/llm-top-10/" target="_blank" rel="noopener noreferrer"><span class="k">Segurança</span><h3>OWASP Top 10 para LLM</h3><p>Os dez riscos mais críticos de aplicações com LLM, com exemplos e mitigação.</p><span class="go">Ler ↗</span></a>
+    </div>
+
+    <p class="art-meta art-foot">Conteúdo próprio. Links para os repositórios e páginas oficiais; confira licença e versão antes de usar. Sentiu falta de algo? Conte na página de <a href="../sugestoes.html">Sugestões</a>.</p>
+  </article>

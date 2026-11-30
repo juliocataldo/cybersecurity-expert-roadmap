@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Acerto no eval não é sucesso do produto. Defina métricas de resultado, linha de base e guardrails antes de ligar o Vigia.">
+<title>Métrica de sucesso de um produto com IA &middot; IA Expert Guide</title>
+<!-- seo -->
+<link rel="canonical" href="https://www.juliocataldo.dev/ia/metrica-de-sucesso.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Cyber Expert Guide">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Métrica de sucesso de um produto com IA &middot; IA Expert Guide">
+<meta property="og:description" content="Acerto no eval não é sucesso do produto. Defina métricas de resultado, linha de base e guardrails antes de ligar o Vigia.">
+<meta property="og:url" content="https://www.juliocataldo.dev/ia/metrica-de-sucesso.html">
+<meta property="og:image" content="https://www.juliocataldo.dev/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cyber Expert Guide: roadmap de cibersegurança em português, por Julio Cataldo">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /seo -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a0a0a'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='17' font-weight='700' text-anchor='middle' fill='%23cf6a24'%3EJC%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../styles.css?v=4e6a09dc">
+<script src="../tema.js?v=733e83a3"></script>
+</head>
+<body>
+<header class="site">
+  <a class="wordmark" href="./">IA<span>/</span>EXPERT GUIDE</a>
+  <nav aria-label="Seções">
+    <a href="./">Início</a>
+    <a href="trilha.html" aria-current="page">Aulas</a>
+    <a href="praticar.html">Praticar</a>
+    <a href="casos.html">Na prática</a>
+    <a href="projetos.html">Projetos</a>
+    <a href="sobre.html">Sobre</a>
+    <a href="../">Cyber Expert Guide</a>
+  </nav>
+</header>
+<main class="wrap ia-wrap">
+<div class="ia-aula">
+  <nav class="ia-side" aria-label="Aulas do curso">
+    <p class="ia-side-prog mono" data-contador>28 aulas · o progresso fica só neste navegador</p>
+    <label class="sr" for="ia-filtro">Filtrar aulas</label>
+    <input type="text" id="ia-filtro" class="ia-filtro" placeholder="Filtrar aulas" autocomplete="off" hidden>
+    <details class="ia-side-t"><summary><span class="mono">01</span> Fundamentos</summary>
+    <ol class="ia-side-l">
+<li><a href="o-que-e-um-agente.html" data-aula="o-que-e-um-agente"><span class="ia-ck" aria-hidden="true"></span><span>O que é um agente (e o que não é)</span></a></li>
+<li><a href="como-o-llm-funciona.html" data-aula="como-o-llm-funciona"><span class="ia-ck" aria-hidden="true"></span><span>Como um LLM gera texto, e por que ele inventa</span></a></li>
+<li><a href="tokens-e-custo.html" data-aula="tokens-e-custo"><span class="ia-ck" aria-hidden="true"></span><span>Tokens, janela de contexto e custo de uma chamada</span></a></li>
+<li><a href="instrucoes-do-assistente.html" data-aula="instrucoes-do-assistente"><span class="ia-ck" aria-hidden="true"></span><span>Escrevendo as instruções do Vigia</span></a></li>
+<li><a href="variacao-e-temperatura.html" data-aula="variacao-e-temperatura"><span class="ia-ck" aria-hidden="true"></span><span>Por que a resposta muda a cada vez</span></a></li>
+<li><a href="saida-estruturada.html" data-aula="saida-estruturada"><span class="ia-ck" aria-hidden="true"></span><span>Saída estruturada: JSON validado com Zod</span></a></li>
+</ol>
+    </details>
+    <details class="ia-side-t"><summary><span class="mono">02</span> Construindo o agente</summary>
+    <ol class="ia-side-l">
+<li><a href="ferramentas-e-loop.html" data-aula="ferramentas-e-loop"><span class="ia-ck" aria-hidden="true"></span><span>Ferramentas e o loop de tool use</span></a></li>
+<li><a href="workflow-ou-agente.html" data-aula="workflow-ou-agente"><span class="ia-ck" aria-hidden="true"></span><span>Workflow ou agente</span></a></li>
+<li><a href="harness.html" data-aula="harness"><span class="ia-ck" aria-hidden="true"></span><span>O harness: o código em volta do modelo</span></a></li>
+<li><a href="contexto-e-memoria.html" data-aula="contexto-e-memoria"><span class="ia-ck" aria-hidden="true"></span><span>Contexto e memória</span></a></li>
+<li><a href="rag.html" data-aula="rag"><span class="ia-ck" aria-hidden="true"></span><span>Busca e RAG</span></a></li>
+<li><a href="busca-que-acerta.html" data-aula="busca-que-acerta"><span class="ia-ck" aria-hidden="true"></span><span>Busca que acerta</span></a></li>
+<li><a href="mcp.html" data-aula="mcp"><span class="ia-ck" aria-hidden="true"></span><span>MCP: ferramentas para qualquer agente</span></a></li>
+</ol>
+    </details>
+    <details class="ia-side-t"><summary><span class="mono">03</span> Arquiteturas agênticas</summary>
+    <ol class="ia-side-l">
+<li><a href="padroes-de-orquestracao.html" data-aula="padroes-de-orquestracao"><span class="ia-ck" aria-hidden="true"></span><span>Os padrões de orquestração</span></a></li>
+<li><a href="multiagente.html" data-aula="multiagente"><span class="ia-ck" aria-hidden="true"></span><span>Vários agentes: quando compensa</span></a></li>
+<li><a href="humano-no-loop.html" data-aula="humano-no-loop"><span class="ia-ck" aria-hidden="true"></span><span>Humano no loop e guardrails</span></a></li>
+<li><a href="prompt-injection.html" data-aula="prompt-injection"><span class="ia-ck" aria-hidden="true"></span><span>Segurança: prompt injection</span></a></li>
+<li><a href="agencia-e-saida-insegura.html" data-aula="agencia-e-saida-insegura"><span class="ia-ck" aria-hidden="true"></span><span>Agência excessiva e saída insegura</span></a></li>
+</ol>
+    </details>
+    <details class="ia-side-t"><summary><span class="mono">04</span> Confiança em produção</summary>
+    <ol class="ia-side-l">
+<li><a href="evals.html" data-aula="evals"><span class="ia-ck" aria-hidden="true"></span><span>Evals: conjunto de teste, rubrica e LLM juiz</span></a></li>
+<li><a href="prompt-em-producao.html" data-aula="prompt-em-producao"><span class="ia-ck" aria-hidden="true"></span><span>Prompt em produção: versão e regressão</span></a></li>
+<li><a href="rastros-e-falhas.html" data-aula="rastros-e-falhas"><span class="ia-ck" aria-hidden="true"></span><span>Rastros e modos de falha</span></a></li>
+<li><a href="custo-e-latencia.html" data-aula="custo-e-latencia"><span class="ia-ck" aria-hidden="true"></span><span>Custo e latência por execução</span></a></li>
+<li><a href="gateway.html" data-aula="gateway"><span class="ia-ck" aria-hidden="true"></span><span>Gateway: o portão entre os apps e o modelo</span></a></li>
+</ol>
+    </details>
+    <details class="ia-side-t" open><summary><span class="mono">05</span> Do protótipo ao produto</summary>
+    <ol class="ia-side-l">
+<li><a href="metrica-de-sucesso.html" data-aula="metrica-de-sucesso" aria-current="page"><span class="ia-ck" aria-hidden="true"></span><span>Métrica de sucesso de um produto com IA</span></a></li>
+<li><a href="quando-nao-usar.html" data-aula="quando-nao-usar"><span class="ia-ck" aria-hidden="true"></span><span>Quando não usar um agente</span></a></li>
+<li><a href="dados-e-lgpd.html" data-aula="dados-e-lgpd"><span class="ia-ck" aria-hidden="true"></span><span>Dados, LGPD e o modelo</span></a></li>
+<li><a href="lancar-e-operar.html" data-aula="lancar-e-operar"><span class="ia-ck" aria-hidden="true"></span><span>Lançar e operar</span></a></li>
+<li><a href="avaliar-fornecedor.html" data-aula="avaliar-fornecedor"><span class="ia-ck" aria-hidden="true"></span><span>Validar um agente de fornecedor</span></a></li>
+</ol>
+    </details>
+  </nav>
+  <article class="prose ia-art" data-aula="metrica-de-sucesso">
+    <p class="eyebrow"><a href="trilha.html#t-produto">Trilha 05 · Do protótipo ao produto</a></p>
+    <h1>Métrica de sucesso de um produto com IA</h1>
+    <p class="ia-meta mono"><span class="ia-nivel n1">Iniciante</span> 12 min · 8 passos · aula 24 de 28</p>
+    <p class="int-lead">Acerto no eval não é sucesso do produto. Defina métricas de resultado, linha de base e guardrails antes de ligar o Vigia.</p>
+    <p class="ia-prereq">Ajuda ter visto: <a href="evals.html">Evals: conjunto de teste, rubrica e LLM juiz</a></p>
+    <div class="ia-aprender"><p class="ia-chute-k mono">Você vai aprender</p><ul><li>Separar métrica do modelo de métrica de resultado do negócio</li><li>Medir a linha de base antes do lançamento</li><li>Escolher guardrail metrics que não podem piorar</li><li>Desconfiar de percepção e de número divulgado por fornecedor</li></ul></div>
+    <figure class="ia-diag" id="diagrama">
+      <figcaption><span class="eyebrow">Diagrama</span> Da métrica do modelo à decisão</figcaption>
+      <div class="ia-diag-fluxo" aria-hidden="true"><div class="ia-no" data-no="base"><b>Linha de base</b><small>antes do Vigia</small></div><span class="ia-seta" aria-hidden="true">→</span><div class="ia-no" data-no="modelo"><b>Métrica do modelo</b><small>acerto no eval</small></div><span class="ia-seta" aria-hidden="true">→</span><div class="ia-no" data-no="resultado"><b>Métrica de resultado</b><small>tempo até triagem</small></div><span class="ia-seta" aria-hidden="true">→</span><div class="ia-no" data-no="guarda"><b>Guardrail</b><small>falso negativo crítico</small></div><span class="ia-seta" aria-hidden="true">→</span><div class="ia-no" data-no="decisao"><b>Decisão</b><small>manter, ajustar, desligar</small></div></div>
+      
+      <p class="ia-diag-leg" aria-live="polite"></p>
+      <ol class="ia-diag-txt"><li data-ativos="base">Antes de ligar o Vigia, o time mede como a triagem funciona hoje.</li><li data-ativos="modelo">O eval diz se o modelo acerta a severidade nos casos de teste.</li><li data-ativos="modelo resultado">O produto só vale se o resultado do SOC melhora: menos tempo, mais escalonamento certo.</li><li data-ativos="resultado guarda">Guardrails vigiam o que não pode piorar enquanto o resultado melhora.</li><li data-ativos="base resultado guarda decisao">Comparar com a linha de base, sob critério escrito antes, leva à decisão.</li></ol>
+    </figure>
+    <div class="ia-passos" data-total="8">
+    <section class="ia-passo" id="passo-1" data-quadro="1">
+      <h2><span class="mono">01</span>Acerto no eval não é sucesso do produto</h2>
+      
+      <p>Na aula de <a href="evals.html">evals</a>, o Vigia ganhou uma nota: quantos dos 50 casos ele classifica com a severidade certa. Essa é uma <b>métrica do modelo</b>. Ela é necessária, mas não responde à pergunta do gestor do SOC: o time ficou melhor com o Vigia?</p><p>Um modelo com 95% de acerto pode não mudar nada se os analistas não confiam na saída e refazem toda a triagem. E um modelo com acerto menor pode ajudar muito se acertar justamente os alertas que mais tomam tempo.</p>
+      
+      <p class="ia-chave"><b>Ideia-chave</b> Métrica do modelo mede o componente; métrica de resultado mede o efeito no trabalho das pessoas.</p>
+      <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://platform.claude.com/docs/en/test-and-evaluate/develop-tests" target="_blank" rel="noopener noreferrer">Claude Docs, Define success criteria and build evaluations</a> <span class="mut">(doc)</span> · <a href="https://hamel.dev/blog/posts/evals/" target="_blank" rel="noopener noreferrer">Hamel Husain, Your AI product needs evals</a> <span class="mut">(mar/2024)</span></p>
+    </section>
+    <section class="ia-passo" id="passo-2" data-quadro="2">
+      <h2><span class="mono">02</span>As métricas de resultado do Vigia</h2>
+      
+      <p>Uma boa métrica de resultado é específica, mensurável e ligada ao objetivo do negócio. Para o Vigia, o time da Lumen escolheu quatro:</p><ul><li><b>Tempo até a triagem</b>: minutos entre o alerta chegar e ter severidade e próximo passo definidos.</li><li><b>Escalonamento correto</b>: percentual de alertas altos e críticos que chegam ao analista certo.</li><li><b>Taxa de override</b>: quantas vezes o analista muda a severidade sugerida pelo Vigia.</li><li><b>Falsos negativos em crítico</b>: alertas críticos que o Vigia classificou abaixo de alta.</li></ul><p>Cada métrica tem dono, fonte de dado e periodicidade. Sem isso, ela vira opinião.</p>
+      
+      <p class="ia-chave"><b>Ideia-chave</b> Escolha poucas métricas de resultado, cada uma com dono, fonte de dado e frequência de medição.</p>
+      <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://platform.claude.com/docs/en/test-and-evaluate/develop-tests" target="_blank" rel="noopener noreferrer">Claude Docs, Define success criteria and build evaluations</a> <span class="mut">(doc)</span></p>
+    </section>
+    <section class="ia-passo" id="passo-3" data-quadro="0">
+      <h2><span class="mono">03</span>Meça a linha de base antes de ligar</h2>
+      <div class="ia-chute" data-certa="1" id="chute-3">
+        <p class="ia-chute-k mono">Chute antes de ver</p>
+        <p class="ia-chute-q">Um mês depois de ligar o Vigia, os analistas dizem que estão bem mais rápidos. Isso basta para concluir que o Vigia acelerou a triagem?</p>
+        <ol class="ia-chute-op"><li><button type="button" class="sec" data-i="0">Sim, quem usa a ferramenta todo dia sabe se ficou mais rápido</button></li><li><button type="button" class="sec" data-i="1">Não, a sensação pode até ir na direção oposta da medição</button></li><li><button type="button" class="sec" data-i="2">Sim, desde que todos os analistas concordem</button></li></ol>
+        <p class="ia-chute-fb" aria-live="polite"></p>
+        <details class="ia-chute-r"><summary>Ver a resposta</summary><p><b>Não, a sensação pode até ir na direção oposta da medição</b>. Um estudo controlado mostrou desenvolvedores experientes mais lentos com IA enquanto acreditavam estar mais rápidos. Percepção não substitui medição.</p></details>
+      </div>
+      <p>Depois que o Vigia entra, ninguém lembra direito quanto tempo a triagem levava antes. Por isso a linha de base vem primeiro: duas a quatro semanas medindo as mesmas métricas com o processo atual, usando os registros do sistema de tickets.</p><p>A linha de base também mostra o ruído natural. Se o tempo de triagem já varia muito de uma semana para outra, uma melhora pequena depois do lançamento pode ser só essa variação.</p>
+      
+      <p class="ia-chave"><b>Ideia-chave</b> Sem linha de base medida antes, qualquer número depois do lançamento não tem com o que comparar.</p>
+      <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://platform.claude.com/docs/en/test-and-evaluate/develop-tests" target="_blank" rel="noopener noreferrer">Claude Docs, Define success criteria and build evaluations</a> <span class="mut">(doc)</span> · <a href="https://sre.google/sre-book/monitoring-distributed-systems/" target="_blank" rel="noopener noreferrer">Google SRE Book, Monitoring distributed systems</a> <span class="mut">(2017)</span></p>
+    </section>
+    <section class="ia-passo" id="passo-4">
+      <h2><span class="mono">04</span>Percepção engana: o estudo do METR</h2>
+      
+      <p>O METR fez um estudo controlado com desenvolvedores experientes trabalhando em projetos open source que eles conheciam bem. Com ferramentas de IA, eles levaram <b>19% mais tempo</b> para concluir as tarefas. Ao mesmo tempo, acreditavam ter ficado cerca de <b>20% mais rápidos</b>.</p><p>A lição para o Vigia não é que IA atrasa. É que a sensação de quem usa pode apontar na direção contrária do dado. Pesquisa de satisfação é útil, mas entra ao lado da métrica medida no sistema de tickets, nunca no lugar dela.</p>
+      
+      <p class="ia-chave"><b>Ideia-chave</b> Meça o tempo nos registros do sistema; a impressão dos usuários é um sinal à parte.</p>
+      <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/" target="_blank" rel="noopener noreferrer">METR, Measuring the impact of early-2025 AI on experienced open-source developer productivity</a> <span class="mut">(jul/2025)</span></p>
+    </section>
+    <section class="ia-passo" id="passo-5">
+      <h2><span class="mono">05</span>Ganho real depende do recorte</h2>
+      
+      <p>O GitHub mediu o Copilot num experimento controlado: o grupo com a ferramenta terminou uma tarefa de programação <b>55% mais rápido</b>. O resultado é real, mas vale para uma tarefa delimitada, igual para todos e com início e fim claros.</p><p>Comparado ao METR, o recado é que o mesmo tipo de ferramenta pode acelerar uma tarefa bem recortada e não acelerar trabalho real e bagunçado. Para o Vigia, meça no fluxo verdadeiro do SOC, com os alertas do dia, e não só numa bateria de exercícios.</p>
+      
+      <p class="ia-chave"><b>Ideia-chave</b> Um ganho medido numa tarefa delimitada não se transfere automaticamente para o trabalho real.</p>
+      <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://github.blog/news-insights/research/research-quantifying-github-copilots-impact-on-developer-productivity-and-happiness/" target="_blank" rel="noopener noreferrer">GitHub, Quantifying GitHub Copilot’s impact on developer productivity and happiness</a> <span class="mut">(set/2022)</span> · <a href="https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/" target="_blank" rel="noopener noreferrer">METR, Measuring the impact of early-2025 AI on experienced open-source developer productivity</a> <span class="mut">(jul/2025)</span></p>
+    </section>
+    <section class="ia-passo" id="passo-6">
+      <h2><span class="mono">06</span>Número de fornecedor é hipótese</h2>
+      
+      <p>A Klarna anunciou que seu assistente de IA atendeu dois terços dos chats de atendimento no primeiro mês. O número foi divulgado pela própria empresa, em comunicado à imprensa. Isso não o torna falso, mas também não permite auditar como foi medido.</p><p>Diante de um número assim, pergunte: o que conta como "atendido"? Quantos clientes voltaram com o mesmo problema? Qual era a linha de base? Use o número como hipótese e repita a medição com os seus dados.</p>
+      
+      <p class="ia-chave"><b>Ideia-chave</b> Trate métrica divulgada por empresa como hipótese a testar, não como resultado para o seu caso.</p>
+      <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://www.klarna.com/international/press/klarna-ai-assistant-handles-two-thirds-of-customer-service-chats-in-its-first-month/" target="_blank" rel="noopener noreferrer">Klarna, AI assistant handles two-thirds of customer service chats in its first month</a> <span class="mut">(fev/2024)</span> · <a href="https://platform.claude.com/docs/en/test-and-evaluate/develop-tests" target="_blank" rel="noopener noreferrer">Claude Docs, Define success criteria and build evaluations</a> <span class="mut">(doc)</span></p>
+    </section>
+    <section class="ia-passo" id="passo-7" data-quadro="3">
+      <h2><span class="mono">07</span>Guardrail metrics: o que não pode piorar</h2>
+      
+      <p>Uma métrica de resultado sozinha pode ser otimizada do jeito errado. O tempo de triagem cai fácil se o Vigia classificar tudo como baixa. Por isso existem as <b>guardrail metrics</b>, que têm limite fixo:</p><ul><li>falsos negativos em crítico: zero tolerado sem revisão;</li><li>taxa de override: não pode subir semana a semana;</li><li>custo por alerta e latência p95 dentro do teto da aula de <a href="custo-e-latencia.html">custo e latência</a>;</li><li>tentativas de injeção sinalizadas e nunca obedecidas.</li></ul>
+      
+      <p class="ia-chave"><b>Ideia-chave</b> Guardrail é a métrica que trava o lançamento se piorar, mesmo que a métrica principal melhore.</p>
+      <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://platform.claude.com/docs/en/test-and-evaluate/develop-tests" target="_blank" rel="noopener noreferrer">Claude Docs, Define success criteria and build evaluations</a> <span class="mut">(doc)</span> · <a href="https://sre.google/sre-book/monitoring-distributed-systems/" target="_blank" rel="noopener noreferrer">Google SRE Book, Monitoring distributed systems</a> <span class="mut">(2017)</span></p>
+    </section>
+    <section class="ia-passo" id="passo-8" data-quadro="4">
+      <h2><span class="mono">08</span>Escreva o critério de decisão antes</h2>
+      
+      <p>O último passo é escrever, antes do lançamento, o que cada resultado significa. Assim o time não ajusta o critério depois para caber no número que apareceu.</p><p>O registro abaixo vira um arquivo versionado no repositório do Vigia, validado com Zod.</p>
+      <div class="int-code"><p class="int-code-t">criterio.ts</p><pre><code>import { z } from &quot;zod&quot;;
+
+// Critério de sucesso do Vigia, versionado junto com o código.
+export const Criterio = z.object({
+  versao: z.string().regex(/^\d+\.\d+$/),
+  linhaDeBase: z.object({
+    tempoTriagemP50Min: z.number().positive(),
+    escalonamentoCorretoPct: z.number().min(0).max(100),
+    periodo: z.string(), // ex.: &quot;4 semanas antes do modo sombra&quot;
+  }),
+  meta: z.object({
+    tempoTriagemP50Min: z.number().positive(),
+    escalonamentoCorretoPct: z.number().min(0).max(100),
+  }),
+  guardrails: z.object({
+    falsosNegativosCriticoMax: z.literal(0),
+    overrideMaxPct: z.number().min(0).max(100),
+    custoPorAlertaMaxUsd: z.number().positive(),
+  }),
+}).strict();
+
+export type Criterio = z.infer&lt;typeof Criterio&gt;;
+
+// Falha segura: qualquer guardrail estourado manda desligar, mesmo com meta batida.
+export function decidir(c: Criterio, medido: {
+  tempoP50: number; escalonamentoPct: number;
+  falsosNegCritico: number; overridePct: number; custoUsd: number;
+}): &quot;manter&quot; | &quot;ajustar&quot; | &quot;desligar&quot; {
+  const g = c.guardrails;
+  if (medido.falsosNegCritico &gt; g.falsosNegativosCriticoMax) return &quot;desligar&quot;;
+  if (medido.overridePct &gt; g.overrideMaxPct || medido.custoUsd &gt; g.custoPorAlertaMaxUsd) return &quot;desligar&quot;;
+  const bateu = medido.tempoP50 &lt;= c.meta.tempoTriagemP50Min
+    &amp;&amp; medido.escalonamentoPct &gt;= c.meta.escalonamentoCorretoPct;
+  return bateu ? &quot;manter&quot; : &quot;ajustar&quot;;
+}</code></pre></div>
+      <p class="ia-chave"><b>Ideia-chave</b> Critério de decisão escrito e versionado antes do lançamento evita ajustar a régua depois.</p>
+      <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://platform.claude.com/docs/en/test-and-evaluate/develop-tests" target="_blank" rel="noopener noreferrer">Claude Docs, Define success criteria and build evaluations</a> <span class="mut">(doc)</span> · <a href="https://hamel.dev/blog/posts/evals/" target="_blank" rel="noopener noreferrer">Hamel Husain, Your AI product needs evals</a> <span class="mut">(mar/2024)</span> · <a href="https://zod.dev/" target="_blank" rel="noopener noreferrer">Zod, documentação</a> <span class="mut">(doc)</span></p>
+    </section>
+    </div>
+    <section class="ia-lab" id="lab">
+      <h2><span class="mono">LAB</span>No laboratório: Defina métricas e uma linha de base com os casos de teste</h2>
+      <p>Use <code>ia/dados/casos-teste.jsonl</code> como se fosse o histórico de triagem humana. O campo <code>esperado.severidade</code> faz o papel da decisão do analista.</p><ul><li>Conte quantos casos são críticos e altos: é o volume que precisa ser escalonado.</li><li>Gere um arquivo <code>vigia.json</code> com a severidade que o seu Vigia deu para cada caso (das aulas anteriores).</li><li>Calcule escalonamento correto, taxa de override (severidade diferente da esperada) e falsos negativos em crítico.</li><li>Preencha o <code>Criterio</code> do passo anterior e rode <code>decidir</code>.</li></ul>
+      <div class="int-code"><p class="int-code-t">medir.ts</p><pre><code>import { readFileSync } from &quot;node:fs&quot;;
+import { z } from &quot;zod&quot;;
+
+const Sev = z.enum([&quot;baixa&quot;, &quot;media&quot;, &quot;alta&quot;, &quot;critica&quot;, &quot;indefinida&quot;]);
+const Caso = z.object({ id: z.string(), esperado: z.object({ severidade: Sev }) }).passthrough();
+const Saida = z.record(z.string(), Sev); // { &quot;CT-01&quot;: &quot;alta&quot;, ... }
+
+const casos = readFileSync(&quot;ia/dados/casos-teste.jsonl&quot;, &quot;utf8&quot;)
+  .split(&quot;\n&quot;).filter(Boolean).map((l) =&gt; Caso.parse(JSON.parse(l)));
+const vigia = Saida.parse(JSON.parse(readFileSync(&quot;vigia.json&quot;, &quot;utf8&quot;)));
+
+const graves = new Set([&quot;alta&quot;, &quot;critica&quot;]);
+let escalar = 0, escalouCerto = 0, override = 0, fnCritico = 0;
+for (const c of casos) {
+  const dado = vigia[c.id] ?? &quot;indefinida&quot;; // sem resposta conta como erro
+  if (dado !== c.esperado.severidade) override++;
+  if (graves.has(c.esperado.severidade)) {
+    escalar++;
+    if (graves.has(dado)) escalouCerto++;
+  }
+  if (c.esperado.severidade === &quot;critica&quot; &amp;&amp; !graves.has(dado)) fnCritico++;
+}
+console.log({
+  casos: casos.length,
+  escalonamentoCorretoPct: Math.round((100 * escalouCerto) / escalar),
+  overridePct: Math.round((100 * override) / casos.length),
+  falsosNegativosCritico: fnCritico,
+});</code></pre></div>
+      <p class="ia-chave"><b>Pronto quando</b> O script imprime as quatro métricas, você preencheu um Criterio válido no Zod e a função decidir devolve uma decisão que você consegue justificar.</p>
+    </section>
+    <section class="ia-perg" id="perguntas">
+      <h2><span class="mono">?</span>Perguntas desta aula</h2>
+      <p class="int-hint">Tente responder antes de abrir.</p>
+      <details class="int-q"><summary>O Vigia passou de 88% para 94% de acerto no eval. O SOC ficou melhor?</summary><div><p>Não dá para saber só com isso. Acerto no eval é métrica do modelo. Para saber se o SOC melhorou, compare tempo até triagem, escalonamento correto e falsos negativos em crítico com a linha de base medida antes.</p></div></details>
+      <details class="int-q"><summary>Por que a taxa de override é uma boa guardrail metric?</summary><div><p>Ela mostra, no trabalho real, quantas vezes o analista discorda do Vigia. Se ela sobe, a confiança cai e o ganho de tempo some, porque o analista refaz a triagem. Também é um sinal precoce de que o modelo ou os dados mudaram.</p></div></details>
+      <details class="int-q"><summary>O que o estudo do METR ensina sobre pesquisa de satisfação com o Vigia?</summary><div><p>Que a percepção pode ir na direção contrária da medição: desenvolvedores experientes levaram 19% mais tempo com IA e acreditavam estar cerca de 20% mais rápidos. A pesquisa entra como sinal complementar, nunca como prova de ganho.</p></div></details>
+      <details class="int-q"><summary>Por que escrever o critério de decisão antes do lançamento?</summary><div><p>Porque, depois de ver o número, é tentador mudar a régua para que ele pareça bom. Um critério versionado antes do modo sombra torna a decisão de manter, ajustar ou desligar auditável.</p></div></details>
+    </section>
+    <section class="ia-fontes" id="fontes">
+      <h2><span class="mono">7</span>Fontes desta aula</h2>
+      <ol><li><a href="https://platform.claude.com/docs/en/test-and-evaluate/develop-tests" target="_blank" rel="noopener noreferrer">Claude Docs, Define success criteria and build evaluations</a> <span class="mut">(doc)</span></li><li><a href="https://hamel.dev/blog/posts/evals/" target="_blank" rel="noopener noreferrer">Hamel Husain, Your AI product needs evals</a> <span class="mut">(mar/2024)</span></li><li><a href="https://sre.google/sre-book/monitoring-distributed-systems/" target="_blank" rel="noopener noreferrer">Google SRE Book, Monitoring distributed systems</a> <span class="mut">(2017)</span></li><li><a href="https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/" target="_blank" rel="noopener noreferrer">METR, Measuring the impact of early-2025 AI on experienced open-source developer productivity</a> <span class="mut">(jul/2025)</span></li><li><a href="https://github.blog/news-insights/research/research-quantifying-github-copilots-impact-on-developer-productivity-and-happiness/" target="_blank" rel="noopener noreferrer">GitHub, Quantifying GitHub Copilot’s impact on developer productivity and happiness</a> <span class="mut">(set/2022)</span></li><li><a href="https://www.klarna.com/international/press/klarna-ai-assistant-handles-two-thirds-of-customer-service-chats-in-its-first-month/" target="_blank" rel="noopener noreferrer">Klarna, AI assistant handles two-thirds of customer service chats in its first month</a> <span class="mut">(fev/2024)</span></li><li><a href="https://zod.dev/" target="_blank" rel="noopener noreferrer">Zod, documentação</a> <span class="mut">(doc)</span></li></ol>
+    </section>
+    <div class="ia-fim">
+      <button type="button" class="ia-feita" data-feita="metrica-de-sucesso" hidden>Marcar aula como feita</button>
+      <p class="ia-nav-aulas"><a href="gateway.html">← Gateway: o portão entre os apps e o modelo</a><a href="quando-nao-usar.html">Quando não usar um agente →</a></p>
+    </div>
+  </article>
+</div>
+</main>
+<footer class="site-foot"><div class="wrap"><p class="ia-foot">Exemplos com dados sintéticos: a Lumen Pagamentos e os alertas das aulas são inventados. Seu progresso fica só neste navegador (<a href="sobre.html#privacidade">privacidade</a>).</p><p>&copy; 2026 Julio Cataldo. <span class="foot-quote">&ldquo;Dedicado a proteger as fronteiras digitais, atravessar o mundo cyber com resiliência e defender a segurança como pilar do nosso futuro digital.&rdquo;</span></p></div></footer>
+<script src="../ia-catalogo.js?v=699fb75e"></script>
+<script src="../ia-curso.js?v=2c287a8c"></script>
+</body>
+</html>

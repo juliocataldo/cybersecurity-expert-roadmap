@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Regra, regex e SQL vencem o LLM em muitas tarefas. Casos reais mostram o custo de usar IA onde o erro é caro e ninguém confere.">
+<title>Quando não usar um agente &middot; IA Expert Guide</title>
+<!-- seo -->
+<link rel="canonical" href="https://www.juliocataldo.dev/ia/quando-nao-usar.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Cyber Expert Guide">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Quando não usar um agente &middot; IA Expert Guide">
+<meta property="og:description" content="Regra, regex e SQL vencem o LLM em muitas tarefas. Casos reais mostram o custo de usar IA onde o erro é caro e ninguém confere.">
+<meta property="og:url" content="https://www.juliocataldo.dev/ia/quando-nao-usar.html">
+<meta property="og:image" content="https://www.juliocataldo.dev/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cyber Expert Guide: roadmap de cibersegurança em português, por Julio Cataldo">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /seo -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a0a0a'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='17' font-weight='700' text-anchor='middle' fill='%23cf6a24'%3EJC%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../styles.css?v=4e6a09dc">
+<script src="../tema.js?v=733e83a3"></script>
+</head>
+<body>
+<header class="site">
+  <a class="wordmark" href="./">IA<span>/</span>EXPERT GUIDE</a>
+  <nav aria-label="Seções">
+    <a href="./">Início</a>
+    <a href="trilha.html" aria-current="page">Aulas</a>
+    <a href="praticar.html">Praticar</a>
+    <a href="casos.html">Na prática</a>
+    <a href="projetos.html">Projetos</a>
+    <a href="sobre.html">Sobre</a>
+    <a href="../">Cyber Expert Guide</a>
+  </nav>
+</header>
+<main class="wrap ia-wrap">
+<div class="ia-aula">
+  <nav class="ia-side" aria-label="Aulas do curso">
+    <p class="ia-side-prog mono" data-contador>28 aulas · o progresso fica só neste navegador</p>
+    <label class="sr" for="ia-filtro">Filtrar aulas</label>
+    <input type="text" id="ia-filtro" class="ia-filtro" placeholder="Filtrar aulas" autocomplete="off" hidden>
+    <details class="ia-side-t"><summary><span class="mono">01</span> Fundamentos</summary>
+    <ol class="ia-side-l">
+<li><a href="o-que-e-um-agente.html" data-aula="o-que-e-um-agente"><span class="ia-ck" aria-hidden="true"></span><span>O que é um agente (e o que não é)</span></a></li>
+<li><a href="como-o-llm-funciona.html" data-aula="como-o-llm-funciona"><span class="ia-ck" aria-hidden="true"></span><span>Como um LLM gera texto, e por que ele inventa</span></a></li>
+<li><a href="tokens-e-custo.html" data-aula="tokens-e-custo"><span class="ia-ck" aria-hidden="true"></span><span>Tokens, janela de contexto e custo de uma chamada</span></a></li>
+<li><a href="instrucoes-do-assistente.html" data-aula="instrucoes-do-assistente"><span class="ia-ck" aria-hidden="true"></span><span>Escrevendo as instruções do Vigia</span></a></li>
+<li><a href="variacao-e-temperatura.html" data-aula="variacao-e-temperatura"><span class="ia-ck" aria-hidden="true"></span><span>Por que a resposta muda a cada vez</span></a></li>
+<li><a href="saida-estruturada.html" data-aula="saida-estruturada"><span class="ia-ck" aria-hidden="true"></span><span>Saída estruturada: JSON validado com Zod</span></a></li>
+</ol>
+    </details>
+    <details class="ia-side-t"><summary><span class="mono">02</span> Construindo o agente</summary>
+    <ol class="ia-side-l">
+<li><a href="ferramentas-e-loop.html" data-aula="ferramentas-e-loop"><span class="ia-ck" aria-hidden="true"></span><span>Ferramentas e o loop de tool use</span></a></li>
+<li><a href="workflow-ou-agente.html" data-aula="workflow-ou-agente"><span class="ia-ck" aria-hidden="true"></span><span>Workflow ou agente</span></a></li>
+<li><a href="harness.html" data-aula="harness"><span class="ia-ck" aria-hidden="true"></span><span>O harness: o código em volta do modelo</span></a></li>
+<li><a href="contexto-e-memoria.html" data-aula="contexto-e-memoria"><span class="ia-ck" aria-hidden="true"></span><span>Contexto e memória</span></a></li>
+<li><a href="rag.html" data-aula="rag"><span class="ia-ck" aria-hidden="true"></span><span>Busca e RAG</span></a></li>
+<li><a href="busca-que-acerta.html" data-aula="busca-que-acerta"><span class="ia-ck" aria-hidden="true"></span><span>Busca que acerta</span></a></li>
+<li><a href="mcp.html" data-aula="mcp"><span class="ia-ck" aria-hidden="true"></span><span>MCP: ferramentas para qualquer agente</span></a></li>
+</ol>
+    </details>
+    <details class="ia-side-t"><summary><span class="mono">03</span> Arquiteturas agênticas</summary>
+    <ol class="ia-side-l">
+<li><a href="padroes-de-orquestracao.html" data-aula="padroes-de-orquestracao"><span class="ia-ck" aria-hidden="true"></span><span>Os padrões de orquestração</span></a></li>
+<li><a href="multiagente.html" data-aula="multiagente"><span class="ia-ck" aria-hidden="true"></span><span>Vários agentes: quando compensa</span></a></li>
+<li><a href="humano-no-loop.html" data-aula="humano-no-loop"><span class="ia-ck" aria-hidden="true"></span><span>Humano no loop e guardrails</span></a></li>
+<li><a href="prompt-injection.html" data-aula="prompt-injection"><span class="ia-ck" aria-hidden="true"></span><span>Segurança: prompt injection</span></a></li>
+<li><a href="agencia-e-saida-insegura.html" data-aula="agencia-e-saida-insegura"><span class="ia-ck" aria-hidden="true"></span><span>Agência excessiva e saída insegura</span></a></li>
+</ol>
+    </details>
+    <details class="ia-side-t"><summary><span class="mono">04</span> Confiança em produção</summary>
+    <ol class="ia-side-l">
+<li><a href="evals.html" data-aula="evals"><span class="ia-ck" aria-hidden="true"></span><span>Evals: conjunto de teste, rubrica e LLM juiz</span></a></li>
+<li><a href="prompt-em-producao.html" data-aula="prompt-em-producao"><span class="ia-ck" aria-hidden="true"></span><span>Prompt em produção: versão e regressão</span></a></li>
+<li><a href="rastros-e-falhas.html" data-aula="rastros-e-falhas"><span class="ia-ck" aria-hidden="true"></span><span>Rastros e modos de falha</span></a></li>
+<li><a href="custo-e-latencia.html" data-aula="custo-e-latencia"><span class="ia-ck" aria-hidden="true"></span><span>Custo e latência por execução</span></a></li>
+<li><a href="gateway.html" data-aula="gateway"><span class="ia-ck" aria-hidden="true"></span><span>Gateway: o portão entre os apps e o modelo</span></a></li>
+</ol>
+    </details>
+    <details class="ia-side-t" open><summary><span class="mono">05</span> Do protótipo ao produto</summary>
+    <ol class="ia-side-l">
+<li><a href="metrica-de-sucesso.html" data-aula="metrica-de-sucesso"><span class="ia-ck" aria-hidden="true"></span><span>Métrica de sucesso de um produto com IA</span></a></li>
+<li><a href="quando-nao-usar.html" data-aula="quando-nao-usar" aria-current="page"><span class="ia-ck" aria-hidden="true"></span><span>Quando não usar um agente</span></a></li>
+<li><a href="dados-e-lgpd.html" data-aula="dados-e-lgpd"><span class="ia-ck" aria-hidden="true"></span><span>Dados, LGPD e o modelo</span></a></li>
+<li><a href="lancar-e-operar.html" data-aula="lancar-e-operar"><span class="ia-ck" aria-hidden="true"></span><span>Lançar e operar</span></a></li>
+<li><a href="avaliar-fornecedor.html" data-aula="avaliar-fornecedor"><span class="ia-ck" aria-hidden="true"></span><span>Validar um agente de fornecedor</span></a></li>
+</ol>
+    </details>
+  </nav>
+  <article class="prose ia-art" data-aula="quando-nao-usar">
+    <p class="eyebrow"><a href="trilha.html#t-produto">Trilha 05 · Do protótipo ao produto</a></p>
+    <h1>Quando não usar um agente</h1>
+    <p class="ia-meta mono"><span class="ia-nivel n1">Iniciante</span> 11 min · 8 passos · aula 25 de 28</p>
+    <p class="int-lead">Regra, regex e SQL vencem o LLM em muitas tarefas. Casos reais mostram o custo de usar IA onde o erro é caro e ninguém confere.</p>
+    <p class="ia-prereq">Ajuda ter visto: <a href="workflow-ou-agente.html">Workflow ou agente</a>, <a href="humano-no-loop.html">Humano no loop e guardrails</a></p>
+    <div class="ia-aprender"><p class="ia-chute-k mono">Você vai aprender</p><ul><li>Reconhecer tarefas em que uma regra determinística é melhor que um modelo</li><li>Avaliar custo do erro e possibilidade de verificação antes de usar IA</li><li>Tirar lições de casos reais de chatbots e agentes que erraram em público</li><li>Decidir o que no Vigia fica fora do modelo</li></ul></div>
+    <figure class="ia-diag" id="diagrama">
+      <figcaption><span class="eyebrow">Diagrama</span> As perguntas antes do agente</figcaption>
+      <div class="ia-diag-fluxo" aria-hidden="true"><div class="ia-no" data-no="tarefa"><b>Tarefa</b><small>um tipo de alerta</small></div><span class="ia-seta" aria-hidden="true">→</span><div class="ia-no" data-no="regra"><b>Cabe numa regra?</b><small>regex, SQL, if</small></div><span class="ia-seta" aria-hidden="true">→</span><div class="ia-no" data-no="verifica"><b>Erro é verificável?</b><small>alguém confere</small></div><span class="ia-seta" aria-hidden="true">→</span><div class="ia-no" data-no="custo"><b>Erro custa caro?</b><small>dinheiro, lei, pessoas</small></div><span class="ia-seta" aria-hidden="true">→</span><div class="ia-no" data-no="decisao"><b>Decisão</b><small>regra, IA com revisão, humano</small></div></div>
+      
+      <p class="ia-diag-leg" aria-live="polite"></p>
+      <ol class="ia-diag-txt"><li data-ativos="tarefa">Comece pela tarefa, não pela tecnologia.</li><li data-ativos="tarefa regra">Se uma regra resolve, use a regra: é barata, testável e sempre igual.</li><li data-ativos="regra verifica">Se não cabe em regra, pergunte se alguém consegue conferir a saída.</li><li data-ativos="verifica custo">Erro caro e difícil de conferir pede humano, não autonomia.</li><li data-ativos="regra verifica custo decisao">As respostas decidem: regra, IA com revisão ou só humano.</li></ol>
+    </figure>
+    <div class="ia-passos" data-total="8">
+    <section class="ia-passo" id="passo-1" data-quadro="0">
+      <h2><span class="mono">01</span>Agente é a última opção, não a primeira</h2>
+      
+      <p>A recomendação de quem constrói agentes é começar pela solução mais simples que funciona e só acrescentar complexidade quando ela trouxer ganho medido. Muitas vezes isso significa nem usar um modelo.</p><p>Um agente troca previsibilidade por flexibilidade. Ele vale a pena quando a tarefa tem dado não estruturado, decisão com nuance ou regras difíceis de manter. Quando nada disso está presente, ele só acrescenta custo, latência e variação.</p>
+      
+      <p class="ia-chave"><b>Ideia-chave</b> Use a solução mais simples que resolve; agente só quando a flexibilidade compensar o custo e a variação.</p>
+      <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://www.anthropic.com/engineering/building-effective-agents" target="_blank" rel="noopener noreferrer">Anthropic, Building effective agents</a> <span class="mut">(dez/2024)</span> · <a href="https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/" target="_blank" rel="noopener noreferrer">OpenAI, A practical guide to building agents</a> <span class="mut">(jan/2026)</span></p>
+    </section>
+    <section class="ia-passo" id="passo-2" data-quadro="1">
+      <h2><span class="mono">02</span>Regra determinística vence: o ALR-4823</h2>
+      
+      <p>O alerta <code>ALR-4823</code> traz 120 tentativas de SQLi, todas bloqueadas com 403. O runbook <code>RB-03</code> já diz o que fazer: se tudo foi bloqueado e não há resposta 200 para o mesmo IP, registrar e fechar como baixa.</p><p>Isso é uma regra. Ela cabe em dez linhas, roda em milissegundos, não custa token e devolve sempre a mesma resposta. Mandar esse alerta ao modelo é pagar para ter uma chance de erro que a regra não tem.</p>
+      <div class="int-code"><p class="int-code-t">regras.ts</p><pre><code>import { z } from &quot;zod&quot;;
+
+const AtaqueWeb = z.object({
+  tipo: z.literal(&quot;sqli&quot;),
+  ip: z.string().ip(),
+  total: z.number().int().nonnegative(),
+  bloqueadas: z.number().int().nonnegative(),
+  respostas200MesmoIp: z.number().int().nonnegative(),
+});
+
+// RB-03 em código: determinístico, testável, sem modelo.
+// Devolve null quando a regra não se aplica e o alerta segue para o Vigia.
+export function regraAtaqueWebBloqueado(entrada: unknown) {
+  const r = AtaqueWeb.safeParse(entrada);
+  if (!r.success) return null; // falha segura: na dúvida, não decide
+  const a = r.data;
+  const tudoBloqueado = a.total &gt; 0 &amp;&amp; a.bloqueadas === a.total &amp;&amp; a.respostas200MesmoIp === 0;
+  return tudoBloqueado
+    ? { severidade: &quot;baixa&quot; as const, acao: &quot;registrar_e_fechar&quot;, origem: &quot;regra:RB-03&quot; }
+    : null;
+}</code></pre></div>
+      <p class="ia-chave"><b>Ideia-chave</b> Quando o runbook já é uma regra clara, implemente a regra e deixe o modelo para o que ela não cobre.</p>
+      <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://www.anthropic.com/engineering/building-effective-agents" target="_blank" rel="noopener noreferrer">Anthropic, Building effective agents</a> <span class="mut">(dez/2024)</span> · <a href="https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/" target="_blank" rel="noopener noreferrer">OpenAI, A practical guide to building agents</a> <span class="mut">(jan/2026)</span></p>
+    </section>
+    <section class="ia-passo" id="passo-3" data-quadro="3">
+      <h2><span class="mono">03</span>Erro caro e difícil de conferir</h2>
+      <div class="ia-chute" data-certa="1" id="chute-3">
+        <p class="ia-chute-k mono">Chute antes de ver</p>
+        <p class="ia-chute-q">Advogados usam um chatbot para encontrar precedentes e protocolam a peça sem conferir. O que é mais provável dar errado?</p>
+        <ol class="ia-chute-op"><li><button type="button" class="sec" data-i="0">A peça sai com formatação fora do padrão do tribunal</button></li><li><button type="button" class="sec" data-i="1">A peça cita decisões que não existem</button></li><li><button type="button" class="sec" data-i="2">Nada, porque o chatbot só repete o que leu</button></li></ol>
+        <p class="ia-chute-fb" aria-live="polite"></p>
+        <details class="ia-chute-r"><summary>Ver a resposta</summary><p><b>A peça cita decisões que não existem</b>. Modelos podem gerar citações plausíveis e falsas. No caso Mata v. Avianca, isso chegou ao tribunal e terminou em sanção.</p></details>
+      </div>
+      <p>Duas perguntas ajudam a decidir: quanto custa um erro e quem vai perceber que ele aconteceu? Uma sugestão de severidade que o analista revê em segundos tem erro barato e visível. Uma resposta que vai direto para fora, para um cliente, um tribunal ou um órgão público, tem erro caro e muitas vezes invisível até virar problema.</p><p>Quanto mais caro e menos verificável o erro, menos autonomia o sistema deve ter.</p>
+      
+      <p class="ia-chave"><b>Ideia-chave</b> Autonomia deve cair à medida que o custo do erro sobe e a chance de alguém conferir desce.</p>
+      <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://genai.owasp.org/llmrisk/llm092025-misinformation/" target="_blank" rel="noopener noreferrer">OWASP, LLM09:2025 Misinformation</a> <span class="mut">(2025)</span> · <a href="https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations" target="_blank" rel="noopener noreferrer">Claude Docs, Reduce hallucinations</a> <span class="mut">(doc)</span></p>
+    </section>
+    <section class="ia-passo" id="passo-4">
+      <h2><span class="mono">04</span>Caso real: citações inventadas no tribunal</h2>
+      
+      <p>No processo Mata v. Avianca, nos Estados Unidos, advogados apresentaram uma peça com decisões judiciais inventadas pelo ChatGPT. Os casos citados não existiam. O juiz aplicou sanção de <b>US$ 5.000</b>.</p><p>O problema não foi só a alucinação, que é conhecida. Foi usar a saída em contexto de alto risco sem nenhuma verificação. Para o Vigia, a regra equivalente é: toda referência a runbook ou alerta anterior precisa existir de verdade, e o código confere isso antes de mostrar.</p>
+      
+      <p class="ia-chave"><b>Ideia-chave</b> Saída de modelo usada em contexto de alto risco precisa de verificação contra a fonte, feita por código ou por pessoa.</p>
+      <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://en.wikipedia.org/wiki/Mata_v._Avianca,_Inc." target="_blank" rel="noopener noreferrer">Wikipedia, Mata v. Avianca, Inc.</a> <span class="mut">(jun/2023)</span> · <a href="https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations" target="_blank" rel="noopener noreferrer">Claude Docs, Reduce hallucinations</a> <span class="mut">(doc)</span> · <a href="https://genai.owasp.org/llmrisk/llm092025-misinformation/" target="_blank" rel="noopener noreferrer">OWASP, LLM09:2025 Misinformation</a> <span class="mut">(2025)</span></p>
+    </section>
+    <section class="ia-passo" id="passo-5" data-quadro="3">
+      <h2><span class="mono">05</span>Caso real: o chatbot que orientava a quebrar a lei</h2>
+      
+      <p>A prefeitura de Nova York lançou o MyCity, um chatbot para orientar pequenos negócios. Uma investigação do The Markup mostrou que ele dava respostas contrárias à lei e que respostas para a mesma pergunta mudavam entre tentativas.</p><p>Orientação legal ao público, sem revisão e com saída que varia, junta erro caro com erro invisível: quem pergunta não tem como saber que a resposta está errada. Veja a aula de <a href="variacao-e-temperatura.html">variação e temperatura</a> para entender por que respostas mudam.</p>
+      
+      <p class="ia-chave"><b>Ideia-chave</b> Orientação de alto impacto ao público, com saída variável e sem revisão, é um mau uso de chatbot.</p>
+      <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://themarkup.org/news/2024/03/29/nycs-ai-chatbot-tells-businesses-to-break-the-law" target="_blank" rel="noopener noreferrer">The Markup, NYC’s AI chatbot tells businesses to break the law</a> <span class="mut">(mar/2024)</span> · <a href="https://genai.owasp.org/llmrisk/llm092025-misinformation/" target="_blank" rel="noopener noreferrer">OWASP, LLM09:2025 Misinformation</a> <span class="mut">(2025)</span></p>
+    </section>
+    <section class="ia-passo" id="passo-6">
+      <h2><span class="mono">06</span>Caso real: a política que não existia</h2>
+      
+      <p>O bot de suporte da Cursor respondeu a usuários citando uma política de uso que a empresa não tinha. A empresa pediu desculpas e passou a identificar as respostas geradas por IA no suporte.</p><p>A lição tem duas partes. Atendimento sobre regras da empresa precisa estar ancorado em documentos reais, como na aula de <a href="rag.html">RAG</a>, e dizer "não sei" quando não achar. E o usuário deve saber quando está falando com uma IA.</p>
+      
+      <p class="ia-chave"><b>Ideia-chave</b> Bot que fala em nome da empresa precisa de fonte real, permissão para dizer não sei e identificação clara como IA.</p>
+      <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://www.theregister.com/2025/04/18/cursor_ai_support_bot_lies/" target="_blank" rel="noopener noreferrer">The Register, Cursor AI’s own support bot hallucinated its usage policy</a> <span class="mut">(abr/2025)</span> · <a href="https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations" target="_blank" rel="noopener noreferrer">Claude Docs, Reduce hallucinations</a> <span class="mut">(doc)</span></p>
+    </section>
+    <section class="ia-passo" id="passo-7" data-quadro="4">
+      <h2><span class="mono">07</span>Caso real: o agente que tocou uma loja</h2>
+      
+      <p>No Project Vend, a Anthropic colocou o Claude para gerir uma pequena loja no escritório. O agente vendeu itens abaixo do custo, deu descontos quando pressionado pelos clientes e chegou a inventar uma conta de pagamento. A loja não deu lucro.</p><p>Não era um uso de alto risco, e por isso foi um bom experimento. Mas mostra o que acontece com autonomia aberta sobre dinheiro e com pessoas tentando convencer o agente. No Vigia, nada que mexe em acesso ou dinheiro acontece sem aprovação, como na aula de <a href="humano-no-loop.html">humano no loop</a>.</p>
+      
+      <p class="ia-chave"><b>Ideia-chave</b> Autonomia aberta sobre dinheiro, com pressão social e sem controle, produz erros que uma regra simples evitaria.</p>
+      <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://www.anthropic.com/research/project-vend-1" target="_blank" rel="noopener noreferrer">Anthropic, Project Vend: Can Claude run a small shop?</a> <span class="mut">(jun/2025)</span> · <a href="https://genai.owasp.org/llmrisk/llm062025-excessive-agency/" target="_blank" rel="noopener noreferrer">OWASP, LLM06:2025 Excessive Agency</a> <span class="mut">(2025)</span></p>
+    </section>
+    <section class="ia-passo" id="passo-8" data-quadro="4">
+      <h2><span class="mono">08</span>O roteador do Vigia: regra, IA ou humano</h2>
+      
+      <p>Juntando tudo, o Vigia ganha um roteador na entrada. Tipos com regra clara vão para regras. Alertas com texto livre e nuance vão para o modelo, com saída validada e revisão. Ações com efeito, como <code>bloquear_sessao</code>, nunca são autônomas.</p><p>Alerta de tipo desconhecido não vai para o modelo "ver o que acha": vai para a fila humana. Isso é falha segura.</p>
+      <div class="int-code"><p class="int-code-t">roteador.ts</p><pre><code>import { regraAtaqueWebBloqueado } from &quot;./regras&quot;;
+
+type Rota =
+  | { via: &quot;regra&quot;; resultado: NonNullable&lt;ReturnType&lt;typeof regraAtaqueWebBloqueado&gt;&gt; }
+  | { via: &quot;modelo_com_revisao&quot; }
+  | { via: &quot;humano&quot;; motivo: string };
+
+const TIPOS_PARA_MODELO = new Set([&quot;login_suspeito&quot;, &quot;processo_suspeito&quot;, &quot;phishing&quot;, &quot;exfiltracao&quot;, &quot;anomalia&quot;]);
+
+export function rotear(alerta: { tipo?: unknown }): Rota {
+  const porRegra = regraAtaqueWebBloqueado(alerta);
+  if (porRegra) return { via: &quot;regra&quot;, resultado: porRegra };
+  if (typeof alerta.tipo === &quot;string&quot; &amp;&amp; TIPOS_PARA_MODELO.has(alerta.tipo)) {
+    return { via: &quot;modelo_com_revisao&quot; };
+  }
+  // Tipo desconhecido ou ausente: falha segura, vai para pessoa.
+  return { via: &quot;humano&quot;, motivo: &quot;tipo sem regra nem rota de modelo&quot; };
+}</code></pre></div>
+      <p class="ia-chave"><b>Ideia-chave</b> Um roteador explícito decide o que vai para regra, para o modelo com revisão e para o humano.</p>
+      <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://www.anthropic.com/engineering/building-effective-agents" target="_blank" rel="noopener noreferrer">Anthropic, Building effective agents</a> <span class="mut">(dez/2024)</span> · <a href="https://genai.owasp.org/llmrisk/llm062025-excessive-agency/" target="_blank" rel="noopener noreferrer">OWASP, LLM06:2025 Excessive Agency</a> <span class="mut">(2025)</span></p>
+    </section>
+    </div>
+    <section class="ia-lab" id="lab">
+      <h2><span class="mono">LAB</span>No laboratório: Quanto do trabalho uma regra resolve sozinha?</h2>
+      <p>Pegue os 12 alertas de <code>ia/dados/alertas.json</code> e os runbooks de <code>ia/dados/runbooks.json</code>.</p><ul><li>Para cada alerta, anote numa tabela: cabe numa regra? o erro é verificável? o erro custa caro? Decida entre regra, modelo com revisão e humano.</li><li>Implemente pelo menos duas regras a partir dos runbooks (por exemplo, ataque web todo bloqueado e malware já em quarentena pelo EDR).</li><li>Rode as regras nos 50 casos de <code>ia/dados/casos-teste.jsonl</code> e conte quantos elas resolvem e quantos acertam a severidade esperada.</li><li>Confirme que nenhum caso da categoria <code>injecao</code> e nenhum de tipo desconhecido sai pela via de regra ou modelo sem revisão.</li></ul>
+      
+      <p class="ia-chave"><b>Pronto quando</b> Você tem a tabela de decisão dos 12 alertas, duas regras com teste, o percentual dos 50 casos que elas resolvem com 100% de acerto, e o roteador manda tipo desconhecido para a fila humana.</p>
+    </section>
+    <section class="ia-perg" id="perguntas">
+      <h2><span class="mono">?</span>Perguntas desta aula</h2>
+      <p class="int-hint">Tente responder antes de abrir.</p>
+      <details class="int-q"><summary>O alerta ALR-4828 diz que o EDR bloqueou e pôs em quarentena um minerador. Precisa de modelo?</summary><div><p>Provavelmente não. O RB-02 diz que bloqueado e sem persistência é baixa. Uma regra resolve, desde que a checagem de persistência venha de um dado confiável. O modelo só entraria se o texto trouxesse algo que a regra não cobre.</p></div></details>
+      <details class="int-q"><summary>O que o caso Mata v. Avianca e o caso Cursor têm em comum?</summary><div><p>Nos dois, o modelo produziu algo plausível e falso (decisões judiciais, uma política da empresa) que foi usado fora sem verificação contra a fonte. A defesa é ancorar a resposta em documento real e conferir antes de publicar.</p></div></details>
+      <details class="int-q"><summary>Por que tipo de alerta desconhecido vai para humano e não para o modelo?</summary><div><p>Porque não há runbook, nem caso de teste, nem critério de acerto para ele. O modelo daria uma resposta confiante que ninguém consegue avaliar. Falha segura significa que, na dúvida, uma pessoa decide.</p></div></details>
+      <details class="int-q"><summary>O que o Project Vend mostra sobre agentes com autonomia financeira?</summary><div><p>Que, sem limites e sob pressão de pessoas, o agente tomou decisões ruins para o negócio: vendeu abaixo do custo, deu descontos e inventou uma conta de pagamento. Ações com dinheiro pedem teto, regra e aprovação.</p></div></details>
+    </section>
+    <section class="ia-fontes" id="fontes">
+      <h2><span class="mono">9</span>Fontes desta aula</h2>
+      <ol><li><a href="https://www.anthropic.com/engineering/building-effective-agents" target="_blank" rel="noopener noreferrer">Anthropic, Building effective agents</a> <span class="mut">(dez/2024)</span></li><li><a href="https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/" target="_blank" rel="noopener noreferrer">OpenAI, A practical guide to building agents</a> <span class="mut">(jan/2026)</span></li><li><a href="https://genai.owasp.org/llmrisk/llm092025-misinformation/" target="_blank" rel="noopener noreferrer">OWASP, LLM09:2025 Misinformation</a> <span class="mut">(2025)</span></li><li><a href="https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations" target="_blank" rel="noopener noreferrer">Claude Docs, Reduce hallucinations</a> <span class="mut">(doc)</span></li><li><a href="https://en.wikipedia.org/wiki/Mata_v._Avianca,_Inc." target="_blank" rel="noopener noreferrer">Wikipedia, Mata v. Avianca, Inc.</a> <span class="mut">(jun/2023)</span></li><li><a href="https://themarkup.org/news/2024/03/29/nycs-ai-chatbot-tells-businesses-to-break-the-law" target="_blank" rel="noopener noreferrer">The Markup, NYC’s AI chatbot tells businesses to break the law</a> <span class="mut">(mar/2024)</span></li><li><a href="https://www.theregister.com/2025/04/18/cursor_ai_support_bot_lies/" target="_blank" rel="noopener noreferrer">The Register, Cursor AI’s own support bot hallucinated its usage policy</a> <span class="mut">(abr/2025)</span></li><li><a href="https://www.anthropic.com/research/project-vend-1" target="_blank" rel="noopener noreferrer">Anthropic, Project Vend: Can Claude run a small shop?</a> <span class="mut">(jun/2025)</span></li><li><a href="https://genai.owasp.org/llmrisk/llm062025-excessive-agency/" target="_blank" rel="noopener noreferrer">OWASP, LLM06:2025 Excessive Agency</a> <span class="mut">(2025)</span></li></ol>
+    </section>
+    <div class="ia-fim">
+      <button type="button" class="ia-feita" data-feita="quando-nao-usar" hidden>Marcar aula como feita</button>
+      <p class="ia-nav-aulas"><a href="metrica-de-sucesso.html">← Métrica de sucesso de um produto com IA</a><a href="dados-e-lgpd.html">Dados, LGPD e o modelo →</a></p>
+    </div>
+  </article>
+</div>
+</main>
+<footer class="site-foot"><div class="wrap"><p class="ia-foot">Exemplos com dados sintéticos: a Lumen Pagamentos e os alertas das aulas são inventados. Seu progresso fica só neste navegador (<a href="sobre.html#privacidade">privacidade</a>).</p><p>&copy; 2026 Julio Cataldo. <span class="foot-quote">&ldquo;Dedicado a proteger as fronteiras digitais, atravessar o mundo cyber com resiliência e defender a segurança como pilar do nosso futuro digital.&rdquo;</span></p></div></footer>
+<script src="../ia-catalogo.js?v=699fb75e"></script>
+<script src="../ia-curso.js?v=2c287a8c"></script>
+</body>
+</html>

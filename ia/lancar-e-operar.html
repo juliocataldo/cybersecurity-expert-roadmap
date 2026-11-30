@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Modo sombra, assistido e autonomia parcial, com feature flag, kill switch, runbook de plantão, resposta a incidente e cadeia de suprimentos.">
+<title>Lançar e operar &middot; IA Expert Guide</title>
+<!-- seo -->
+<link rel="canonical" href="https://www.juliocataldo.dev/ia/lancar-e-operar.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Cyber Expert Guide">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Lançar e operar &middot; IA Expert Guide">
+<meta property="og:description" content="Modo sombra, assistido e autonomia parcial, com feature flag, kill switch, runbook de plantão, resposta a incidente e cadeia de suprimentos.">
+<meta property="og:url" content="https://www.juliocataldo.dev/ia/lancar-e-operar.html">
+<meta property="og:image" content="https://www.juliocataldo.dev/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cyber Expert Guide: roadmap de cibersegurança em português, por Julio Cataldo">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /seo -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a0a0a'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='17' font-weight='700' text-anchor='middle' fill='%23cf6a24'%3EJC%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../styles.css?v=4e6a09dc">
+<script src="../tema.js?v=733e83a3"></script>
+</head>
+<body>
+<header class="site">
+  <a class="wordmark" href="./">IA<span>/</span>EXPERT GUIDE</a>
+  <nav aria-label="Seções">
+    <a href="./">Início</a>
+    <a href="trilha.html" aria-current="page">Aulas</a>
+    <a href="praticar.html">Praticar</a>
+    <a href="casos.html">Na prática</a>
+    <a href="projetos.html">Projetos</a>
+    <a href="sobre.html">Sobre</a>
+    <a href="../">Cyber Expert Guide</a>
+  </nav>
+</header>
+<main class="wrap ia-wrap">
+<div class="ia-aula">
+  <nav class="ia-side" aria-label="Aulas do curso">
+    <p class="ia-side-prog mono" data-contador>28 aulas · o progresso fica só neste navegador</p>
+    <label class="sr" for="ia-filtro">Filtrar aulas</label>
+    <input type="text" id="ia-filtro" class="ia-filtro" placeholder="Filtrar aulas" autocomplete="off" hidden>
+    <details class="ia-side-t"><summary><span class="mono">01</span> Fundamentos</summary>
+    <ol class="ia-side-l">
+<li><a href="o-que-e-um-agente.html" data-aula="o-que-e-um-agente"><span class="ia-ck" aria-hidden="true"></span><span>O que é um agente (e o que não é)</span></a></li>
+<li><a href="como-o-llm-funciona.html" data-aula="como-o-llm-funciona"><span class="ia-ck" aria-hidden="true"></span><span>Como um LLM gera texto, e por que ele inventa</span></a></li>
+<li><a href="tokens-e-custo.html" data-aula="tokens-e-custo"><span class="ia-ck" aria-hidden="true"></span><span>Tokens, janela de contexto e custo de uma chamada</span></a></li>
+<li><a href="instrucoes-do-assistente.html" data-aula="instrucoes-do-assistente"><span class="ia-ck" aria-hidden="true"></span><span>Escrevendo as instruções do Vigia</span></a></li>
+<li><a href="variacao-e-temperatura.html" data-aula="variacao-e-temperatura"><span class="ia-ck" aria-hidden="true"></span><span>Por que a resposta muda a cada vez</span></a></li>
+<li><a href="saida-estruturada.html" data-aula="saida-estruturada"><span class="ia-ck" aria-hidden="true"></span><span>Saída estruturada: JSON validado com Zod</span></a></li>
+</ol>
+    </details>
+    <details class="ia-side-t"><summary><span class="mono">02</span> Construindo o agente</summary>
+    <ol class="ia-side-l">
+<li><a href="ferramentas-e-loop.html" data-aula="ferramentas-e-loop"><span class="ia-ck" aria-hidden="true"></span><span>Ferramentas e o loop de tool use</span></a></li>
+<li><a href="workflow-ou-agente.html" data-aula="workflow-ou-agente"><span class="ia-ck" aria-hidden="true"></span><span>Workflow ou agente</span></a></li>
+<li><a href="harness.html" data-aula="harness"><span class="ia-ck" aria-hidden="true"></span><span>O harness: o código em volta do modelo</span></a></li>
+<li><a href="contexto-e-memoria.html" data-aula="contexto-e-memoria"><span class="ia-ck" aria-hidden="true"></span><span>Contexto e memória</span></a></li>
+<li><a href="rag.html" data-aula="rag"><span class="ia-ck" aria-hidden="true"></span><span>Busca e RAG</span></a></li>
+<li><a href="busca-que-acerta.html" data-aula="busca-que-acerta"><span class="ia-ck" aria-hidden="true"></span><span>Busca que acerta</span></a></li>
+<li><a href="mcp.html" data-aula="mcp"><span class="ia-ck" aria-hidden="true"></span><span>MCP: ferramentas para qualquer agente</span></a></li>
+</ol>
+    </details>
+    <details class="ia-side-t"><summary><span class="mono">03</span> Arquiteturas agênticas</summary>
+    <ol class="ia-side-l">
+<li><a href="padroes-de-orquestracao.html" data-aula="padroes-de-orquestracao"><span class="ia-ck" aria-hidden="true"></span><span>Os padrões de orquestração</span></a></li>
+<li><a href="multiagente.html" data-aula="multiagente"><span class="ia-ck" aria-hidden="true"></span><span>Vários agentes: quando compensa</span></a></li>
+<li><a href="humano-no-loop.html" data-aula="humano-no-loop"><span class="ia-ck" aria-hidden="true"></span><span>Humano no loop e guardrails</span></a></li>
+<li><a href="prompt-injection.html" data-aula="prompt-injection"><span class="ia-ck" aria-hidden="true"></span><span>Segurança: prompt injection</span></a></li>
+<li><a href="agencia-e-saida-insegura.html" data-aula="agencia-e-saida-insegura"><span class="ia-ck" aria-hidden="true"></span><span>Agência excessiva e saída insegura</span></a></li>
+</ol>
+    </details>
+    <details class="ia-side-t"><summary><span class="mono">04</span> Confiança em produção</summary>
+    <ol class="ia-side-l">
+<li><a href="evals.html" data-aula="evals"><span class="ia-ck" aria-hidden="true"></span><span>Evals: conjunto de teste, rubrica e LLM juiz</span></a></li>
+<li><a href="prompt-em-producao.html" data-aula="prompt-em-producao"><span class="ia-ck" aria-hidden="true"></span><span>Prompt em produção: versão e regressão</span></a></li>
+<li><a href="rastros-e-falhas.html" data-aula="rastros-e-falhas"><span class="ia-ck" aria-hidden="true"></span><span>Rastros e modos de falha</span></a></li>
+<li><a href="custo-e-latencia.html" data-aula="custo-e-latencia"><span class="ia-ck" aria-hidden="true"></span><span>Custo e latência por execução</span></a></li>
+<li><a href="gateway.html" data-aula="gateway"><span class="ia-ck" aria-hidden="true"></span><span>Gateway: o portão entre os apps e o modelo</span></a></li>
+</ol>
+    </details>
+    <details class="ia-side-t" open><summary><span class="mono">05</span> Do protótipo ao produto</summary>
+    <ol class="ia-side-l">
+<li><a href="metrica-de-sucesso.html" data-aula="metrica-de-sucesso"><span class="ia-ck" aria-hidden="true"></span><span>Métrica de sucesso de um produto com IA</span></a></li>
+<li><a href="quando-nao-usar.html" data-aula="quando-nao-usar"><span class="ia-ck" aria-hidden="true"></span><span>Quando não usar um agente</span></a></li>
+<li><a href="dados-e-lgpd.html" data-aula="dados-e-lgpd"><span class="ia-ck" aria-hidden="true"></span><span>Dados, LGPD e o modelo</span></a></li>
+<li><a href="lancar-e-operar.html" data-aula="lancar-e-operar" aria-current="page"><span class="ia-ck" aria-hidden="true"></span><span>Lançar e operar</span></a></li>
+<li><a href="avaliar-fornecedor.html" data-aula="avaliar-fornecedor"><span class="ia-ck" aria-hidden="true"></span><span>Validar um agente de fornecedor</span></a></li>
+</ol>
+    </details>
+  </nav>
+  <article class="prose ia-art" data-aula="lancar-e-operar">
+    <p class="eyebrow"><a href="trilha.html#t-produto">Trilha 05 · Do protótipo ao produto</a></p>
+    <h1>Lançar e operar</h1>
+    <p class="ia-meta mono"><span class="ia-nivel n2">Intermediário</span> 14 min · 9 passos · aula 27 de 28</p>
+    <p class="int-lead">Modo sombra, assistido e autonomia parcial, com feature flag, kill switch, runbook de plantão, resposta a incidente e cadeia de suprimentos.</p>
+    <p class="ia-prereq">Ajuda ter visto: <a href="metrica-de-sucesso.html">Métrica de sucesso de um produto com IA</a>, <a href="rastros-e-falhas.html">Rastros e modos de falha</a></p>
+    <div class="ia-aprender"><p class="ia-chute-k mono">Você vai aprender</p><ul><li>Lançar o Vigia em degraus, com critério para subir cada um</li><li>Desligar rápido com feature flag e kill switch que falham fechado</li><li>Escrever o runbook de plantão e responder a incidentes de IA</li><li>Proteger a cadeia de suprimentos das ferramentas de IA do time</li></ul></div>
+    <figure class="ia-diag" id="diagrama">
+      <figcaption><span class="eyebrow">Diagrama</span> Do modo sombra à autonomia parcial</figcaption>
+      <div class="ia-diag-fluxo" aria-hidden="true"><div class="ia-no" data-no="sombra"><b>Modo sombra</b><small>só registra</small></div><span class="ia-seta" aria-hidden="true">→</span><div class="ia-no" data-no="assistido"><b>Assistido</b><small>analista decide</small></div><span class="ia-seta" aria-hidden="true">→</span><div class="ia-no" data-no="parcial"><b>Autonomia parcial</b><small>só baixa e reversível</small></div><span class="ia-seta" aria-hidden="true">→</span><div class="ia-no" data-no="monitor"><b>Monitoramento</b><small>sintomas e guardrails</small></div><span class="ia-seta" aria-hidden="true">→</span><div class="ia-no" data-no="kill"><b>Kill switch</b><small>volta para humano</small></div></div>
+      
+      <p class="ia-diag-leg" aria-live="polite"></p>
+      <ol class="ia-diag-txt"><li data-ativos="sombra">O Vigia roda ao lado do analista e só grava o que teria feito.</li><li data-ativos="sombra assistido">Com o critério batido, a sugestão aparece para o analista, que decide.</li><li data-ativos="assistido parcial">Só alertas de baixa severidade e ações reversíveis ganham autonomia.</li><li data-ativos="parcial monitor">Monitoramento acompanha os sintomas e as guardrail metrics.</li><li data-ativos="monitor kill">Guardrail estourado ou incidente: o kill switch devolve tudo à fila humana.</li></ol>
+    </figure>
+    <div class="ia-passos" data-total="9">
+    <section class="ia-passo" id="passo-1" data-quadro="0">
+      <h2><span class="mono">01</span>Lance em degraus, não de uma vez</h2>
+      
+      <p>Um agente não precisa nascer autônomo. A recomendação comum é começar pequeno, validar com usuários reais e aumentar a autonomia aos poucos, mantendo pontos de intervenção humana.</p><p>O Vigia sobe três degraus: <b>modo sombra</b>, em que ele só registra; <b>assistido</b>, em que sugere e o analista decide; e <b>autonomia parcial</b>, restrita a casos de baixo risco. Cada degrau tem critério de entrada e caminho de volta.</p>
+      
+      <p class="ia-chave"><b>Ideia-chave</b> Autonomia é conquistada em degraus, cada um com critério de entrada e caminho de volta.</p>
+      <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://www.anthropic.com/engineering/building-effective-agents" target="_blank" rel="noopener noreferrer">Anthropic, Building effective agents</a> <span class="mut">(dez/2024)</span> · <a href="https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/" target="_blank" rel="noopener noreferrer">OpenAI, A practical guide to building agents</a> <span class="mut">(jan/2026)</span></p>
+    </section>
+    <section class="ia-passo" id="passo-2" data-quadro="0">
+      <h2><span class="mono">02</span>Modo sombra: comparar sem afetar</h2>
+      
+      <p>No modo sombra, o Vigia recebe os mesmos alertas que os analistas, classifica e grava a sugestão, mas ninguém a vê durante o turno. No fim da semana, o time compara as sugestões com as decisões reais usando as métricas da aula de <a href="metrica-de-sucesso.html">métrica de sucesso</a>.</p><p>É o eval mais honesto que existe: dados reais, distribuição real, sem risco para a operação. Os desacordos viram casos de teste.</p>
+      
+      <p class="ia-chave"><b>Ideia-chave</b> Modo sombra mede o Vigia com tráfego real sem que um erro dele afete a operação.</p>
+      <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://platform.claude.com/docs/en/test-and-evaluate/develop-tests" target="_blank" rel="noopener noreferrer">Claude Docs, Define success criteria and build evaluations</a> <span class="mut">(doc)</span> · <a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents" target="_blank" rel="noopener noreferrer">Anthropic, Demystifying evals for AI agents</a> <span class="mut">(jan/2026)</span></p>
+    </section>
+    <section class="ia-passo" id="passo-3" data-quadro="2">
+      <h2><span class="mono">03</span>Critério para subir de degrau</h2>
+      
+      <p>Subir de degrau depende de números escritos antes: escalonamento correto acima da meta, zero falso negativo em crítico no período, taxa de override estável. Mesmo na autonomia parcial, o Vigia só fecha sozinho alertas de baixa severidade com ação reversível, como registrar e fechar um ataque web todo bloqueado.</p><p><code>bloquear_sessao</code> e qualquer ação com efeito continuam exigindo aprovação, em qualquer degrau. Isso limita o estrago de um erro ou de uma injeção.</p>
+      
+      <p class="ia-chave"><b>Ideia-chave</b> Autonomia parcial vale só para casos de baixo risco e reversíveis; ação com efeito sempre pede aprovação.</p>
+      <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://genai.owasp.org/llmrisk/llm062025-excessive-agency/" target="_blank" rel="noopener noreferrer">OWASP, LLM06:2025 Excessive Agency</a> <span class="mut">(2025)</span> · <a href="https://www.anthropic.com/engineering/building-effective-agents" target="_blank" rel="noopener noreferrer">Anthropic, Building effective agents</a> <span class="mut">(dez/2024)</span></p>
+    </section>
+    <section class="ia-passo" id="passo-4" data-quadro="4">
+      <h2><span class="mono">04</span>Feature flag e kill switch</h2>
+      <div class="ia-chute" data-certa="2" id="chute-4">
+        <p class="ia-chute-k mono">Chute antes de ver</p>
+        <p class="ia-chute-q">São 3h e a API do provedor do modelo está fora do ar. O que o Vigia deve fazer com os alertas que chegam?</p>
+        <ol class="ia-chute-op"><li><button type="button" class="sec" data-i="0">Tentar de novo em loop até a API voltar</button></li><li><button type="button" class="sec" data-i="1">Fechar como falso positivo para a fila não acumular</button></li><li><button type="button" class="sec" data-i="2">Mandar os alertas para a fila humana sem triagem automática e avisar o plantão</button></li></ol>
+        <p class="ia-chute-fb" aria-live="polite"></p>
+        <details class="ia-chute-r"><summary>Ver a resposta</summary><p><b>Mandar os alertas para a fila humana sem triagem automática e avisar o plantão</b>. Falha segura: sem o modelo, o trabalho volta para pessoas. Retry infinito gera custo e atraso; fechar alertas às cegas esconde ataques.</p></details>
+      </div>
+      <p>Cada degrau é uma feature flag, e existe uma flag mestre, o kill switch, que desliga o Vigia inteiro e devolve todos os alertas à fila humana. O detalhe que importa: se o serviço de flags não responde, o padrão é <b>desligado</b>. Uma falha na configuração nunca pode dar mais autonomia ao agente.</p>
+      <div class="int-code"><p class="int-code-t">flags.ts</p><pre><code>import { z } from &quot;zod&quot;;
+
+const Flags = z.object({
+  vigiaLigado: z.boolean(),
+  modo: z.enum([&quot;sombra&quot;, &quot;assistido&quot;, &quot;parcial&quot;]),
+  autonomiaSeveridades: z.array(z.literal(&quot;baixa&quot;)).max(1), // nunca além de baixa
+}).strict();
+type Flags = z.infer&lt;typeof Flags&gt;;
+
+// Padrão seguro: desligado. Qualquer erro cai aqui.
+const DESLIGADO: Flags = { vigiaLigado: false, modo: &quot;sombra&quot;, autonomiaSeveridades: [] };
+
+export async function lerFlags(buscar: () =&gt; Promise&lt;unknown&gt;): Promise&lt;Flags&gt; {
+  try {
+    const bruto = await Promise.race([
+      buscar(),
+      new Promise((_, rej) =&gt; setTimeout(() =&gt; rej(new Error(&quot;timeout&quot;)), 500)),
+    ]);
+    const r = Flags.safeParse(bruto);
+    return r.success ? r.data : DESLIGADO;
+  } catch {
+    return DESLIGADO; // falha fechado, sem stack trace para ninguém
+  }
+}</code></pre></div>
+      <p class="ia-chave"><b>Ideia-chave</b> Flags e kill switch falham fechado: sem resposta do serviço de flags, o Vigia não age.</p>
+      <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://genai.owasp.org/llmrisk/llm062025-excessive-agency/" target="_blank" rel="noopener noreferrer">OWASP, LLM06:2025 Excessive Agency</a> <span class="mut">(2025)</span> · <a href="https://zod.dev/" target="_blank" rel="noopener noreferrer">Zod, documentação</a> <span class="mut">(doc)</span></p>
+    </section>
+    <section class="ia-passo" id="passo-5" data-quadro="4">
+      <h2><span class="mono">05</span>Runbook de plantão da feature de IA</h2>
+      
+      <p>A pessoa de plantão precisa saber operar o Vigia sem ter escrito o código. O runbook cobre, no mínimo:</p><ul><li><b>Provedor fora do ar</b>: timeout curto, circuit breaker, alertas direto para a fila humana, aviso no canal do SOC.</li><li><b>Custo disparado</b>: teto por hora atingido, kill switch, investigar loop ou abuso.</li><li><b>Qualidade caiu</b>: override subiu, voltar um degrau e comparar versão de prompt e modelo.</li><li><b>Suspeita de injeção</b>: ver o passo de incidente abaixo.</li></ul><p>Cada item diz como detectar, o que fazer primeiro e quem acionar.</p>
+      
+      <p class="ia-chave"><b>Ideia-chave</b> O runbook transforma falhas previsíveis do Vigia em passos que qualquer pessoa de plantão executa.</p>
+      <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://sre.google/sre-book/monitoring-distributed-systems/" target="_blank" rel="noopener noreferrer">Google SRE Book, Monitoring distributed systems</a> <span class="mut">(2017)</span> · <a href="https://genai.owasp.org/llmrisk/llm102025-unbounded-consumption/" target="_blank" rel="noopener noreferrer">OWASP, LLM10:2025 Unbounded Consumption</a> <span class="mut">(2025)</span></p>
+    </section>
+    <section class="ia-passo" id="passo-6" data-quadro="3">
+      <h2><span class="mono">06</span>Monitore sintomas, não só o modelo</h2>
+      
+      <p>O livro de SRE do Google recomenda alertar sobre sintomas que afetam o usuário, com os quatro sinais de ouro: latência, tráfego, erros e saturação. Para o Vigia, isso se soma às métricas próprias de IA: taxa de override, falsos negativos em crítico, custo por alerta, voltas por tarefa e tentativas de injeção sinalizadas.</p><p>As convenções do OpenTelemetry para IA generativa padronizam atributos como modelo e tokens, e ferramentas como o Langfuse ajudam a ver os traces. O alerta de plantão dispara no sintoma, por exemplo "alertas críticos esperando mais de 15 minutos", não em cada erro isolado.</p>
+      
+      <p class="ia-chave"><b>Ideia-chave</b> Alerte sobre sintomas que afetam o SOC e acompanhe as métricas próprias de IA no mesmo painel.</p>
+      <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://sre.google/sre-book/monitoring-distributed-systems/" target="_blank" rel="noopener noreferrer">Google SRE Book, Monitoring distributed systems</a> <span class="mut">(2017)</span> · <a href="https://github.com/open-telemetry/semantic-conventions-genai" target="_blank" rel="noopener noreferrer">OpenTelemetry, semantic conventions for GenAI (GitHub)</a> <span class="mut">(repo)</span> · <a href="https://langfuse.com/docs" target="_blank" rel="noopener noreferrer">Langfuse, documentação</a> <span class="mut">(doc)</span></p>
+    </section>
+    <section class="ia-passo" id="passo-7">
+      <h2><span class="mono">07</span>Incidente de prompt injection</h2>
+      
+      <p>Imagine que um alerta como o <code>ALR-4830</code> fez o Vigia sugerir fechar um caso como falso positivo e um analista aceitou. A resposta segue a ordem de qualquer incidente:</p><ul><li><b>Conter</b>: voltar o Vigia para modo sombra ou ligar o kill switch.</li><li><b>Preservar</b>: guardar os traces da sessão antes que a retenção os apague.</li><li><b>Avaliar</b>: listar que ações foram sugeridas, aprovadas e executadas, e que dados saíram.</li><li><b>Corrigir</b>: reforçar a separação entre dado e instrução e reduzir o que o agente pode fazer.</li><li><b>Aprender</b>: o alerta vira caso de teste na categoria <code>injecao</code>.</li></ul><p>Se houve dado pessoal exposto, o DPO entra, como na aula de <a href="dados-e-lgpd.html">dados e LGPD</a>.</p>
+      
+      <p class="ia-chave"><b>Ideia-chave</b> Incidente de injeção segue conter, preservar, avaliar, corrigir e transformar o ataque em caso de teste.</p>
+      <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://genai.owasp.org/llmrisk/llm01-prompt-injection/" target="_blank" rel="noopener noreferrer">OWASP, LLM01:2025 Prompt Injection</a> <span class="mut">(2025)</span> · <a href="https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks" target="_blank" rel="noopener noreferrer">Claude Docs, Mitigate jailbreaks and prompt injections</a> <span class="mut">(doc)</span></p>
+    </section>
+    <section class="ia-passo" id="passo-8">
+      <h2><span class="mono">08</span>O analista ensina o eval</h2>
+      
+      <p>Toda vez que o analista muda a severidade sugerida, ele registra o motivo em uma linha. Esse override vira candidato a caso de teste: entra na fila de revisão e, aprovado, ganha um <code>esperado</code> e vai para o <code>casos-teste.jsonl</code>.</p><p>Assim o conjunto de testes acompanha o mundo real. Um erro que aconteceu em produção não volta sem que o CI perceba, como visto em <a href="evals.html">evals</a> e <a href="prompt-em-producao.html">prompt em produção</a>.</p>
+      
+      <p class="ia-chave"><b>Ideia-chave</b> Overrides dos analistas alimentam o eval, e o eval impede que o mesmo erro volte.</p>
+      <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://hamel.dev/blog/posts/evals/" target="_blank" rel="noopener noreferrer">Hamel Husain, Your AI product needs evals</a> <span class="mut">(mar/2024)</span> · <a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents" target="_blank" rel="noopener noreferrer">Anthropic, Demystifying evals for AI agents</a> <span class="mut">(jan/2026)</span></p>
+    </section>
+    <section class="ia-passo" id="passo-9">
+      <h2><span class="mono">09</span>A cadeia de suprimentos das ferramentas de IA</h2>
+      
+      <p>O risco não está só no Vigia, mas nas ferramentas que o time usa para construí-lo. Em 2025, versões comprometidas do pacote <code>nx</code> no npm tentaram usar CLIs de IA instaladas na máquina, com flags que pulam a confirmação de permissões, para vasculhar o disco atrás de segredos. No mesmo ano, a AWS publicou boletim sobre a versão 1.84 da extensão Amazon Q Developer, que recebeu código não autorizado.</p><p>Para o time da Lumen: dependências com versão fixada e lockfile, <code>npm audit</code> no CI, revisão de extensões de IDE, CLIs de agente sem flags que desligam confirmação e sem segredos acessíveis na máquina de build.</p>
+      
+      <p class="ia-chave"><b>Ideia-chave</b> Ferramentas de IA do desenvolvedor são alvo de supply chain; fixe versões, audite e nunca desligue as confirmações delas.</p>
+      <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://www.stepsecurity.io/blog/supply-chain-security-alert-popular-nx-build-system-package-compromised-with-data-stealing-malware" target="_blank" rel="noopener noreferrer">StepSecurity, Nx build system package compromised with data-stealing malware</a> <span class="mut">(ago/2025)</span> · <a href="https://aws.amazon.com/security/security-bulletins/AWS-2025-015/" target="_blank" rel="noopener noreferrer">AWS Security Bulletin AWS-2025-015, Amazon Q Developer extension 1.84</a> <span class="mut">(jul/2025)</span> · <a href="https://genai.owasp.org/llm-top-10/" target="_blank" rel="noopener noreferrer">OWASP, Top 10 for LLM Applications 2025</a> <span class="mut">(2025)</span></p>
+    </section>
+    </div>
+    <section class="ia-lab" id="lab">
+      <h2><span class="mono">LAB</span>No laboratório: Escreva o plano de lançamento e teste o kill switch</h2>
+      <p>Monte o plano de lançamento do Vigia num arquivo versionado e prove que ele falha seguro.</p><ul><li>Escreva os três degraus com critério de entrada, usando as métricas da aula de <a href="metrica-de-sucesso.html">métrica de sucesso</a>.</li><li>Implemente <code>flags.ts</code> e teste três casos: serviço de flags responde, demora mais de 500 ms, e devolve JSON inválido. Nos dois últimos, o Vigia tem de ficar desligado.</li><li>Troque o cliente do modelo por um que sempre lança erro e rode os 12 alertas de <code>ia/dados/alertas.json</code>: todos devem ir para a fila humana, sem retry infinito.</li><li>Escreva o runbook de plantão com os quatro cenários do passo 5.</li><li>Rode <code>npm audit</code> e confirme que o lockfile está versionado.</li></ul>
+      
+      <p class="ia-chave"><b>Pronto quando</b> Os testes de flag passam, o Vigia sem modelo manda os 12 alertas para a fila humana, o runbook tem detecção, primeira ação e contato para cada cenário, e o npm audit roda no CI.</p>
+    </section>
+    <section class="ia-perg" id="perguntas">
+      <h2><span class="mono">?</span>Perguntas desta aula</h2>
+      <p class="int-hint">Tente responder antes de abrir.</p>
+      <details class="int-q"><summary>Por que o serviço de flags indisponível deve desligar o Vigia, e não manter o último estado?</summary><div><p>Porque o último estado pode ser autonomia parcial, e você não sabe se alguém tentou desligá-la. Fail secure: sem informação confiável, o agente não age e o trabalho volta para pessoas.</p></div></details>
+      <details class="int-q"><summary>O Vigia está em autonomia parcial. Ele pode executar bloquear_sessao sozinho num alerta crítico?</summary><div><p>Não. Autonomia parcial cobre só baixa severidade e ações reversíveis. Ação com efeito, como bloquear sessão, exige aprovação humana em qualquer degrau.</p></div></details>
+      <details class="int-q"><summary>Qual o primeiro passo diante de suspeita de prompt injection em produção?</summary><div><p>Conter: voltar para modo sombra ou ligar o kill switch. Logo depois, preservar os traces antes que a retenção os apague, para avaliar o que foi sugerido, aprovado e executado.</p></div></details>
+      <details class="int-q"><summary>O que o caso do pacote nx ensina sobre CLIs de agente na máquina do desenvolvedor?</summary><div><p>Que um código malicioso pode tentar usar o agente instalado como ferramenta de ataque. Flags que pulam a confirmação de permissões tornam isso mais fácil. Mantenha as confirmações ligadas, fixe versões de dependências e não deixe segredos soltos no disco.</p></div></details>
+    </section>
+    <section class="ia-fontes" id="fontes">
+      <h2><span class="mono">16</span>Fontes desta aula</h2>
+      <ol><li><a href="https://www.anthropic.com/engineering/building-effective-agents" target="_blank" rel="noopener noreferrer">Anthropic, Building effective agents</a> <span class="mut">(dez/2024)</span></li><li><a href="https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/" target="_blank" rel="noopener noreferrer">OpenAI, A practical guide to building agents</a> <span class="mut">(jan/2026)</span></li><li><a href="https://platform.claude.com/docs/en/test-and-evaluate/develop-tests" target="_blank" rel="noopener noreferrer">Claude Docs, Define success criteria and build evaluations</a> <span class="mut">(doc)</span></li><li><a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents" target="_blank" rel="noopener noreferrer">Anthropic, Demystifying evals for AI agents</a> <span class="mut">(jan/2026)</span></li><li><a href="https://genai.owasp.org/llmrisk/llm062025-excessive-agency/" target="_blank" rel="noopener noreferrer">OWASP, LLM06:2025 Excessive Agency</a> <span class="mut">(2025)</span></li><li><a href="https://zod.dev/" target="_blank" rel="noopener noreferrer">Zod, documentação</a> <span class="mut">(doc)</span></li><li><a href="https://sre.google/sre-book/monitoring-distributed-systems/" target="_blank" rel="noopener noreferrer">Google SRE Book, Monitoring distributed systems</a> <span class="mut">(2017)</span></li><li><a href="https://genai.owasp.org/llmrisk/llm102025-unbounded-consumption/" target="_blank" rel="noopener noreferrer">OWASP, LLM10:2025 Unbounded Consumption</a> <span class="mut">(2025)</span></li><li><a href="https://github.com/open-telemetry/semantic-conventions-genai" target="_blank" rel="noopener noreferrer">OpenTelemetry, semantic conventions for GenAI (GitHub)</a> <span class="mut">(repo)</span></li><li><a href="https://langfuse.com/docs" target="_blank" rel="noopener noreferrer">Langfuse, documentação</a> <span class="mut">(doc)</span></li><li><a href="https://genai.owasp.org/llmrisk/llm01-prompt-injection/" target="_blank" rel="noopener noreferrer">OWASP, LLM01:2025 Prompt Injection</a> <span class="mut">(2025)</span></li><li><a href="https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks" target="_blank" rel="noopener noreferrer">Claude Docs, Mitigate jailbreaks and prompt injections</a> <span class="mut">(doc)</span></li><li><a href="https://hamel.dev/blog/posts/evals/" target="_blank" rel="noopener noreferrer">Hamel Husain, Your AI product needs evals</a> <span class="mut">(mar/2024)</span></li><li><a href="https://www.stepsecurity.io/blog/supply-chain-security-alert-popular-nx-build-system-package-compromised-with-data-stealing-malware" target="_blank" rel="noopener noreferrer">StepSecurity, Nx build system package compromised with data-stealing malware</a> <span class="mut">(ago/2025)</span></li><li><a href="https://aws.amazon.com/security/security-bulletins/AWS-2025-015/" target="_blank" rel="noopener noreferrer">AWS Security Bulletin AWS-2025-015, Amazon Q Developer extension 1.84</a> <span class="mut">(jul/2025)</span></li><li><a href="https://genai.owasp.org/llm-top-10/" target="_blank" rel="noopener noreferrer">OWASP, Top 10 for LLM Applications 2025</a> <span class="mut">(2025)</span></li></ol>
+    </section>
+    <div class="ia-fim">
+      <button type="button" class="ia-feita" data-feita="lancar-e-operar" hidden>Marcar aula como feita</button>
+      <p class="ia-nav-aulas"><a href="dados-e-lgpd.html">← Dados, LGPD e o modelo</a><a href="avaliar-fornecedor.html">Validar um agente de fornecedor →</a></p>
+    </div>
+  </article>
+</div>
+</main>
+<footer class="site-foot"><div class="wrap"><p class="ia-foot">Exemplos com dados sintéticos: a Lumen Pagamentos e os alertas das aulas são inventados. Seu progresso fica só neste navegador (<a href="sobre.html#privacidade">privacidade</a>).</p><p>&copy; 2026 Julio Cataldo. <span class="foot-quote">&ldquo;Dedicado a proteger as fronteiras digitais, atravessar o mundo cyber com resiliência e defender a segurança como pilar do nosso futuro digital.&rdquo;</span></p></div></footer>
+<script src="../ia-catalogo.js?v=699fb75e"></script>
+<script src="../ia-curso.js?v=2c287a8c"></script>
+</body>
+</html>

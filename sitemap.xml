@@ -23,15 +23,40 @@
   <url><loc>https://www.juliocataldo.dev/eventos.html</loc></url>
   <url><loc>https://www.juliocataldo.dev/glossario.html</loc></url>
   <url><loc>https://www.juliocataldo.dev/guia.html</loc></url>
-  <url><loc>https://www.juliocataldo.dev/ia/agentes.html</loc></url>
-  <url><loc>https://www.juliocataldo.dev/ia/fundamentos.html</loc></url>
+  <url><loc>https://www.juliocataldo.dev/ia/agencia-e-saida-insegura.html</loc></url>
+  <url><loc>https://www.juliocataldo.dev/ia/avaliar-fornecedor.html</loc></url>
+  <url><loc>https://www.juliocataldo.dev/ia/busca-que-acerta.html</loc></url>
+  <url><loc>https://www.juliocataldo.dev/ia/casos.html</loc></url>
+  <url><loc>https://www.juliocataldo.dev/ia/como-o-llm-funciona.html</loc></url>
+  <url><loc>https://www.juliocataldo.dev/ia/contexto-e-memoria.html</loc></url>
+  <url><loc>https://www.juliocataldo.dev/ia/custo-e-latencia.html</loc></url>
+  <url><loc>https://www.juliocataldo.dev/ia/dados-e-lgpd.html</loc></url>
+  <url><loc>https://www.juliocataldo.dev/ia/evals.html</loc></url>
+  <url><loc>https://www.juliocataldo.dev/ia/ferramentas-e-loop.html</loc></url>
+  <url><loc>https://www.juliocataldo.dev/ia/gateway.html</loc></url>
+  <url><loc>https://www.juliocataldo.dev/ia/harness.html</loc></url>
+  <url><loc>https://www.juliocataldo.dev/ia/humano-no-loop.html</loc></url>
   <url><loc>https://www.juliocataldo.dev/ia/</loc></url>
-  <url><loc>https://www.juliocataldo.dev/ia/producao.html</loc></url>
+  <url><loc>https://www.juliocataldo.dev/ia/instrucoes-do-assistente.html</loc></url>
+  <url><loc>https://www.juliocataldo.dev/ia/lancar-e-operar.html</loc></url>
+  <url><loc>https://www.juliocataldo.dev/ia/mcp.html</loc></url>
+  <url><loc>https://www.juliocataldo.dev/ia/metrica-de-sucesso.html</loc></url>
+  <url><loc>https://www.juliocataldo.dev/ia/multiagente.html</loc></url>
+  <url><loc>https://www.juliocataldo.dev/ia/o-que-e-um-agente.html</loc></url>
+  <url><loc>https://www.juliocataldo.dev/ia/padroes-de-orquestracao.html</loc></url>
+  <url><loc>https://www.juliocataldo.dev/ia/praticar.html</loc></url>
   <url><loc>https://www.juliocataldo.dev/ia/projetos.html</loc></url>
-  <url><loc>https://www.juliocataldo.dev/ia/prompts.html</loc></url>
+  <url><loc>https://www.juliocataldo.dev/ia/prompt-em-producao.html</loc></url>
+  <url><loc>https://www.juliocataldo.dev/ia/prompt-injection.html</loc></url>
+  <url><loc>https://www.juliocataldo.dev/ia/quando-nao-usar.html</loc></url>
   <url><loc>https://www.juliocataldo.dev/ia/rag.html</loc></url>
+  <url><loc>https://www.juliocataldo.dev/ia/rastros-e-falhas.html</loc></url>
+  <url><loc>https://www.juliocataldo.dev/ia/saida-estruturada.html</loc></url>
   <url><loc>https://www.juliocataldo.dev/ia/sobre.html</loc></url>
+  <url><loc>https://www.juliocataldo.dev/ia/tokens-e-custo.html</loc></url>
   <url><loc>https://www.juliocataldo.dev/ia/trilha.html</loc></url>
+  <url><loc>https://www.juliocataldo.dev/ia/variacao-e-temperatura.html</loc></url>
+  <url><loc>https://www.juliocataldo.dev/ia/workflow-ou-agente.html</loc></url>
   <url><loc>https://www.juliocataldo.dev/</loc></url>
   <url><loc>https://www.juliocataldo.dev/notas/analise-de-phishing-pelo-cabecalho-do-e-mail.html</loc></url>
   <url><loc>https://www.juliocataldo.dev/notas/antiddos-plan.html</loc></url>

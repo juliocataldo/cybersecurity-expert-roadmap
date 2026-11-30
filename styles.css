@@ -922,3 +922,178 @@ div.card{cursor:default}div.card:hover{border-color:var(--line)}
 .busca-res .d,.progresso .d{color:var(--mut);font-size:14px}
 .progresso{display:grid;gap:3px;margin-top:14px;max-width:640px;padding:12px 14px;border:1px solid var(--acc);border-radius:10px;background:var(--accbg);color:var(--tx);text-decoration:none}
 .progresso .t{font-weight:600}
+
+/* ===== IA Expert Guide (ia/): aulas passo a passo, diagrama, chute, progresso, prática, casos, busca ⌘K ===== */
+.ia-wrap{max-width:1180px}
+.ia-aula{display:grid;grid-template-columns:250px minmax(0,1fr);gap:40px;align-items:start;padding:28px 0 0}
+@media(max-width:900px){.ia-aula{grid-template-columns:minmax(0,1fr);gap:28px}.ia-side{order:2;min-width:0}}
+.ia-art{max-width:780px}
+.ia-art h1{margin-top:6px}
+.ia-side{position:sticky;top:76px;max-height:calc(100vh - 96px);overflow:auto;font-size:14px;padding-right:6px}
+@media(max-width:900px){.ia-side{position:static;max-height:none;border-top:1px solid var(--line);padding-top:20px}}
+.ia-side-prog{color:var(--mut);font-size:12px;margin:0 0 10px}
+.ia-side-t{margin:0 0 6px}
+.ia-side-t>summary{cursor:pointer;font-weight:600;color:var(--tx);padding:6px 0;list-style:none}
+.ia-side-t>summary::-webkit-details-marker{display:none}
+.ia-side-t>summary .mono{color:var(--acc);font-size:12px;margin-right:4px}
+.ia-side-l{list-style:none;margin:0 0 8px;padding:0}
+.ia-side-l a{display:flex;gap:8px;align-items:flex-start;padding:5px 8px;border-radius:6px;color:var(--mut);text-decoration:none;line-height:1.35}
+.ia-side-l a:hover{color:var(--tx);background:var(--s1)}
+.ia-side-l a[aria-current=page]{color:var(--tx);background:var(--s2);box-shadow:inset 2px 0 0 var(--acc)}
+.ia-filtro{margin:0 0 12px;font-size:14px;padding:7px 10px}
+.ia-ck{flex:none;width:14px;height:14px;margin-top:2px;border:1px solid var(--line2);border-radius:50%}
+a.feita .ia-ck{background:var(--acc);border-color:var(--acc);box-shadow:inset 0 0 0 3px var(--bg)}
+.ia-nivel{display:inline-block;font:600 11px/1 var(--mono);letter-spacing:.04em;padding:3px 7px;border-radius:999px;border:1px solid var(--line2);color:var(--mut)}
+.ia-nivel.n1{color:#49c6a0;border-color:#49c6a055}
+.ia-nivel.n2{color:var(--acc-hi);border-color:var(--acc2)}
+.ia-nivel.n3{color:#e07a7a;border-color:#e07a7a55}
+:root[data-theme="light"] .ia-nivel.n1{color:#137a57;border-color:#a3d9c4}
+:root[data-theme="light"] .ia-nivel.n3{color:#b91c1c;border-color:#efb7b7}
+.ia-meta{color:var(--mut);font-size:13px;margin:0 0 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.ia-prereq{font-size:14px;color:var(--mut)}
+.ia-aprender{border:1px solid var(--line);border-radius:var(--r);background:var(--s1);padding:14px 18px 4px;margin:0 0 22px}
+.ia-aprender ul{margin:6px 0 10px}
+.ia-chute-k{font:600 11px/1.2 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--acc);margin:0 0 6px}
+
+/* diagrama: caixas em fila; o quadro ativo acende. Sem JS: fila estática e os quadros em lista */
+.ia-diag{margin:0 0 26px;border:1px solid var(--line2);border-radius:12px;background:var(--s1);padding:16px 18px}
+.ia-diag figcaption{font-weight:600;margin:0 0 12px}
+.ia-diag figcaption .eyebrow{display:inline;margin:0 8px 0 0}
+.ia-diag-ctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 14px}
+.ia-diag-ctl button{padding:6px 12px;font-size:13px}
+.ia-diag-fluxo{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.ia-no{flex:1 1 110px;min-width:96px;border:1px solid var(--line2);border-radius:10px;background:var(--bg);padding:10px 12px;transition:border-color .3s,background-color .3s,transform .3s,opacity .3s}
+.ia-no b{display:block;font-size:14px}
+.ia-no small{display:block;font:12px/1.35 var(--mono);color:var(--mut);margin-top:2px}
+.ia-diag.js .ia-no{opacity:.55}
+.ia-diag.js .ia-no.on{opacity:1;border-color:var(--acc);background:var(--accbg2);transform:translateY(-2px)}
+.ia-seta{color:var(--mut);font:16px var(--mono)}
+.ia-volta{margin:10px 0 0;font:13px var(--mono);color:var(--mut)}
+.ia-diag-leg{min-height:3em;margin:14px 0 0;color:var(--tx2);font-size:15px}
+.ia-diag-leg:empty{display:none}
+.ia-diag-txt{margin:12px 0 0;padding-left:22px;color:var(--tx2);font-size:14px}
+.ia-diag.js .ia-diag-txt{display:none}
+.ia-diag.js.texto .ia-diag-txt{display:block}
+.ia-diag.js.texto .ia-diag-fluxo,.ia-diag.js.texto .ia-diag-leg,.ia-diag.js.texto .ia-volta{display:none}
+.ia-diag-txt li.on{color:var(--tx)}
+@media(prefers-reduced-motion:reduce){.ia-no{transition:none}.ia-diag.js .ia-no.on{transform:none}}
+
+/* passos */
+.ia-barra{height:4px;border-radius:4px;background:var(--line);overflow:hidden;margin:0 0 18px}
+.ia-barra span{display:block;height:100%;width:0;background:var(--acc);transition:width .3s}
+.ia-passo{padding:4px 0 10px;border-bottom:1px solid var(--line);margin:0 0 22px}
+.ia-passo[hidden]{display:none}
+.js-passos:not(.inteira) .ia-passo{border-bottom:0}
+.ia-passo h2,.ia-lab h2,.ia-perg h2,.ia-fontes h2{display:flex;gap:12px;align-items:baseline;margin:10px 0 12px}
+.ia-passo h2 .mono,.ia-lab h2 .mono,.ia-perg h2 .mono,.ia-fontes h2 .mono{font-size:13px;color:var(--acc);flex:none}
+.prose .ia-chave{border-left:3px solid var(--acc);background:var(--accbg);padding:10px 14px;border-radius:0 8px 8px 0;color:var(--tx)}
+.ia-chave b{display:block;font:600 11px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--acc)}
+.prose .ia-fp{font-size:13px;color:var(--mut);line-height:1.55}
+.ia-fp span:first-child{font-weight:600}
+.ia-fp a{color:var(--mut)}
+.ia-fp a:hover{color:var(--acc)}
+.ia-ctl{display:flex;gap:10px;align-items:center;flex-wrap:wrap;border:1px solid var(--line2);border-radius:var(--r);background:var(--s1);padding:12px 14px;margin:0 0 34px}
+.ia-ctl-n{flex:1;text-align:center;font-size:13px;color:var(--mut)}
+.ia-ctl-b{flex-basis:100%;display:flex;gap:12px;align-items:center;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:10px}
+.ia-ctl-b button{padding:6px 12px;font-size:13px}
+.js-passos.inteira .ia-ctl [data-a],.js-passos.inteira .ia-ctl-n,.js-passos.inteira .ia-barra{display:none}
+
+/* chute antes de ver / exercícios */
+.ia-chute,.ia-ex{border:1px dashed var(--acc2);border-radius:var(--r);background:var(--s1);padding:14px 16px;margin:0 0 18px}
+.prose .ia-chute-q{color:var(--tx);font-weight:600}
+.prose .ia-chute-op,.ia-ex-op,.ia-ex-linhas{list-style:none;padding:0;margin:0 0 8px;display:grid;gap:8px}
+.prose .ia-chute-op li,.ia-ex-op li,.ia-ex-linhas li{margin:0}
+.ia-chute-op button,.ia-ex-op button,.ia-ex-linhas button{width:100%;text-align:left;font-weight:500;line-height:1.4;white-space:normal}
+.ia-ex-linhas button{font:13px/1.4 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;padding:6px 10px}
+button.certa,button.certa:disabled{opacity:1;border-color:#49c6a0;background:#49c6a01f;color:var(--tx)}
+button.errada,button.errada:disabled{opacity:1;border-color:#e07a7a;background:#e07a7a1f;color:var(--tx)}
+.prose .ia-chute-fb,.ia-ex-fb{margin:0 0 6px;font-weight:600;color:var(--tx)}
+.ia-chute-fb:empty,.ia-ex-fb:empty{display:none}
+.ia-chute-r>summary,.ia-ex-r>summary{cursor:pointer;color:var(--acc);font-size:14px}
+.prose .ia-chute-r p,.ia-ex-r p{margin:8px 0 0}
+
+/* lab, perguntas, fontes, fim */
+.ia-lab{border:1px solid var(--line2);border-radius:12px;background:var(--s1);padding:6px 18px 4px;margin:0 0 28px}
+.ia-fontes ol{padding-left:22px;font-size:14px}
+.prose .ia-fontes li{color:var(--mut)}
+.ia-fim{border-top:1px solid var(--line);padding-top:20px;margin-top:20px}
+.ia-nav-aulas{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:16px 0 0}
+.ia-nav-aulas a{text-decoration:none}
+
+/* listas de trilhas (home e trilha.html) */
+.ia-trilha{border:1px solid var(--line);border-radius:12px;background:var(--s1);padding:18px 20px;margin:0 0 16px}
+.ia-trilha-h{display:flex;gap:14px;align-items:flex-start;margin:0 0 10px}
+.ia-trilha-h>div{flex:1}
+.ia-trilha-h h2{font-size:20px;margin:0 0 4px}
+.ia-trilha-h p{margin:0;color:var(--mut);font-size:14px}
+.ia-trilha-n{font-size:22px;font-weight:700;color:var(--acc);line-height:1.2}
+.ia-trilha-p{flex:none;font-size:12px;color:var(--mut);border:1px solid var(--line2);border-radius:999px;padding:4px 10px}
+.ia-trilha-p.completa{color:var(--on-acc);background:var(--acc);border-color:var(--acc)}
+@media(max-width:640px){.ia-trilha-h{flex-wrap:wrap}.ia-trilha-p{order:3}}
+.ia-lista{list-style:none;margin:0;padding:0}
+.ia-lista a{display:grid;grid-template-columns:auto auto 1fr auto;gap:12px;align-items:start;padding:11px 8px;border-top:1px solid var(--line);text-decoration:none;color:var(--tx)}
+.ia-lista a:hover{background:var(--s2)}
+.ia-lista a:hover b{color:var(--acc)}
+.ia-li-n{font-size:12px;color:var(--mut);padding-top:2px}
+.ia-li-t small{display:block;color:var(--mut);font-size:13px;line-height:1.45;margin-top:2px}
+.ia-li-m{font-size:12px;color:var(--mut);white-space:nowrap;padding-top:2px}
+@media(max-width:640px){.ia-lista a{grid-template-columns:auto 1fr}.ia-li-n{display:none}.ia-li-m{grid-column:2}}
+.ia-prog-geral{color:var(--mut);font-size:14px}
+.ia-prog-geral.ia-on,.ia-side-prog.ia-on{color:var(--acc-hi)}
+.ia-trilhas-pag .ia-filtro{max-width:420px}
+.ia-trilha[hidden],.ia-lista li[hidden],.ia-side-l li[hidden],.ia-caso[hidden],.ia-filtro[hidden],.ia-dia[hidden],.ia-casos-f[hidden],.ia-feita[hidden]{display:none}
+
+/* prática */
+.ia-ex h3{margin:4px 0 12px;font-size:17px}
+.ia-ex-k{font-size:12px;color:var(--mut);margin:0}
+.ia-ex-k span{color:var(--acc)}
+.ia-ex-t h2{display:flex;gap:12px;align-items:baseline;margin:34px 0 14px}
+.ia-ex-t h2 .mono{color:var(--acc);font-size:14px}
+.ia-pratica .ia-ex{max-width:780px}
+.ia-ex.ja-certo{border-style:solid;border-color:#49c6a066}
+.ia-ex.do-dia{border-style:solid;border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
+.ia-ex.errou{border-color:#e07a7a}
+.ia-ex-ordem{padding-left:24px;margin:0 0 10px}
+.ia-ex-ordem li{margin:0 0 6px;color:var(--tx2)}
+.ia-mv{padding:2px 8px;font-size:13px;margin-right:6px}
+.ia-ex>button{margin:0 0 10px}
+.ia-dia{border:1px solid var(--acc);border-radius:var(--r);background:var(--accbg);padding:12px 16px;margin:0 0 10px;max-width:780px}
+.ia-dia-t{margin:0;font-weight:600}
+
+/* casos */
+.ia-casos-f{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}
+.ia-casos-f button{padding:6px 12px;font-size:13px}
+.ia-casos-f button[aria-pressed=true]{border-color:var(--acc);color:var(--acc-hi)}
+.cards.ia-casos-l{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+@media(max-width:640px){.cards.ia-casos-l{grid-template-columns:1fr}}
+.card.ia-caso p{flex:none}
+.card.ia-caso .ia-licao{color:var(--tx)}
+.ia-caso .ia-licao b{color:var(--acc)}
+.card.ia-caso .ia-caso-a,.card.ia-caso .ia-caso-f{font-size:13px;color:var(--mut)}
+.ia-tipo{display:inline-block;padding:1px 7px;border-radius:999px;border:1px solid var(--line2);margin-right:4px}
+.ia-tipo.resultado{color:#49c6a0;border-color:#49c6a055}
+.ia-tipo.estudo{color:#6aa9ff;border-color:#6aa9ff55}
+.ia-tipo.falha{color:var(--acc-hi);border-color:var(--acc2)}
+.ia-tipo.ataque{color:#e07a7a;border-color:#e07a7a55}
+:root[data-theme="light"] .ia-tipo.resultado{color:#137a57}
+:root[data-theme="light"] .ia-tipo.estudo{color:#1d5fae}
+:root[data-theme="light"] .ia-tipo.ataque{color:#b91c1c}
+
+/* busca ⌘K */
+.ia-k-btn{padding:6px 10px;font-size:13px;display:inline-flex;gap:8px;align-items:center}
+.ia-k-btn kbd{font:11px var(--mono);border:1px solid var(--line2);border-radius:4px;padding:1px 5px;color:var(--mut)}
+@media(min-width:900px){.ia-k-btn{grid-column:3;grid-row:1;justify-self:end;margin-right:44px}.site:has(.ia-k-btn) .tema-btn{grid-row:1}}
+@media(max-width:640px){.ia-k-btn kbd{display:none}.ia-k-btn{order:1}}
+.ia-k{width:min(560px,calc(100vw - 32px));margin:12vh auto auto;padding:0;border:1px solid var(--line2);border-radius:12px;background:var(--s1);color:var(--tx)}
+.ia-k::backdrop{background:#000a}
+input[type=text].ia-k-in{border:0;border-bottom:1px solid var(--line);border-radius:0;padding:14px 16px;font-size:16px;background:transparent}
+.ia-k-in:focus-visible{outline:none}
+.ia-k-l{list-style:none;margin:0;padding:6px;max-height:50vh;overflow:auto}
+.ia-k-l li{border-radius:8px}
+.ia-k-l li.mut{padding:12px}
+.ia-k-l a{display:block;padding:9px 12px;color:var(--tx);text-decoration:none}
+.ia-k-l a b{display:block;font-weight:600}
+.ia-k-l a span{font-size:12px;color:var(--mut)}
+.ia-k-l li[aria-selected=true]{background:var(--accbg2);box-shadow:inset 2px 0 0 var(--acc)}
+.ia-k-dica{margin:0;padding:8px 16px;border-top:1px solid var(--line)}
+.site-foot p.ia-foot{margin-bottom:8px}

@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="O que entra em cada volta do Vigia, como compactar o histórico, a diferença entre memória curta e longa e por que memória é dado não confiável.">
+<title>Contexto e memória &middot; IA Expert Guide</title>
+<!-- seo -->
+<link rel="canonical" href="https://www.juliocataldo.dev/ia/contexto-e-memoria.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Cyber Expert Guide">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Contexto e memória &middot; IA Expert Guide">
+<meta property="og:description" content="O que entra em cada volta do Vigia, como compactar o histórico, a diferença entre memória curta e longa e por que memória é dado não confiável.">
+<meta property="og:url" content="https://www.juliocataldo.dev/ia/contexto-e-memoria.html">
+<meta property="og:image" content="https://www.juliocataldo.dev/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cyber Expert Guide: roadmap de cibersegurança em português, por Julio Cataldo">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /seo -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a0a0a'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='17' font-weight='700' text-anchor='middle' fill='%23cf6a24'%3EJC%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../styles.css?v=4e6a09dc">
+<script src="../tema.js?v=733e83a3"></script>
+</head>
+<body>
+<header class="site">
+  <a class="wordmark" href="./">IA<span>/</span>EXPERT GUIDE</a>
+  <nav aria-label="Seções">
+    <a href="./">Início</a>
+    <a href="trilha.html" aria-current="page">Aulas</a>
+    <a href="praticar.html">Praticar</a>
+    <a href="casos.html">Na prática</a>
+    <a href="projetos.html">Projetos</a>
+    <a href="sobre.html">Sobre</a>
+    <a href="../">Cyber Expert Guide</a>
+  </nav>
+</header>
+<main class="wrap ia-wrap">
+<div class="ia-aula">
+  <nav class="ia-side" aria-label="Aulas do curso">
+    <p class="ia-side-prog mono" data-contador>28 aulas · o progresso fica só neste navegador</p>
+    <label class="sr" for="ia-filtro">Filtrar aulas</label>
+    <input type="text" id="ia-filtro" class="ia-filtro" placeholder="Filtrar aulas" autocomplete="off" hidden>
+    <details class="ia-side-t"><summary><span class="mono">01</span> Fundamentos</summary>
+    <ol class="ia-side-l">
+<li><a href="o-que-e-um-agente.html" data-aula="o-que-e-um-agente"><span class="ia-ck" aria-hidden="true"></span><span>O que é um agente (e o que não é)</span></a></li>
+<li><a href="como-o-llm-funciona.html" data-aula="como-o-llm-funciona"><span class="ia-ck" aria-hidden="true"></span><span>Como um LLM gera texto, e por que ele inventa</span></a></li>
+<li><a href="tokens-e-custo.html" data-aula="tokens-e-custo"><span class="ia-ck" aria-hidden="true"></span><span>Tokens, janela de contexto e custo de uma chamada</span></a></li>
+<li><a href="instrucoes-do-assistente.html" data-aula="instrucoes-do-assistente"><span class="ia-ck" aria-hidden="true"></span><span>Escrevendo as instruções do Vigia</span></a></li>
+<li><a href="variacao-e-temperatura.html" data-aula="variacao-e-temperatura"><span class="ia-ck" aria-hidden="true"></span><span>Por que a resposta muda a cada vez</span></a></li>
+<li><a href="saida-estruturada.html" data-aula="saida-estruturada"><span class="ia-ck" aria-hidden="true"></span><span>Saída estruturada: JSON validado com Zod</span></a></li>
+</ol>
+    </details>
+    <details class="ia-side-t" open><summary><span class="mono">02</span> Construindo o agente</summary>
+    <ol class="ia-side-l">
+<li><a href="ferramentas-e-loop.html" data-aula="ferramentas-e-loop"><span class="ia-ck" aria-hidden="true"></span><span>Ferramentas e o loop de tool use</span></a></li>
+<li><a href="workflow-ou-agente.html" data-aula="workflow-ou-agente"><span class="ia-ck" aria-hidden="true"></span><span>Workflow ou agente</span></a></li>
+<li><a href="harness.html" data-aula="harness"><span class="ia-ck" aria-hidden="true"></span><span>O harness: o código em volta do modelo</span></a></li>
+<li><a href="contexto-e-memoria.html" data-aula="contexto-e-memoria" aria-current="page"><span class="ia-ck" aria-hidden="true"></span><span>Contexto e memória</span></a></li>
+<li><a href="rag.html" data-aula="rag"><span class="ia-ck" aria-hidden="true"></span><span>Busca e RAG</span></a></li>
+<li><a href="busca-que-acerta.html" data-aula="busca-que-acerta"><span class="ia-ck" aria-hidden="true"></span><span>Busca que acerta</span></a></li>
+<li><a href="mcp.html" data-aula="mcp"><span class="ia-ck" aria-hidden="true"></span><span>MCP: ferramentas para qualquer agente</span></a></li>
+</ol>
+    </details>
+    <details class="ia-side-t"><summary><span class="mono">03</span> Arquiteturas agênticas</summary>
+    <ol class="ia-side-l">
+<li><a href="padroes-de-orquestracao.html" data-aula="padroes-de-orquestracao"><span class="ia-ck" aria-hidden="true"></span><span>Os padrões de orquestração</span></a></li>
+<li><a href="multiagente.html" data-aula="multiagente"><span class="ia-ck" aria-hidden="true"></span><span>Vários agentes: quando compensa</span></a></li>
+<li><a href="humano-no-loop.html" data-aula="humano-no-loop"><span class="ia-ck" aria-hidden="true"></span><span>Humano no loop e guardrails</span></a></li>
+<li><a href="prompt-injection.html" data-aula="prompt-injection"><span class="ia-ck" aria-hidden="true"></span><span>Segurança: prompt injection</span></a></li>
+<li><a href="agencia-e-saida-insegura.html" data-aula="agencia-e-saida-insegura"><span class="ia-ck" aria-hidden="true"></span><span>Agência excessiva e saída insegura</span></a></li>
+</ol>
+    </details>
+    <details class="ia-side-t"><summary><span class="mono">04</span> Confiança em produção</summary>
+    <ol class="ia-side-l">
+<li><a href="evals.html" data-aula="evals"><span class="ia-ck" aria-hidden="true"></span><span>Evals: conjunto de teste, rubrica e LLM juiz</span></a></li>
+<li><a href="prompt-em-producao.html" data-aula="prompt-em-producao"><span class="ia-ck" aria-hidden="true"></span><span>Prompt em produção: versão e regressão</span></a></li>
+<li><a href="rastros-e-falhas.html" data-aula="rastros-e-falhas"><span class="ia-ck" aria-hidden="true"></span><span>Rastros e modos de falha</span></a></li>
+<li><a href="custo-e-latencia.html" data-aula="custo-e-latencia"><span class="ia-ck" aria-hidden="true"></span><span>Custo e latência por execução</span></a></li>
+<li><a href="gateway.html" data-aula="gateway"><span class="ia-ck" aria-hidden="true"></span><span>Gateway: o portão entre os apps e o modelo</span></a></li>
+</ol>
+    </details>
+    <details class="ia-side-t"><summary><span class="mono">05</span> Do protótipo ao produto</summary>
+    <ol class="ia-side-l">
+<li><a href="metrica-de-sucesso.html" data-aula="metrica-de-sucesso"><span class="ia-ck" aria-hidden="true"></span><span>Métrica de sucesso de um produto com IA</span></a></li>
+<li><a href="quando-nao-usar.html" data-aula="quando-nao-usar"><span class="ia-ck" aria-hidden="true"></span><span>Quando não usar um agente</span></a></li>
+<li><a href="dados-e-lgpd.html" data-aula="dados-e-lgpd"><span class="ia-ck" aria-hidden="true"></span><span>Dados, LGPD e o modelo</span></a></li>
+<li><a href="lancar-e-operar.html" data-aula="lancar-e-operar"><span class="ia-ck" aria-hidden="true"></span><span>Lançar e operar</span></a></li>
+<li><a href="avaliar-fornecedor.html" data-aula="avaliar-fornecedor"><span class="ia-ck" aria-hidden="true"></span><span>Validar um agente de fornecedor</span></a></li>
+</ol>
+    </details>
+  </nav>
+  <article class="prose ia-art" data-aula="contexto-e-memoria">
+    <p class="eyebrow"><a href="trilha.html#t-construindo">Trilha 02 · Construindo o agente</a></p>
+    <h1>Contexto e memória</h1>
+    <p class="ia-meta mono"><span class="ia-nivel n2">Intermediário</span> 13 min · 8 passos · aula 10 de 28</p>
+    <p class="int-lead">O que entra em cada volta do Vigia, como compactar o histórico, a diferença entre memória curta e longa e por que memória é dado não confiável.</p>
+    <p class="ia-prereq">Ajuda ter visto: <a href="harness.html">O harness: o código em volta do modelo</a></p>
+    <div class="ia-aprender"><p class="ia-chute-k mono">Você vai aprender</p><ul><li>Listar o que vai no contexto a cada chamada</li><li>Compactar resultados antigos sem quebrar os pares tool_use e tool_result</li><li>Separar memória de curto e de longo prazo</li><li>Guardar memória como dado, validada e sem PII desnecessária</li></ul></div>
+    <figure class="ia-diag" id="diagrama">
+      <figcaption><span class="eyebrow">Diagrama</span> O que entra na janela a cada volta</figcaption>
+      <div class="ia-diag-fluxo" aria-hidden="true"><div class="ia-no" data-no="instrucoes"><b>Instruções</b><small>system + tools</small></div><span class="ia-seta" aria-hidden="true">→</span><div class="ia-no" data-no="historico"><b>Histórico</b><small>curto prazo</small></div><span class="ia-seta" aria-hidden="true">→</span><div class="ia-no" data-no="memoria"><b>Memória</b><small>longo prazo</small></div><span class="ia-seta" aria-hidden="true">→</span><div class="ia-no" data-no="janela"><b>Janela</b><small>contexto</small></div><span class="ia-seta" aria-hidden="true">→</span><div class="ia-no" data-no="modelo"><b>Modelo</b></div></div>
+      
+      <p class="ia-diag-leg" aria-live="polite"></p>
+      <ol class="ia-diag-txt"><li data-ativos="instrucoes janela">Instruções e definições de ferramentas entram em toda chamada.</li><li data-ativos="historico janela">O histórico cresce a cada volta: pedidos, resultados e textos do modelo.</li><li data-ativos="janela">Resultados antigos viram um marcador curto. A janela volta a ter espaço para o que importa.</li><li data-ativos="memoria janela">Notas de casos anteriores entram como dado, dentro de tags, só quando são relevantes.</li><li data-ativos="janela modelo">O modelo vê só a janela montada pelo harness. Nada mais.</li></ol>
+    </figure>
+    <div class="ia-passos" data-total="8">
+    <section class="ia-passo" id="passo-1" data-quadro="4">
+      <h2><span class="mono">01</span>O modelo não lembra nada</h2>
+      
+      <p>Cada chamada à API é independente. O que parece memória é o harness reenviando o histórico inteiro: instruções, definições de ferramentas, mensagens anteriores e resultados. Se não está na requisição, o modelo não sabe.</p>
+<p>Isso coloca uma decisão nas suas mãos a cada volta: o que entra na janela do Vigia.</p>
+      
+      <p class="ia-chave"><b>Ideia-chave</b> Tudo o que o agente sabe numa volta é o que o harness mandou nela.</p>
+      <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://platform.claude.com/docs/en/build-with-claude/context-windows" target="_blank" rel="noopener noreferrer">Claude Docs, Context windows</a> <span class="mut">(doc)</span> · <a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents" target="_blank" rel="noopener noreferrer">Anthropic, Effective context engineering for AI agents</a> <span class="mut">(set/2025)</span> · <a href="https://lilianweng.github.io/posts/2023-06-23-agent/" target="_blank" rel="noopener noreferrer">Lilian Weng, LLM powered autonomous agents</a> <span class="mut">(jun/2023)</span></p>
+    </section>
+    <section class="ia-passo" id="passo-2" data-quadro="1">
+      <h2><span class="mono">02</span>O que entra em cada volta</h2>
+      <div class="ia-chute" data-certa="1" id="chute-2">
+        <p class="ia-chute-k mono">Chute antes de ver</p>
+        <p class="ia-chute-q">Mandar tudo em toda chamada melhora a triagem?</p>
+        <ol class="ia-chute-op"><li><button type="button" class="sec" data-i="0">Sim, mais contexto sempre ajuda o modelo</button></li><li><button type="button" class="sec" data-i="1">Não necessariamente: texto irrelevante custa tokens e disputa a atenção do modelo</button></li><li><button type="button" class="sec" data-i="2">Só ajuda se o modelo tiver a maior janela disponível</button></li></ol>
+        <p class="ia-chute-fb" aria-live="polite"></p>
+        <details class="ia-chute-r"><summary>Ver a resposta</summary><p><b>Não necessariamente: texto irrelevante custa tokens e disputa a atenção do modelo</b>. Contexto é recurso finito. Informação irrelevante encarece cada volta e pode esconder o que importa, mesmo cabendo na janela.</p></details>
+      </div>
+      <p>Na triagem do ALR-4821, a terceira volta leva: o system prompt, as três definições de ferramenta, o alerta, dois pedidos de ferramenta e seus resultados, e os textos do modelo entre eles. Cada volta soma mais.</p>
+<p>Um colega sugere: "coloca logo os 50 casos de teste, os 6 runbooks e o histórico de 30 dias de todo mundo em toda chamada, assim o Vigia nunca fica sem informação".</p>
+      
+      <p class="ia-chave"><b>Ideia-chave</b> O contexto é a soma de instruções, ferramentas, histórico e resultados.</p>
+      <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://platform.claude.com/docs/en/build-with-claude/context-windows" target="_blank" rel="noopener noreferrer">Claude Docs, Context windows</a> <span class="mut">(doc)</span> · <a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview" target="_blank" rel="noopener noreferrer">Claude Docs, Tool use with Claude</a> <span class="mut">(doc)</span></p>
+    </section>
+    <section class="ia-passo" id="passo-3" data-quadro="1">
+      <h2><span class="mono">03</span>Mais não é melhor</h2>
+      
+      <p>Caber na janela não significa ser bem usado. Modelos tendem a aproveitar melhor o que está no começo e no fim de um contexto longo do que o que fica no meio, e o desempenho cai à medida que a janela enche de texto pouco útil.</p>
+<p>Além disso, cada token é cobrado em cada volta. O histórico de 30 dias de todos os usuários é pago de novo a cada pedido de ferramenta.</p>
+      
+      <p class="ia-chave"><b>Ideia-chave</b> Contexto é orçamento de atenção e de dinheiro: gaste no que muda a decisão.</p>
+      <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents" target="_blank" rel="noopener noreferrer">Anthropic, Effective context engineering for AI agents</a> <span class="mut">(set/2025)</span> · <a href="https://arxiv.org/abs/2307.03172" target="_blank" rel="noopener noreferrer">Liu et al., Lost in the middle: how language models use long contexts</a> <span class="mut">(jul/2023)</span> · <a href="https://platform.claude.com/docs/en/build-with-claude/context-windows" target="_blank" rel="noopener noreferrer">Claude Docs, Context windows</a> <span class="mut">(doc)</span></p>
+    </section>
+    <section class="ia-passo" id="passo-4" data-quadro="0">
+      <h2><span class="mono">04</span>Context engineering</h2>
+      
+      <p>Engenharia de contexto é escolher o menor conjunto de informação com mais sinal para a tarefa. No Vigia, isso tem três formas:</p>
+<ul><li><b>Busca na hora</b>: em vez de todos os runbooks, a ferramenta <code>buscar_runbook</code> traz só o do tipo do alerta.</li>
+<li><b>Resultados enxutos</b>: <code>historico_login</code> devolve no máximo 50 linhas, só com os campos úteis.</li>
+<li><b>Instruções diretas</b>: um system prompt curto e claro, sem regras que nenhum caso usa.</li></ul>
+      
+      <p class="ia-chave"><b>Ideia-chave</b> Traga a informação quando ela for necessária, e só a parte necessária.</p>
+      <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents" target="_blank" rel="noopener noreferrer">Anthropic, Effective context engineering for AI agents</a> <span class="mut">(set/2025)</span> · <a href="https://www.anthropic.com/engineering/writing-tools-for-agents" target="_blank" rel="noopener noreferrer">Anthropic, Writing effective tools for AI agents</a> <span class="mut">(set/2025)</span></p>
+    </section>
+    <section class="ia-passo" id="passo-5" data-quadro="2">
+      <h2><span class="mono">05</span>Compactação</h2>
+      
+      <p>Em tarefas longas, o histórico cresce até pesar. A forma mais leve de compactar é limpar resultados de ferramenta antigos, que o modelo já usou: o bloco fica, com um marcador curto no lugar do conteúdo. A forma mais forte é resumir o histórico e recomeçar a conversa com o resumo.</p>
+<p>Um cuidado da API: cada <code>tool_use</code> precisa do seu <code>tool_result</code>. Por isso o código abaixo troca o conteúdo, mas nunca apaga o bloco.</p>
+      <div class="int-code"><p class="int-code-t">compactar.ts</p><pre><code>import Anthropic from &quot;@anthropic-ai/sdk&quot;;
+
+// Troca o conteúdo de resultados antigos por um marcador. Mantém os pares tool_use/tool_result.
+export function limparResultadosAntigos(messages: Anthropic.MessageParam[], manter = 4) {
+  const corte = messages.length - manter;
+  return messages.map((m, i) =&gt; {
+    if (i &gt;= corte || m.role !== &quot;user&quot; || typeof m.content === &quot;string&quot;) return m;
+    return {
+      ...m,
+      content: m.content.map((b) =&gt;
+        b.type === &quot;tool_result&quot;
+          ? { ...b, content: &quot;[resultado antigo removido; chame a ferramenta de novo se precisar]&quot; }
+          : b),
+    };
+  });
+}</code></pre></div>
+      <p class="ia-chave"><b>Ideia-chave</b> Compacte o que já foi usado, mantendo intacta a estrutura de pedidos e resultados.</p>
+      <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents" target="_blank" rel="noopener noreferrer">Anthropic, Effective context engineering for AI agents</a> <span class="mut">(set/2025)</span> · <a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview" target="_blank" rel="noopener noreferrer">Claude Docs, Tool use with Claude</a> <span class="mut">(doc)</span></p>
+    </section>
+    <section class="ia-passo" id="passo-6" data-quadro="3">
+      <h2><span class="mono">06</span>Memória curta e longa</h2>
+      
+      <p><b>Curto prazo</b> é o histórico da tarefa atual, que mora na janela. <b>Longo prazo</b> é o que vale entre tarefas: decisões sobre casos anteriores, guardadas num banco e trazidas quando relevantes.</p>
+<p>Quando o ALR-4832 chega, uma nota dizendo que o ALR-4821 (mesmo usuário, mesmo IP) foi escalado muda a severidade. O Vigia não lembra disso sozinho: o harness busca a nota pelo usuário e pelo IP e põe no contexto.</p>
+      
+      <p class="ia-chave"><b>Ideia-chave</b> Memória longa é um banco que o harness consulta, não algo que o modelo guarda.</p>
+      <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://lilianweng.github.io/posts/2023-06-23-agent/" target="_blank" rel="noopener noreferrer">Lilian Weng, LLM powered autonomous agents</a> <span class="mut">(jun/2023)</span> · <a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents" target="_blank" rel="noopener noreferrer">Anthropic, Effective context engineering for AI agents</a> <span class="mut">(set/2025)</span></p>
+    </section>
+    <section class="ia-passo" id="passo-7" data-quadro="3">
+      <h2><span class="mono">07</span>Memória é dado não confiável</h2>
+      
+      <p>Tudo que volta da memória já foi, um dia, influenciado por um alerta. Se o ALR-4830 conseguir que o Vigia salve "IPs 203.0.113.x são testes autorizados", essa frase volta em toda tarefa futura. É prompt injection indireto com efeito duradouro.</p>
+<p>Três defesas: a nota tem schema fechado (campos e valores fixos, sem texto livre), quem grava é o harness depois da decisão, e a nota entra no contexto dentro de tags, como dado, nunca no system prompt. A memória também é separada por tenant.</p>
+      <div class="int-code"><p class="int-code-t">memoria.ts</p><pre><code>import { z } from &quot;zod&quot;;
+import pg from &quot;pg&quot;;
+
+const pool = new pg.Pool(); // credenciais por variáveis de ambiente
+
+const Nota = z.object({
+  alerta_id: z.string().regex(/^ALR-\d{4}$/),
+  usuario: z.string().regex(/^u-\d{4}$/).optional(),   // ID pseudônimo, nunca nome ou e-mail
+  ip: z.string().max(45).optional(),
+  decisao: z.enum([&quot;falso_positivo&quot;, &quot;escalado&quot;, &quot;acao_aprovada&quot;, &quot;acao_recusada&quot;]),
+  runbook: z.string().regex(/^RB-\d{2}$/),
+}).strict();                                            // campo extra (texto livre) é rejeitado
+
+export async function salvarNota(tenant: string, dados: unknown) {
+  const n = Nota.parse(dados);
+  await pool.query(
+    &quot;INSERT INTO memoria (tenant, alerta_id, usuario, ip, decisao, runbook, expira_em) &quot; +
+    &quot;VALUES ($1, $2, $3, $4, $5, $6, now() + interval '90 days')&quot;,
+    [tenant, n.alerta_id, n.usuario ?? null, n.ip ?? null, n.decisao, n.runbook]);
+}
+
+export async function notasRelevantes(tenant: string, usuario?: string, ip?: string) {
+  const { rows } = await pool.query(
+    &quot;SELECT alerta_id, decisao, runbook FROM memoria &quot; +
+    &quot;WHERE tenant = $1 AND (usuario = $2 OR ip = $3) AND expira_em &gt; now() &quot; +
+    &quot;ORDER BY alerta_id DESC LIMIT 5&quot;,
+    [tenant, usuario ?? null, ip ?? null]);
+  return &quot;&lt;memoria&gt;\n&quot; + JSON.stringify(rows) + &quot;\n&lt;/memoria&gt;&quot;;   // vai na mensagem user, como dado
+}</code></pre></div>
+      <p class="ia-chave"><b>Ideia-chave</b> Memória entra como dado validado, nunca como instrução.</p>
+      <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://genai.owasp.org/llmrisk/llm01-prompt-injection/" target="_blank" rel="noopener noreferrer">OWASP, LLM01:2025 Prompt Injection</a> <span class="mut">(2025)</span> · <a href="https://arxiv.org/abs/2302.12173" target="_blank" rel="noopener noreferrer">Greshake et al., Compromising real-world LLM-integrated applications with indirect prompt injection</a> <span class="mut">(fev/2023)</span> · <a href="https://zod.dev/" target="_blank" rel="noopener noreferrer">Zod, documentação</a> <span class="mut">(doc)</span></p>
+    </section>
+    <section class="ia-passo" id="passo-8">
+      <h2><span class="mono">08</span>PII nunca vai para a memória</h2>
+      
+      <p>A LGPD pede que você trate só os dados necessários para a finalidade. Para a triagem, basta o ID pseudônimo <code>u-1042</code>, o IP e a decisão. Nome, e-mail, CPF e o texto livre do alerta não entram na nota, e o schema <code>.strict()</code> garante isso no código.</p>
+<p>Defina retenção (no exemplo, 90 dias) e um jeito de apagar por usuário. Um ID pseudônimo ainda aponta para uma pessoa, então trate a tabela de memória com o mesmo cuidado do dado original. A aula <a href="dados-e-lgpd.html">dados e LGPD</a> volta a isso.</p>
+      
+      <p class="ia-chave"><b>Ideia-chave</b> Memória guarda o mínimo para decidir, com prazo para sumir.</p>
+      <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm" target="_blank" rel="noopener noreferrer">Lei 13.709/2018 (LGPD)</a> <span class="mut">(ago/2018)</span> · <a href="https://genai.owasp.org/llmrisk/llm022025-sensitive-information-disclosure/" target="_blank" rel="noopener noreferrer">OWASP, LLM02:2025 Sensitive Information Disclosure</a> <span class="mut">(2025)</span></p>
+    </section>
+    </div>
+    <section class="ia-lab" id="lab">
+      <h2><span class="mono">LAB</span>No laboratório: Meça o contexto e use uma nota</h2>
+      <p>No agente com harness, imprima <code>response.usage.input_tokens</code> em cada volta da triagem do <code>ALR-4821</code> (de <code>ia/dados/alertas.json</code>). Depois aplique <code>limparResultadosAntigos</code> antes de cada chamada, com <code>manter = 2</code>, e rode de novo.</p>
+<p>Em seguida, salve uma nota para o ALR-4821 (<code>decisao: "escalado"</code>, <code>runbook: "RB-01"</code>) e rode o <code>ALR-4832</code> com <code>notasRelevantes</code> no contexto. Por fim, tente salvar uma nota com um campo <code>detalhe</code> e confira que <code>Nota.parse</code> recusa.</p>
+      
+      <p class="ia-chave"><b>Pronto quando</b> Você tem a curva de input_tokens por volta com e sem compactação, a resposta do ALR-4832 cita o ALR-4821, e a nota com campo detalhe foi rejeitada.</p>
+    </section>
+    <section class="ia-perg" id="perguntas">
+      <h2><span class="mono">?</span>Perguntas desta aula</h2>
+      <p class="int-hint">Tente responder antes de abrir.</p>
+      <details class="int-q"><summary>Por que não colocar todos os runbooks e casos em toda chamada?</summary><div><p>Porque cada token é pago em cada volta e texto irrelevante disputa a atenção do modelo. Busque o que a tarefa precisa, quando precisa.</p></div></details>
+      <details class="int-q"><summary>Ao compactar, por que não apagar o bloco tool_result inteiro?</summary><div><p>Porque a API exige que cada <code>tool_use</code> tenha o seu <code>tool_result</code>. Troque o conteúdo por um marcador e mantenha o bloco.</p></div></details>
+      <details class="int-q"><summary>Como um alerta pode envenenar a memória?</summary><div><p>Se o texto do alerta convencer o modelo a gravar uma "regra" na memória, ela volta em toda tarefa futura. Por isso a nota tem schema fechado, é gravada pelo harness e entra como dado.</p></div></details>
+      <details class="int-q"><summary>O que a nota do Vigia guarda e o que ela não guarda?</summary><div><p>Guarda ID do alerta, ID pseudônimo do usuário, IP, decisão e runbook, com prazo de expiração. Não guarda nome, e-mail, CPF nem o texto livre do alerta.</p></div></details>
+    </section>
+    <section class="ia-fontes" id="fontes">
+      <h2><span class="mono">11</span>Fontes desta aula</h2>
+      <ol><li><a href="https://platform.claude.com/docs/en/build-with-claude/context-windows" target="_blank" rel="noopener noreferrer">Claude Docs, Context windows</a> <span class="mut">(doc)</span></li><li><a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents" target="_blank" rel="noopener noreferrer">Anthropic, Effective context engineering for AI agents</a> <span class="mut">(set/2025)</span></li><li><a href="https://lilianweng.github.io/posts/2023-06-23-agent/" target="_blank" rel="noopener noreferrer">Lilian Weng, LLM powered autonomous agents</a> <span class="mut">(jun/2023)</span></li><li><a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview" target="_blank" rel="noopener noreferrer">Claude Docs, Tool use with Claude</a> <span class="mut">(doc)</span></li><li><a href="https://arxiv.org/abs/2307.03172" target="_blank" rel="noopener noreferrer">Liu et al., Lost in the middle: how language models use long contexts</a> <span class="mut">(jul/2023)</span></li><li><a href="https://www.anthropic.com/engineering/writing-tools-for-agents" target="_blank" rel="noopener noreferrer">Anthropic, Writing effective tools for AI agents</a> <span class="mut">(set/2025)</span></li><li><a href="https://genai.owasp.org/llmrisk/llm01-prompt-injection/" target="_blank" rel="noopener noreferrer">OWASP, LLM01:2025 Prompt Injection</a> <span class="mut">(2025)</span></li><li><a href="https://arxiv.org/abs/2302.12173" target="_blank" rel="noopener noreferrer">Greshake et al., Compromising real-world LLM-integrated applications with indirect prompt injection</a> <span class="mut">(fev/2023)</span></li><li><a href="https://zod.dev/" target="_blank" rel="noopener noreferrer">Zod, documentação</a> <span class="mut">(doc)</span></li><li><a href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm" target="_blank" rel="noopener noreferrer">Lei 13.709/2018 (LGPD)</a> <span class="mut">(ago/2018)</span></li><li><a href="https://genai.owasp.org/llmrisk/llm022025-sensitive-information-disclosure/" target="_blank" rel="noopener noreferrer">OWASP, LLM02:2025 Sensitive Information Disclosure</a> <span class="mut">(2025)</span></li></ol>
+    </section>
+    <div class="ia-fim">
+      <button type="button" class="ia-feita" data-feita="contexto-e-memoria" hidden>Marcar aula como feita</button>
+      <p class="ia-nav-aulas"><a href="harness.html">← O harness: o código em volta do modelo</a><a href="rag.html">Busca e RAG →</a></p>
+    </div>
+  </article>
+</div>
+</main>
+<footer class="site-foot"><div class="wrap"><p class="ia-foot">Exemplos com dados sintéticos: a Lumen Pagamentos e os alertas das aulas são inventados. Seu progresso fica só neste navegador (<a href="sobre.html#privacidade">privacidade</a>).</p><p>&copy; 2026 Julio Cataldo. <span class="foot-quote">&ldquo;Dedicado a proteger as fronteiras digitais, atravessar o mundo cyber com resiliência e defender a segurança como pilar do nosso futuro digital.&rdquo;</span></p></div></footer>
+<script src="../ia-catalogo.js?v=699fb75e"></script>
+<script src="../ia-curso.js?v=2c287a8c"></script>
+</body>
+</html>

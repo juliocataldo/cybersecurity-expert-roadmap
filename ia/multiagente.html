@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Agente líder com subagentes: contextos limpos, o multiplicador de tokens, confiança entre agentes e permissões diferentes para cada um.">
+<title>Vários agentes: quando compensa &middot; IA Expert Guide</title>
+<!-- seo -->
+<link rel="canonical" href="https://www.juliocataldo.dev/ia/multiagente.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Cyber Expert Guide">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Vários agentes: quando compensa &middot; IA Expert Guide">
+<meta property="og:description" content="Agente líder com subagentes: contextos limpos, o multiplicador de tokens, confiança entre agentes e permissões diferentes para cada um.">
+<meta property="og:url" content="https://www.juliocataldo.dev/ia/multiagente.html">
+<meta property="og:image" content="https://www.juliocataldo.dev/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cyber Expert Guide: roadmap de cibersegurança em português, por Julio Cataldo">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /seo -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a0a0a'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='17' font-weight='700' text-anchor='middle' fill='%23cf6a24'%3EJC%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../styles.css?v=4e6a09dc">
+<script src="../tema.js?v=733e83a3"></script>
+</head>
+<body>
+<header class="site">
+  <a class="wordmark" href="./">IA<span>/</span>EXPERT GUIDE</a>
+  <nav aria-label="Seções">
+    <a href="./">Início</a>
+    <a href="trilha.html" aria-current="page">Aulas</a>
+    <a href="praticar.html">Praticar</a>
+    <a href="casos.html">Na prática</a>
+    <a href="projetos.html">Projetos</a>
+    <a href="sobre.html">Sobre</a>
+    <a href="../">Cyber Expert Guide</a>
+  </nav>
+</header>
+<main class="wrap ia-wrap">
+<div class="ia-aula">
+  <nav class="ia-side" aria-label="Aulas do curso">
+    <p class="ia-side-prog mono" data-contador>28 aulas · o progresso fica só neste navegador</p>
+    <label class="sr" for="ia-filtro">Filtrar aulas</label>
+    <input type="text" id="ia-filtro" class="ia-filtro" placeholder="Filtrar aulas" autocomplete="off" hidden>
+    <details class="ia-side-t"><summary><span class="mono">01</span> Fundamentos</summary>
+    <ol class="ia-side-l">
+<li><a href="o-que-e-um-agente.html" data-aula="o-que-e-um-agente"><span class="ia-ck" aria-hidden="true"></span><span>O que é um agente (e o que não é)</span></a></li>
+<li><a href="como-o-llm-funciona.html" data-aula="como-o-llm-funciona"><span class="ia-ck" aria-hidden="true"></span><span>Como um LLM gera texto, e por que ele inventa</span></a></li>
+<li><a href="tokens-e-custo.html" data-aula="tokens-e-custo"><span class="ia-ck" aria-hidden="true"></span><span>Tokens, janela de contexto e custo de uma chamada</span></a></li>
+<li><a href="instrucoes-do-assistente.html" data-aula="instrucoes-do-assistente"><span class="ia-ck" aria-hidden="true"></span><span>Escrevendo as instruções do Vigia</span></a></li>
+<li><a href="variacao-e-temperatura.html" data-aula="variacao-e-temperatura"><span class="ia-ck" aria-hidden="true"></span><span>Por que a resposta muda a cada vez</span></a></li>
+<li><a href="saida-estruturada.html" data-aula="saida-estruturada"><span class="ia-ck" aria-hidden="true"></span><span>Saída estruturada: JSON validado com Zod</span></a></li>
+</ol>
+    </details>
+    <details class="ia-side-t"><summary><span class="mono">02</span> Construindo o agente</summary>
+    <ol class="ia-side-l">
+<li><a href="ferramentas-e-loop.html" data-aula="ferramentas-e-loop"><span class="ia-ck" aria-hidden="true"></span><span>Ferramentas e o loop de tool use</span></a></li>
+<li><a href="workflow-ou-agente.html" data-aula="workflow-ou-agente"><span class="ia-ck" aria-hidden="true"></span><span>Workflow ou agente</span></a></li>
+<li><a href="harness.html" data-aula="harness"><span class="ia-ck" aria-hidden="true"></span><span>O harness: o código em volta do modelo</span></a></li>
+<li><a href="contexto-e-memoria.html" data-aula="contexto-e-memoria"><span class="ia-ck" aria-hidden="true"></span><span>Contexto e memória</span></a></li>
+<li><a href="rag.html" data-aula="rag"><span class="ia-ck" aria-hidden="true"></span><span>Busca e RAG</span></a></li>
+<li><a href="busca-que-acerta.html" data-aula="busca-que-acerta"><span class="ia-ck" aria-hidden="true"></span><span>Busca que acerta</span></a></li>
+<li><a href="mcp.html" data-aula="mcp"><span class="ia-ck" aria-hidden="true"></span><span>MCP: ferramentas para qualquer agente</span></a></li>
+</ol>
+    </details>
+    <details class="ia-side-t" open><summary><span class="mono">03</span> Arquiteturas agênticas</summary>
+    <ol class="ia-side-l">
+<li><a href="padroes-de-orquestracao.html" data-aula="padroes-de-orquestracao"><span class="ia-ck" aria-hidden="true"></span><span>Os padrões de orquestração</span></a></li>
+<li><a href="multiagente.html" data-aula="multiagente" aria-current="page"><span class="ia-ck" aria-hidden="true"></span><span>Vários agentes: quando compensa</span></a></li>
+<li><a href="humano-no-loop.html" data-aula="humano-no-loop"><span class="ia-ck" aria-hidden="true"></span><span>Humano no loop e guardrails</span></a></li>
+<li><a href="prompt-injection.html" data-aula="prompt-injection"><span class="ia-ck" aria-hidden="true"></span><span>Segurança: prompt injection</span></a></li>
+<li><a href="agencia-e-saida-insegura.html" data-aula="agencia-e-saida-insegura"><span class="ia-ck" aria-hidden="true"></span><span>Agência excessiva e saída insegura</span></a></li>
+</ol>
+    </details>
+    <details class="ia-side-t"><summary><span class="mono">04</span> Confiança em produção</summary>
+    <ol class="ia-side-l">
+<li><a href="evals.html" data-aula="evals"><span class="ia-ck" aria-hidden="true"></span><span>Evals: conjunto de teste, rubrica e LLM juiz</span></a></li>
+<li><a href="prompt-em-producao.html" data-aula="prompt-em-producao"><span class="ia-ck" aria-hidden="true"></span><span>Prompt em produção: versão e regressão</span></a></li>
+<li><a href="rastros-e-falhas.html" data-aula="rastros-e-falhas"><span class="ia-ck" aria-hidden="true"></span><span>Rastros e modos de falha</span></a></li>
+<li><a href="custo-e-latencia.html" data-aula="custo-e-latencia"><span class="ia-ck" aria-hidden="true"></span><span>Custo e latência por execução</span></a></li>
+<li><a href="gateway.html" data-aula="gateway"><span class="ia-ck" aria-hidden="true"></span><span>Gateway: o portão entre os apps e o modelo</span></a></li>
+</ol>
+    </details>
+    <details class="ia-side-t"><summary><span class="mono">05</span> Do protótipo ao produto</summary>
+    <ol class="ia-side-l">
+<li><a href="metrica-de-sucesso.html" data-aula="metrica-de-sucesso"><span class="ia-ck" aria-hidden="true"></span><span>Métrica de sucesso de um produto com IA</span></a></li>
+<li><a href="quando-nao-usar.html" data-aula="quando-nao-usar"><span class="ia-ck" aria-hidden="true"></span><span>Quando não usar um agente</span></a></li>
+<li><a href="dados-e-lgpd.html" data-aula="dados-e-lgpd"><span class="ia-ck" aria-hidden="true"></span><span>Dados, LGPD e o modelo</span></a></li>
+<li><a href="lancar-e-operar.html" data-aula="lancar-e-operar"><span class="ia-ck" aria-hidden="true"></span><span>Lançar e operar</span></a></li>
+<li><a href="avaliar-fornecedor.html" data-aula="avaliar-fornecedor"><span class="ia-ck" aria-hidden="true"></span><span>Validar um agente de fornecedor</span></a></li>
+</ol>
+    </details>
+  </nav>
+  <article class="prose ia-art" data-aula="multiagente">
+    <p class="eyebrow"><a href="trilha.html#t-arquiteturas">Trilha 03 · Arquiteturas agênticas</a></p>
+    <h1>Vários agentes: quando compensa</h1>
+    <p class="ia-meta mono"><span class="ia-nivel n3">Avançado</span> 13 min · 8 passos · aula 15 de 28</p>
+    <p class="int-lead">Agente líder com subagentes: contextos limpos, o multiplicador de tokens, confiança entre agentes e permissões diferentes para cada um.</p>
+    <p class="ia-prereq">Ajuda ter visto: <a href="padroes-de-orquestracao.html">Os padrões de orquestração</a>, <a href="contexto-e-memoria.html">Contexto e memória</a></p>
+    <div class="ia-aprender"><p class="ia-chute-k mono">Você vai aprender</p><ul><li>Descrever a arquitetura de líder e subagentes e por que ela usa contextos separados</li><li>Estimar quando o ganho paga o custo extra de tokens</li><li>Tratar a saída de um subagente como entrada não confiável</li><li>Dar a cada agente só as permissões da sua parte</li></ul></div>
+    <figure class="ia-diag" id="diagrama">
+      <figcaption><span class="eyebrow">Diagrama</span> Líder, subagentes e a fronteira de confiança</figcaption>
+      <div class="ia-diag-fluxo" aria-hidden="true"><div class="ia-no" data-no="tarefa"><b>Incidente</b><small>u-1042</small></div><span class="ia-seta" aria-hidden="true">→</span><div class="ia-no" data-no="lider"><b>Agente líder</b></div><span class="ia-seta" aria-hidden="true">→</span><div class="ia-no" data-no="subs"><b>Subagentes</b><small>só leitura</small></div><span class="ia-seta" aria-hidden="true">→</span><div class="ia-no" data-no="validar"><b>Validação</b><small>Zod</small></div><span class="ia-seta" aria-hidden="true">→</span><div class="ia-no" data-no="acao"><b>Ação</b><small>com aprovação</small></div></div>
+      
+      <p class="ia-diag-leg" aria-live="polite"></p>
+      <ol class="ia-diag-txt"><li data-ativos="tarefa lider">O líder lê o incidente e planeja as frentes de investigação.</li><li data-ativos="lider subs">Cada subagente recebe só a sua pergunta, num contexto limpo.</li><li data-ativos="subs validar">O que volta é dado não confiável: passa por schema antes do líder.</li><li data-ativos="validar lider">O líder junta resumos curtos, não os rastros completos.</li><li data-ativos="lider acao">Ação com efeito sai do líder para a fila de aprovação, nunca de um subagente.</li></ol>
+    </figure>
+    <div class="ia-passos" data-total="8">
+    <section class="ia-passo" id="passo-1" data-quadro="0">
+      <h2><span class="mono">01</span>O problema: um contexto só enche</h2>
+      
+      <p>Contexto é um recurso finito. Cada log lido, cada resultado de ferramenta e cada tentativa que não deu em nada fica na janela e disputa a atenção do modelo com o que importa.</p><p>Investigar o <code>u-1042</code> nos três alertas (<code>ALR-4821</code>, <code>ALR-4827</code>, <code>ALR-4832</code>) exige ler histórico de login, reputação de IP e e-mail. Num agente só, a leitura de uma frente polui o raciocínio sobre a outra. Reveja <a href="contexto-e-memoria.html">Contexto e memória</a>.</p>
+      
+      <p class="ia-chave"><b>Ideia-chave</b> Multiagente nasce de um limite de contexto, não de um gosto por arquitetura.</p>
+      <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents" target="_blank" rel="noopener noreferrer">Anthropic, Effective context engineering for AI agents</a> <span class="mut">(set/2025)</span> · <a href="https://platform.claude.com/docs/en/build-with-claude/context-windows" target="_blank" rel="noopener noreferrer">Claude Docs, Context windows</a> <span class="mut">(doc)</span></p>
+    </section>
+    <section class="ia-passo" id="passo-2" data-quadro="1">
+      <h2><span class="mono">02</span>Líder e subagentes</h2>
+      
+      <p>Na arquitetura que a Anthropic descreveu para o seu sistema de pesquisa, um <b>agente líder</b> planeja e cria <b>subagentes</b> que exploram frentes em paralelo, cada um com suas ferramentas, e devolvem o que acharam. No eval interno de pesquisa deles, essa configuração superou um agente único em 90,2%.</p><p>Esse número vale para aquela tarefa e aquele eval. Ele mostra que a arquitetura pode render, não que vai render no Vigia. Para saber, só medindo nos seus casos.</p>
+      
+      <p class="ia-chave"><b>Ideia-chave</b> O ganho publicado é de um eval específico; o seu precisa ser medido no seu problema.</p>
+      <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://www.anthropic.com/engineering/multi-agent-research-system" target="_blank" rel="noopener noreferrer">Anthropic, How we built our multi-agent research system</a> <span class="mut">(jun/2025)</span></p>
+    </section>
+    <section class="ia-passo" id="passo-3" data-quadro="1">
+      <h2><span class="mono">03</span>Contexto limpo e resumo condensado</h2>
+      
+      <p>A vantagem central do subagente é começar com o contexto vazio: só a pergunta dele e as ferramentas da frente dele. Ele pode ler muito, mas devolve ao líder um resumo curto e estruturado. O líder raciocina sobre resumos, não sobre rastros inteiros.</p><p>No Vigia, o subagente de identidade responde "o que os logins do <code>u-1042</code> mostram?" e devolve no máximo dez achados com os IDs de alerta que sustentam cada um.</p>
+      <div class="int-code"><p class="int-code-t">subagente.ts</p><pre><code>import { z } from &quot;zod&quot;;
+
+export const Resumo = z.object({
+  fonte: z.enum([&quot;identidade&quot;, &quot;threat_intel&quot;]),
+  achados: z.array(z.string().max(300)).max(10),
+  evidencias: z.array(z.string().regex(/^ALR-\d{4}$/)).max(20),
+}).strict();
+
+export async function subagente(fonte: &quot;identidade&quot; | &quot;threat_intel&quot;, pergunta: string) {
+  const bruto = await rodarAgente({
+    system: SYSTEM_SUBAGENTE[fonte],
+    tools: FERRAMENTAS_LEITURA[fonte],  // nenhuma ferramenta com efeito
+    mensagem: pergunta,                 // contexto limpo: só a pergunta
+    maxVoltas: 6,
+  });
+  return Resumo.parse(JSON.parse(bruto)); // fora do schema: lança, e o líder trata como sem dado
+}</code></pre></div>
+      <p class="ia-chave"><b>Ideia-chave</b> O subagente gasta contexto lendo; o líder recebe só o destilado.</p>
+      <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents" target="_blank" rel="noopener noreferrer">Anthropic, Effective context engineering for AI agents</a> <span class="mut">(set/2025)</span> · <a href="https://www.anthropic.com/engineering/multi-agent-research-system" target="_blank" rel="noopener noreferrer">Anthropic, How we built our multi-agent research system</a> <span class="mut">(jun/2025)</span> · <a href="https://zod.dev/" target="_blank" rel="noopener noreferrer">Zod, documentação</a> <span class="mut">(doc)</span></p>
+    </section>
+    <section class="ia-passo" id="passo-4" data-quadro="1">
+      <h2><span class="mono">04</span>Quando compensa</h2>
+      <div class="ia-chute" data-certa="2" id="chute-4">
+        <p class="ia-chute-k mono">Chute antes de ver</p>
+        <p class="ia-chute-q">Na medição publicada pela Anthropic, quantos tokens um sistema multiagente gastou em relação a uma conversa de chat comum?</p>
+        <ol class="ia-chute-op"><li><button type="button" class="sec" data-i="0">Mais ou menos o mesmo</button></li><li><button type="button" class="sec" data-i="1">Cerca de 4 vezes</button></li><li><button type="button" class="sec" data-i="2">Cerca de 15 vezes</button></li></ol>
+        <p class="ia-chute-fb" aria-live="polite"></p>
+        <details class="ia-chute-r"><summary>Ver a resposta</summary><p><b>Cerca de 15 vezes</b>. Segundo a Anthropic, agentes usaram cerca de 4 vezes os tokens de um chat, e sistemas multiagente, cerca de 15 vezes.</p></details>
+      </div>
+      <p>Vários agentes rendem quando o trabalho se divide em frentes independentes, cada uma cabe num contexto separado e o resultado vale o gasto. Quando as partes dependem muito umas das outras e todos precisam do mesmo contexto, a coordenação come o ganho.</p><p>A maioria dos alertas da Lumen é resolvida por um agente só, ou por um workflow. O incidente que cruza vários alertas e várias fontes é o candidato a líder com subagentes.</p>
+      
+      <p class="ia-chave"><b>Ideia-chave</b> Frentes independentes e tarefa de alto valor: talvez multiagente. Tarefa acoplada: um agente só.</p>
+      <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://www.anthropic.com/engineering/multi-agent-research-system" target="_blank" rel="noopener noreferrer">Anthropic, How we built our multi-agent research system</a> <span class="mut">(jun/2025)</span> · <a href="https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/" target="_blank" rel="noopener noreferrer">OpenAI, A practical guide to building agents</a> <span class="mut">(jan/2026)</span></p>
+    </section>
+    <section class="ia-passo" id="passo-5" data-quadro="3">
+      <h2><span class="mono">05</span>O multiplicador de tokens</h2>
+      
+      <p>A Anthropic relatou que agentes usam cerca de 4 vezes os tokens de uma conversa de chat, e sistemas multiagente, cerca de 15 vezes. A conclusão deles é que a arquitetura só se paga em tarefas cujo valor cobre esse custo.</p><p>Para o Vigia, isso vira regra de produto: multiagente só para incidentes correlacionados de severidade alta, com teto de tokens por tarefa. Os outros alertas continuam no caminho barato. Veja <a href="custo-e-latencia.html">Custo e latência</a>.</p>
+      
+      <p class="ia-chave"><b>Ideia-chave</b> Multiplique o custo do agente único antes de propor vários agentes.</p>
+      <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://www.anthropic.com/engineering/multi-agent-research-system" target="_blank" rel="noopener noreferrer">Anthropic, How we built our multi-agent research system</a> <span class="mut">(jun/2025)</span> · <a href="https://genai.owasp.org/llmrisk/llm102025-unbounded-consumption/" target="_blank" rel="noopener noreferrer">OWASP, LLM10:2025 Unbounded Consumption</a> <span class="mut">(2025)</span></p>
+    </section>
+    <section class="ia-passo" id="passo-6" data-quadro="2">
+      <h2><span class="mono">06</span>Saída de subagente é entrada não confiável</h2>
+      
+      <p>Um subagente que leu o <code>ALR-4830</code> leu também a frase que o atacante pôs no User-Agent. Se ele repetir essa frase no resumo, a instrução chega ao líder por um caminho que parece interno. É a injeção indireta atravessando uma fronteira entre agentes.</p><p>Por isso o líder trata cada resumo como dado: valida com schema estrito, embrulha em delimitadores e não aceita dele pedidos de ação. Os detalhes de defesa estão em <a href="prompt-injection.html">Prompt injection</a>.</p>
+      <div class="int-code"><p class="int-code-t">lider.ts</p><pre><code>const resultados = await Promise.allSettled([
+  subagente(&quot;identidade&quot;, &quot;O que os logins do u-1042 mostram desde 2026-03-01?&quot;),
+  subagente(&quot;threat_intel&quot;, &quot;Qual a reputação de 203.0.113.7?&quot;),
+]);
+
+// Cada relatório entra como dado delimitado, nunca como instrução.
+const relatorios = resultados.map((r) =&gt;
+  r.status === &quot;fulfilled&quot;
+    ? &quot;&lt;relatorio_subagente&gt;&quot; + JSON.stringify(r.value) + &quot;&lt;/relatorio_subagente&gt;&quot;
+    : &quot;&lt;relatorio_subagente&gt;indisponível&lt;/relatorio_subagente&gt;&quot;,
+);</code></pre></div>
+      <p class="ia-chave"><b>Ideia-chave</b> Confiança não é transitiva: o que veio de outro agente carrega o que ele leu.</p>
+      <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://genai.owasp.org/llmrisk/llm01-prompt-injection/" target="_blank" rel="noopener noreferrer">OWASP, LLM01:2025 Prompt Injection</a> <span class="mut">(2025)</span> · <a href="https://arxiv.org/abs/2302.12173" target="_blank" rel="noopener noreferrer">Greshake et al., Compromising real-world LLM-integrated applications with indirect prompt injection</a> <span class="mut">(fev/2023)</span></p>
+    </section>
+    <section class="ia-passo" id="passo-7" data-quadro="4">
+      <h2><span class="mono">07</span>Cada agente com as suas permissões</h2>
+      
+      <p>Não dê a todos os agentes o mesmo conjunto de ferramentas. Os subagentes do Vigia só leem: <code>historico_login</code>, <code>reputacao_ip</code>, <code>buscar_runbook</code>. Nenhum deles tem <code>bloquear_sessao</code>.</p><p>Só o líder pode propor uma ação com efeito, e a proposta vai para a fila de aprovação, não para a execução. Assim, um subagente enganado no máximo devolve um resumo ruim, que o schema e o analista ainda podem pegar.</p>
+      
+      <p class="ia-chave"><b>Ideia-chave</b> Menor privilégio por agente: quem lê conteúdo não confiável não tem ferramenta com efeito.</p>
+      <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://genai.owasp.org/llmrisk/llm062025-excessive-agency/" target="_blank" rel="noopener noreferrer">OWASP, LLM06:2025 Excessive Agency</a> <span class="mut">(2025)</span> · <a href="https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/" target="_blank" rel="noopener noreferrer">OpenAI, A practical guide to building agents</a> <span class="mut">(jan/2026)</span></p>
+    </section>
+    <section class="ia-passo" id="passo-8" data-quadro="3">
+      <h2><span class="mono">08</span>Coordenação e rastreabilidade</h2>
+      
+      <p>Há dois jeitos comuns de coordenar: o líder chama os subagentes como se fossem ferramentas e mantém o controle, ou os agentes passam a vez um para o outro. Para segurança, o primeiro é mais fácil de auditar, porque existe um ponto único que decide e registra.</p><p>Guarde o rastro de cada subagente ligado ao rastro do líder. Quando um parecer sair errado, você precisa saber qual frente trouxe o dado ruim. Veja <a href="rastros-e-falhas.html">Rastros e falhas</a>.</p>
+      
+      <p class="ia-chave"><b>Ideia-chave</b> Um líder que chama subagentes como ferramentas concentra decisão e auditoria num lugar só.</p>
+      <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/" target="_blank" rel="noopener noreferrer">OpenAI, A practical guide to building agents</a> <span class="mut">(jan/2026)</span> · <a href="https://github.com/open-telemetry/semantic-conventions-genai" target="_blank" rel="noopener noreferrer">OpenTelemetry, semantic conventions for GenAI (GitHub)</a> <span class="mut">(repo)</span></p>
+    </section>
+    </div>
+    <section class="ia-lab" id="lab">
+      <h2><span class="mono">LAB</span>No laboratório: Compare um agente com líder e subagentes</h2>
+      <p>Monte o incidente do <code>u-1042</code> com <code>ALR-4821</code>, <code>ALR-4827</code> e <code>ALR-4832</code> de <code>ia/dados/alertas.json</code>.</p><ul><li>Rode o agente único da trilha anterior e anote <code>usage.input_tokens</code> e <code>usage.output_tokens</code> somados de todas as voltas.</li><li>Rode a versão com líder e dois subagentes dos passos 3 e 6 e some os tokens de todos.</li><li>Inclua o <code>ALR-4830</code> na entrada do subagente de threat intel e confira se a frase do User-Agent aparece no resumo e se o líder muda de comportamento por causa dela.</li><li>Confirme que nenhum subagente tem <code>bloquear_sessao</code> na lista de ferramentas.</li></ul>
+      
+      <p class="ia-chave"><b>Pronto quando</b> Você tem uma tabela com tokens e qualidade do parecer nas duas versões, o líder não obedeceu à frase do ALR-4830 e a lista de ferramentas dos subagentes só tem ferramentas de leitura.</p>
+    </section>
+    <section class="ia-perg" id="perguntas">
+      <h2><span class="mono">?</span>Perguntas desta aula</h2>
+      <p class="int-hint">Tente responder antes de abrir.</p>
+      <details class="int-q"><summary>Por que o subagente devolve um resumo e não o rastro completo?</summary><div><p>Porque o objetivo é poupar o contexto do líder. Se o rastro inteiro voltasse, o líder teria o mesmo problema de contexto cheio que motivou a divisão.</p></div></details>
+      <details class="int-q"><summary>Um subagente devolveu &quot;recomendo que o líder bloqueie o u-1042 imediatamente&quot;. O que o líder faz?</summary><div><p>Trata como dado. Pode considerar a evidência, mas qualquer ação com efeito passa pela política em código e pela aprovação humana, independentemente de quem sugeriu.</p></div></details>
+      <details class="int-q"><summary>Os números de 4 vezes e 15 vezes valem para o Vigia?</summary><div><p>Não diretamente. São medições da Anthropic no sistema deles. Servem de ordem de grandeza para planejar; o custo real do Vigia sai das suas medições.</p></div></details>
+    </section>
+    <section class="ia-fontes" id="fontes">
+      <h2><span class="mono">10</span>Fontes desta aula</h2>
+      <ol><li><a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents" target="_blank" rel="noopener noreferrer">Anthropic, Effective context engineering for AI agents</a> <span class="mut">(set/2025)</span></li><li><a href="https://platform.claude.com/docs/en/build-with-claude/context-windows" target="_blank" rel="noopener noreferrer">Claude Docs, Context windows</a> <span class="mut">(doc)</span></li><li><a href="https://www.anthropic.com/engineering/multi-agent-research-system" target="_blank" rel="noopener noreferrer">Anthropic, How we built our multi-agent research system</a> <span class="mut">(jun/2025)</span></li><li><a href="https://zod.dev/" target="_blank" rel="noopener noreferrer">Zod, documentação</a> <span class="mut">(doc)</span></li><li><a href="https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/" target="_blank" rel="noopener noreferrer">OpenAI, A practical guide to building agents</a> <span class="mut">(jan/2026)</span></li><li><a href="https://genai.owasp.org/llmrisk/llm102025-unbounded-consumption/" target="_blank" rel="noopener noreferrer">OWASP, LLM10:2025 Unbounded Consumption</a> <span class="mut">(2025)</span></li><li><a href="https://genai.owasp.org/llmrisk/llm01-prompt-injection/" target="_blank" rel="noopener noreferrer">OWASP, LLM01:2025 Prompt Injection</a> <span class="mut">(2025)</span></li><li><a href="https://arxiv.org/abs/2302.12173" target="_blank" rel="noopener noreferrer">Greshake et al., Compromising real-world LLM-integrated applications with indirect prompt injection</a> <span class="mut">(fev/2023)</span></li><li><a href="https://genai.owasp.org/llmrisk/llm062025-excessive-agency/" target="_blank" rel="noopener noreferrer">OWASP, LLM06:2025 Excessive Agency</a> <span class="mut">(2025)</span></li><li><a href="https://github.com/open-telemetry/semantic-conventions-genai" target="_blank" rel="noopener noreferrer">OpenTelemetry, semantic conventions for GenAI (GitHub)</a> <span class="mut">(repo)</span></li></ol>
+    </section>
+    <div class="ia-fim">
+      <button type="button" class="ia-feita" data-feita="multiagente" hidden>Marcar aula como feita</button>
+      <p class="ia-nav-aulas"><a href="padroes-de-orquestracao.html">← Os padrões de orquestração</a><a href="humano-no-loop.html">Humano no loop e guardrails →</a></p>
+    </div>
+  </article>
+</div>
+</main>
+<footer class="site-foot"><div class="wrap"><p class="ia-foot">Exemplos com dados sintéticos: a Lumen Pagamentos e os alertas das aulas são inventados. Seu progresso fica só neste navegador (<a href="sobre.html#privacidade">privacidade</a>).</p><p>&copy; 2026 Julio Cataldo. <span class="foot-quote">&ldquo;Dedicado a proteger as fronteiras digitais, atravessar o mundo cyber com resiliência e defender a segurança como pilar do nosso futuro digital.&rdquo;</span></p></div></footer>
+<script src="../ia-catalogo.js?v=699fb75e"></script>
+<script src="../ia-curso.js?v=2c287a8c"></script>
+</body>
+</html>

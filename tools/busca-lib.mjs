@@ -19,7 +19,9 @@ const ENT = { amp: '&', lt: '<', gt: '>', quot: '"', '#39': "'", nbsp: ' ', midd
 export const texto = html => String(html)
   .replace(/<(script|style)[\s\S]*?<\/\1>/g, ' ').replace(/<[^>]+>/g, ' ')
   .replace(/&(#\d+|#x[0-9a-f]+|[a-z0-9]+);/gi, (m, e) => e[0] === '#' ? String.fromCodePoint(e[1] === 'x' ? parseInt(e.slice(2), 16) : +e.slice(1)) : (ENT[e] ?? m))
-  .replace(/\s+/g, ' ').trim();
+  .replace(/\s+/g, ' ').trim()
+  // "<alerta>" escrito como texto (aulas de prompt) vira ‹alerta›: o índice nunca carrega nada com cara de marcação
+  .replace(/</g, '‹').replace(/>/g, '›');
 const corta = (s, n) => (s.length <= n ? s : s.slice(0, s.lastIndexOf(' ', n) > n * 0.6 ? s.lastIndexOf(' ', n) : n) + '…');
 const tituloLimpo = t => texto(t).replace(/\s·\s(?:Cyber Expert Guide|Teia)$/, ''); // "Casos · Radar · Cyber Expert Guide" -> "Casos · Radar"
 

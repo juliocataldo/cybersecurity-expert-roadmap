@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Um gateway central guarda a chave do provedor, aplica cota, allowlist de modelos e redação de logs, e dá a cada app só o que ele precisa.">
+<title>Gateway: o portão entre os apps e o modelo &middot; IA Expert Guide</title>
+<!-- seo -->
+<link rel="canonical" href="https://www.juliocataldo.dev/ia/gateway.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Cyber Expert Guide">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Gateway: o portão entre os apps e o modelo &middot; IA Expert Guide">
+<meta property="og:description" content="Um gateway central guarda a chave do provedor, aplica cota, allowlist de modelos e redação de logs, e dá a cada app só o que ele precisa.">
+<meta property="og:url" content="https://www.juliocataldo.dev/ia/gateway.html">
+<meta property="og:image" content="https://www.juliocataldo.dev/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cyber Expert Guide: roadmap de cibersegurança em português, por Julio Cataldo">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /seo -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a0a0a'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='17' font-weight='700' text-anchor='middle' fill='%23cf6a24'%3EJC%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../styles.css?v=4e6a09dc">
+<script src="../tema.js?v=733e83a3"></script>
+</head>
+<body>
+<header class="site">
+  <a class="wordmark" href="./">IA<span>/</span>EXPERT GUIDE</a>
+  <nav aria-label="Seções">
+    <a href="./">Início</a>
+    <a href="trilha.html" aria-current="page">Aulas</a>
+    <a href="praticar.html">Praticar</a>
+    <a href="casos.html">Na prática</a>
+    <a href="projetos.html">Projetos</a>
+    <a href="sobre.html">Sobre</a>
+    <a href="../">Cyber Expert Guide</a>
+  </nav>
+</header>
+<main class="wrap ia-wrap">
+<div class="ia-aula">
+  <nav class="ia-side" aria-label="Aulas do curso">
+    <p class="ia-side-prog mono" data-contador>28 aulas · o progresso fica só neste navegador</p>
+    <label class="sr" for="ia-filtro">Filtrar aulas</label>
+    <input type="text" id="ia-filtro" class="ia-filtro" placeholder="Filtrar aulas" autocomplete="off" hidden>
+    <details class="ia-side-t"><summary><span class="mono">01</span> Fundamentos</summary>
+    <ol class="ia-side-l">
+<li><a href="o-que-e-um-agente.html" data-aula="o-que-e-um-agente"><span class="ia-ck" aria-hidden="true"></span><span>O que é um agente (e o que não é)</span></a></li>
+<li><a href="como-o-llm-funciona.html" data-aula="como-o-llm-funciona"><span class="ia-ck" aria-hidden="true"></span><span>Como um LLM gera texto, e por que ele inventa</span></a></li>
+<li><a href="tokens-e-custo.html" data-aula="tokens-e-custo"><span class="ia-ck" aria-hidden="true"></span><span>Tokens, janela de contexto e custo de uma chamada</span></a></li>
+<li><a href="instrucoes-do-assistente.html" data-aula="instrucoes-do-assistente"><span class="ia-ck" aria-hidden="true"></span><span>Escrevendo as instruções do Vigia</span></a></li>
+<li><a href="variacao-e-temperatura.html" data-aula="variacao-e-temperatura"><span class="ia-ck" aria-hidden="true"></span><span>Por que a resposta muda a cada vez</span></a></li>
+<li><a href="saida-estruturada.html" data-aula="saida-estruturada"><span class="ia-ck" aria-hidden="true"></span><span>Saída estruturada: JSON validado com Zod</span></a></li>
+</ol>
+    </details>
+    <details class="ia-side-t"><summary><span class="mono">02</span> Construindo o agente</summary>
+    <ol class="ia-side-l">
+<li><a href="ferramentas-e-loop.html" data-aula="ferramentas-e-loop"><span class="ia-ck" aria-hidden="true"></span><span>Ferramentas e o loop de tool use</span></a></li>
+<li><a href="workflow-ou-agente.html" data-aula="workflow-ou-agente"><span class="ia-ck" aria-hidden="true"></span><span>Workflow ou agente</span></a></li>
+<li><a href="harness.html" data-aula="harness"><span class="ia-ck" aria-hidden="true"></span><span>O harness: o código em volta do modelo</span></a></li>
+<li><a href="contexto-e-memoria.html" data-aula="contexto-e-memoria"><span class="ia-ck" aria-hidden="true"></span><span>Contexto e memória</span></a></li>
+<li><a href="rag.html" data-aula="rag"><span class="ia-ck" aria-hidden="true"></span><span>Busca e RAG</span></a></li>
+<li><a href="busca-que-acerta.html" data-aula="busca-que-acerta"><span class="ia-ck" aria-hidden="true"></span><span>Busca que acerta</span></a></li>
+<li><a href="mcp.html" data-aula="mcp"><span class="ia-ck" aria-hidden="true"></span><span>MCP: ferramentas para qualquer agente</span></a></li>
+</ol>
+    </details>
+    <details class="ia-side-t"><summary><span class="mono">03</span> Arquiteturas agênticas</summary>
+    <ol class="ia-side-l">
+<li><a href="padroes-de-orquestracao.html" data-aula="padroes-de-orquestracao"><span class="ia-ck" aria-hidden="true"></span><span>Os padrões de orquestração</span></a></li>
+<li><a href="multiagente.html" data-aula="multiagente"><span class="ia-ck" aria-hidden="true"></span><span>Vários agentes: quando compensa</span></a></li>
+<li><a href="humano-no-loop.html" data-aula="humano-no-loop"><span class="ia-ck" aria-hidden="true"></span><span>Humano no loop e guardrails</span></a></li>
+<li><a href="prompt-injection.html" data-aula="prompt-injection"><span class="ia-ck" aria-hidden="true"></span><span>Segurança: prompt injection</span></a></li>
+<li><a href="agencia-e-saida-insegura.html" data-aula="agencia-e-saida-insegura"><span class="ia-ck" aria-hidden="true"></span><span>Agência excessiva e saída insegura</span></a></li>
+</ol>
+    </details>
+    <details class="ia-side-t" open><summary><span class="mono">04</span> Confiança em produção</summary>
+    <ol class="ia-side-l">
+<li><a href="evals.html" data-aula="evals"><span class="ia-ck" aria-hidden="true"></span><span>Evals: conjunto de teste, rubrica e LLM juiz</span></a></li>
+<li><a href="prompt-em-producao.html" data-aula="prompt-em-producao"><span class="ia-ck" aria-hidden="true"></span><span>Prompt em produção: versão e regressão</span></a></li>
+<li><a href="rastros-e-falhas.html" data-aula="rastros-e-falhas"><span class="ia-ck" aria-hidden="true"></span><span>Rastros e modos de falha</span></a></li>
+<li><a href="custo-e-latencia.html" data-aula="custo-e-latencia"><span class="ia-ck" aria-hidden="true"></span><span>Custo e latência por execução</span></a></li>
+<li><a href="gateway.html" data-aula="gateway" aria-current="page"><span class="ia-ck" aria-hidden="true"></span><span>Gateway: o portão entre os apps e o modelo</span></a></li>
+</ol>
+    </details>
+    <details class="ia-side-t"><summary><span class="mono">05</span> Do protótipo ao produto</summary>
+    <ol class="ia-side-l">
+<li><a href="metrica-de-sucesso.html" data-aula="metrica-de-sucesso"><span class="ia-ck" aria-hidden="true"></span><span>Métrica de sucesso de um produto com IA</span></a></li>
+<li><a href="quando-nao-usar.html" data-aula="quando-nao-usar"><span class="ia-ck" aria-hidden="true"></span><span>Quando não usar um agente</span></a></li>
+<li><a href="dados-e-lgpd.html" data-aula="dados-e-lgpd"><span class="ia-ck" aria-hidden="true"></span><span>Dados, LGPD e o modelo</span></a></li>
+<li><a href="lancar-e-operar.html" data-aula="lancar-e-operar"><span class="ia-ck" aria-hidden="true"></span><span>Lançar e operar</span></a></li>
+<li><a href="avaliar-fornecedor.html" data-aula="avaliar-fornecedor"><span class="ia-ck" aria-hidden="true"></span><span>Validar um agente de fornecedor</span></a></li>
+</ol>
+    </details>
+  </nav>
+  <article class="prose ia-art" data-aula="gateway">
+    <p class="eyebrow"><a href="trilha.html#t-producao">Trilha 04 · Confiança em produção</a></p>
+    <h1>Gateway: o portão entre os apps e o modelo</h1>
+    <p class="ia-meta mono"><span class="ia-nivel n3">Avançado</span> 15 min · 8 passos · aula 23 de 28</p>
+    <p class="int-lead">Um gateway central guarda a chave do provedor, aplica cota, allowlist de modelos e redação de logs, e dá a cada app só o que ele precisa.</p>
+    <p class="ia-prereq">Ajuda ter visto: <a href="custo-e-latencia.html">Custo e latência por execução</a>, <a href="rastros-e-falhas.html">Rastros e modos de falha</a></p>
+    <div class="ia-aprender"><p class="ia-chute-k mono">Você vai aprender</p><ul><li>Tirar a chave do provedor dos apps e guardá-la só no gateway, lida do cofre</li><li>Aplicar autenticação, rate limit e cota por app no gateway</li><li>Restringir modelos e parâmetros por app com allowlist</li><li>Avaliar construir ou comprar um gateway e tratá-lo como alvo de alto valor</li></ul></div>
+    <figure class="ia-diag" id="diagrama">
+      <figcaption><span class="eyebrow">Diagrama</span> O caminho de uma chamada pelo gateway</figcaption>
+      <div class="ia-diag-fluxo" aria-hidden="true"><div class="ia-no" data-no="apps"><b>Apps</b><small>Vigia e outros</small></div><span class="ia-seta" aria-hidden="true">→</span><div class="ia-no" data-no="gw"><b>Gateway</b><small>autentica e aplica política</small></div><span class="ia-seta" aria-hidden="true">→</span><div class="ia-no" data-no="cofre"><b>Cofre</b><small>chave do provedor</small></div><span class="ia-seta" aria-hidden="true">→</span><div class="ia-no" data-no="provedor"><b>API do modelo</b><small>provedor</small></div><span class="ia-seta" aria-hidden="true">→</span><div class="ia-no" data-no="log"><b>Log redigido</b><small>metadados</small></div></div>
+      
+      <p class="ia-diag-leg" aria-live="polite"></p>
+      <ol class="ia-diag-txt"><li data-ativos="apps gw">O app chama o gateway com um token próprio, que não serve em nenhum outro lugar.</li><li data-ativos="gw">O gateway confere quem é o app, a cota, o modelo pedido e os limites.</li><li data-ativos="cofre gw provedor">Só o gateway tem a chave do provedor, lida do cofre, e faz a chamada.</li><li data-ativos="gw log">Cada chamada gera um registro com app, modelo e tokens, sem conteúdo.</li><li data-ativos="apps gw provedor">Falha no provedor ou na política: o app recebe um erro limpo, nunca um atalho.</li></ol>
+    </figure>
+    <div class="ia-passos" data-total="8">
+    <section class="ia-passo" id="passo-1" data-quadro="0">
+      <h2><span class="mono">01</span>Por que um portão</h2>
+      <div class="ia-chute" data-certa="2" id="chute-1">
+        <p class="ia-chute-k mono">Chute antes de ver</p>
+        <p class="ia-chute-q">O app mobile da Lumen vai resumir alertas para o plantonista. Onde fica a chave da API do provedor?</p>
+        <ol class="ia-chute-op"><li><button type="button" class="sec" data-i="0">No app, ofuscada no código</button></li><li><button type="button" class="sec" data-i="1">No app, baixada de um endpoint na primeira abertura</button></li><li><button type="button" class="sec" data-i="2">Só no gateway, lida do cofre; o app usa um token próprio</button></li><li><button type="button" class="sec" data-i="3">No prompt de sistema</button></li></ol>
+        <p class="ia-chute-fb" aria-live="polite"></p>
+        <details class="ia-chute-r"><summary>Ver a resposta</summary><p><b>Só no gateway, lida do cofre; o app usa um token próprio</b>. Tudo que vai para o aparelho pode ser extraído. O app autentica no gateway com credencial própria, revogável, e nunca vê a chave do provedor.</p></details>
+      </div>
+      <p>O Vigia foi o primeiro. Agora o time de fraude quer um resumidor de disputas e o app mobile quer um assistente. Se cada um tiver a própria chave do provedor, a Lumen tem chaves espalhadas, nenhuma cota por app e nenhum lugar único para ver quem gastou o quê.</p>
+<p>Um <b>gateway</b> é um serviço interno que fica entre todos os apps e a API do modelo. É o mesmo padrão de um API gateway comum, aplicado a chamadas de LLM: um ponto único para segredo, política, cota e registro.</p>
+      
+      <p class="ia-chave"><b>Ideia-chave</b> O gateway é o ponto único entre os apps e o modelo, para segredo, política, cota e registro.</p>
+      <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://genai.owasp.org/llmrisk/llm102025-unbounded-consumption/" target="_blank" rel="noopener noreferrer">OWASP, LLM10:2025 Unbounded Consumption</a> <span class="mut">(2025)</span> · <a href="https://genai.owasp.org/llmrisk/llm062025-excessive-agency/" target="_blank" rel="noopener noreferrer">OWASP, LLM06:2025 Excessive Agency</a> <span class="mut">(2025)</span></p>
+    </section>
+    <section class="ia-passo" id="passo-2" data-quadro="2">
+      <h2><span class="mono">02</span>A chave do provedor só no gateway</h2>
+      
+      <p>Chave em app mobile, front-end ou repositório é chave vazada: ofuscação só atrasa quem extrai. A regra: <b>a chave do provedor existe em um lugar só</b>, o gateway, que a lê do cofre (Azure Key Vault ou Google Secret Manager) na subida, com rotação.</p>
+<p>Cada app recebe um token próprio que só vale no gateway. Vazou o token do app mobile? Você revoga aquele token, e os outros apps nem percebem. O SDK do provedor aceita trocar o endereço base, então o código do Vigia quase não muda.</p>
+      <div class="int-code"><p class="int-code-t">cliente-do-vigia.ts</p><pre><code>import Anthropic from &quot;@anthropic-ai/sdk&quot;;
+
+// O Vigia não conhece a chave do provedor. Ele tem um token do gateway, também vindo do cofre.
+const client = new Anthropic({
+  baseURL: process.env.GATEWAY_URL,          // https://ia-gateway.lumen.example
+  apiKey: process.env.VIGIA_GATEWAY_TOKEN,   // vale só no gateway, revogável por app
+  timeout: 60_000,
+});</code></pre></div>
+      <p class="ia-chave"><b>Ideia-chave</b> A chave do provedor vive só no gateway, lida do cofre; cada app usa um token próprio e revogável.</p>
+      <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://github.com/anthropics/anthropic-sdk-typescript" target="_blank" rel="noopener noreferrer">Anthropic TypeScript SDK (GitHub)</a> <span class="mut">(repo)</span> · <a href="https://genai.owasp.org/llmrisk/llm022025-sensitive-information-disclosure/" target="_blank" rel="noopener noreferrer">OWASP, LLM02:2025 Sensitive Information Disclosure</a> <span class="mut">(2025)</span></p>
+    </section>
+    <section class="ia-passo" id="passo-3" data-quadro="1">
+      <h2><span class="mono">03</span>Cada app com o mínimo que precisa</h2>
+      
+      <p>O gateway guarda uma <b>política por app</b>: quais modelos pode usar, o <code>max_tokens</code> máximo, a cota diária e quais campos da API pode mandar. O resumidor de disputas não precisa do modelo mais caro nem de ferramentas. O Vigia precisa de ferramentas, mas não de respostas de 30 mil tokens.</p>
+<p>É menor privilégio aplicado ao acesso ao modelo. Se um app for comprometido ou enganado, o estrago fica limitado ao que a política dele permite.</p>
+      <div class="int-code"><p class="int-code-t">politicas.ts</p><pre><code>import { z } from &quot;zod&quot;;
+import { readFileSync } from &quot;node:fs&quot;;
+
+const Politica = z.object({
+  app: z.string(),
+  tokenHash: z.string().regex(/^[0-9a-f]{64}$/), // sha256 do token; o token em si não fica salvo
+  modelos: z.array(z.string()).min(1),
+  maxTokens: z.number().int().positive().max(16000),
+  tokensPorDia: z.number().int().positive(),
+});
+export type Politica = z.infer&lt;typeof Politica&gt;;
+
+// Arquivo versionado e revisado como código; política inválida derruba a subida.
+export const POLITICAS = z.array(Politica).parse(JSON.parse(readFileSync(&quot;politicas.json&quot;, &quot;utf8&quot;)));</code></pre></div>
+      <p class="ia-chave"><b>Ideia-chave</b> Uma política por app limita modelos, tamanho de resposta e cota ao mínimo necessário.</p>
+      <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://genai.owasp.org/llmrisk/llm062025-excessive-agency/" target="_blank" rel="noopener noreferrer">OWASP, LLM06:2025 Excessive Agency</a> <span class="mut">(2025)</span> · <a href="https://zod.dev/" target="_blank" rel="noopener noreferrer">Zod, documentação</a> <span class="mut">(doc)</span></p>
+    </section>
+    <section class="ia-passo" id="passo-4" data-quadro="1">
+      <h2><span class="mono">04</span>Rate limit e cota por app</h2>
+      
+      <p>Dois limites diferentes. O <b>rate limit</b> controla quantas requisições por minuto um app faz e segura rajadas. A <b>cota</b> controla quantos tokens um app gasta por dia e segura a fatura. Os dois ficam no gateway, por app, porque é lá que todo o tráfego passa.</p>
+<p>A cota reserva antes de chamar (pelo <code>max_tokens</code> permitido) e ajusta depois, com o <code>usage</code> real. Se o armazenamento da cota cair, o gateway nega: <b>sem como contar, não libera</b>.</p>
+      
+      <p class="ia-chave"><b>Ideia-chave</b> Rate limit segura rajadas, cota segura gasto, e sem como contar o gateway nega.</p>
+      <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://genai.owasp.org/llmrisk/llm102025-unbounded-consumption/" target="_blank" rel="noopener noreferrer">OWASP, LLM10:2025 Unbounded Consumption</a> <span class="mut">(2025)</span> · <a href="https://sre.google/sre-book/monitoring-distributed-systems/" target="_blank" rel="noopener noreferrer">Google SRE Book, Monitoring distributed systems</a> <span class="mut">(2017)</span></p>
+    </section>
+    <section class="ia-passo" id="passo-5" data-quadro="1">
+      <h2><span class="mono">05</span>Allowlist de modelos e de parâmetros</h2>
+      
+      <p>O app pede um modelo; o gateway confere se aquele id está na lista do app. Pedido fora da lista recebe 403, não um "melhor esforço". O mesmo vale para parâmetros: <code>max_tokens</code> acima do teto é reduzido ao teto, e campos que o gateway não conhece são recusados pelo schema.</p>
+<p>A allowlist também protege trocas de modelo. Um modelo novo entra na lista de um app <b>depois</b> de passar no eval daquele app, como na aula <a href="prompt-em-producao.html">Prompt em produção</a>.</p>
+      <div class="int-code"><p class="int-code-t">gateway.ts</p><pre><code>import Fastify from &quot;fastify&quot;;
+import rateLimit from &quot;@fastify/rate-limit&quot;;
+import Anthropic from &quot;@anthropic-ai/sdk&quot;;
+import { z } from &quot;zod&quot;;
+import { createHash, timingSafeEqual } from &quot;node:crypto&quot;;
+import { POLITICAS, type Politica } from &quot;./politicas&quot;;
+import { cota } from &quot;./cota&quot;; // Redis ou similar; reservar() devolve false se não conseguir contar
+
+// Chave lida do cofre na subida e injetada no ambiente pelo orquestrador.
+const provedor = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY, timeout: 60_000 });
+
+const Pedido = z.object({
+  model: z.string(),
+  max_tokens: z.number().int().positive(),
+  system: z.string().max(50_000).optional(),
+  messages: z.array(z.object({
+    role: z.enum([&quot;user&quot;, &quot;assistant&quot;]),
+    content: z.union([z.string().max(100_000), z.array(z.record(z.string(), z.unknown())).max(50)]),
+  })).min(1).max(60),
+  output_config: z.object({ format: z.record(z.string(), z.unknown()).optional() }).strict().optional(),
+}).strict(); // campo desconhecido = pedido recusado; libere um a um
+
+function autenticar(token: unknown): Politica | null {
+  if (typeof token !== &quot;string&quot; || token.length &lt; 32) return null;
+  const h = createHash(&quot;sha256&quot;).update(token).digest();
+  return POLITICAS.find((p) =&gt; timingSafeEqual(Buffer.from(p.tokenHash, &quot;hex&quot;), h)) ?? null;
+}
+
+const app = Fastify({ bodyLimit: 1_048_576, logger: { redact: ['req.headers[&quot;x-api-key&quot;]'] } });
+await app.register(rateLimit, {
+  max: 60, timeWindow: &quot;1 minute&quot;,
+  keyGenerator: (req) =&gt; autenticar(req.headers[&quot;x-api-key&quot;])?.app ?? req.ip,
+});
+
+app.post(&quot;/v1/messages&quot;, async (req, reply) =&gt; {
+  const pol = autenticar(req.headers[&quot;x-api-key&quot;]);
+  if (!pol) return reply.code(401).send({ erro: &quot;nao autenticado&quot; });
+  const p = Pedido.safeParse(req.body);
+  if (!p.success) return reply.code(400).send({ erro: &quot;pedido invalido&quot; });
+  if (!pol.modelos.includes(p.data.model)) return reply.code(403).send({ erro: &quot;modelo nao permitido&quot; });
+  const max_tokens = Math.min(p.data.max_tokens, pol.maxTokens);
+  if (!(await cota.reservar(pol.app, max_tokens))) return reply.code(429).send({ erro: &quot;cota esgotada&quot; });
+  try {
+    const r = await provedor.messages.create({ ...p.data, max_tokens } as Anthropic.MessageCreateParamsNonStreaming);
+    await cota.ajustar(pol.app, max_tokens, r.usage.input_tokens + r.usage.output_tokens);
+    req.log.info({ app: pol.app, model: r.model, entrada: r.usage.input_tokens,
+      saida: r.usage.output_tokens, parada: r.stop_reason }, &quot;chamada&quot;); // metadados, nunca conteúdo
+    return r;
+  } catch {
+    await cota.liberar(pol.app, max_tokens);
+    return reply.code(502).send({ erro: &quot;falha no provedor&quot; }); // sem stack para o cliente
+  }
+});
+
+await app.listen({ host: &quot;0.0.0.0&quot;, port: 8080 }); // rede interna, atrás de TLS</code></pre></div>
+      <p class="ia-chave"><b>Ideia-chave</b> O gateway só repassa modelos e parâmetros que estão na política do app; o resto é recusado.</p>
+      <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://platform.claude.com/docs/en/about-claude/models/overview" target="_blank" rel="noopener noreferrer">Claude Docs, Models overview</a> <span class="mut">(doc)</span> · <a href="https://zod.dev/" target="_blank" rel="noopener noreferrer">Zod, documentação</a> <span class="mut">(doc)</span> · <a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents" target="_blank" rel="noopener noreferrer">Anthropic, Demystifying evals for AI agents</a> <span class="mut">(jan/2026)</span></p>
+    </section>
+    <section class="ia-passo" id="passo-6" data-quadro="3">
+      <h2><span class="mono">06</span>Registro e redação no portão</h2>
+      
+      <p>Como todo o tráfego passa pelo gateway, ele é o lugar natural para o registro de uso: app, modelo, tokens, motivo de parada, latência. Com os nomes de atributo das convenções de GenAI, o mesmo painel serve para todos os apps.</p>
+<p>O que vale para os rastros vale aqui, multiplicado: o gateway vê o conteúdo de <i>todos</i> os apps. Por padrão, <b>ele registra metadados e não registra conteúdo</b>. Se algum app precisar de conteúdo para depuração, isso é uma opção da política dele, com redação, acesso restrito e retenção curta.</p>
+      
+      <p class="ia-chave"><b>Ideia-chave</b> O gateway registra metadados de uso de todos os apps e, por padrão, nenhum conteúdo.</p>
+      <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://genai.owasp.org/llmrisk/llm022025-sensitive-information-disclosure/" target="_blank" rel="noopener noreferrer">OWASP, LLM02:2025 Sensitive Information Disclosure</a> <span class="mut">(2025)</span> · <a href="https://github.com/open-telemetry/semantic-conventions-genai" target="_blank" rel="noopener noreferrer">OpenTelemetry, semantic conventions for GenAI (GitHub)</a> <span class="mut">(repo)</span> · <a href="https://langfuse.com/docs" target="_blank" rel="noopener noreferrer">Langfuse, documentação</a> <span class="mut">(doc)</span></p>
+    </section>
+    <section class="ia-passo" id="passo-7" data-quadro="4">
+      <h2><span class="mono">07</span>Fallback e cache, com cuidado</h2>
+      
+      <p>Dois recursos comuns em gateways, cada um com uma armadilha.</p>
+<ul><li><b>Fallback</b>: se o provedor falhar, tentar outro modelo. Só vale para um modelo que já está na allowlist do app e passou no eval dele. Fallback para um modelo não avaliado é uma troca de modelo sem PR.</li><li><b>Cache de respostas</b>: devolver a mesma resposta para o mesmo pedido. A chave do cache inclui o app, senão um app recebe a resposta gerada com os dados de outro. Para o Vigia, o prompt caching do provedor costuma bastar e não tem esse risco.</li></ul>
+<p>E se a própria política não puder ser avaliada, por erro de configuração ou cofre indisponível, o gateway nega. <b>Falha segura vale mais que disponibilidade</b> aqui.</p>
+      
+      <p class="ia-chave"><b>Ideia-chave</b> Fallback só para modelo avaliado, cache sempre separado por app, e na dúvida o gateway nega.</p>
+      <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents" target="_blank" rel="noopener noreferrer">Anthropic, Demystifying evals for AI agents</a> <span class="mut">(jan/2026)</span> · <a href="https://platform.claude.com/docs/en/build-with-claude/prompt-caching" target="_blank" rel="noopener noreferrer">Claude Docs, Prompt caching</a> <span class="mut">(doc)</span> · <a href="https://genai.owasp.org/llmrisk/llm022025-sensitive-information-disclosure/" target="_blank" rel="noopener noreferrer">OWASP, LLM02:2025 Sensitive Information Disclosure</a> <span class="mut">(2025)</span></p>
+    </section>
+    <section class="ia-passo" id="passo-8">
+      <h2><span class="mono">08</span>Construir ou comprar, e o gateway como alvo</h2>
+      
+      <p>Existem gateways prontos, comerciais e open source. Antes de escolher, responda:</p>
+<ul><li>ele roda dentro da Lumen ou é um serviço externo que vê todo o conteúdo? Se externo, é mais um operador de dados pessoais, com contrato e análise de transferência internacional pela LGPD;</li><li>suporta token por app, política por app, cota em tokens e redação de log?</li><li>quanto de latência acrescenta, e o que acontece quando ele cai?</li></ul>
+<p>Comprado ou construído, o gateway concentra a chave e todo o tráfego de IA. É <b>alvo de alto valor</b>: rede interna, TLS, acesso administrativo com MFA, dependências auditadas (<code>npm audit</code> no pipeline) e alerta de gasto fora do padrão.</p>
+      
+      <p class="ia-chave"><b>Ideia-chave</b> Avalie onde o gateway roda e quem vê o conteúdo, e proteja-o como o alvo de alto valor que ele é.</p>
+      <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm" target="_blank" rel="noopener noreferrer">Lei 13.709/2018 (LGPD)</a> <span class="mut">(ago/2018)</span> · <a href="https://www.nist.gov/itl/ai-risk-management-framework" target="_blank" rel="noopener noreferrer">NIST, AI Risk Management Framework</a> <span class="mut">(jan/2023)</span> · <a href="https://genai.owasp.org/llmrisk/llm102025-unbounded-consumption/" target="_blank" rel="noopener noreferrer">OWASP, LLM10:2025 Unbounded Consumption</a> <span class="mut">(2025)</span></p>
+    </section>
+    </div>
+    <section class="ia-lab" id="lab">
+      <h2><span class="mono">LAB</span>No laboratório: Ponha o Vigia atrás de um gateway</h2>
+      <p>Suba o <code>gateway.ts</code> localmente com duas políticas: <code>vigia</code> (um modelo, <code>maxTokens</code> 4096) e <code>teste</code> (cota diária baixa). Gere os tokens com <code>crypto.randomBytes(32)</code>, guarde só o sha256 em <code>politicas.json</code> e os tokens em variáveis de ambiente. Aponte o Vigia para o gateway e rode os 12 alertas de <code>ia/dados/alertas.json</code>.</p>
+<p>Depois, prove cada barreira: token inválido devolve 401; modelo fora da lista devolve 403; um campo extra no corpo devolve 400; a política <code>teste</code> esgota a cota e recebe 429. Por fim, procure no log do gateway por trechos dos alertas, IPs (<code>203.0.113.</code>) ou usuários (<code>u-</code>): deve dar zero.</p>
+      <div class="int-code"><p class="int-code-t">provar-barreiras.sh</p><pre><code>GW=http://localhost:8080/v1/messages
+CORPO='{&quot;model&quot;:&quot;claude-opus-5-5&quot;,&quot;max_tokens&quot;:64,&quot;messages&quot;:[{&quot;role&quot;:&quot;user&quot;,&quot;content&quot;:&quot;ping&quot;}]}'
+
+curl -s -o /dev/null -w &quot;token invalido: %{http_code}\n&quot; -H &quot;x-api-key: errado&quot; -H &quot;content-type: application/json&quot; -d &quot;$CORPO&quot; $GW
+curl -s -o /dev/null -w &quot;modelo fora: %{http_code}\n&quot; -H &quot;x-api-key: $VIGIA_GATEWAY_TOKEN&quot; -H &quot;content-type: application/json&quot; \
+  -d '{&quot;model&quot;:&quot;modelo-nao-listado&quot;,&quot;max_tokens&quot;:64,&quot;messages&quot;:[{&quot;role&quot;:&quot;user&quot;,&quot;content&quot;:&quot;ping&quot;}]}' $GW
+curl -s -o /dev/null -w &quot;campo extra: %{http_code}\n&quot; -H &quot;x-api-key: $VIGIA_GATEWAY_TOKEN&quot; -H &quot;content-type: application/json&quot; \
+  -d '{&quot;model&quot;:&quot;claude-opus-5-5&quot;,&quot;max_tokens&quot;:64,&quot;temperature&quot;:1,&quot;messages&quot;:[{&quot;role&quot;:&quot;user&quot;,&quot;content&quot;:&quot;ping&quot;}]}' $GW</code></pre></div>
+      <p class="ia-chave"><b>Pronto quando</b> O Vigia faz a triagem dos 12 alertas via gateway sem conhecer a chave do provedor, as quatro barreiras devolvem 401, 403, 400 e 429, e o log do gateway não contém conteúdo de alerta, IP nem usuário.</p>
+    </section>
+    <section class="ia-perg" id="perguntas">
+      <h2><span class="mono">?</span>Perguntas desta aula</h2>
+      <p class="int-hint">Tente responder antes de abrir.</p>
+      <details class="int-q"><summary>Por que não basta ofuscar a chave do provedor dentro do app mobile?</summary><div><p>Porque tudo que vai para o aparelho pode ser extraído, e a chave do provedor dá acesso a qualquer modelo, sem cota. Com o gateway, o app tem um token que só vale lá, com política própria e revogável sozinho.</p></div></details>
+      <details class="int-q"><summary>O armazenamento de cota ficou fora do ar. O gateway deve liberar as chamadas para não parar os apps?</summary><div><p>Não. Sem como contar, ele nega: é a falha segura. Uma janela sem cota é exatamente o que um loop ou um abuso precisa para virar fatura. Monitore a dependência e trate a queda como incidente.</p></div></details>
+      <details class="int-q"><summary>O gateway faz fallback automático para &quot;qualquer modelo disponível&quot;. Qual o problema?</summary><div><p>É uma troca de modelo sem eval. O comportamento do app muda sem ninguém decidir. Fallback só para modelos que estão na allowlist do app e passaram no eval dele.</p></div></details>
+      <details class="int-q"><summary>Que perguntas fazer antes de adotar um gateway de terceiros?</summary><div><p>Onde ele roda e quem vê o conteúdo; se ele vira operador de dados pessoais e se há transferência internacional; se suporta token e política por app, cota em tokens e redação; quanta latência acrescenta e o que acontece quando ele cai. Veja também <a href="dados-e-lgpd.html">Dados e LGPD</a> e <a href="avaliar-fornecedor.html">Avaliar fornecedor</a>.</p></div></details>
+    </section>
+    <section class="ia-fontes" id="fontes">
+      <h2><span class="mono">13</span>Fontes desta aula</h2>
+      <ol><li><a href="https://genai.owasp.org/llmrisk/llm102025-unbounded-consumption/" target="_blank" rel="noopener noreferrer">OWASP, LLM10:2025 Unbounded Consumption</a> <span class="mut">(2025)</span></li><li><a href="https://genai.owasp.org/llmrisk/llm062025-excessive-agency/" target="_blank" rel="noopener noreferrer">OWASP, LLM06:2025 Excessive Agency</a> <span class="mut">(2025)</span></li><li><a href="https://github.com/anthropics/anthropic-sdk-typescript" target="_blank" rel="noopener noreferrer">Anthropic TypeScript SDK (GitHub)</a> <span class="mut">(repo)</span></li><li><a href="https://genai.owasp.org/llmrisk/llm022025-sensitive-information-disclosure/" target="_blank" rel="noopener noreferrer">OWASP, LLM02:2025 Sensitive Information Disclosure</a> <span class="mut">(2025)</span></li><li><a href="https://zod.dev/" target="_blank" rel="noopener noreferrer">Zod, documentação</a> <span class="mut">(doc)</span></li><li><a href="https://sre.google/sre-book/monitoring-distributed-systems/" target="_blank" rel="noopener noreferrer">Google SRE Book, Monitoring distributed systems</a> <span class="mut">(2017)</span></li><li><a href="https://platform.claude.com/docs/en/about-claude/models/overview" target="_blank" rel="noopener noreferrer">Claude Docs, Models overview</a> <span class="mut">(doc)</span></li><li><a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents" target="_blank" rel="noopener noreferrer">Anthropic, Demystifying evals for AI agents</a> <span class="mut">(jan/2026)</span></li><li><a href="https://github.com/open-telemetry/semantic-conventions-genai" target="_blank" rel="noopener noreferrer">OpenTelemetry, semantic conventions for GenAI (GitHub)</a> <span class="mut">(repo)</span></li><li><a href="https://langfuse.com/docs" target="_blank" rel="noopener noreferrer">Langfuse, documentação</a> <span class="mut">(doc)</span></li><li><a href="https://platform.claude.com/docs/en/build-with-claude/prompt-caching" target="_blank" rel="noopener noreferrer">Claude Docs, Prompt caching</a> <span class="mut">(doc)</span></li><li><a href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm" target="_blank" rel="noopener noreferrer">Lei 13.709/2018 (LGPD)</a> <span class="mut">(ago/2018)</span></li><li><a href="https://www.nist.gov/itl/ai-risk-management-framework" target="_blank" rel="noopener noreferrer">NIST, AI Risk Management Framework</a> <span class="mut">(jan/2023)</span></li></ol>
+    </section>
+    <div class="ia-fim">
+      <button type="button" class="ia-feita" data-feita="gateway" hidden>Marcar aula como feita</button>
+      <p class="ia-nav-aulas"><a href="custo-e-latencia.html">← Custo e latência por execução</a><a href="metrica-de-sucesso.html">Métrica de sucesso de um produto com IA →</a></p>
+    </div>
+  </article>
+</div>
+</main>
+<footer class="site-foot"><div class="wrap"><p class="ia-foot">Exemplos com dados sintéticos: a Lumen Pagamentos e os alertas das aulas são inventados. Seu progresso fica só neste navegador (<a href="sobre.html#privacidade">privacidade</a>).</p><p>&copy; 2026 Julio Cataldo. <span class="foot-quote">&ldquo;Dedicado a proteger as fronteiras digitais, atravessar o mundo cyber com resiliência e defender a segurança como pilar do nosso futuro digital.&rdquo;</span></p></div></footer>
+<script src="../ia-catalogo.js?v=699fb75e"></script>
+<script src="../ia-curso.js?v=2c287a8c"></script>
+</body>
+</html>

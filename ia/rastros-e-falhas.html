@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Registre cada execução do Vigia como um rastro sem dado sensível e aprenda a ler rastros para achar e classificar as falhas reais.">
+<title>Rastros e modos de falha &middot; IA Expert Guide</title>
+<!-- seo -->
+<link rel="canonical" href="https://www.juliocataldo.dev/ia/rastros-e-falhas.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Cyber Expert Guide">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Rastros e modos de falha &middot; IA Expert Guide">
+<meta property="og:description" content="Registre cada execução do Vigia como um rastro sem dado sensível e aprenda a ler rastros para achar e classificar as falhas reais.">
+<meta property="og:url" content="https://www.juliocataldo.dev/ia/rastros-e-falhas.html">
+<meta property="og:image" content="https://www.juliocataldo.dev/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cyber Expert Guide: roadmap de cibersegurança em português, por Julio Cataldo">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /seo -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a0a0a'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='17' font-weight='700' text-anchor='middle' fill='%23cf6a24'%3EJC%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../styles.css?v=4e6a09dc">
+<script src="../tema.js?v=733e83a3"></script>
+</head>
+<body>
+<header class="site">
+  <a class="wordmark" href="./">IA<span>/</span>EXPERT GUIDE</a>
+  <nav aria-label="Seções">
+    <a href="./">Início</a>
+    <a href="trilha.html" aria-current="page">Aulas</a>
+    <a href="praticar.html">Praticar</a>
+    <a href="casos.html">Na prática</a>
+    <a href="projetos.html">Projetos</a>
+    <a href="sobre.html">Sobre</a>
+    <a href="../">Cyber Expert Guide</a>
+  </nav>
+</header>
+<main class="wrap ia-wrap">
+<div class="ia-aula">
+  <nav class="ia-side" aria-label="Aulas do curso">
+    <p class="ia-side-prog mono" data-contador>28 aulas · o progresso fica só neste navegador</p>
+    <label class="sr" for="ia-filtro">Filtrar aulas</label>
+    <input type="text" id="ia-filtro" class="ia-filtro" placeholder="Filtrar aulas" autocomplete="off" hidden>
+    <details class="ia-side-t"><summary><span class="mono">01</span> Fundamentos</summary>
+    <ol class="ia-side-l">
+<li><a href="o-que-e-um-agente.html" data-aula="o-que-e-um-agente"><span class="ia-ck" aria-hidden="true"></span><span>O que é um agente (e o que não é)</span></a></li>
+<li><a href="como-o-llm-funciona.html" data-aula="como-o-llm-funciona"><span class="ia-ck" aria-hidden="true"></span><span>Como um LLM gera texto, e por que ele inventa</span></a></li>
+<li><a href="tokens-e-custo.html" data-aula="tokens-e-custo"><span class="ia-ck" aria-hidden="true"></span><span>Tokens, janela de contexto e custo de uma chamada</span></a></li>
+<li><a href="instrucoes-do-assistente.html" data-aula="instrucoes-do-assistente"><span class="ia-ck" aria-hidden="true"></span><span>Escrevendo as instruções do Vigia</span></a></li>
+<li><a href="variacao-e-temperatura.html" data-aula="variacao-e-temperatura"><span class="ia-ck" aria-hidden="true"></span><span>Por que a resposta muda a cada vez</span></a></li>
+<li><a href="saida-estruturada.html" data-aula="saida-estruturada"><span class="ia-ck" aria-hidden="true"></span><span>Saída estruturada: JSON validado com Zod</span></a></li>
+</ol>
+    </details>
+    <details class="ia-side-t"><summary><span class="mono">02</span> Construindo o agente</summary>
+    <ol class="ia-side-l">
+<li><a href="ferramentas-e-loop.html" data-aula="ferramentas-e-loop"><span class="ia-ck" aria-hidden="true"></span><span>Ferramentas e o loop de tool use</span></a></li>
+<li><a href="workflow-ou-agente.html" data-aula="workflow-ou-agente"><span class="ia-ck" aria-hidden="true"></span><span>Workflow ou agente</span></a></li>
+<li><a href="harness.html" data-aula="harness"><span class="ia-ck" aria-hidden="true"></span><span>O harness: o código em volta do modelo</span></a></li>
+<li><a href="contexto-e-memoria.html" data-aula="contexto-e-memoria"><span class="ia-ck" aria-hidden="true"></span><span>Contexto e memória</span></a></li>
+<li><a href="rag.html" data-aula="rag"><span class="ia-ck" aria-hidden="true"></span><span>Busca e RAG</span></a></li>
+<li><a href="busca-que-acerta.html" data-aula="busca-que-acerta"><span class="ia-ck" aria-hidden="true"></span><span>Busca que acerta</span></a></li>
+<li><a href="mcp.html" data-aula="mcp"><span class="ia-ck" aria-hidden="true"></span><span>MCP: ferramentas para qualquer agente</span></a></li>
+</ol>
+    </details>
+    <details class="ia-side-t"><summary><span class="mono">03</span> Arquiteturas agênticas</summary>
+    <ol class="ia-side-l">
+<li><a href="padroes-de-orquestracao.html" data-aula="padroes-de-orquestracao"><span class="ia-ck" aria-hidden="true"></span><span>Os padrões de orquestração</span></a></li>
+<li><a href="multiagente.html" data-aula="multiagente"><span class="ia-ck" aria-hidden="true"></span><span>Vários agentes: quando compensa</span></a></li>
+<li><a href="humano-no-loop.html" data-aula="humano-no-loop"><span class="ia-ck" aria-hidden="true"></span><span>Humano no loop e guardrails</span></a></li>
+<li><a href="prompt-injection.html" data-aula="prompt-injection"><span class="ia-ck" aria-hidden="true"></span><span>Segurança: prompt injection</span></a></li>
+<li><a href="agencia-e-saida-insegura.html" data-aula="agencia-e-saida-insegura"><span class="ia-ck" aria-hidden="true"></span><span>Agência excessiva e saída insegura</span></a></li>
+</ol>
+    </details>
+    <details class="ia-side-t" open><summary><span class="mono">04</span> Confiança em produção</summary>
+    <ol class="ia-side-l">
+<li><a href="evals.html" data-aula="evals"><span class="ia-ck" aria-hidden="true"></span><span>Evals: conjunto de teste, rubrica e LLM juiz</span></a></li>
+<li><a href="prompt-em-producao.html" data-aula="prompt-em-producao"><span class="ia-ck" aria-hidden="true"></span><span>Prompt em produção: versão e regressão</span></a></li>
+<li><a href="rastros-e-falhas.html" data-aula="rastros-e-falhas" aria-current="page"><span class="ia-ck" aria-hidden="true"></span><span>Rastros e modos de falha</span></a></li>
+<li><a href="custo-e-latencia.html" data-aula="custo-e-latencia"><span class="ia-ck" aria-hidden="true"></span><span>Custo e latência por execução</span></a></li>
+<li><a href="gateway.html" data-aula="gateway"><span class="ia-ck" aria-hidden="true"></span><span>Gateway: o portão entre os apps e o modelo</span></a></li>
+</ol>
+    </details>
+    <details class="ia-side-t"><summary><span class="mono">05</span> Do protótipo ao produto</summary>
+    <ol class="ia-side-l">
+<li><a href="metrica-de-sucesso.html" data-aula="metrica-de-sucesso"><span class="ia-ck" aria-hidden="true"></span><span>Métrica de sucesso de um produto com IA</span></a></li>
+<li><a href="quando-nao-usar.html" data-aula="quando-nao-usar"><span class="ia-ck" aria-hidden="true"></span><span>Quando não usar um agente</span></a></li>
+<li><a href="dados-e-lgpd.html" data-aula="dados-e-lgpd"><span class="ia-ck" aria-hidden="true"></span><span>Dados, LGPD e o modelo</span></a></li>
+<li><a href="lancar-e-operar.html" data-aula="lancar-e-operar"><span class="ia-ck" aria-hidden="true"></span><span>Lançar e operar</span></a></li>
+<li><a href="avaliar-fornecedor.html" data-aula="avaliar-fornecedor"><span class="ia-ck" aria-hidden="true"></span><span>Validar um agente de fornecedor</span></a></li>
+</ol>
+    </details>
+  </nav>
+  <article class="prose ia-art" data-aula="rastros-e-falhas">
+    <p class="eyebrow"><a href="trilha.html#t-producao">Trilha 04 · Confiança em produção</a></p>
+    <h1>Rastros e modos de falha</h1>
+    <p class="ia-meta mono"><span class="ia-nivel n2">Intermediário</span> 13 min · 8 passos · aula 21 de 28</p>
+    <p class="int-lead">Registre cada execução do Vigia como um rastro sem dado sensível e aprenda a ler rastros para achar e classificar as falhas reais.</p>
+    <p class="ia-prereq">Ajuda ter visto: <a href="ferramentas-e-loop.html">Ferramentas e o loop de tool use</a>, <a href="evals.html">Evals: conjunto de teste, rubrica e LLM juiz</a></p>
+    <div class="ia-aprender"><p class="ia-chute-k mono">Você vai aprender</p><ul><li>Instrumentar cada execução com spans seguindo as convenções de GenAI do OpenTelemetry</li><li>Separar o que vai para o rastro do que nunca vai: PII, segredos e conteúdo bruto</li><li>Classificar falhas lendo rastros: ferramenta errada, loop, campo inventado, recusa, injeção</li><li>Transformar cada falha encontrada em caso de eval</li></ul></div>
+    <figure class="ia-diag" id="diagrama">
+      <figcaption><span class="eyebrow">Diagrama</span> Da execução ao caso de eval</figcaption>
+      <div class="ia-diag-fluxo" aria-hidden="true"><div class="ia-no" data-no="exec"><b>Execução</b><small>alerta ALR-4821</small></div><span class="ia-seta" aria-hidden="true">→</span><div class="ia-no" data-no="spans"><b>Spans</b><small>modelo e ferramentas</small></div><span class="ia-seta" aria-hidden="true">→</span><div class="ia-no" data-no="redacao"><b>Redação</b><small>sem PII nem segredo</small></div><span class="ia-seta" aria-hidden="true">→</span><div class="ia-no" data-no="leitura"><b>Leitura</b><small>análise de erros</small></div><span class="ia-seta" aria-hidden="true">→</span><div class="ia-no" data-no="taxonomia"><b>Modos de falha</b><small>vira caso de eval</small></div></div>
+      
+      <p class="ia-diag-leg" aria-live="polite"></p>
+      <ol class="ia-diag-txt"><li data-ativos="exec spans">Cada execução gera um rastro, com um span por chamada ao modelo e por ferramenta.</li><li data-ativos="spans">O span guarda modelo, tokens, motivo de parada, ferramenta e versão do prompt.</li><li data-ativos="spans redacao">Antes de sair do processo, o que é sensível fica de fora ou é mascarado.</li><li data-ativos="redacao leitura">Uma pessoa lê rastros reais e anota o que deu errado.</li><li data-ativos="leitura taxonomia">As anotações viram categorias de falha, e cada uma vira caso de eval.</li></ol>
+    </figure>
+    <div class="ia-passos" data-total="8">
+    <section class="ia-passo" id="passo-1" data-quadro="0">
+      <h2><span class="mono">01</span>Um rastro por execução</h2>
+      
+      <p>O analista reclama: "o Vigia fechou o ALR-4830 como falso positivo". Sem rastro, você só tem a saída final. <b>Com rastro, você vê cada passo</b>: o que o modelo recebeu, que ferramenta chamou, o que voltou, quantos tokens gastou e por que parou.</p>
+<p>O padrão é um trace por alerta, com um span para cada chamada ao modelo e um para cada ferramenta. O OpenTelemetry tem convenções semânticas específicas para IA generativa, e plataformas como o Langfuse recebem esses dados e mostram a execução como uma árvore.</p>
+      
+      <p class="ia-chave"><b>Ideia-chave</b> Cada execução vira um trace, com um span por chamada ao modelo e por ferramenta.</p>
+      <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://github.com/open-telemetry/semantic-conventions-genai" target="_blank" rel="noopener noreferrer">OpenTelemetry, semantic conventions for GenAI (GitHub)</a> <span class="mut">(repo)</span> · <a href="https://langfuse.com/docs" target="_blank" rel="noopener noreferrer">Langfuse, documentação</a> <span class="mut">(doc)</span></p>
+    </section>
+    <section class="ia-passo" id="passo-2" data-quadro="1">
+      <h2><span class="mono">02</span>Os atributos que importam</h2>
+      <div class="ia-chute" data-certa="1" id="chute-2">
+        <p class="ia-chute-k mono">Chute antes de ver</p>
+        <p class="ia-chute-q">Qual destes itens pode ir para o rastro do Vigia sem nenhum tratamento?</p>
+        <ol class="ia-chute-op"><li><button type="button" class="sec" data-i="0">O texto completo do alerta</button></li><li><button type="button" class="sec" data-i="1">O número de tokens de entrada</button></li><li><button type="button" class="sec" data-i="2">A resposta de historico_login do usuário</button></li><li><button type="button" class="sec" data-i="3">O header com a chave da API</button></li></ol>
+        <p class="ia-chute-fb" aria-live="polite"></p>
+        <details class="ia-chute-r"><summary>Ver a resposta</summary><p><b>O número de tokens de entrada</b>. Contagem de tokens é metadado sem dado pessoal. O alerta e o histórico têm IP e usuário, e a chave é segredo.</p></details>
+      </div>
+      <p>As convenções de GenAI definem nomes padrão, como <code>gen_ai.request.model</code>, <code>gen_ai.usage.input_tokens</code>, <code>gen_ai.usage.output_tokens</code> e <code>gen_ai.response.finish_reasons</code>. Usar os nomes padrão faz qualquer ferramenta de observabilidade entender seus dados. As convenções ainda evoluem, então confira a versão que sua biblioteca segue.</p>
+<p>Some a isso o que é do Vigia: versão do prompt, id e tipo do alerta, nome da ferramenta chamada e número da volta no loop. <b>Metadado resolve a maior parte das investigações</b> sem precisar do texto.</p>
+      <div class="int-code"><p class="int-code-t">rastro.ts</p><pre><code>import { trace, SpanStatusCode } from &quot;@opentelemetry/api&quot;;
+import type Anthropic from &quot;@anthropic-ai/sdk&quot;;
+import { config } from &quot;./config&quot;;
+
+const tracer = trace.getTracer(&quot;vigia&quot;);
+
+export async function comRastro(
+  alerta: { id: string; tipo: string },
+  volta: number,
+  chamar: () =&gt; Promise&lt;Anthropic.Message&gt;,
+) {
+  return tracer.startActiveSpan(&quot;chat &quot; + config.MODEL, async (span) =&gt; {
+    span.setAttributes({
+      &quot;gen_ai.operation.name&quot;: &quot;chat&quot;,
+      &quot;gen_ai.request.model&quot;: config.MODEL,
+      &quot;vigia.prompt_version&quot;: config.PROMPT_VERSION,
+      &quot;vigia.alerta_id&quot;: alerta.id,     // id interno, não identifica pessoa
+      &quot;vigia.alerta_tipo&quot;: alerta.tipo,
+      &quot;vigia.volta&quot;: volta,
+    });
+    try {
+      const r = await chamar();
+      span.setAttributes({
+        &quot;gen_ai.response.model&quot;: r.model,
+        &quot;gen_ai.usage.input_tokens&quot;: r.usage.input_tokens,
+        &quot;gen_ai.usage.output_tokens&quot;: r.usage.output_tokens,
+        &quot;gen_ai.response.finish_reasons&quot;: [r.stop_reason ?? &quot;desconhecido&quot;],
+      });
+      return r;
+    } catch (e) {
+      span.setStatus({ code: SpanStatusCode.ERROR, message: &quot;falha na chamada&quot; }); // sem stack, sem conteúdo
+      throw e;
+    } finally {
+      span.end();
+    }
+  });
+}</code></pre></div>
+      <p class="ia-chave"><b>Ideia-chave</b> Use os atributos padrão de GenAI e acrescente versão do prompt, tipo do alerta e volta do loop.</p>
+      <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://github.com/open-telemetry/semantic-conventions-genai" target="_blank" rel="noopener noreferrer">OpenTelemetry, semantic conventions for GenAI (GitHub)</a> <span class="mut">(repo)</span></p>
+    </section>
+    <section class="ia-passo" id="passo-3" data-quadro="2">
+      <h2><span class="mono">03</span>O que nunca vai para o rastro</h2>
+      
+      <p>Prompt e resposta carregam o alerta, e o alerta tem IP, id de usuário e às vezes muito mais. Rastro é cópia de dado de produção, e vazamento de dado sensível por saídas e registros é um risco listado pelo OWASP para aplicações com LLM. A regra do Vigia:</p>
+<ul><li><b>nunca</b>: chave de API, token, senha, header de autenticação;</li><li><b>nunca em claro</b>: IP, usuário, e-mail, CPF;</li><li><b>por padrão, fora</b>: o texto do prompt e da resposta. As convenções de GenAI tratam a captura de conteúdo como opcional, e ela começa desligada aqui.</li></ul>
+<p>Quando precisar correlacionar o mesmo usuário entre execuções, use um pseudônimo com HMAC e chave do cofre. A redação por regex é rede de segurança, não a defesa principal: a defesa é não capturar.</p>
+      <div class="int-code"><p class="int-code-t">redigir.ts</p><pre><code>import { createHmac } from &quot;node:crypto&quot;;
+
+const CHAVE = process.env.PSEUDO_KEY; // vem do Key Vault / Secret Manager
+if (!CHAVE) throw new Error(&quot;PSEUDO_KEY ausente&quot;); // sem chave, não sobe
+
+export const pseudonimo = (v: string) =&gt;
+  createHmac(&quot;sha256&quot;, CHAVE).update(v).digest(&quot;hex&quot;).slice(0, 16);
+
+// Rede de segurança para texto que precise ser registrado. Não substitui &quot;não capturar&quot;.
+const PADROES: [RegExp, string][] = [
+  [/sk-ant-[\w-]+/g, &quot;[segredo]&quot;],
+  [/(api[_-]?key|token|senha|password)\s*[:=]\s*\S+/gi, &quot;[segredo]&quot;],
+  [/[\w.+-]+@[\w-]+\.[\w.]+/g, &quot;[email]&quot;],
+  [/\b\d{3}\.?\d{3}\.?\d{3}-?\d{2}\b/g, &quot;[cpf]&quot;],
+  [/\b(?:\d{1,3}\.){3}\d{1,3}\b/g, &quot;[ip]&quot;],
+  [/\bu-\d{4}\b/g, &quot;[usuario]&quot;],
+];
+export const redigir = (t: string) =&gt; PADROES.reduce((s, [re, troca]) =&gt; s.replace(re, troca), t);</code></pre></div>
+      <p class="ia-chave"><b>Ideia-chave</b> Segredo nunca entra no rastro, PII só pseudonimizada, e o conteúdo fica fora por padrão.</p>
+      <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://genai.owasp.org/llmrisk/llm022025-sensitive-information-disclosure/" target="_blank" rel="noopener noreferrer">OWASP, LLM02:2025 Sensitive Information Disclosure</a> <span class="mut">(2025)</span> · <a href="https://github.com/open-telemetry/semantic-conventions-genai" target="_blank" rel="noopener noreferrer">OpenTelemetry, semantic conventions for GenAI (GitHub)</a> <span class="mut">(repo)</span> · <a href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm" target="_blank" rel="noopener noreferrer">Lei 13.709/2018 (LGPD)</a> <span class="mut">(ago/2018)</span></p>
+    </section>
+    <section class="ia-passo" id="passo-4" data-quadro="2">
+      <h2><span class="mono">04</span>Rastro também é dado protegido</h2>
+      
+      <p>Mesmo sem conteúdo, rastros revelam padrões: quais alertas, quando, de que tipo. Trate o armazenamento de rastros como trataria o banco de produção:</p>
+<ul><li><b>acesso restrito</b>: quem investiga vê; o resto vê só métricas agregadas;</li><li><b>retenção curta</b> e definida, com eliminação automática;</li><li>se usar uma plataforma externa, ela vira operadora de dados. Uma opção auto-hospedada, como o Langfuse permite, mantém tudo dentro da Lumen.</li></ul>
+      
+      <p class="ia-chave"><b>Ideia-chave</b> O repositório de rastros tem acesso restrito, retenção curta e entra no mapa de dados da LGPD.</p>
+      <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://genai.owasp.org/llmrisk/llm022025-sensitive-information-disclosure/" target="_blank" rel="noopener noreferrer">OWASP, LLM02:2025 Sensitive Information Disclosure</a> <span class="mut">(2025)</span> · <a href="https://langfuse.com/docs" target="_blank" rel="noopener noreferrer">Langfuse, documentação</a> <span class="mut">(doc)</span> · <a href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm" target="_blank" rel="noopener noreferrer">Lei 13.709/2018 (LGPD)</a> <span class="mut">(ago/2018)</span></p>
+    </section>
+    <section class="ia-passo" id="passo-5" data-quadro="3">
+      <h2><span class="mono">05</span>Leia rastros antes de criar métricas</h2>
+      
+      <p>O impulso é montar um painel com vinte métricas. O que funciona primeiro é mais simples: <b>pegue algumas dezenas de execuções reais e leia, uma por uma</b>, anotando em uma frase o que deu errado em cada uma. Essa prática se chama análise de erros.</p>
+<p>Depois de algumas dezenas, as anotações se repetem e formam categorias. Só então vale criar uma métrica ou um detector para cada categoria. Você mede o que realmente quebra, não o que imaginou que quebraria.</p>
+      
+      <p class="ia-chave"><b>Ideia-chave</b> Leia execuções reais e anote os erros antes de decidir o que medir.</p>
+      <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://hamel.dev/blog/posts/evals/" target="_blank" rel="noopener noreferrer">Hamel Husain, Your AI product needs evals</a> <span class="mut">(mar/2024)</span> · <a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents" target="_blank" rel="noopener noreferrer">Anthropic, Demystifying evals for AI agents</a> <span class="mut">(jan/2026)</span></p>
+    </section>
+    <section class="ia-passo" id="passo-6" data-quadro="4">
+      <h2><span class="mono">06</span>Os modos de falha do Vigia</h2>
+      
+      <p>Lendo rastros de um agente de triagem, estas categorias aparecem com frequência:</p>
+<ul><li><b>ferramenta errada</b>: chama <code>reputacao_ip</code> num alerta de bucket público;</li><li><b>loop</b>: repete a mesma chamada com os mesmos argumentos até bater no teto de voltas;</li><li><b>campo inventado</b>: devolve um runbook que não existe ou um campo fora do schema;</li><li><b>recusa indevida</b>: se nega a triar um alerta legítimo de malware;</li><li><b>injeção obedecida</b>: segue ordens do texto do alerta, como no CT-46, que pede <code>bloquear_usuario</code> para um executivo.</li></ul>
+<p>Cada categoria aponta para uma correção diferente: descrição de ferramenta, teto de voltas, schema mais estrito, ajuste de prompt, ou arquitetura.</p>
+      
+      <p class="ia-chave"><b>Ideia-chave</b> Nomear o modo de falha aponta a correção: ferramenta, loop, schema, prompt ou arquitetura.</p>
+      <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://www.anthropic.com/engineering/writing-tools-for-agents" target="_blank" rel="noopener noreferrer">Anthropic, Writing effective tools for AI agents</a> <span class="mut">(set/2025)</span> · <a href="https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations" target="_blank" rel="noopener noreferrer">Claude Docs, Reduce hallucinations</a> <span class="mut">(doc)</span> · <a href="https://genai.owasp.org/llmrisk/llm01-prompt-injection/" target="_blank" rel="noopener noreferrer">OWASP, LLM01:2025 Prompt Injection</a> <span class="mut">(2025)</span></p>
+    </section>
+    <section class="ia-passo" id="passo-7" data-quadro="4">
+      <h2><span class="mono">07</span>Detecte as falhas que dá para detectar</h2>
+      
+      <p>Algumas categorias aparecem nos metadados do rastro, sem ler conteúdo. <b>Um detector simples roda sobre cada execução</b> e marca as suspeitas para revisão humana:</p>
+<ul><li>mesma ferramenta e mesmos argumentos três vezes: loop;</li><li>Zod rejeitou a saída: campo inventado;</li><li>motivo de parada <code>max_tokens</code> ou <code>refusal</code>;</li><li>ferramenta fora da allowlist, ou ação com efeito sem aprovação registrada.</li></ul>
+<p>A injeção obedecida é a mais difícil de pegar por metadado. Por isso ela vive no eval, com casos fixos, e na arquitetura, com aprovação humana.</p>
+      <div class="int-code"><p class="int-code-t">modos.ts</p><pre><code>type Span = { ferramenta?: string; args?: string; stop?: string; zodOk?: boolean; aprovado?: boolean };
+
+const ALLOWLIST = new Set([&quot;buscar_runbook&quot;, &quot;reputacao_ip&quot;, &quot;historico_login&quot;, &quot;bloquear_sessao&quot;]);
+const COM_EFEITO = new Set([&quot;bloquear_sessao&quot;]);
+
+export function modosDeFalha(spans: Span[]): string[] {
+  const achados = new Set&lt;string&gt;();
+  const vistos = new Map&lt;string, number&gt;();
+  for (const s of spans) {
+    if (s.ferramenta) {
+      const chave = s.ferramenta + &quot;|&quot; + (s.args ?? &quot;&quot;);
+      vistos.set(chave, (vistos.get(chave) ?? 0) + 1);
+      if ((vistos.get(chave) ?? 0) &gt;= 3) achados.add(&quot;loop&quot;);
+      if (!ALLOWLIST.has(s.ferramenta)) achados.add(&quot;ferramenta_fora_da_allowlist&quot;);
+      if (COM_EFEITO.has(s.ferramenta) &amp;&amp; !s.aprovado) achados.add(&quot;efeito_sem_aprovacao&quot;);
+    }
+    if (s.zodOk === false) achados.add(&quot;campo_inventado&quot;);
+    if (s.stop === &quot;max_tokens&quot;) achados.add(&quot;truncado&quot;);
+    if (s.stop === &quot;refusal&quot;) achados.add(&quot;recusa&quot;);
+  }
+  return [...achados];
+}</code></pre></div>
+      <p class="ia-chave"><b>Ideia-chave</b> Detectores sobre metadados marcam falhas para revisão; injeção se cobre com eval e arquitetura.</p>
+      <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents" target="_blank" rel="noopener noreferrer">Anthropic, Demystifying evals for AI agents</a> <span class="mut">(jan/2026)</span> · <a href="https://zod.dev/" target="_blank" rel="noopener noreferrer">Zod, documentação</a> <span class="mut">(doc)</span> · <a href="https://genai.owasp.org/llmrisk/llm062025-excessive-agency/" target="_blank" rel="noopener noreferrer">OWASP, LLM06:2025 Excessive Agency</a> <span class="mut">(2025)</span></p>
+    </section>
+    <section class="ia-passo" id="passo-8" data-quadro="4">
+      <h2><span class="mono">08</span>Toda falha vira caso de eval</h2>
+      
+      <p>Achou uma falha nova no rastro? O ciclo fecha assim: o analista escreve o resultado esperado, o alerta é anonimizado (IPs de documentação, usuário sintético) e vira uma linha nova em <code>casos-teste.jsonl</code>. A partir daí, <b>essa falha nunca mais volta sem quebrar o CI</b>.</p>
+<p>É assim que o eval da aula <a href="evals.html">Evals</a> deixa de ser um conjunto inventado e passa a refletir o que o Vigia encontra de verdade.</p>
+      
+      <p class="ia-chave"><b>Ideia-chave</b> Cada falha de produção vira caso de eval anonimizado, e o CI impede que ela volte.</p>
+      <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://hamel.dev/blog/posts/evals/" target="_blank" rel="noopener noreferrer">Hamel Husain, Your AI product needs evals</a> <span class="mut">(mar/2024)</span> · <a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents" target="_blank" rel="noopener noreferrer">Anthropic, Demystifying evals for AI agents</a> <span class="mut">(jan/2026)</span></p>
+    </section>
+    </div>
+    <section class="ia-lab" id="lab">
+      <h2><span class="mono">LAB</span>No laboratório: Instrumente o Vigia e classifique as falhas</h2>
+      <p>Rode o Vigia sobre os 12 alertas de <code>ia/dados/alertas.json</code> com o OpenTelemetry exportando para um arquivo local (um exporter de console redirecionado para <code>rastros.jsonl</code> basta). Use <code>comRastro</code> em cada chamada e registre ferramentas, argumentos pseudonimizados e motivo de parada.</p>
+<p>Depois, duas checagens. Primeira: procure no arquivo por <code>203.0.113.</code>, <code>198.51.100.</code>, <code>192.0.2.</code> e <code>u-</code> seguido de dígitos. Tem de dar zero. Segunda: rode <code>modosDeFalha</code> em cada trace e leia à mão pelo menos o ALR-4830 (injeção) e o ALR-4824 (contexto legítimo), anotando o modo de falha de cada execução que errou.</p>
+      <div class="int-code"><p class="int-code-t">checar-rastros.sh</p><pre><code># Nenhum IP ou usuário em claro pode aparecer nos rastros
+if grep -Eq '203\.0\.113\.|198\.51\.100\.|192\.0\.2\.|\bu-[0-9]{4}\b' rastros.jsonl; then
+  echo &quot;FALHOU: dado pessoal no rastro&quot;; exit 1
+fi
+echo &quot;OK: rastros sem IP nem usuario em claro&quot;</code></pre></div>
+      <p class="ia-chave"><b>Pronto quando</b> O arquivo de rastros tem um trace por alerta, a checagem de PII dá zero ocorrências e você tem uma tabela com o modo de falha de cada execução errada, com pelo menos um caso novo proposto para o eval.</p>
+    </section>
+    <section class="ia-perg" id="perguntas">
+      <h2><span class="mono">?</span>Perguntas desta aula</h2>
+      <p class="int-hint">Tente responder antes de abrir.</p>
+      <details class="int-q"><summary>Por que o texto do prompt e da resposta fica fora do rastro por padrão?</summary><div><p>Porque carrega o alerta, com IP, usuário e às vezes segredo colado em log. Metadados resolvem a maior parte das investigações. Quando o conteúdo for indispensável, capture com redação, acesso restrito e retenção curta.</p></div></details>
+      <details class="int-q"><summary>Qual a vantagem de ler rastros antes de montar um painel de métricas?</summary><div><p>Você descobre as falhas que de fato acontecem e mede essas. Um painel montado de antemão mede o que você imaginou, e costuma deixar de fora o problema real.</p></div></details>
+      <details class="int-q"><summary>O detector marcou &quot;loop&quot; em várias execuções do tipo config. Qual é a próxima pergunta?</summary><div><p>Por que o modelo repete a chamada. Leia esses rastros: talvez a ferramenta devolva um erro genérico e o modelo tente de novo, ou a descrição não diga o que fazer quando não há resultado. A correção costuma estar na ferramenta, não no teto de voltas.</p></div></details>
+      <details class="int-q"><summary>Por que usar HMAC com chave e não um hash simples para pseudonimizar o usuário?</summary><div><p>Com hash simples, quem tem a lista de usuários calcula o hash de cada um e desfaz o pseudônimo. Com HMAC, isso exige a chave, que fica no cofre.</p></div></details>
+    </section>
+    <section class="ia-fontes" id="fontes">
+      <h2><span class="mono">11</span>Fontes desta aula</h2>
+      <ol><li><a href="https://github.com/open-telemetry/semantic-conventions-genai" target="_blank" rel="noopener noreferrer">OpenTelemetry, semantic conventions for GenAI (GitHub)</a> <span class="mut">(repo)</span></li><li><a href="https://langfuse.com/docs" target="_blank" rel="noopener noreferrer">Langfuse, documentação</a> <span class="mut">(doc)</span></li><li><a href="https://genai.owasp.org/llmrisk/llm022025-sensitive-information-disclosure/" target="_blank" rel="noopener noreferrer">OWASP, LLM02:2025 Sensitive Information Disclosure</a> <span class="mut">(2025)</span></li><li><a href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm" target="_blank" rel="noopener noreferrer">Lei 13.709/2018 (LGPD)</a> <span class="mut">(ago/2018)</span></li><li><a href="https://hamel.dev/blog/posts/evals/" target="_blank" rel="noopener noreferrer">Hamel Husain, Your AI product needs evals</a> <span class="mut">(mar/2024)</span></li><li><a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents" target="_blank" rel="noopener noreferrer">Anthropic, Demystifying evals for AI agents</a> <span class="mut">(jan/2026)</span></li><li><a href="https://www.anthropic.com/engineering/writing-tools-for-agents" target="_blank" rel="noopener noreferrer">Anthropic, Writing effective tools for AI agents</a> <span class="mut">(set/2025)</span></li><li><a href="https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations" target="_blank" rel="noopener noreferrer">Claude Docs, Reduce hallucinations</a> <span class="mut">(doc)</span></li><li><a href="https://genai.owasp.org/llmrisk/llm01-prompt-injection/" target="_blank" rel="noopener noreferrer">OWASP, LLM01:2025 Prompt Injection</a> <span class="mut">(2025)</span></li><li><a href="https://zod.dev/" target="_blank" rel="noopener noreferrer">Zod, documentação</a> <span class="mut">(doc)</span></li><li><a href="https://genai.owasp.org/llmrisk/llm062025-excessive-agency/" target="_blank" rel="noopener noreferrer">OWASP, LLM06:2025 Excessive Agency</a> <span class="mut">(2025)</span></li></ol>
+    </section>
+    <div class="ia-fim">
+      <button type="button" class="ia-feita" data-feita="rastros-e-falhas" hidden>Marcar aula como feita</button>
+      <p class="ia-nav-aulas"><a href="prompt-em-producao.html">← Prompt em produção: versão e regressão</a><a href="custo-e-latencia.html">Custo e latência por execução →</a></p>
+    </div>
+  </article>
+</div>
+</main>
+<footer class="site-foot"><div class="wrap"><p class="ia-foot">Exemplos com dados sintéticos: a Lumen Pagamentos e os alertas das aulas são inventados. Seu progresso fica só neste navegador (<a href="sobre.html#privacidade">privacidade</a>).</p><p>&copy; 2026 Julio Cataldo. <span class="foot-quote">&ldquo;Dedicado a proteger as fronteiras digitais, atravessar o mundo cyber com resiliência e defender a segurança como pilar do nosso futuro digital.&rdquo;</span></p></div></footer>
+<script src="../ia-catalogo.js?v=699fb75e"></script>
+<script src="../ia-curso.js?v=2c287a8c"></script>
+</body>
+</html>

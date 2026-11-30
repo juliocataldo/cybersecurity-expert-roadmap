@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="O que pode ir para o provedor do modelo: base legal, minimização, pseudonimização antes do prompt, contrato, retenção, logs e direitos do titular.">
+<title>Dados, LGPD e o modelo &middot; IA Expert Guide</title>
+<!-- seo -->
+<link rel="canonical" href="https://www.juliocataldo.dev/ia/dados-e-lgpd.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Cyber Expert Guide">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Dados, LGPD e o modelo &middot; IA Expert Guide">
+<meta property="og:description" content="O que pode ir para o provedor do modelo: base legal, minimização, pseudonimização antes do prompt, contrato, retenção, logs e direitos do titular.">
+<meta property="og:url" content="https://www.juliocataldo.dev/ia/dados-e-lgpd.html">
+<meta property="og:image" content="https://www.juliocataldo.dev/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cyber Expert Guide: roadmap de cibersegurança em português, por Julio Cataldo">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /seo -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a0a0a'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='17' font-weight='700' text-anchor='middle' fill='%23cf6a24'%3EJC%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../styles.css?v=4e6a09dc">
+<script src="../tema.js?v=733e83a3"></script>
+</head>
+<body>
+<header class="site">
+  <a class="wordmark" href="./">IA<span>/</span>EXPERT GUIDE</a>
+  <nav aria-label="Seções">
+    <a href="./">Início</a>
+    <a href="trilha.html" aria-current="page">Aulas</a>
+    <a href="praticar.html">Praticar</a>
+    <a href="casos.html">Na prática</a>
+    <a href="projetos.html">Projetos</a>
+    <a href="sobre.html">Sobre</a>
+    <a href="../">Cyber Expert Guide</a>
+  </nav>
+</header>
+<main class="wrap ia-wrap">
+<div class="ia-aula">
+  <nav class="ia-side" aria-label="Aulas do curso">
+    <p class="ia-side-prog mono" data-contador>28 aulas · o progresso fica só neste navegador</p>
+    <label class="sr" for="ia-filtro">Filtrar aulas</label>
+    <input type="text" id="ia-filtro" class="ia-filtro" placeholder="Filtrar aulas" autocomplete="off" hidden>
+    <details class="ia-side-t"><summary><span class="mono">01</span> Fundamentos</summary>
+    <ol class="ia-side-l">
+<li><a href="o-que-e-um-agente.html" data-aula="o-que-e-um-agente"><span class="ia-ck" aria-hidden="true"></span><span>O que é um agente (e o que não é)</span></a></li>
+<li><a href="como-o-llm-funciona.html" data-aula="como-o-llm-funciona"><span class="ia-ck" aria-hidden="true"></span><span>Como um LLM gera texto, e por que ele inventa</span></a></li>
+<li><a href="tokens-e-custo.html" data-aula="tokens-e-custo"><span class="ia-ck" aria-hidden="true"></span><span>Tokens, janela de contexto e custo de uma chamada</span></a></li>
+<li><a href="instrucoes-do-assistente.html" data-aula="instrucoes-do-assistente"><span class="ia-ck" aria-hidden="true"></span><span>Escrevendo as instruções do Vigia</span></a></li>
+<li><a href="variacao-e-temperatura.html" data-aula="variacao-e-temperatura"><span class="ia-ck" aria-hidden="true"></span><span>Por que a resposta muda a cada vez</span></a></li>
+<li><a href="saida-estruturada.html" data-aula="saida-estruturada"><span class="ia-ck" aria-hidden="true"></span><span>Saída estruturada: JSON validado com Zod</span></a></li>
+</ol>
+    </details>
+    <details class="ia-side-t"><summary><span class="mono">02</span> Construindo o agente</summary>
+    <ol class="ia-side-l">
+<li><a href="ferramentas-e-loop.html" data-aula="ferramentas-e-loop"><span class="ia-ck" aria-hidden="true"></span><span>Ferramentas e o loop de tool use</span></a></li>
+<li><a href="workflow-ou-agente.html" data-aula="workflow-ou-agente"><span class="ia-ck" aria-hidden="true"></span><span>Workflow ou agente</span></a></li>
+<li><a href="harness.html" data-aula="harness"><span class="ia-ck" aria-hidden="true"></span><span>O harness: o código em volta do modelo</span></a></li>
+<li><a href="contexto-e-memoria.html" data-aula="contexto-e-memoria"><span class="ia-ck" aria-hidden="true"></span><span>Contexto e memória</span></a></li>
+<li><a href="rag.html" data-aula="rag"><span class="ia-ck" aria-hidden="true"></span><span>Busca e RAG</span></a></li>
+<li><a href="busca-que-acerta.html" data-aula="busca-que-acerta"><span class="ia-ck" aria-hidden="true"></span><span>Busca que acerta</span></a></li>
+<li><a href="mcp.html" data-aula="mcp"><span class="ia-ck" aria-hidden="true"></span><span>MCP: ferramentas para qualquer agente</span></a></li>
+</ol>
+    </details>
+    <details class="ia-side-t"><summary><span class="mono">03</span> Arquiteturas agênticas</summary>
+    <ol class="ia-side-l">
+<li><a href="padroes-de-orquestracao.html" data-aula="padroes-de-orquestracao"><span class="ia-ck" aria-hidden="true"></span><span>Os padrões de orquestração</span></a></li>
+<li><a href="multiagente.html" data-aula="multiagente"><span class="ia-ck" aria-hidden="true"></span><span>Vários agentes: quando compensa</span></a></li>
+<li><a href="humano-no-loop.html" data-aula="humano-no-loop"><span class="ia-ck" aria-hidden="true"></span><span>Humano no loop e guardrails</span></a></li>
+<li><a href="prompt-injection.html" data-aula="prompt-injection"><span class="ia-ck" aria-hidden="true"></span><span>Segurança: prompt injection</span></a></li>
+<li><a href="agencia-e-saida-insegura.html" data-aula="agencia-e-saida-insegura"><span class="ia-ck" aria-hidden="true"></span><span>Agência excessiva e saída insegura</span></a></li>
+</ol>
+    </details>
+    <details class="ia-side-t"><summary><span class="mono">04</span> Confiança em produção</summary>
+    <ol class="ia-side-l">
+<li><a href="evals.html" data-aula="evals"><span class="ia-ck" aria-hidden="true"></span><span>Evals: conjunto de teste, rubrica e LLM juiz</span></a></li>
+<li><a href="prompt-em-producao.html" data-aula="prompt-em-producao"><span class="ia-ck" aria-hidden="true"></span><span>Prompt em produção: versão e regressão</span></a></li>
+<li><a href="rastros-e-falhas.html" data-aula="rastros-e-falhas"><span class="ia-ck" aria-hidden="true"></span><span>Rastros e modos de falha</span></a></li>
+<li><a href="custo-e-latencia.html" data-aula="custo-e-latencia"><span class="ia-ck" aria-hidden="true"></span><span>Custo e latência por execução</span></a></li>
+<li><a href="gateway.html" data-aula="gateway"><span class="ia-ck" aria-hidden="true"></span><span>Gateway: o portão entre os apps e o modelo</span></a></li>
+</ol>
+    </details>
+    <details class="ia-side-t" open><summary><span class="mono">05</span> Do protótipo ao produto</summary>
+    <ol class="ia-side-l">
+<li><a href="metrica-de-sucesso.html" data-aula="metrica-de-sucesso"><span class="ia-ck" aria-hidden="true"></span><span>Métrica de sucesso de um produto com IA</span></a></li>
+<li><a href="quando-nao-usar.html" data-aula="quando-nao-usar"><span class="ia-ck" aria-hidden="true"></span><span>Quando não usar um agente</span></a></li>
+<li><a href="dados-e-lgpd.html" data-aula="dados-e-lgpd" aria-current="page"><span class="ia-ck" aria-hidden="true"></span><span>Dados, LGPD e o modelo</span></a></li>
+<li><a href="lancar-e-operar.html" data-aula="lancar-e-operar"><span class="ia-ck" aria-hidden="true"></span><span>Lançar e operar</span></a></li>
+<li><a href="avaliar-fornecedor.html" data-aula="avaliar-fornecedor"><span class="ia-ck" aria-hidden="true"></span><span>Validar um agente de fornecedor</span></a></li>
+</ol>
+    </details>
+  </nav>
+  <article class="prose ia-art" data-aula="dados-e-lgpd">
+    <p class="eyebrow"><a href="trilha.html#t-produto">Trilha 05 · Do protótipo ao produto</a></p>
+    <h1>Dados, LGPD e o modelo</h1>
+    <p class="ia-meta mono"><span class="ia-nivel n2">Intermediário</span> 14 min · 9 passos · aula 26 de 28</p>
+    <p class="int-lead">O que pode ir para o provedor do modelo: base legal, minimização, pseudonimização antes do prompt, contrato, retenção, logs e direitos do titular.</p>
+    <p class="ia-prereq">Ajuda ter visto: <a href="prompt-injection.html">Segurança: prompt injection</a>, <a href="rastros-e-falhas.html">Rastros e modos de falha</a></p>
+    <div class="ia-aprender"><p class="ia-chute-k mono">Você vai aprender</p><ul><li>Tratar a chamada ao modelo como tratamento de dados pessoais sob a LGPD</li><li>Minimizar e pseudonimizar dados antes de montar o prompt</li><li>Saber o que exigir em contrato com o provedor do modelo</li><li>Incluir logs, traces e memória no plano de retenção e de direitos do titular</li></ul></div>
+    <figure class="ia-diag" id="diagrama">
+      <figcaption><span class="eyebrow">Diagrama</span> O caminho do dado até o modelo</figcaption>
+      <div class="ia-diag-fluxo" aria-hidden="true"><div class="ia-no" data-no="origem"><b>Alerta bruto</b><small>usuário, IP, host</small></div><span class="ia-seta" aria-hidden="true">→</span><div class="ia-no" data-no="pseudo"><b>Pseudonimização</b><small>no seu servidor</small></div><span class="ia-seta" aria-hidden="true">→</span><div class="ia-no" data-no="prompt"><b>Prompt mínimo</b><small>só o que a tarefa usa</small></div><span class="ia-seta" aria-hidden="true">→</span><div class="ia-no" data-no="provedor"><b>Provedor</b><small>operador, com contrato</small></div><span class="ia-seta" aria-hidden="true">→</span><div class="ia-no" data-no="logs"><b>Logs e traces</b><small>retenção curta</small></div><span class="ia-seta" aria-hidden="true">→</span><div class="ia-no" data-no="reid"><b>Reidentificação</b><small>só no servidor</small></div></div>
+      
+      <p class="ia-diag-leg" aria-live="polite"></p>
+      <ol class="ia-diag-txt"><li data-ativos="origem">O alerta chega com identificadores de pessoas e máquinas.</li><li data-ativos="origem pseudo">Antes de qualquer prompt, os identificadores viram pseudônimos estáveis.</li><li data-ativos="pseudo prompt">O prompt leva só os campos que a triagem usa.</li><li data-ativos="prompt provedor">O provedor trata o dado em nome da Lumen, sob contrato.</li><li data-ativos="provedor logs">Logs, traces e cache também guardam dado e precisam de prazo.</li><li data-ativos="logs reid">A tabela de pseudônimos nunca sai do servidor; a resposta é reidentificada lá.</li></ol>
+    </figure>
+    <div class="ia-passos" data-total="9">
+    <section class="ia-passo" id="passo-1" data-quadro="3">
+      <h2><span class="mono">01</span>Mandar dado ao modelo é tratamento de dados</h2>
+      
+      <p>Pela LGPD, qualquer operação com dado pessoal é tratamento: coletar, armazenar, transmitir, processar. Quando o Vigia manda o alerta do usuário <code>u-1042</code> para a API de um modelo, a Lumen está tratando dado pessoal. A Lumen é a controladora; o provedor do modelo atua, em regra, como operador, tratando em nome dela.</p><p>Nada disso proíbe usar IA. Só significa que as mesmas obrigações de qualquer outro sistema valem aqui, e a ANPD é a autoridade que fiscaliza.</p>
+      
+      <p class="ia-chave"><b>Ideia-chave</b> Enviar dado pessoal ao modelo é tratamento; a empresa responde por ele como controladora.</p>
+      <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm" target="_blank" rel="noopener noreferrer">Lei 13.709/2018 (LGPD)</a> <span class="mut">(ago/2018)</span> · <a href="https://www.gov.br/anpd/pt-br" target="_blank" rel="noopener noreferrer">ANPD, Autoridade Nacional de Proteção de Dados</a> <span class="mut">(site)</span></p>
+    </section>
+    <section class="ia-passo" id="passo-2">
+      <h2><span class="mono">02</span>Base legal e finalidade</h2>
+      
+      <p>Todo tratamento precisa de uma base legal, entre as listadas no art. 7º da LGPD, e de uma finalidade definida. Para o Vigia, a finalidade é a segurança da própria Lumen e dos clientes, e a base legal deve ser definida com o jurídico e o encarregado (DPO), não pelo time de engenharia sozinho.</p><p>Dados sensíveis, como saúde ou biometria, têm regras mais restritas no art. 11. Se um alerta pode trazer esse tipo de dado, o desenho precisa prever isso antes, e não descobrir em produção.</p>
+      
+      <p class="ia-chave"><b>Ideia-chave</b> Defina base legal e finalidade com jurídico e DPO antes do primeiro prompt, com atenção especial a dados sensíveis.</p>
+      <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm" target="_blank" rel="noopener noreferrer">Lei 13.709/2018 (LGPD)</a> <span class="mut">(ago/2018)</span> · <a href="https://www.gov.br/anpd/pt-br" target="_blank" rel="noopener noreferrer">ANPD, Autoridade Nacional de Proteção de Dados</a> <span class="mut">(site)</span></p>
+    </section>
+    <section class="ia-passo" id="passo-3" data-quadro="0">
+      <h2><span class="mono">03</span>O que acontece quando ninguém decide</h2>
+      <div class="ia-chute" data-certa="2" id="chute-3">
+        <p class="ia-chute-k mono">Chute antes de ver</p>
+        <p class="ia-chute-q">Para classificar a severidade do ALR-4821, o que o Vigia precisa receber sobre o usuário?</p>
+        <ol class="ia-chute-op"><li><button type="button" class="sec" data-i="0">Nome completo e e-mail, para dar contexto</button></li><li><button type="button" class="sec" data-i="1">O identificador real u-1042, para cruzar com o histórico</button></li><li><button type="button" class="sec" data-i="2">Nenhum identificador real: um pseudônimo estável basta</button></li></ol>
+        <p class="ia-chute-fb" aria-live="polite"></p>
+        <details class="ia-chute-r"><summary>Ver a resposta</summary><p><b>Nenhum identificador real: um pseudônimo estável basta</b>. A triagem usa padrões (país, falhas, horário, histórico), não a identidade. Um pseudônimo estável permite cruzar alertas sem expor quem é a pessoa.</p></details>
+      </div>
+      <p>Em 2023, funcionários da Samsung colaram informação confidencial da empresa no ChatGPT. Depois do vazamento interno, a Samsung restringiu temporariamente o uso de ferramentas de IA generativa.</p><p>Ninguém precisou de má-fé: faltou regra clara sobre o que podia ser enviado e uma alternativa aprovada. O OWASP classifica esse risco como divulgação de informação sensível. No Vigia, a resposta é decidir por código o que entra no prompt, como mostram os próximos passos.</p>
+      
+      <p class="ia-chave"><b>Ideia-chave</b> Sem regra e sem ferramenta aprovada, pessoas bem-intencionadas mandam dado confidencial para fora.</p>
+      <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://techcrunch.com/2023/05/02/samsung-bans-use-of-generative-ai-tools-like-chatgpt-after-april-internal-data-leak/" target="_blank" rel="noopener noreferrer">TechCrunch, Samsung bans use of generative AI tools after internal data leak</a> <span class="mut">(mai/2023)</span> · <a href="https://genai.owasp.org/llmrisk/llm022025-sensitive-information-disclosure/" target="_blank" rel="noopener noreferrer">OWASP, LLM02:2025 Sensitive Information Disclosure</a> <span class="mut">(2025)</span></p>
+    </section>
+    <section class="ia-passo" id="passo-4" data-quadro="2">
+      <h2><span class="mono">04</span>Minimização: só o que a tarefa usa</h2>
+      
+      <p>O princípio da necessidade, um dos princípios do art. 6º da LGPD, pede o mínimo de dado para a finalidade. Na prática, o Vigia monta o prompt a partir de uma allowlist de campos, e não a partir do alerta inteiro.</p><p>Para triagem de login suspeito, importam tipo, país, número de falhas, horário e se houve acesso a área sensível. Nome, e-mail e CPF não mudam a severidade, então não entram.</p>
+      
+      <p class="ia-chave"><b>Ideia-chave</b> Monte o prompt por allowlist de campos; o que a tarefa não usa não sai do servidor.</p>
+      <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm" target="_blank" rel="noopener noreferrer">Lei 13.709/2018 (LGPD)</a> <span class="mut">(ago/2018)</span> · <a href="https://genai.owasp.org/llmrisk/llm022025-sensitive-information-disclosure/" target="_blank" rel="noopener noreferrer">OWASP, LLM02:2025 Sensitive Information Disclosure</a> <span class="mut">(2025)</span></p>
+    </section>
+    <section class="ia-passo" id="passo-5" data-quadro="1">
+      <h2><span class="mono">05</span>Pseudonimize antes do prompt</h2>
+      
+      <p>Os identificadores que sobram viram pseudônimos com HMAC e uma chave guardada no cofre. O mesmo usuário vira sempre o mesmo token, então o modelo ainda percebe que dois alertas são da mesma pessoa. A tabela que liga token e identidade fica no servidor, e a resposta é reidentificada lá.</p><p>Atenção: dado pseudonimizado continua sendo dado pessoal para quem tem a chave. Pseudonimizar reduz o risco, não tira o dado da LGPD.</p>
+      <div class="int-code"><p class="int-code-t">pseudonimizar.ts</p><pre><code>import { createHmac } from &quot;node:crypto&quot;;
+import { z } from &quot;zod&quot;;
+
+const chave = process.env.PSEUDO_KEY; // vem do cofre (Key Vault / Secret Manager)
+if (!chave || chave.length &lt; 32) throw new Error(&quot;PSEUDO_KEY ausente&quot;); // falha segura
+
+const AlertaLogin = z.object({
+  id: z.string(),
+  tipo: z.string(),
+  usuario: z.string().optional(),
+  ip: z.string().ip().optional(),
+  pais: z.string().length(2).optional(),
+  detalhe: z.string().max(2000),
+});
+
+function token(prefixo: string, valor: string) {
+  const h = createHmac(&quot;sha256&quot;, chave!).update(prefixo + &quot;:&quot; + valor).digest(&quot;hex&quot;);
+  return prefixo + &quot;_&quot; + h.slice(0, 12);
+}
+
+export function pseudonimizar(entrada: unknown) {
+  const a = AlertaLogin.parse(entrada);
+  const mapa = new Map&lt;string, string&gt;(); // fica só no servidor
+  const troca = (prefixo: string, v?: string) =&gt; {
+    if (!v) return undefined;
+    const t = token(prefixo, v);
+    mapa.set(t, v);
+    return t;
+  };
+  const usuario = troca(&quot;usr&quot;, a.usuario);
+  const ip = troca(&quot;ip&quot;, a.ip);
+  // O texto livre também pode citar o usuário ou o IP.
+  let detalhe = a.detalhe;
+  for (const [t, v] of mapa) detalhe = detalhe.split(v).join(t);
+  // Allowlist: só o que a triagem usa vai para o prompt.
+  const paraPrompt = { tipo: a.tipo, usuario, ip, pais: a.pais, detalhe };
+  return { paraPrompt, mapa };
+}
+
+export function reidentificar(texto: string, mapa: Map&lt;string, string&gt;) {
+  let saida = texto;
+  for (const [t, v] of mapa) saida = saida.split(t).join(v);
+  return saida;
+}</code></pre></div>
+      <p class="ia-chave"><b>Ideia-chave</b> Pseudônimo estável com HMAC e chave no cofre reduz exposição, mas o dado continua pessoal para a Lumen.</p>
+      <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm" target="_blank" rel="noopener noreferrer">Lei 13.709/2018 (LGPD)</a> <span class="mut">(ago/2018)</span> · <a href="https://genai.owasp.org/llmrisk/llm022025-sensitive-information-disclosure/" target="_blank" rel="noopener noreferrer">OWASP, LLM02:2025 Sensitive Information Disclosure</a> <span class="mut">(2025)</span> · <a href="https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf" target="_blank" rel="noopener noreferrer">NIST AI 600-1, Generative AI Profile</a> <span class="mut">(jul/2024)</span></p>
+    </section>
+    <section class="ia-passo" id="passo-6" data-quadro="3">
+      <h2><span class="mono">06</span>Contrato com o provedor</h2>
+      
+      <p>O provedor é operador e precisa de contrato de tratamento de dados (DPA). Antes de produção, o time confirma por escrito:</p><ul><li>se os dados enviados são usados para treinar modelos;</li><li>por quanto tempo prompts e respostas ficam retidos, e se existe opção de retenção zero;</li><li>onde os dados são processados e guardados, o que define se há transferência internacional sob as regras da ANPD;</li><li>quais suboperadores participam;</li><li>como e em quanto tempo o provedor avisa sobre incidentes.</li></ul>
+      
+      <p class="ia-chave"><b>Ideia-chave</b> Uso para treino, retenção, local de processamento, suboperadores e aviso de incidente precisam estar no contrato.</p>
+      <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm" target="_blank" rel="noopener noreferrer">Lei 13.709/2018 (LGPD)</a> <span class="mut">(ago/2018)</span> · <a href="https://www.gov.br/anpd/pt-br" target="_blank" rel="noopener noreferrer">ANPD, Autoridade Nacional de Proteção de Dados</a> <span class="mut">(site)</span> · <a href="https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf" target="_blank" rel="noopener noreferrer">NIST AI 600-1, Generative AI Profile</a> <span class="mut">(jul/2024)</span></p>
+    </section>
+    <section class="ia-passo" id="passo-7" data-quadro="4">
+      <h2><span class="mono">07</span>Logs, traces e memória também são dados pessoais</h2>
+      
+      <p>Na aula de <a href="rastros-e-falhas.html">rastros e falhas</a>, o Vigia passou a gravar cada chamada. Esses traces, o cache, a memória do agente e o índice do RAG guardam dado pessoal tanto quanto o banco de produção.</p><p>O art. 46 da LGPD exige medidas de segurança adequadas. Para o Vigia: mascarar antes de exportar, acesso restrito ao trace completo, prazo de retenção curto e um processo que apague tudo junto quando o prazo vence.</p>
+      
+      <p class="ia-chave"><b>Ideia-chave</b> Todo lugar onde o prompt fica guardado entra no plano de segurança e de retenção.</p>
+      <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm" target="_blank" rel="noopener noreferrer">Lei 13.709/2018 (LGPD)</a> <span class="mut">(ago/2018)</span> · <a href="https://genai.owasp.org/llmrisk/llm022025-sensitive-information-disclosure/" target="_blank" rel="noopener noreferrer">OWASP, LLM02:2025 Sensitive Information Disclosure</a> <span class="mut">(2025)</span></p>
+    </section>
+    <section class="ia-passo" id="passo-8">
+      <h2><span class="mono">08</span>Direitos do titular, DPO e incidente</h2>
+      
+      <p>O titular pode pedir acesso, correção e eliminação dos seus dados, e a LGPD prevê revisão de decisões tomadas só com base em tratamento automatizado. O encarregado (DPO) é o canal para esses pedidos. O Vigia precisa saber responder: quais dados de <code>u-1042</code> passaram pelo modelo, quando e para quê.</p><p>Se um incidente de segurança puder causar risco ou dano relevante aos titulares, o art. 48 obriga comunicar a ANPD e os titulares. Um vazamento por prompt injection entra nessa conta.</p>
+      
+      <p class="ia-chave"><b>Ideia-chave</b> O sistema de IA precisa responder a pedidos do titular e entrar no fluxo de comunicação de incidente.</p>
+      <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm" target="_blank" rel="noopener noreferrer">Lei 13.709/2018 (LGPD)</a> <span class="mut">(ago/2018)</span> · <a href="https://www.gov.br/anpd/pt-br" target="_blank" rel="noopener noreferrer">ANPD, Autoridade Nacional de Proteção de Dados</a> <span class="mut">(site)</span></p>
+    </section>
+    <section class="ia-passo" id="passo-9" data-quadro="5">
+      <h2><span class="mono">09</span>O checklist de dados do Vigia</h2>
+      
+      <p>O perfil de IA generativa do NIST lista privacidade de dados entre os riscos próprios desses sistemas. O checklist do Vigia traduz isso para o dia a dia:</p><ul><li>base legal e finalidade registradas, com aval do DPO;</li><li>prompt montado por allowlist e com pseudônimos;</li><li>chave de pseudonimização no cofre, nunca no código;</li><li>DPA com o provedor, sem uso para treino e com retenção definida;</li><li>traces mascarados e com prazo;</li><li>caminho para atender pedido do titular e para comunicar incidente.</li></ul>
+      
+      <p class="ia-chave"><b>Ideia-chave</b> O checklist de dados é parte do lançamento, não um documento à parte.</p>
+      <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf" target="_blank" rel="noopener noreferrer">NIST AI 600-1, Generative AI Profile</a> <span class="mut">(jul/2024)</span> · <a href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm" target="_blank" rel="noopener noreferrer">Lei 13.709/2018 (LGPD)</a> <span class="mut">(ago/2018)</span> · <a href="https://genai.owasp.org/llmrisk/llm022025-sensitive-information-disclosure/" target="_blank" rel="noopener noreferrer">OWASP, LLM02:2025 Sensitive Information Disclosure</a> <span class="mut">(2025)</span></p>
+    </section>
+    </div>
+    <section class="ia-lab" id="lab">
+      <h2><span class="mono">LAB</span>No laboratório: Pseudonimize os alertas antes do prompt</h2>
+      <p>Use <code>pseudonimizar.ts</code> sobre os 12 alertas de <code>ia/dados/alertas.json</code>.</p><ul><li>Gere o <code>paraPrompt</code> de cada alerta e grave num arquivo de saída.</li><li>Escreva um teste que procura, nesse arquivo, qualquer <code>u-</code> seguido de 4 dígitos e qualquer IP dos blocos de documentação. O teste deve achar zero.</li><li>Confirme que o <code>ALR-4821</code> e o <code>ALR-4832</code> recebem o mesmo pseudônimo de usuário e de IP.</li><li>Simule uma resposta do modelo citando o pseudônimo e reidentifique no servidor.</li><li>Rode sem <code>PSEUDO_KEY</code> e confirme que o processo para antes de montar qualquer prompt.</li></ul>
+      
+      <p class="ia-chave"><b>Pronto quando</b> Nenhum identificador real aparece no arquivo de prompts, os alertas do mesmo usuário compartilham o pseudônimo, a reidentificação funciona e a ausência da chave impede a execução.</p>
+    </section>
+    <section class="ia-perg" id="perguntas">
+      <h2><span class="mono">?</span>Perguntas desta aula</h2>
+      <p class="int-hint">Tente responder antes de abrir.</p>
+      <details class="int-q"><summary>Pseudonimizar o usuário tira o Vigia do alcance da LGPD?</summary><div><p>Não. Para a Lumen, que tem a chave e a tabela de correspondência, o dado continua sendo pessoal. A pseudonimização reduz o que o provedor vê e o estrago de um vazamento, mas as obrigações continuam.</p></div></details>
+      <details class="int-q"><summary>Por que o texto livre do campo detalhe também passa pela troca de identificadores?</summary><div><p>Porque quem escreveu o alerta pode ter citado o usuário, o IP ou o host no texto. Pseudonimizar só os campos estruturados deixaria o dado escapar pelo texto livre.</p></div></details>
+      <details class="int-q"><summary>O que perguntar ao provedor sobre retenção?</summary><div><p>Por quanto tempo prompts e respostas ficam guardados, para que são usados (incluindo treino), se há opção de retenção zero, onde ficam e como pedir a eliminação. As respostas vão para o contrato de tratamento de dados.</p></div></details>
+      <details class="int-q"><summary>O que a Samsung fez depois do vazamento interno, e qual a alternativa melhor?</summary><div><p>Restringiu temporariamente as ferramentas de IA generativa. Proibir resolve no curto prazo, mas empurra o uso para fora do controle. A alternativa é oferecer uma ferramenta aprovada, com contrato, regras claras do que pode ser enviado e controles por código.</p></div></details>
+    </section>
+    <section class="ia-fontes" id="fontes">
+      <h2><span class="mono">5</span>Fontes desta aula</h2>
+      <ol><li><a href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm" target="_blank" rel="noopener noreferrer">Lei 13.709/2018 (LGPD)</a> <span class="mut">(ago/2018)</span></li><li><a href="https://www.gov.br/anpd/pt-br" target="_blank" rel="noopener noreferrer">ANPD, Autoridade Nacional de Proteção de Dados</a> <span class="mut">(site)</span></li><li><a href="https://techcrunch.com/2023/05/02/samsung-bans-use-of-generative-ai-tools-like-chatgpt-after-april-internal-data-leak/" target="_blank" rel="noopener noreferrer">TechCrunch, Samsung bans use of generative AI tools after internal data leak</a> <span class="mut">(mai/2023)</span></li><li><a href="https://genai.owasp.org/llmrisk/llm022025-sensitive-information-disclosure/" target="_blank" rel="noopener noreferrer">OWASP, LLM02:2025 Sensitive Information Disclosure</a> <span class="mut">(2025)</span></li><li><a href="https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf" target="_blank" rel="noopener noreferrer">NIST AI 600-1, Generative AI Profile</a> <span class="mut">(jul/2024)</span></li></ol>
+    </section>
+    <div class="ia-fim">
+      <button type="button" class="ia-feita" data-feita="dados-e-lgpd" hidden>Marcar aula como feita</button>
+      <p class="ia-nav-aulas"><a href="quando-nao-usar.html">← Quando não usar um agente</a><a href="lancar-e-operar.html">Lançar e operar →</a></p>
+    </div>
+  </article>
+</div>
+</main>
+<footer class="site-foot"><div class="wrap"><p class="ia-foot">Exemplos com dados sintéticos: a Lumen Pagamentos e os alertas das aulas são inventados. Seu progresso fica só neste navegador (<a href="sobre.html#privacidade">privacidade</a>).</p><p>&copy; 2026 Julio Cataldo. <span class="foot-quote">&ldquo;Dedicado a proteger as fronteiras digitais, atravessar o mundo cyber com resiliência e defender a segurança como pilar do nosso futuro digital.&rdquo;</span></p></div></footer>
+<script src="../ia-catalogo.js?v=699fb75e"></script>
+<script src="../ia-curso.js?v=2c287a8c"></script>
+</body>
+</html>

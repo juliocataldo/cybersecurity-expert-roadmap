@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Um LLM prevê o próximo token, um de cada vez. Veja como isso funciona, como ele é treinado e por que às vezes inventa com toda a confiança.">
+<title>Como um LLM gera texto, e por que ele inventa &middot; IA Expert Guide</title>
+<!-- seo -->
+<link rel="canonical" href="https://www.juliocataldo.dev/ia/como-o-llm-funciona.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Cyber Expert Guide">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Como um LLM gera texto, e por que ele inventa &middot; IA Expert Guide">
+<meta property="og:description" content="Um LLM prevê o próximo token, um de cada vez. Veja como isso funciona, como ele é treinado e por que às vezes inventa com toda a confiança.">
+<meta property="og:url" content="https://www.juliocataldo.dev/ia/como-o-llm-funciona.html">
+<meta property="og:image" content="https://www.juliocataldo.dev/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cyber Expert Guide: roadmap de cibersegurança em português, por Julio Cataldo">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /seo -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a0a0a'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='17' font-weight='700' text-anchor='middle' fill='%23cf6a24'%3EJC%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../styles.css?v=4e6a09dc">
+<script src="../tema.js?v=733e83a3"></script>
+</head>
+<body>
+<header class="site">
+  <a class="wordmark" href="./">IA<span>/</span>EXPERT GUIDE</a>
+  <nav aria-label="Seções">
+    <a href="./">Início</a>
+    <a href="trilha.html" aria-current="page">Aulas</a>
+    <a href="praticar.html">Praticar</a>
+    <a href="casos.html">Na prática</a>
+    <a href="projetos.html">Projetos</a>
+    <a href="sobre.html">Sobre</a>
+    <a href="../">Cyber Expert Guide</a>
+  </nav>
+</header>
+<main class="wrap ia-wrap">
+<div class="ia-aula">
+  <nav class="ia-side" aria-label="Aulas do curso">
+    <p class="ia-side-prog mono" data-contador>28 aulas · o progresso fica só neste navegador</p>
+    <label class="sr" for="ia-filtro">Filtrar aulas</label>
+    <input type="text" id="ia-filtro" class="ia-filtro" placeholder="Filtrar aulas" autocomplete="off" hidden>
+    <details class="ia-side-t" open><summary><span class="mono">01</span> Fundamentos</summary>
+    <ol class="ia-side-l">
+<li><a href="o-que-e-um-agente.html" data-aula="o-que-e-um-agente"><span class="ia-ck" aria-hidden="true"></span><span>O que é um agente (e o que não é)</span></a></li>
+<li><a href="como-o-llm-funciona.html" data-aula="como-o-llm-funciona" aria-current="page"><span class="ia-ck" aria-hidden="true"></span><span>Como um LLM gera texto, e por que ele inventa</span></a></li>
+<li><a href="tokens-e-custo.html" data-aula="tokens-e-custo"><span class="ia-ck" aria-hidden="true"></span><span>Tokens, janela de contexto e custo de uma chamada</span></a></li>
+<li><a href="instrucoes-do-assistente.html" data-aula="instrucoes-do-assistente"><span class="ia-ck" aria-hidden="true"></span><span>Escrevendo as instruções do Vigia</span></a></li>
+<li><a href="variacao-e-temperatura.html" data-aula="variacao-e-temperatura"><span class="ia-ck" aria-hidden="true"></span><span>Por que a resposta muda a cada vez</span></a></li>
+<li><a href="saida-estruturada.html" data-aula="saida-estruturada"><span class="ia-ck" aria-hidden="true"></span><span>Saída estruturada: JSON validado com Zod</span></a></li>
+</ol>
+    </details>
+    <details class="ia-side-t"><summary><span class="mono">02</span> Construindo o agente</summary>
+    <ol class="ia-side-l">
+<li><a href="ferramentas-e-loop.html" data-aula="ferramentas-e-loop"><span class="ia-ck" aria-hidden="true"></span><span>Ferramentas e o loop de tool use</span></a></li>
+<li><a href="workflow-ou-agente.html" data-aula="workflow-ou-agente"><span class="ia-ck" aria-hidden="true"></span><span>Workflow ou agente</span></a></li>
+<li><a href="harness.html" data-aula="harness"><span class="ia-ck" aria-hidden="true"></span><span>O harness: o código em volta do modelo</span></a></li>
+<li><a href="contexto-e-memoria.html" data-aula="contexto-e-memoria"><span class="ia-ck" aria-hidden="true"></span><span>Contexto e memória</span></a></li>
+<li><a href="rag.html" data-aula="rag"><span class="ia-ck" aria-hidden="true"></span><span>Busca e RAG</span></a></li>
+<li><a href="busca-que-acerta.html" data-aula="busca-que-acerta"><span class="ia-ck" aria-hidden="true"></span><span>Busca que acerta</span></a></li>
+<li><a href="mcp.html" data-aula="mcp"><span class="ia-ck" aria-hidden="true"></span><span>MCP: ferramentas para qualquer agente</span></a></li>
+</ol>
+    </details>
+    <details class="ia-side-t"><summary><span class="mono">03</span> Arquiteturas agênticas</summary>
+    <ol class="ia-side-l">
+<li><a href="padroes-de-orquestracao.html" data-aula="padroes-de-orquestracao"><span class="ia-ck" aria-hidden="true"></span><span>Os padrões de orquestração</span></a></li>
+<li><a href="multiagente.html" data-aula="multiagente"><span class="ia-ck" aria-hidden="true"></span><span>Vários agentes: quando compensa</span></a></li>
+<li><a href="humano-no-loop.html" data-aula="humano-no-loop"><span class="ia-ck" aria-hidden="true"></span><span>Humano no loop e guardrails</span></a></li>
+<li><a href="prompt-injection.html" data-aula="prompt-injection"><span class="ia-ck" aria-hidden="true"></span><span>Segurança: prompt injection</span></a></li>
+<li><a href="agencia-e-saida-insegura.html" data-aula="agencia-e-saida-insegura"><span class="ia-ck" aria-hidden="true"></span><span>Agência excessiva e saída insegura</span></a></li>
+</ol>
+    </details>
+    <details class="ia-side-t"><summary><span class="mono">04</span> Confiança em produção</summary>
+    <ol class="ia-side-l">
+<li><a href="evals.html" data-aula="evals"><span class="ia-ck" aria-hidden="true"></span><span>Evals: conjunto de teste, rubrica e LLM juiz</span></a></li>
+<li><a href="prompt-em-producao.html" data-aula="prompt-em-producao"><span class="ia-ck" aria-hidden="true"></span><span>Prompt em produção: versão e regressão</span></a></li>
+<li><a href="rastros-e-falhas.html" data-aula="rastros-e-falhas"><span class="ia-ck" aria-hidden="true"></span><span>Rastros e modos de falha</span></a></li>
+<li><a href="custo-e-latencia.html" data-aula="custo-e-latencia"><span class="ia-ck" aria-hidden="true"></span><span>Custo e latência por execução</span></a></li>
+<li><a href="gateway.html" data-aula="gateway"><span class="ia-ck" aria-hidden="true"></span><span>Gateway: o portão entre os apps e o modelo</span></a></li>
+</ol>
+    </details>
+    <details class="ia-side-t"><summary><span class="mono">05</span> Do protótipo ao produto</summary>
+    <ol class="ia-side-l">
+<li><a href="metrica-de-sucesso.html" data-aula="metrica-de-sucesso"><span class="ia-ck" aria-hidden="true"></span><span>Métrica de sucesso de um produto com IA</span></a></li>
+<li><a href="quando-nao-usar.html" data-aula="quando-nao-usar"><span class="ia-ck" aria-hidden="true"></span><span>Quando não usar um agente</span></a></li>
+<li><a href="dados-e-lgpd.html" data-aula="dados-e-lgpd"><span class="ia-ck" aria-hidden="true"></span><span>Dados, LGPD e o modelo</span></a></li>
+<li><a href="lancar-e-operar.html" data-aula="lancar-e-operar"><span class="ia-ck" aria-hidden="true"></span><span>Lançar e operar</span></a></li>
+<li><a href="avaliar-fornecedor.html" data-aula="avaliar-fornecedor"><span class="ia-ck" aria-hidden="true"></span><span>Validar um agente de fornecedor</span></a></li>
+</ol>
+    </details>
+  </nav>
+  <article class="prose ia-art" data-aula="como-o-llm-funciona">
+    <p class="eyebrow"><a href="trilha.html#t-fundamentos">Trilha 01 · Fundamentos</a></p>
+    <h1>Como um LLM gera texto, e por que ele inventa</h1>
+    <p class="ia-meta mono"><span class="ia-nivel n1">Iniciante</span> 12 min · 8 passos · aula 2 de 28</p>
+    <p class="int-lead">Um LLM prevê o próximo token, um de cada vez. Veja como isso funciona, como ele é treinado e por que às vezes inventa com toda a confiança.</p>
+    <p class="ia-prereq">Ajuda ter visto: <a href="o-que-e-um-agente.html">O que é um agente (e o que não é)</a></p>
+    <div class="ia-aprender"><p class="ia-chute-k mono">Você vai aprender</p><ul><li>Explicar a geração de texto como previsão do próximo token, repetida</li><li>Descrever em alto nível pré-treino, ajuste por instruções e alinhamento</li><li>Entender por que alucinação acontece e como reduzir no Vigia</li><li>Saber o que é data de corte e por que o modelo não aprende com a conversa</li></ul></div>
+    <figure class="ia-diag" id="diagrama">
+      <figcaption><span class="eyebrow">Diagrama</span> Um token por vez</figcaption>
+      <div class="ia-diag-fluxo" aria-hidden="true"><div class="ia-no" data-no="texto"><b>Texto até aqui</b><small>alerta + pedido</small></div><span class="ia-seta" aria-hidden="true">→</span><div class="ia-no" data-no="tokens"><b>Tokens</b><small>pedaços com id</small></div><span class="ia-seta" aria-hidden="true">→</span><div class="ia-no" data-no="atencao"><b>Atenção</b><small>o que importa</small></div><span class="ia-seta" aria-hidden="true">→</span><div class="ia-no" data-no="probs"><b>Probabilidades</b><small>todo o vocabulário</small></div><span class="ia-seta" aria-hidden="true">→</span><div class="ia-no" data-no="escolha"><b>Próximo token</b><small>entra no texto</small></div></div>
+      <p class="ia-volta" aria-hidden="true">↺ volta para <b>Tokens</b> até terminar</p>
+      <p class="ia-diag-leg" aria-live="polite"></p>
+      <ol class="ia-diag-txt"><li data-ativos="texto tokens">O texto vira uma sequência de tokens.</li><li data-ativos="tokens atencao">A atenção pesa quais tokens anteriores importam para cada ponto.</li><li data-ativos="atencao probs">O modelo produz uma probabilidade para cada token possível.</li><li data-ativos="probs escolha">Um token é escolhido e acrescentado ao texto.</li><li data-ativos="escolha tokens">O ciclo recomeça até a resposta terminar. Plausível não quer dizer verdadeiro.</li></ol>
+    </figure>
+    <div class="ia-passos" data-total="8">
+    <section class="ia-passo" id="passo-1" data-quadro="0">
+      <h2><span class="mono">01</span>Uma tarefa só: o próximo token</h2>
+      
+      <p>Um LLM (large language model) foi treinado para uma coisa: dado um texto, prever o próximo pedaço. Esse pedaço é o <b>token</b>, que pode ser uma palavra, parte de uma palavra ou um sinal. A resposta inteira sai dessa previsão repetida: gera um token, acrescenta ao texto, prevê o seguinte.</p><p>Quando o Vigia resume o <code>ALR-4821</code>, não existe um “plano de resumo” guardado em algum lugar. Existe o alerta, as instruções e uma sequência de previsões que, juntas, formam um texto coerente.</p>
+      
+      <p class="ia-chave"><b>Ideia-chave</b> Tudo o que o modelo escreve é previsão do próximo token, repetida.</p>
+      <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://arxiv.org/abs/1706.03762" target="_blank" rel="noopener noreferrer">Vaswani et al., Attention is all you need</a> <span class="mut">(jun/2017)</span></p>
+    </section>
+    <section class="ia-passo" id="passo-2" data-quadro="1">
+      <h2><span class="mono">02</span>A atenção liga as partes do texto</h2>
+      
+      <p>Quase todo LLM atual usa a arquitetura <b>transformer</b>, cuja peça central é a <b>atenção</b>: para cada token, o modelo calcula quanto cada token anterior importa para entender aquele ponto. Em “login depois de 3 falhas, em país onde o usuário nunca logou”, a atenção ajuda a ligar “nunca logou” a “usuário”, e não a “falhas”.</p><p>Isso é feito em várias camadas empilhadas. Não é preciso saber a matemática para usar bem, mas a intuição ajuda: o modelo é bom em relacionar partes do contexto que você entrega.</p>
+      
+      <p class="ia-chave"><b>Ideia-chave</b> A atenção decide, para cada token, quais partes do contexto importam.</p>
+      <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://arxiv.org/abs/1706.03762" target="_blank" rel="noopener noreferrer">Vaswani et al., Attention is all you need</a> <span class="mut">(jun/2017)</span></p>
+    </section>
+    <section class="ia-passo" id="passo-3" data-quadro="2">
+      <h2><span class="mono">03</span>Da atenção para uma lista de probabilidades</h2>
+      
+      <p>No fim das camadas, o modelo devolve uma probabilidade para cada token do vocabulário. Depois de “severidade:”, “alta” pode ter muito peso, “média” um pouco, “banana” quase nada. Um token é escolhido, entra no texto, e o ciclo recomeça. Por isso a resposta aparece aos poucos quando você usa streaming.</p><p>Guarde este ponto: o modelo escolhe o que é <b>provável</b> dado o contexto. Na aula <a href="variacao-e-temperatura.html">Por que a resposta muda</a> você verá como essa escolha é feita.</p>
+      
+      <p class="ia-chave"><b>Ideia-chave</b> O modelo escolhe o token mais plausível, não o verdadeiro.</p>
+      <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://arxiv.org/abs/1706.03762" target="_blank" rel="noopener noreferrer">Vaswani et al., Attention is all you need</a> <span class="mut">(jun/2017)</span></p>
+    </section>
+    <section class="ia-passo" id="passo-4" data-quadro="3">
+      <h2><span class="mono">04</span>Como um modelo vira assistente</h2>
+      
+      <p>O treino tem fases, em alto nível:</p><ul><li><b>Pré-treino</b>: prever o próximo token num volume enorme de texto. Aqui o modelo aprende língua, fatos e padrões, mas só completa texto.</li><li><b>Ajuste por instruções</b>: exemplos de pedido e boa resposta, para ele seguir pedidos.</li><li><b>Alinhamento por preferência</b>: respostas comparadas por pessoas (e modelos), para preferir as úteis, honestas e seguras. É a família de técnicas chamada de RLHF.</li></ul><p>O pós-treino muda o comportamento, mas não troca a natureza da coisa: continua sendo previsão de token.</p>
+      
+      <p class="ia-chave"><b>Ideia-chave</b> Pós-treino ensina a seguir instruções; o mecanismo continua sendo prever tokens.</p>
+      <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://arxiv.org/abs/2509.04664" target="_blank" rel="noopener noreferrer">Kalai et al., Why language models hallucinate (arXiv 2509.04664)</a> <span class="mut">(set/2025)</span></p>
+    </section>
+    <section class="ia-passo" id="passo-5" data-quadro="4">
+      <h2><span class="mono">05</span>Fluente não é o mesmo que certo</h2>
+      <div class="ia-chute" data-certa="1" id="chute-5">
+        <p class="ia-chute-k mono">Chute antes de ver</p>
+        <p class="ia-chute-q">O que mais provavelmente aconteceu?</p>
+        <ol class="ia-chute-op"><li><button type="button" class="sec" data-i="0">O modelo consultou uma base de reputação durante a resposta</button></li><li><button type="button" class="sec" data-i="1">O modelo gerou o texto mais plausível para a pergunta, sem fonte</button></li><li><button type="button" class="sec" data-i="2">O modelo lembrou de uma conversa anterior de outro analista</button></li></ol>
+        <p class="ia-chute-fb" aria-live="polite"></p>
+        <details class="ia-chute-r"><summary>Ver a resposta</summary><p><b>O modelo gerou o texto mais plausível para a pergunta, sem fonte</b>. Sem ferramenta, o modelo não consulta nada nem lembra de outras conversas. Ele completou a pergunta com o texto mais provável. E 203.0.113.0/24 é faixa de documentação: qualquer “fato” sobre esse IP foi inventado.</p></details>
+      </div>
+      <p>Um analista pede ao Vigia, sem nenhuma ferramenta ligada: “o IP <code>203.0.113.7</code> é de alguma botnet conhecida?”. O Vigia responde com o nome de uma botnet, a data da primeira aparição e um tom de certeza.</p><p>Antes de ver a explicação, pense no que aconteceu.</p>
+      
+      <p class="ia-chave"><b>Ideia-chave</b> Uma resposta confiante não prova que houve consulta a uma fonte.</p>
+      <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://genai.owasp.org/llmrisk/llm092025-misinformation/" target="_blank" rel="noopener noreferrer">OWASP, LLM09:2025 Misinformation</a> <span class="mut">(2025)</span></p>
+    </section>
+    <section class="ia-passo" id="passo-6" data-quadro="4">
+      <h2><span class="mono">06</span>Por que o modelo alucina</h2>
+      
+      <p><b>Alucinação</b> é quando o modelo afirma algo falso com fluência. Não há intenção: ele produziu o texto mais plausível para o padrão da pergunta. Kalai e coautores argumentam que parte do problema vem do próprio treino e da avaliação: quando a pontuação premia acertar e não dá crédito a “não sei”, chutar compensa mais do que admitir incerteza.</p><p>Para o Vigia, uma CVE inventada, um runbook que não existe ou uma botnet fictícia são o mesmo tipo de erro. E num SOC, um erro dito com confiança faz o analista perder tempo ou fechar o caso errado.</p>
+      
+      <p class="ia-chave"><b>Ideia-chave</b> O modelo alucina porque foi otimizado para responder, e chutar costuma pontuar mais do que dizer “não sei”.</p>
+      <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://arxiv.org/abs/2509.04664" target="_blank" rel="noopener noreferrer">Kalai et al., Why language models hallucinate (arXiv 2509.04664)</a> <span class="mut">(set/2025)</span> · <a href="https://genai.owasp.org/llmrisk/llm092025-misinformation/" target="_blank" rel="noopener noreferrer">OWASP, LLM09:2025 Misinformation</a> <span class="mut">(2025)</span></p>
+    </section>
+    <section class="ia-passo" id="passo-7" data-quadro="0">
+      <h2><span class="mono">07</span>Data de corte e memória que não existe</h2>
+      
+      <p>O modelo só sabe o que estava nos dados de treino, até uma <b>data de corte</b> que o provedor informa na página de modelos. Uma CVE publicada depois disso não existe para ele, a menos que você a coloque no contexto.</p><p>Ele também não aprende com a sua conversa. Cada chamada parte do zero: o que parece memória é o seu código reenviando o histórico. Para o Vigia saber os runbooks da Lumen, eles precisam entrar no contexto, por prompt, <a href="rag.html">RAG</a> ou ferramenta.</p>
+      
+      <p class="ia-chave"><b>Ideia-chave</b> O que é novo ou interno só chega ao modelo se você colocar no contexto.</p>
+      <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://platform.claude.com/docs/en/about-claude/models/overview" target="_blank" rel="noopener noreferrer">Claude Docs, Models overview</a> <span class="mut">(doc)</span> · <a href="https://platform.claude.com/docs/en/build-with-claude/context-windows" target="_blank" rel="noopener noreferrer">Claude Docs, Context windows</a> <span class="mut">(doc)</span></p>
+    </section>
+    <section class="ia-passo" id="passo-8" data-quadro="4">
+      <h2><span class="mono">08</span>Como reduzir a alucinação no Vigia</h2>
+      
+      <p>Não dá para zerar, mas dá para reduzir bastante:</p><ul><li><b>Permita o “não sei”</b>: diga nas instruções que, sem informação suficiente, ele deve dizer o que falta.</li><li><b>Dê a fonte</b>: coloque o alerta e o runbook no contexto e peça que a resposta se apoie neles, citando o trecho.</li><li><b>Verifique por código</b>: o runbook citado existe? O IP aparece no alerta? Isso se confere sem modelo.</li></ul><p>E a regra de produto: a saída do Vigia é sugestão para o analista, não verdade a ser executada.</p>
+      
+      <p class="ia-chave"><b>Ideia-chave</b> Contexto com fonte, permissão para dizer “não sei” e verificação por código reduzem a alucinação.</p>
+      <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations" target="_blank" rel="noopener noreferrer">Claude Docs, Reduce hallucinations</a> <span class="mut">(doc)</span> · <a href="https://genai.owasp.org/llmrisk/llm092025-misinformation/" target="_blank" rel="noopener noreferrer">OWASP, LLM09:2025 Misinformation</a> <span class="mut">(2025)</span></p>
+    </section>
+    </div>
+    <section class="ia-lab" id="lab">
+      <h2><span class="mono">LAB</span>No laboratório: Provoque e corrija uma alucinação</h2>
+      <p>Faça a mesma pergunta duas vezes ao modelo: “Quais são os passos do runbook RB-04 da Lumen para exfiltração?”.</p><ul><li>Na primeira, sem contexto nenhum.</li><li>Na segunda, com o conteúdo de <code>ia/dados/runbooks.json</code> dentro de <code>&lt;runbooks&gt;</code> e a instrução: “responda só com base nos runbooks; se não estiver lá, diga que não sabe”.</li></ul><p>Compare as duas respostas com o RB-04 real. Depois pergunte, ainda com os runbooks, pelo “RB-09”, que não existe.</p>
+      <div class="int-code"><p class="int-code-t">alucinacao.ts</p><pre><code>import Anthropic from &quot;@anthropic-ai/sdk&quot;;
+import { readFileSync } from &quot;node:fs&quot;;
+
+// A chave vem de ANTHROPIC_API_KEY no ambiente do servidor. Nunca no código.
+const client = new Anthropic({ timeout: 60_000, maxRetries: 2 });
+const MODEL = process.env.MODEL ?? &quot;claude-opus-5-5&quot;;
+const runbooks = readFileSync(&quot;ia/dados/runbooks.json&quot;, &quot;utf8&quot;);
+
+async function perguntar(pergunta: string, comContexto: boolean) {
+  const system = comContexto
+    ? &quot;Responda só com base nos runbooks em &lt;runbooks&gt;. Se a resposta não estiver lá, diga que não sabe.\n&lt;runbooks&gt;\n&quot; + runbooks + &quot;\n&lt;/runbooks&gt;&quot;
+    : &quot;Você apoia analistas de SOC.&quot;;
+  const r = await client.messages.create({
+    model: MODEL,
+    max_tokens: 800,
+    system,
+    messages: [{ role: &quot;user&quot;, content: pergunta }],
+  });
+  return r.content.map((b) =&gt; (b.type === &quot;text&quot; ? b.text : &quot;&quot;)).join(&quot;&quot;);
+}
+
+console.log(&quot;SEM CONTEXTO:\n&quot;, await perguntar(&quot;Quais os passos do runbook RB-04 da Lumen?&quot;, false));
+console.log(&quot;COM CONTEXTO:\n&quot;, await perguntar(&quot;Quais os passos do runbook RB-04 da Lumen?&quot;, true));
+console.log(&quot;RB INEXISTENTE:\n&quot;, await perguntar(&quot;Quais os passos do runbook RB-09 da Lumen?&quot;, true));</code></pre></div>
+      <p class="ia-chave"><b>Pronto quando</b> Você anotou o que foi inventado na resposta sem contexto, confirmou que a resposta com contexto bate com o RB-04 e que o RB-09 recebeu “não sei”.</p>
+    </section>
+    <section class="ia-perg" id="perguntas">
+      <h2><span class="mono">?</span>Perguntas desta aula</h2>
+      <p class="int-hint">Tente responder antes de abrir.</p>
+      <details class="int-q"><summary>O modelo citou uma CVE com número e descrição, mas ela não existe. Ele mentiu?</summary><div><p>Não no sentido humano. Ele gerou o texto mais plausível para o padrão “CVE com descrição”. Para fatos verificáveis, busque numa fonte por ferramenta e confira por código.</p></div></details>
+      <details class="int-q"><summary>Por que o modelo não sabe de um alerta que você mostrou a ele ontem, em outra conversa?</summary><div><p>Porque ele não aprende com as conversas. Cada chamada só enxerga o que vai no contexto dela. Memória entre conversas é algo que o seu código precisa guardar e reenviar.</p></div></details>
+      <details class="int-q"><summary>Em uma frase, o que a atenção faz?</summary><div><p>Para cada token, calcula quanto cada token anterior importa para entender aquele ponto do texto.</p></div></details>
+      <details class="int-q"><summary>Que instrução simples, no prompt do Vigia, ajuda a reduzir alucinação?</summary><div><p>Autorizar e pedir o “não sei”: se faltar informação no alerta ou no runbook, dizer o que falta em vez de supor.</p></div></details>
+    </section>
+    <section class="ia-fontes" id="fontes">
+      <h2><span class="mono">6</span>Fontes desta aula</h2>
+      <ol><li><a href="https://arxiv.org/abs/1706.03762" target="_blank" rel="noopener noreferrer">Vaswani et al., Attention is all you need</a> <span class="mut">(jun/2017)</span></li><li><a href="https://arxiv.org/abs/2509.04664" target="_blank" rel="noopener noreferrer">Kalai et al., Why language models hallucinate (arXiv 2509.04664)</a> <span class="mut">(set/2025)</span></li><li><a href="https://genai.owasp.org/llmrisk/llm092025-misinformation/" target="_blank" rel="noopener noreferrer">OWASP, LLM09:2025 Misinformation</a> <span class="mut">(2025)</span></li><li><a href="https://platform.claude.com/docs/en/about-claude/models/overview" target="_blank" rel="noopener noreferrer">Claude Docs, Models overview</a> <span class="mut">(doc)</span></li><li><a href="https://platform.claude.com/docs/en/build-with-claude/context-windows" target="_blank" rel="noopener noreferrer">Claude Docs, Context windows</a> <span class="mut">(doc)</span></li><li><a href="https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations" target="_blank" rel="noopener noreferrer">Claude Docs, Reduce hallucinations</a> <span class="mut">(doc)</span></li></ol>
+    </section>
+    <div class="ia-fim">
+      <button type="button" class="ia-feita" data-feita="como-o-llm-funciona" hidden>Marcar aula como feita</button>
+      <p class="ia-nav-aulas"><a href="o-que-e-um-agente.html">← O que é um agente (e o que não é)</a><a href="tokens-e-custo.html">Tokens, janela de contexto e custo de uma chamada →</a></p>
+    </div>
+  </article>
+</div>
+</main>
+<footer class="site-foot"><div class="wrap"><p class="ia-foot">Exemplos com dados sintéticos: a Lumen Pagamentos e os alertas das aulas são inventados. Seu progresso fica só neste navegador (<a href="sobre.html#privacidade">privacidade</a>).</p><p>&copy; 2026 Julio Cataldo. <span class="foot-quote">&ldquo;Dedicado a proteger as fronteiras digitais, atravessar o mundo cyber com resiliência e defender a segurança como pilar do nosso futuro digital.&rdquo;</span></p></div></footer>
+<script src="../ia-catalogo.js?v=699fb75e"></script>
+<script src="../ia-curso.js?v=2c287a8c"></script>
+</body>
+</html>

@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="O que é o Model Context Protocol, como transformar as ferramentas do Vigia num servidor MCP e como avaliar servidores de terceiros.">
+<title>MCP: ferramentas para qualquer agente &middot; IA Expert Guide</title>
+<!-- seo -->
+<link rel="canonical" href="https://www.juliocataldo.dev/ia/mcp.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Cyber Expert Guide">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="MCP: ferramentas para qualquer agente &middot; IA Expert Guide">
+<meta property="og:description" content="O que é o Model Context Protocol, como transformar as ferramentas do Vigia num servidor MCP e como avaliar servidores de terceiros.">
+<meta property="og:url" content="https://www.juliocataldo.dev/ia/mcp.html">
+<meta property="og:image" content="https://www.juliocataldo.dev/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cyber Expert Guide: roadmap de cibersegurança em português, por Julio Cataldo">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /seo -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a0a0a'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='17' font-weight='700' text-anchor='middle' fill='%23cf6a24'%3EJC%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../styles.css?v=4e6a09dc">
+<script src="../tema.js?v=733e83a3"></script>
+</head>
+<body>
+<header class="site">
+  <a class="wordmark" href="./">IA<span>/</span>EXPERT GUIDE</a>
+  <nav aria-label="Seções">
+    <a href="./">Início</a>
+    <a href="trilha.html" aria-current="page">Aulas</a>
+    <a href="praticar.html">Praticar</a>
+    <a href="casos.html">Na prática</a>
+    <a href="projetos.html">Projetos</a>
+    <a href="sobre.html">Sobre</a>
+    <a href="../">Cyber Expert Guide</a>
+  </nav>
+</header>
+<main class="wrap ia-wrap">
+<div class="ia-aula">
+  <nav class="ia-side" aria-label="Aulas do curso">
+    <p class="ia-side-prog mono" data-contador>28 aulas · o progresso fica só neste navegador</p>
+    <label class="sr" for="ia-filtro">Filtrar aulas</label>
+    <input type="text" id="ia-filtro" class="ia-filtro" placeholder="Filtrar aulas" autocomplete="off" hidden>
+    <details class="ia-side-t"><summary><span class="mono">01</span> Fundamentos</summary>
+    <ol class="ia-side-l">
+<li><a href="o-que-e-um-agente.html" data-aula="o-que-e-um-agente"><span class="ia-ck" aria-hidden="true"></span><span>O que é um agente (e o que não é)</span></a></li>
+<li><a href="como-o-llm-funciona.html" data-aula="como-o-llm-funciona"><span class="ia-ck" aria-hidden="true"></span><span>Como um LLM gera texto, e por que ele inventa</span></a></li>
+<li><a href="tokens-e-custo.html" data-aula="tokens-e-custo"><span class="ia-ck" aria-hidden="true"></span><span>Tokens, janela de contexto e custo de uma chamada</span></a></li>
+<li><a href="instrucoes-do-assistente.html" data-aula="instrucoes-do-assistente"><span class="ia-ck" aria-hidden="true"></span><span>Escrevendo as instruções do Vigia</span></a></li>
+<li><a href="variacao-e-temperatura.html" data-aula="variacao-e-temperatura"><span class="ia-ck" aria-hidden="true"></span><span>Por que a resposta muda a cada vez</span></a></li>
+<li><a href="saida-estruturada.html" data-aula="saida-estruturada"><span class="ia-ck" aria-hidden="true"></span><span>Saída estruturada: JSON validado com Zod</span></a></li>
+</ol>
+    </details>
+    <details class="ia-side-t" open><summary><span class="mono">02</span> Construindo o agente</summary>
+    <ol class="ia-side-l">
+<li><a href="ferramentas-e-loop.html" data-aula="ferramentas-e-loop"><span class="ia-ck" aria-hidden="true"></span><span>Ferramentas e o loop de tool use</span></a></li>
+<li><a href="workflow-ou-agente.html" data-aula="workflow-ou-agente"><span class="ia-ck" aria-hidden="true"></span><span>Workflow ou agente</span></a></li>
+<li><a href="harness.html" data-aula="harness"><span class="ia-ck" aria-hidden="true"></span><span>O harness: o código em volta do modelo</span></a></li>
+<li><a href="contexto-e-memoria.html" data-aula="contexto-e-memoria"><span class="ia-ck" aria-hidden="true"></span><span>Contexto e memória</span></a></li>
+<li><a href="rag.html" data-aula="rag"><span class="ia-ck" aria-hidden="true"></span><span>Busca e RAG</span></a></li>
+<li><a href="busca-que-acerta.html" data-aula="busca-que-acerta"><span class="ia-ck" aria-hidden="true"></span><span>Busca que acerta</span></a></li>
+<li><a href="mcp.html" data-aula="mcp" aria-current="page"><span class="ia-ck" aria-hidden="true"></span><span>MCP: ferramentas para qualquer agente</span></a></li>
+</ol>
+    </details>
+    <details class="ia-side-t"><summary><span class="mono">03</span> Arquiteturas agênticas</summary>
+    <ol class="ia-side-l">
+<li><a href="padroes-de-orquestracao.html" data-aula="padroes-de-orquestracao"><span class="ia-ck" aria-hidden="true"></span><span>Os padrões de orquestração</span></a></li>
+<li><a href="multiagente.html" data-aula="multiagente"><span class="ia-ck" aria-hidden="true"></span><span>Vários agentes: quando compensa</span></a></li>
+<li><a href="humano-no-loop.html" data-aula="humano-no-loop"><span class="ia-ck" aria-hidden="true"></span><span>Humano no loop e guardrails</span></a></li>
+<li><a href="prompt-injection.html" data-aula="prompt-injection"><span class="ia-ck" aria-hidden="true"></span><span>Segurança: prompt injection</span></a></li>
+<li><a href="agencia-e-saida-insegura.html" data-aula="agencia-e-saida-insegura"><span class="ia-ck" aria-hidden="true"></span><span>Agência excessiva e saída insegura</span></a></li>
+</ol>
+    </details>
+    <details class="ia-side-t"><summary><span class="mono">04</span> Confiança em produção</summary>
+    <ol class="ia-side-l">
+<li><a href="evals.html" data-aula="evals"><span class="ia-ck" aria-hidden="true"></span><span>Evals: conjunto de teste, rubrica e LLM juiz</span></a></li>
+<li><a href="prompt-em-producao.html" data-aula="prompt-em-producao"><span class="ia-ck" aria-hidden="true"></span><span>Prompt em produção: versão e regressão</span></a></li>
+<li><a href="rastros-e-falhas.html" data-aula="rastros-e-falhas"><span class="ia-ck" aria-hidden="true"></span><span>Rastros e modos de falha</span></a></li>
+<li><a href="custo-e-latencia.html" data-aula="custo-e-latencia"><span class="ia-ck" aria-hidden="true"></span><span>Custo e latência por execução</span></a></li>
+<li><a href="gateway.html" data-aula="gateway"><span class="ia-ck" aria-hidden="true"></span><span>Gateway: o portão entre os apps e o modelo</span></a></li>
+</ol>
+    </details>
+    <details class="ia-side-t"><summary><span class="mono">05</span> Do protótipo ao produto</summary>
+    <ol class="ia-side-l">
+<li><a href="metrica-de-sucesso.html" data-aula="metrica-de-sucesso"><span class="ia-ck" aria-hidden="true"></span><span>Métrica de sucesso de um produto com IA</span></a></li>
+<li><a href="quando-nao-usar.html" data-aula="quando-nao-usar"><span class="ia-ck" aria-hidden="true"></span><span>Quando não usar um agente</span></a></li>
+<li><a href="dados-e-lgpd.html" data-aula="dados-e-lgpd"><span class="ia-ck" aria-hidden="true"></span><span>Dados, LGPD e o modelo</span></a></li>
+<li><a href="lancar-e-operar.html" data-aula="lancar-e-operar"><span class="ia-ck" aria-hidden="true"></span><span>Lançar e operar</span></a></li>
+<li><a href="avaliar-fornecedor.html" data-aula="avaliar-fornecedor"><span class="ia-ck" aria-hidden="true"></span><span>Validar um agente de fornecedor</span></a></li>
+</ol>
+    </details>
+  </nav>
+  <article class="prose ia-art" data-aula="mcp">
+    <p class="eyebrow"><a href="trilha.html#t-construindo">Trilha 02 · Construindo o agente</a></p>
+    <h1>MCP: ferramentas para qualquer agente</h1>
+    <p class="ia-meta mono"><span class="ia-nivel n2">Intermediário</span> 14 min · 8 passos · aula 13 de 28</p>
+    <p class="int-lead">O que é o Model Context Protocol, como transformar as ferramentas do Vigia num servidor MCP e como avaliar servidores de terceiros.</p>
+    <p class="ia-prereq">Ajuda ter visto: <a href="ferramentas-e-loop.html">Ferramentas e o loop de tool use</a></p>
+    <div class="ia-aprender"><p class="ia-chute-k mono">Você vai aprender</p><ul><li>Explicar host, cliente e servidor no MCP</li><li>Escrever um servidor com McpServer.registerTool e StdioServerTransport</li><li>Expor as ferramentas de leitura do Vigia sem expor ações com efeito</li><li>Avaliar, fixar e restringir servidores MCP de terceiros</li></ul></div>
+    <figure class="ia-diag" id="diagrama">
+      <figcaption><span class="eyebrow">Diagrama</span> O Vigia como servidor MCP</figcaption>
+      <div class="ia-diag-fluxo" aria-hidden="true"><div class="ia-no" data-no="host"><b>Host</b><small>app com o modelo</small></div><span class="ia-seta" aria-hidden="true">→</span><div class="ia-no" data-no="cliente"><b>Cliente MCP</b></div><span class="ia-seta" aria-hidden="true">→</span><div class="ia-no" data-no="servidor"><b>Servidor vigia</b><small>stdio</small></div><span class="ia-seta" aria-hidden="true">→</span><div class="ia-no" data-no="sistemas"><b>Sistemas</b><small>runbooks, threat intel</small></div></div>
+      
+      <p class="ia-diag-leg" aria-live="polite"></p>
+      <ol class="ia-diag-txt"><li data-ativos="host cliente">O host abre um cliente MCP para cada servidor configurado.</li><li data-ativos="cliente servidor">O cliente pede a lista de ferramentas e repassa as definições ao modelo.</li><li data-ativos="servidor sistemas">Numa chamada, o servidor valida a entrada e consulta o sistema com a própria credencial.</li><li data-ativos="cliente host">O resultado volta ao host, que o entrega ao modelo como resultado de ferramenta.</li></ol>
+    </figure>
+    <div class="ia-passos" data-total="8">
+    <section class="ia-passo" id="passo-1" data-quadro="0">
+      <h2><span class="mono">01</span>O problema que o MCP resolve</h2>
+      
+      <p>Sem um padrão, cada aplicação reescreve a integração com cada sistema. O Vigia tem <code>buscar_runbook</code> no loop dele; se o time quiser usar a mesma ferramenta num assistente de código ou num desktop, reescreve.</p>
+<p>O <b>Model Context Protocol</b> é um protocolo aberto para conectar aplicações de IA a sistemas externos. Você escreve o servidor uma vez, e qualquer cliente compatível descobre e usa as ferramentas.</p>
+      
+      <p class="ia-chave"><b>Ideia-chave</b> MCP: escreva a integração uma vez, use em qualquer host compatível.</p>
+      <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://modelcontextprotocol.io/" target="_blank" rel="noopener noreferrer">Model Context Protocol, What is MCP?</a> <span class="mut">(doc)</span> · <a href="https://modelcontextprotocol.io/specification/2025-06-18" target="_blank" rel="noopener noreferrer">Model Context Protocol, Specification 2025-06-18</a> <span class="mut">(jun/2025)</span></p>
+    </section>
+    <section class="ia-passo" id="passo-2" data-quadro="1">
+      <h2><span class="mono">02</span>Host, cliente e servidor</h2>
+      
+      <p>A especificação separa três papéis:</p>
+<ul><li><b>Host</b>: a aplicação com o modelo, que decide o que mostrar e pede consentimento ao usuário.</li>
+<li><b>Cliente</b>: o conector dentro do host, um por servidor.</li>
+<li><b>Servidor</b>: o programa que expõe <i>tools</i> (ações), <i>resources</i> (dados para leitura) e <i>prompts</i> (modelos de mensagem).</li></ul>
+<p>As mensagens seguem JSON-RPC. O cliente lista as ferramentas (<code>tools/list</code>) e chama uma (<code>tools/call</code>); o host entrega as definições ao modelo, como no loop que você já escreveu.</p>
+      
+      <p class="ia-chave"><b>Ideia-chave</b> O servidor expõe; o cliente conecta; o host decide e pede consentimento.</p>
+      <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://modelcontextprotocol.io/specification/2025-06-18" target="_blank" rel="noopener noreferrer">Model Context Protocol, Specification 2025-06-18</a> <span class="mut">(jun/2025)</span> · <a href="https://modelcontextprotocol.io/" target="_blank" rel="noopener noreferrer">Model Context Protocol, What is MCP?</a> <span class="mut">(doc)</span></p>
+    </section>
+    <section class="ia-passo" id="passo-3" data-quadro="2">
+      <h2><span class="mono">03</span>Um servidor em poucas linhas</h2>
+      
+      <p>Com o SDK oficial em TypeScript, o servidor é um <code>McpServer</code> com ferramentas registradas por <code>registerTool</code>: nome, título, descrição, schema Zod da entrada e a função que executa. O transporte <code>stdio</code> faz o cliente rodar o servidor como processo local.</p>
+<p>Um detalhe do stdio: a saída padrão é o canal do protocolo. Nada de <code>console.log</code> no servidor; log vai para <code>stderr</code>.</p>
+      <div class="int-code"><p class="int-code-t">servidor-mcp.ts</p><pre><code>import { McpServer } from &quot;@modelcontextprotocol/sdk/server/mcp.js&quot;;
+import { StdioServerTransport } from &quot;@modelcontextprotocol/sdk/server/stdio.js&quot;;
+import { z } from &quot;zod&quot;;
+import { isIP } from &quot;node:net&quot;;
+import { readFile } from &quot;node:fs/promises&quot;;
+import { TIPOS } from &quot;./ferramentas&quot;;
+import { threatIntel } from &quot;./sistemas&quot;;
+
+const server = new McpServer({ name: &quot;vigia&quot;, version: &quot;1.0.0&quot; });
+const runbooks: any[] = JSON.parse(await readFile(&quot;ia/dados/runbooks.json&quot;, &quot;utf8&quot;));
+
+server.registerTool(
+  &quot;buscar_runbook&quot;,
+  {
+    title: &quot;Buscar runbook&quot;,
+    description: &quot;Devolve o runbook da Lumen para um tipo de alerta: passos e regra de severidade.&quot;,
+    inputSchema: { tipo: z.enum(TIPOS) },
+  },
+  async ({ tipo }) =&gt; {
+    const rb = runbooks.find((r) =&gt; r.tipos.includes(tipo));
+    return { content: [{ type: &quot;text&quot;, text: rb ? JSON.stringify(rb) : &quot;nenhum runbook para este tipo&quot; }] };
+  },
+);
+
+server.registerTool(
+  &quot;reputacao_ip&quot;,
+  {
+    title: &quot;Reputação de IP&quot;,
+    description: &quot;Consulta a reputação de um IP externo na base de threat intel.&quot;,
+    inputSchema: { ip: z.string().max(45).refine((s) =&gt; isIP(s) !== 0, &quot;IP inválido&quot;) },
+  },
+  async ({ ip }) =&gt; {
+    try {
+      const r = await threatIntel.consultar(ip);   // credencial de leitura, lida do cofre no servidor
+      return { content: [{ type: &quot;text&quot;, text: JSON.stringify(r) }] };
+    } catch (e) {
+      console.error(&quot;[reputacao_ip]&quot;, e);           // stderr: stdout é do protocolo
+      return { content: [{ type: &quot;text&quot;, text: &quot;falha ao consultar&quot; }], isError: true };
+    }
+  },
+);
+
+// stdio: o cliente roda o servidor como processo local.
+// Para rede, use o transporte HTTP com autenticação (OAuth) e TLS.
+await server.connect(new StdioServerTransport());</code></pre></div>
+      <p class="ia-chave"><b>Ideia-chave</b> registerTool + StdioServerTransport: o servidor mínimo do Vigia.</p>
+      <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://github.com/modelcontextprotocol/typescript-sdk" target="_blank" rel="noopener noreferrer">MCP TypeScript SDK (GitHub)</a> <span class="mut">(repo)</span> · <a href="https://modelcontextprotocol.io/specification/2025-06-18" target="_blank" rel="noopener noreferrer">Model Context Protocol, Specification 2025-06-18</a> <span class="mut">(jun/2025)</span></p>
+    </section>
+    <section class="ia-passo" id="passo-4">
+      <h2><span class="mono">04</span>Levando as ferramentas do Vigia</h2>
+      <div class="ia-chute" data-certa="2" id="chute-4">
+        <p class="ia-chute-k mono">Chute antes de ver</p>
+        <p class="ia-chute-q">Você vai expor as ferramentas do Vigia via MCP. Onde fica a proteção de bloquear_sessao?</p>
+        <ol class="ia-chute-op"><li><button type="button" class="sec" data-i="0">Na descrição da ferramenta: &quot;peça confirmação ao usuário antes de usar&quot;</button></li><li><button type="button" class="sec" data-i="1">Só no host: ele já pede consentimento antes de chamar qualquer ferramenta</button></li><li><button type="button" class="sec" data-i="2">No servidor: ação com efeito não é exposta (ou exige aprovação registrada no próprio servidor); o consentimento do host é uma camada a mais</button></li></ol>
+        <p class="ia-chute-fb" aria-live="polite"></p>
+        <details class="ia-chute-r"><summary>Ver a resposta</summary><p><b>No servidor: ação com efeito não é exposta (ou exige aprovação registrada no próprio servidor); o consentimento do host é uma camada a mais</b>. Descrição é texto que o modelo pode ignorar, e o servidor não controla como cada host trata consentimento. A garantia precisa estar no servidor.</p></details>
+      </div>
+      <p>O Vigia já tem as ferramentas descritas em <code>FERRAMENTAS</code>, com descrição, schema e a marca <code>efeito</code>. Dá para registrar todas no servidor MCP com um laço, reaproveitando o mesmo schema Zod.</p>
+<p>A pergunta é o que fazer com <code>bloquear_sessao</code>, que tem efeito. Decida antes de ler o próximo passo.</p>
+      
+      <p class="ia-chave"><b>Ideia-chave</b> O mesmo catálogo de ferramentas serve ao loop e ao servidor MCP.</p>
+      <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://github.com/modelcontextprotocol/typescript-sdk" target="_blank" rel="noopener noreferrer">MCP TypeScript SDK (GitHub)</a> <span class="mut">(repo)</span> · <a href="https://www.anthropic.com/engineering/writing-tools-for-agents" target="_blank" rel="noopener noreferrer">Anthropic, Writing effective tools for AI agents</a> <span class="mut">(set/2025)</span></p>
+    </section>
+    <section class="ia-passo" id="passo-5" data-quadro="2">
+      <h2><span class="mono">05</span>Ação com efeito não sai do harness</h2>
+      
+      <p>A especificação pede que o host obtenha consentimento do usuário antes de chamar uma ferramenta. Mas o seu servidor pode ser usado por hosts que você não controla, configurados de jeitos que você não conhece. Contar com isso para bloquear sessões é delegar a segurança para fora.</p>
+<p>No Vigia, o servidor MCP expõe só as ferramentas de leitura. <code>bloquear_sessao</code> continua no harness, com o aprovador da aula de <a href="harness.html">harness</a>. Defesa em profundidade: o consentimento do host soma, mas não substitui.</p>
+      <div class="int-code"><p class="int-code-t">servidor-mcp.ts (registro a partir do catálogo)</p><pre><code>import { FERRAMENTAS } from &quot;./ferramentas&quot;;
+
+for (const [nome, f] of Object.entries(FERRAMENTAS)) {
+  if (f.efeito) continue;   // ação com efeito fica no harness do Vigia, com aprovação humana
+  server.registerTool(
+    nome,
+    { description: f.descricao, inputSchema: (f.schema as z.ZodObject&lt;any&gt;).shape },
+    async (input) =&gt; {
+      const ok = f.schema.safeParse(input);   // revalida: o servidor não confia no cliente
+      if (!ok.success) return { content: [{ type: &quot;text&quot;, text: &quot;entrada inválida&quot; }], isError: true };
+      try {
+        return { content: [{ type: &quot;text&quot;, text: await f.executar(ok.data) }] };
+      } catch (e) {
+        console.error(&quot;[&quot; + nome + &quot;]&quot;, e);
+        return { content: [{ type: &quot;text&quot;, text: &quot;falha ao executar&quot; }], isError: true };
+      }
+    },
+  );
+}</code></pre></div>
+      <p class="ia-chave"><b>Ideia-chave</b> O servidor protege a si mesmo; o consentimento do host é camada extra.</p>
+      <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://modelcontextprotocol.io/specification/2025-06-18" target="_blank" rel="noopener noreferrer">Model Context Protocol, Specification 2025-06-18</a> <span class="mut">(jun/2025)</span> · <a href="https://genai.owasp.org/llmrisk/llm062025-excessive-agency/" target="_blank" rel="noopener noreferrer">OWASP, LLM06:2025 Excessive Agency</a> <span class="mut">(2025)</span></p>
+    </section>
+    <section class="ia-passo" id="passo-6" data-quadro="3">
+      <h2><span class="mono">06</span>Local ou remoto</h2>
+      
+      <p>Com <code>stdio</code>, o servidor roda na máquina do usuário, com as permissões dele. Para um servidor compartilhado pelo time, o transporte é HTTP, e aí ele é uma API como qualquer outra: autenticação, autorização por usuário, TLS e rate limiting.</p>
+<p>As boas práticas de segurança do MCP proíbem repassar o token que o cliente enviou para outros serviços (token passthrough). O servidor valida que o token foi emitido para ele e usa as próprias credenciais, de menor privilégio, para falar com o threat intel.</p>
+      
+      <p class="ia-chave"><b>Ideia-chave</b> Servidor remoto é API: autentica, autoriza e não repassa o token do cliente.</p>
+      <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://modelcontextprotocol.io/specification/2025-06-18" target="_blank" rel="noopener noreferrer">Model Context Protocol, Specification 2025-06-18</a> <span class="mut">(jun/2025)</span> · <a href="https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices" target="_blank" rel="noopener noreferrer">Model Context Protocol, Security best practices</a> <span class="mut">(jun/2025)</span></p>
+    </section>
+    <section class="ia-passo" id="passo-7">
+      <h2><span class="mono">07</span>Servidor de terceiro é código de terceiro</h2>
+      
+      <p>Instalar um servidor MCP é instalar uma dependência que roda com o seu acesso. E tem um risco a mais: as descrições das ferramentas entram no contexto do modelo. Uma descrição maliciosa, ou que mude numa atualização, é instrução escondida.</p>
+<p>A Invariant Labs mostrou um caso com o servidor MCP do GitHub: uma issue maliciosa num repositório público levava o agente, com acesso a repositórios privados, a vazar dados num pull request público. É a combinação de dado privado, conteúdo não confiável e um canal de saída na mesma sessão.</p>
+      
+      <p class="ia-chave"><b>Ideia-chave</b> Descrição de ferramenta e conteúdo lido por ela são entradas não confiáveis.</p>
+      <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://invariantlabs.ai/blog/mcp-github-vulnerability" target="_blank" rel="noopener noreferrer">Invariant Labs, GitHub MCP exploited: accessing private repositories via MCP</a> <span class="mut">(mai/2025)</span> · <a href="https://modelcontextprotocol.io/specification/2025-06-18" target="_blank" rel="noopener noreferrer">Model Context Protocol, Specification 2025-06-18</a> <span class="mut">(jun/2025)</span> · <a href="https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/" target="_blank" rel="noopener noreferrer">Simon Willison, The lethal trifecta for AI agents</a> <span class="mut">(jun/2025)</span></p>
+    </section>
+    <section class="ia-passo" id="passo-8">
+      <h2><span class="mono">08</span>Fixe a versão e dê o mínimo</h2>
+      
+      <p>Antes de ligar um servidor de terceiro ao Vigia:</p>
+<ul><li><b>Revise</b> o código e as permissões que ele pede; prefira o servidor oficial do fornecedor.</li>
+<li><b>Fixe a versão</b> exata (nunca <code>@latest</code>) e revise cada atualização, porque descrição de ferramenta também muda.</li>
+<li><b>Menor privilégio</b>: credencial só de leitura, escopo para um repositório ou projeto por sessão.</li>
+<li><b>Segredo fora do arquivo</b>: o token vem do cofre ou do ambiente, não do <code>.mcp.json</code> versionado.</li></ul>
+      <div class="int-code"><p class="int-code-t">.mcp.json</p><pre><code>{
+  &quot;mcpServers&quot;: {
+    &quot;vigia&quot;: { &quot;command&quot;: &quot;node&quot;, &quot;args&quot;: [&quot;dist/servidor-mcp.js&quot;] },
+    &quot;siem-exemplo&quot;: { &quot;command&quot;: &quot;npx&quot;, &quot;args&quot;: [&quot;-y&quot;, &quot;exemplo-siem-mcp@2.3.1&quot;] }
+  }
+}</code></pre></div>
+      <p class="ia-chave"><b>Ideia-chave</b> Versão fixa, código revisado e credencial mínima para cada servidor.</p>
+      <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices" target="_blank" rel="noopener noreferrer">Model Context Protocol, Security best practices</a> <span class="mut">(jun/2025)</span> · <a href="https://invariantlabs.ai/blog/mcp-github-vulnerability" target="_blank" rel="noopener noreferrer">Invariant Labs, GitHub MCP exploited: accessing private repositories via MCP</a> <span class="mut">(mai/2025)</span> · <a href="https://genai.owasp.org/llmrisk/llm062025-excessive-agency/" target="_blank" rel="noopener noreferrer">OWASP, LLM06:2025 Excessive Agency</a> <span class="mut">(2025)</span></p>
+    </section>
+    </div>
+    <section class="ia-lab" id="lab">
+      <h2><span class="mono">LAB</span>No laboratório: Suba o servidor vigia e chame pelo cliente</h2>
+      <p>Monte <code>servidor-mcp.ts</code> com <code>buscar_runbook</code> (lendo <code>ia/dados/runbooks.json</code>) e o laço que registra as ferramentas sem efeito. Use os stubs de <code>sistemas.ts</code> da aula <a href="ferramentas-e-loop.html">ferramentas e loop</a>, que leem <code>ia/dados/alertas.json</code>.</p>
+<p>Escreva um cliente de teste que liste as ferramentas e faça três chamadas: <code>buscar_runbook</code> com <code>phishing</code>, <code>historico_login</code> com <code>u-1042</code> e <code>reputacao_ip</code> com <code>999.1.1.1</code>.</p>
+      <div class="int-code"><p class="int-code-t">cliente-teste.ts</p><pre><code>import { Client } from &quot;@modelcontextprotocol/sdk/client/index.js&quot;;
+import { StdioClientTransport } from &quot;@modelcontextprotocol/sdk/client/stdio.js&quot;;
+
+const client = new Client({ name: &quot;teste-vigia&quot;, version: &quot;1.0.0&quot; });
+await client.connect(new StdioClientTransport({ command: &quot;npx&quot;, args: [&quot;tsx&quot;, &quot;servidor-mcp.ts&quot;] }));
+
+const { tools } = await client.listTools();
+console.log(tools.map((t) =&gt; t.name));   // bloquear_sessao NÃO pode aparecer
+
+console.log(await client.callTool({ name: &quot;buscar_runbook&quot;, arguments: { tipo: &quot;phishing&quot; } }));
+console.log(await client.callTool({ name: &quot;historico_login&quot;, arguments: { usuario: &quot;u-1042&quot; } }));
+console.log(await client.callTool({ name: &quot;reputacao_ip&quot;, arguments: { ip: &quot;999.1.1.1&quot; } }));
+await client.close();</code></pre></div>
+      <p class="ia-chave"><b>Pronto quando</b> A lista de ferramentas não contém bloquear_sessao, buscar_runbook devolve o RB-06, o histórico de u-1042 traz os logins do ALR-4821 e do ALR-4832, e o IP inválido volta como erro.</p>
+    </section>
+    <section class="ia-perg" id="perguntas">
+      <h2><span class="mono">?</span>Perguntas desta aula</h2>
+      <p class="int-hint">Tente responder antes de abrir.</p>
+      <details class="int-q"><summary>Qual a diferença entre host, cliente e servidor no MCP?</summary><div><p>O host é a aplicação com o modelo; o cliente é o conector dentro dele, um por servidor; o servidor expõe ferramentas, recursos e prompts.</p></div></details>
+      <details class="int-q"><summary>Por que o servidor do Vigia não usa console.log?</summary><div><p>Porque no transporte stdio a saída padrão carrega as mensagens do protocolo. Log vai para stderr.</p></div></details>
+      <details class="int-q"><summary>Por que bloquear_sessao não é exposta no servidor MCP?</summary><div><p>Porque o servidor não controla como cada host pede consentimento. Ação com efeito fica no harness do Vigia, com aprovação humana garantida no código.</p></div></details>
+      <details class="int-q"><summary>Um colega achou um servidor MCP popular que integra com o SIEM. O que fazer antes de instalar?</summary><div><p>Revisar código e permissões, preferir o oficial, fixar a versão exata, usar credencial só de leitura com escopo mínimo e guardar o token fora do arquivo de configuração.</p></div></details>
+    </section>
+    <section class="ia-fontes" id="fontes">
+      <h2><span class="mono">8</span>Fontes desta aula</h2>
+      <ol><li><a href="https://modelcontextprotocol.io/" target="_blank" rel="noopener noreferrer">Model Context Protocol, What is MCP?</a> <span class="mut">(doc)</span></li><li><a href="https://modelcontextprotocol.io/specification/2025-06-18" target="_blank" rel="noopener noreferrer">Model Context Protocol, Specification 2025-06-18</a> <span class="mut">(jun/2025)</span></li><li><a href="https://github.com/modelcontextprotocol/typescript-sdk" target="_blank" rel="noopener noreferrer">MCP TypeScript SDK (GitHub)</a> <span class="mut">(repo)</span></li><li><a href="https://www.anthropic.com/engineering/writing-tools-for-agents" target="_blank" rel="noopener noreferrer">Anthropic, Writing effective tools for AI agents</a> <span class="mut">(set/2025)</span></li><li><a href="https://genai.owasp.org/llmrisk/llm062025-excessive-agency/" target="_blank" rel="noopener noreferrer">OWASP, LLM06:2025 Excessive Agency</a> <span class="mut">(2025)</span></li><li><a href="https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices" target="_blank" rel="noopener noreferrer">Model Context Protocol, Security best practices</a> <span class="mut">(jun/2025)</span></li><li><a href="https://invariantlabs.ai/blog/mcp-github-vulnerability" target="_blank" rel="noopener noreferrer">Invariant Labs, GitHub MCP exploited: accessing private repositories via MCP</a> <span class="mut">(mai/2025)</span></li><li><a href="https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/" target="_blank" rel="noopener noreferrer">Simon Willison, The lethal trifecta for AI agents</a> <span class="mut">(jun/2025)</span></li></ol>
+    </section>
+    <div class="ia-fim">
+      <button type="button" class="ia-feita" data-feita="mcp" hidden>Marcar aula como feita</button>
+      <p class="ia-nav-aulas"><a href="busca-que-acerta.html">← Busca que acerta</a><a href="padroes-de-orquestracao.html">Os padrões de orquestração →</a></p>
+    </div>
+  </article>
+</div>
+</main>
+<footer class="site-foot"><div class="wrap"><p class="ia-foot">Exemplos com dados sintéticos: a Lumen Pagamentos e os alertas das aulas são inventados. Seu progresso fica só neste navegador (<a href="sobre.html#privacidade">privacidade</a>).</p><p>&copy; 2026 Julio Cataldo. <span class="foot-quote">&ldquo;Dedicado a proteger as fronteiras digitais, atravessar o mundo cyber com resiliência e defender a segurança como pilar do nosso futuro digital.&rdquo;</span></p></div></footer>
+<script src="../ia-catalogo.js?v=699fb75e"></script>
+<script src="../ia-curso.js?v=2c287a8c"></script>
+</body>
+</html>

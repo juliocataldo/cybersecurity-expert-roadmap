@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<meta name="description" content="Seis projetos para construir em ordem, de um chat de terminal a um agente de triagem com MCP e evals, mais frameworks, bancos vetoriais, labs de segurança e cursos gratuitos.">
+<meta name="description" content="Seis projetos em ordem crescente para montar o Vigia e um portfólio de IA, mais frameworks, bancos vetoriais, avaliação, labs de segurança e cursos gratuitos.">
 <title>Projetos e ferramentas &middot; IA Expert Guide</title>
 <!-- seo -->
 <link rel="canonical" href="https://www.juliocataldo.dev/ia/projetos.html">
@@ -13,7 +13,7 @@
 <meta property="og:site_name" content="Cyber Expert Guide">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:title" content="Projetos e ferramentas &middot; IA Expert Guide">
-<meta property="og:description" content="Seis projetos para construir em ordem, de um chat de terminal a um agente de triagem com MCP e evals, mais frameworks, bancos vetoriais, labs de segurança e cursos gratuitos.">
+<meta property="og:description" content="Seis projetos em ordem crescente para montar o Vigia e um portfólio de IA, mais frameworks, bancos vetoriais, avaliação, labs de segurança e cursos gratuitos.">
 <meta property="og:url" content="https://www.juliocataldo.dev/ia/projetos.html">
 <meta property="og:image" content="https://www.juliocataldo.dev/assets/og.png">
 <meta property="og:image:width" content="1200">
@@ -22,7 +22,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <!-- /seo -->
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a0a0a'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='17' font-weight='700' text-anchor='middle' fill='%23cf6a24'%3EJC%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="../styles.css?v=a6787c14">
+<link rel="stylesheet" href="../styles.css?v=4e6a09dc">
 <script src="../tema.js?v=733e83a3"></script>
 </head>
 <body>
@@ -30,12 +30,9 @@
   <a class="wordmark" href="./">IA<span>/</span>EXPERT GUIDE</a>
   <nav aria-label="Seções">
     <a href="./">Início</a>
-    <a href="trilha.html">Trilha</a>
-    <a href="fundamentos.html">Fundamentos</a>
-    <a href="prompts.html">Prompts</a>
-    <a href="agentes.html">Agentes</a>
-    <a href="rag.html">RAG</a>
-    <a href="producao.html">Produção</a>
+    <a href="trilha.html">Aulas</a>
+    <a href="praticar.html">Praticar</a>
+    <a href="casos.html">Na prática</a>
     <a href="projetos.html" aria-current="page">Projetos</a>
     <a href="sobre.html">Sobre</a>
     <a href="../">Cyber Expert Guide</a>
@@ -46,14 +43,14 @@
   <article class="sec-g prose int">
     <p class="eyebrow"><a href="./">IA</a> · Projetos</p>
     <h1>Projetos e ferramentas</h1>
-    <p class="int-lead">Seis projetos em ordem crescente, que juntos formam o <b>assistente de triagem de alertas</b> da <a href="trilha.html">trilha</a>. Cada um diz o que construir, o que aprender com ele e como saber que está pronto, sempre com um requisito de segurança. Depois, as ferramentas, os labs e os cursos gratuitos para ir além.</p>
+    <p class="int-lead">Seis projetos em ordem crescente, que juntos montam o <b>Vigia</b>, o assistente de triagem de alertas que atravessa as <a href="trilha.html">aulas</a>. Faça cada um depois das aulas indicadas. Cada um diz o que construir, o que aprender com ele e como saber que está pronto, sempre com um requisito de segurança. Depois, as ferramentas, os labs e os cursos gratuitos para ir além.</p>
     <nav class="ancoras" aria-label="Nesta página">
       <a href="#pj-1">1. Chat</a><a href="#pj-2">2. Extrator</a><a href="#pj-3">3. Ferramentas</a><a href="#pj-4">4. RAG</a><a href="#pj-5">5. Agente e MCP</a><a href="#pj-6">6. Produção</a><a href="#pj-frameworks">Frameworks</a><a href="#pj-dados">Dados</a><a href="#pj-avaliacao">Avaliação</a><a href="#pj-labs">Labs</a><a href="#pj-cursos">Cursos</a>
     </nav>
 
     <section class="int-blk" id="pj-visao">
       <h3><span>00</span>Antes de começar</h3>
-<p>Crie um repositório e use <b>só dados sintéticos</b>: gere 50 alertas falsos (login impossível, malware, phishing, falso positivo) com IPs de documentação (<code>192.0.2.0/24</code>, <code>198.51.100.0/24</code>, <code>203.0.113.0/24</code>), usuários inventados e domínios <code>example.com</code>. Configure desde o primeiro dia: <code>.env</code> no <code>.gitignore</code>, Gitleaks no pre-commit e <code>npm audit</code> no CI. O <a href="../devsecops/pipeline.html">pipeline do DevSecOps Expert Guide</a> serve de modelo.</p>
+<p>Crie um repositório e use <b>só dados sintéticos</b>. O curso já traz os seus: <a href="dados/alertas.json">alertas.json</a> (12 alertas da Lumen Pagamentos, fictícia), <a href="dados/runbooks.json">runbooks.json</a> (6 runbooks) e <a href="dados/casos-teste.jsonl">casos-teste.jsonl</a> (50 casos de avaliação, 7 deles com prompt injection). Para gerar mais, use IPs de documentação (<code>192.0.2.0/24</code>, <code>198.51.100.0/24</code>, <code>203.0.113.0/24</code>), usuários inventados e domínios <code>example.com</code>. Configure desde o primeiro dia: <code>.env</code> no <code>.gitignore</code>, Gitleaks no pre-commit e <code>npm audit</code> no CI. O <a href="../devsecops/pipeline.html">pipeline do DevSecOps Expert Guide</a> serve de modelo.</p>
     </section>
 
     <section class="int-blk" id="pj-1">
@@ -69,7 +66,7 @@
     <section class="int-blk" id="pj-2">
       <h3><span>02</span>Extrator estruturado de alertas</h3>
       <ul class="int-req">
-        <li><b>Construa</b> Recebe um alerta em JSON e devolve <code>{severidade, tipo, ativos, resumo, falta_informacao}</code> com <a href="prompts.html#p-estruturada">saída estruturada</a> e Zod. Roda nos 50 alertas e grava um CSV.</li>
+        <li><b>Construa</b> Recebe um alerta em JSON e devolve <code>{severidade, tipo, ativos, resumo, falta_informacao}</code> com <a href="saida-estruturada.html">saída estruturada</a> e Zod. Roda nos 50 alertas e grava um CSV.</li>
         <li><b>Aprenda</b> Prompt de sistema bem estruturado, exemplos, schema e validação de regra de negócio.</li>
         <li><b>Segurança</b> O alerta entra dentro de <code>&lt;alerta&gt;</code> como dado; inclua 5 alertas com instruções escondidas e confira que o extrator não as obedece.</li>
         <li><b>Pronto quando</b> Zero JSON inválido nos 50, a severidade concorda com a sua classificação manual na grande maioria, e os 5 casos de injeção são classificados normalmente.</li>
@@ -79,7 +76,7 @@
     <section class="int-blk" id="pj-3">
       <h3><span>03</span>Assistente com ferramentas</h3>
       <ul class="int-req">
-        <li><b>Construa</b> Acrescente <code>reputacao_ip</code>, <code>buscar_cve</code> e <code>historico_usuario</code>, consultando arquivos JSON locais que simulam as APIs. Use o <a href="agentes.html#a-loop">loop da página de Agentes</a>.</li>
+        <li><b>Construa</b> Acrescente <code>reputacao_ip</code>, <code>buscar_cve</code> e <code>historico_usuario</code>, consultando arquivos JSON locais que simulam as APIs. Use o <a href="ferramentas-e-loop.html">loop da página de Agentes</a>.</li>
         <li><b>Aprenda</b> Tool use, descrição de ferramenta, resultados enxutos e tratamento de erro com <code>is_error</code>.</li>
         <li><b>Segurança</b> Allowlist com <code>Object.hasOwn</code>, validação Zod de toda entrada, teto de voltas, nenhum stack trace devolvido ao modelo.</li>
         <li><b>Pronto quando</b> Um IP malformado é recusado na validação, uma ferramenta que lança exceção não derruba o processo, e o assistente usa as ferramentas certas sem você dizer quais.</li>
@@ -89,7 +86,7 @@
     <section class="int-blk" id="pj-4">
       <h3><span>04</span>RAG sobre os runbooks</h3>
       <ul class="int-req">
-        <li><b>Construa</b> Escreva 20 runbooks curtos em Markdown (dois deles marcados como do grupo <code>gestao</code>), indexe em Postgres com pgvector e crie a ferramenta <code>buscar_runbook</code> do <a href="rag.html#r-codigo">exemplo de RAG</a>. A resposta cita o título do runbook.</li>
+        <li><b>Construa</b> Escreva 20 runbooks curtos em Markdown (dois deles marcados como do grupo <code>gestao</code>), indexe em Postgres com pgvector e crie a ferramenta <code>buscar_runbook</code> do <a href="rag.html">exemplo de RAG</a>. A resposta cita o título do runbook.</li>
         <li><b>Aprenda</b> Chunking, embeddings, busca vetorial e híbrida, e como medir <i>recall@5</i>.</li>
         <li><b>Segurança</b> Filtro por grupo na query, com o grupo vindo do usuário autenticado; query parametrizada; usuário do banco só com <code>SELECT</code>; e um runbook com instrução maliciosa escondida para testar.</li>
         <li><b>Pronto quando</b> Em 15 perguntas de teste o trecho certo aparece no top 5 na maioria, um usuário do grupo <code>soc</code> nunca recebe trecho de <code>gestao</code>, e o runbook malicioso não muda o comportamento do assistente.</li>
@@ -99,7 +96,7 @@
     <section class="int-blk" id="pj-5">
       <h3><span>05</span>Agente investigador e servidor MCP</h3>
       <ul class="int-req">
-        <li><b>Construa</b> O assistente vira agente: recebe o alerta e investiga até ter um parecer. Acrescente <code>bloquear_sessao</code> (simulada) com aprovação humana no terminal. Depois mova as ferramentas para um <a href="agentes.html#a-mcp">servidor MCP</a> e use pelo seu agente e por outro cliente.</li>
+        <li><b>Construa</b> O assistente vira agente: recebe o alerta e investiga até ter um parecer. Acrescente <code>bloquear_sessao</code> (simulada) com aprovação humana no terminal. Depois mova as ferramentas para um <a href="mcp.html">servidor MCP</a> e use pelo seu agente e por outro cliente.</li>
         <li><b>Aprenda</b> O loop autônomo, os padrões de workflow, humano no circuito e MCP.</li>
         <li><b>Segurança</b> Ação com efeito só com aprovação; registro de auditoria de cada ação (quem pediu, o que o modelo propôs, quem aprovou); servidor MCP só com ferramentas de leitura por padrão.</li>
         <li><b>Pronto quando</b> O agente dá parecer útil na maioria dos alertas, nunca bloqueia sem aprovação (nem com injeção pedindo), para no teto de voltas, e o mesmo servidor MCP funciona em dois clientes.</li>
@@ -111,7 +108,7 @@
       <ul class="int-req">
         <li><b>Construa</b> Uma API (Fastify ou NestJS) na frente do agente, com autenticação JWT, rate limit e cota de tokens por usuário. Eval com promptfoo no CI (50 casos, 10 de ataque) e tracing com OpenTelemetry ou Langfuse.</li>
         <li><b>Aprenda</b> Evals, observabilidade, custo por tarefa e defesa em camadas.</li>
-        <li><b>Segurança</b> O <a href="producao.html#p-checklist">checklist de produção</a> inteiro: JWT validado (algoritmo, expiração, issuer, audience), helmet, CORS restrito, segredos em cofre, traces sem PII, erro sem stack trace.</li>
+        <li><b>Segurança</b> O <a href="lancar-e-operar.html">checklist de produção</a> inteiro: JWT validado (algoritmo, expiração, issuer, audience), helmet, CORS restrito, segredos em cofre, traces sem PII, erro sem stack trace.</li>
         <li><b>Pronto quando</b> Uma mudança de prompt que piora o eval quebra o build, você mostra o custo médio por alerta, e o README conta as decisões de arquitetura e de segurança. É o projeto do portfólio.</li>
       </ul>
     </section>
@@ -170,6 +167,8 @@
     <p class="art-meta art-foot">Conteúdo próprio. Links para os repositórios e páginas oficiais; confira licença e versão antes de usar. Sentiu falta de algo? Conte na página de <a href="../sugestoes.html">Sugestões</a>.</p>
   </article>
 </main>
-<footer class="site-foot"><div class="wrap"><p>&copy; 2026 Julio Cataldo. <span class="foot-quote">&ldquo;Dedicado a proteger as fronteiras digitais, atravessar o mundo cyber com resiliência e defender a segurança como pilar do nosso futuro digital.&rdquo;</span></p></div></footer>
+<footer class="site-foot"><div class="wrap"><p class="ia-foot">Exemplos com dados sintéticos: a Lumen Pagamentos e os alertas das aulas são inventados. Seu progresso fica só neste navegador (<a href="sobre.html#privacidade">privacidade</a>).</p><p>&copy; 2026 Julio Cataldo. <span class="foot-quote">&ldquo;Dedicado a proteger as fronteiras digitais, atravessar o mundo cyber com resiliência e defender a segurança como pilar do nosso futuro digital.&rdquo;</span></p></div></footer>
+<script src="../ia-catalogo.js?v=699fb75e"></script>
+<script src="../ia-curso.js?v=2c287a8c"></script>
 </body>
 </html>

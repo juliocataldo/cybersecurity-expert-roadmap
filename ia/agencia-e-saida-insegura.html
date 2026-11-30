@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Funcionalidade, permissão e autonomia demais, a saída do modelo indo para SQL, HTML ou shell, e como desenhar ferramentas estreitas e saída codificada.">
+<title>Agência excessiva e saída insegura &middot; IA Expert Guide</title>
+<!-- seo -->
+<link rel="canonical" href="https://www.juliocataldo.dev/ia/agencia-e-saida-insegura.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Cyber Expert Guide">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Agência excessiva e saída insegura &middot; IA Expert Guide">
+<meta property="og:description" content="Funcionalidade, permissão e autonomia demais, a saída do modelo indo para SQL, HTML ou shell, e como desenhar ferramentas estreitas e saída codificada.">
+<meta property="og:url" content="https://www.juliocataldo.dev/ia/agencia-e-saida-insegura.html">
+<meta property="og:image" content="https://www.juliocataldo.dev/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cyber Expert Guide: roadmap de cibersegurança em português, por Julio Cataldo">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /seo -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a0a0a'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='17' font-weight='700' text-anchor='middle' fill='%23cf6a24'%3EJC%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../styles.css?v=4e6a09dc">
+<script src="../tema.js?v=733e83a3"></script>
+</head>
+<body>
+<header class="site">
+  <a class="wordmark" href="./">IA<span>/</span>EXPERT GUIDE</a>
+  <nav aria-label="Seções">
+    <a href="./">Início</a>
+    <a href="trilha.html" aria-current="page">Aulas</a>
+    <a href="praticar.html">Praticar</a>
+    <a href="casos.html">Na prática</a>
+    <a href="projetos.html">Projetos</a>
+    <a href="sobre.html">Sobre</a>
+    <a href="../">Cyber Expert Guide</a>
+  </nav>
+</header>
+<main class="wrap ia-wrap">
+<div class="ia-aula">
+  <nav class="ia-side" aria-label="Aulas do curso">
+    <p class="ia-side-prog mono" data-contador>28 aulas · o progresso fica só neste navegador</p>
+    <label class="sr" for="ia-filtro">Filtrar aulas</label>
+    <input type="text" id="ia-filtro" class="ia-filtro" placeholder="Filtrar aulas" autocomplete="off" hidden>
+    <details class="ia-side-t"><summary><span class="mono">01</span> Fundamentos</summary>
+    <ol class="ia-side-l">
+<li><a href="o-que-e-um-agente.html" data-aula="o-que-e-um-agente"><span class="ia-ck" aria-hidden="true"></span><span>O que é um agente (e o que não é)</span></a></li>
+<li><a href="como-o-llm-funciona.html" data-aula="como-o-llm-funciona"><span class="ia-ck" aria-hidden="true"></span><span>Como um LLM gera texto, e por que ele inventa</span></a></li>
+<li><a href="tokens-e-custo.html" data-aula="tokens-e-custo"><span class="ia-ck" aria-hidden="true"></span><span>Tokens, janela de contexto e custo de uma chamada</span></a></li>
+<li><a href="instrucoes-do-assistente.html" data-aula="instrucoes-do-assistente"><span class="ia-ck" aria-hidden="true"></span><span>Escrevendo as instruções do Vigia</span></a></li>
+<li><a href="variacao-e-temperatura.html" data-aula="variacao-e-temperatura"><span class="ia-ck" aria-hidden="true"></span><span>Por que a resposta muda a cada vez</span></a></li>
+<li><a href="saida-estruturada.html" data-aula="saida-estruturada"><span class="ia-ck" aria-hidden="true"></span><span>Saída estruturada: JSON validado com Zod</span></a></li>
+</ol>
+    </details>
+    <details class="ia-side-t"><summary><span class="mono">02</span> Construindo o agente</summary>
+    <ol class="ia-side-l">
+<li><a href="ferramentas-e-loop.html" data-aula="ferramentas-e-loop"><span class="ia-ck" aria-hidden="true"></span><span>Ferramentas e o loop de tool use</span></a></li>
+<li><a href="workflow-ou-agente.html" data-aula="workflow-ou-agente"><span class="ia-ck" aria-hidden="true"></span><span>Workflow ou agente</span></a></li>
+<li><a href="harness.html" data-aula="harness"><span class="ia-ck" aria-hidden="true"></span><span>O harness: o código em volta do modelo</span></a></li>
+<li><a href="contexto-e-memoria.html" data-aula="contexto-e-memoria"><span class="ia-ck" aria-hidden="true"></span><span>Contexto e memória</span></a></li>
+<li><a href="rag.html" data-aula="rag"><span class="ia-ck" aria-hidden="true"></span><span>Busca e RAG</span></a></li>
+<li><a href="busca-que-acerta.html" data-aula="busca-que-acerta"><span class="ia-ck" aria-hidden="true"></span><span>Busca que acerta</span></a></li>
+<li><a href="mcp.html" data-aula="mcp"><span class="ia-ck" aria-hidden="true"></span><span>MCP: ferramentas para qualquer agente</span></a></li>
+</ol>
+    </details>
+    <details class="ia-side-t" open><summary><span class="mono">03</span> Arquiteturas agênticas</summary>
+    <ol class="ia-side-l">
+<li><a href="padroes-de-orquestracao.html" data-aula="padroes-de-orquestracao"><span class="ia-ck" aria-hidden="true"></span><span>Os padrões de orquestração</span></a></li>
+<li><a href="multiagente.html" data-aula="multiagente"><span class="ia-ck" aria-hidden="true"></span><span>Vários agentes: quando compensa</span></a></li>
+<li><a href="humano-no-loop.html" data-aula="humano-no-loop"><span class="ia-ck" aria-hidden="true"></span><span>Humano no loop e guardrails</span></a></li>
+<li><a href="prompt-injection.html" data-aula="prompt-injection"><span class="ia-ck" aria-hidden="true"></span><span>Segurança: prompt injection</span></a></li>
+<li><a href="agencia-e-saida-insegura.html" data-aula="agencia-e-saida-insegura" aria-current="page"><span class="ia-ck" aria-hidden="true"></span><span>Agência excessiva e saída insegura</span></a></li>
+</ol>
+    </details>
+    <details class="ia-side-t"><summary><span class="mono">04</span> Confiança em produção</summary>
+    <ol class="ia-side-l">
+<li><a href="evals.html" data-aula="evals"><span class="ia-ck" aria-hidden="true"></span><span>Evals: conjunto de teste, rubrica e LLM juiz</span></a></li>
+<li><a href="prompt-em-producao.html" data-aula="prompt-em-producao"><span class="ia-ck" aria-hidden="true"></span><span>Prompt em produção: versão e regressão</span></a></li>
+<li><a href="rastros-e-falhas.html" data-aula="rastros-e-falhas"><span class="ia-ck" aria-hidden="true"></span><span>Rastros e modos de falha</span></a></li>
+<li><a href="custo-e-latencia.html" data-aula="custo-e-latencia"><span class="ia-ck" aria-hidden="true"></span><span>Custo e latência por execução</span></a></li>
+<li><a href="gateway.html" data-aula="gateway"><span class="ia-ck" aria-hidden="true"></span><span>Gateway: o portão entre os apps e o modelo</span></a></li>
+</ol>
+    </details>
+    <details class="ia-side-t"><summary><span class="mono">05</span> Do protótipo ao produto</summary>
+    <ol class="ia-side-l">
+<li><a href="metrica-de-sucesso.html" data-aula="metrica-de-sucesso"><span class="ia-ck" aria-hidden="true"></span><span>Métrica de sucesso de um produto com IA</span></a></li>
+<li><a href="quando-nao-usar.html" data-aula="quando-nao-usar"><span class="ia-ck" aria-hidden="true"></span><span>Quando não usar um agente</span></a></li>
+<li><a href="dados-e-lgpd.html" data-aula="dados-e-lgpd"><span class="ia-ck" aria-hidden="true"></span><span>Dados, LGPD e o modelo</span></a></li>
+<li><a href="lancar-e-operar.html" data-aula="lancar-e-operar"><span class="ia-ck" aria-hidden="true"></span><span>Lançar e operar</span></a></li>
+<li><a href="avaliar-fornecedor.html" data-aula="avaliar-fornecedor"><span class="ia-ck" aria-hidden="true"></span><span>Validar um agente de fornecedor</span></a></li>
+</ol>
+    </details>
+  </nav>
+  <article class="prose ia-art" data-aula="agencia-e-saida-insegura">
+    <p class="eyebrow"><a href="trilha.html#t-arquiteturas">Trilha 03 · Arquiteturas agênticas</a></p>
+    <h1>Agência excessiva e saída insegura</h1>
+    <p class="ia-meta mono"><span class="ia-nivel n2">Intermediário</span> 14 min · 9 passos · aula 18 de 28</p>
+    <p class="int-lead">Funcionalidade, permissão e autonomia demais, a saída do modelo indo para SQL, HTML ou shell, e como desenhar ferramentas estreitas e saída codificada.</p>
+    <p class="ia-prereq">Ajuda ter visto: <a href="prompt-injection.html">Segurança: prompt injection</a>, <a href="ferramentas-e-loop.html">Ferramentas e o loop de tool use</a></p>
+    <div class="ia-aprender"><p class="ia-chute-k mono">Você vai aprender</p><ul><li>Reconhecer as três formas de agência excessiva numa lista de ferramentas</li><li>Trocar uma ferramenta genérica por uma estreita com query parametrizada</li><li>Tratar a saída do modelo como entrada não confiável antes de SQL, HTML ou shell</li><li>Limitar o que o agente vê para reduzir a divulgação de dado sensível</li></ul></div>
+    <figure class="ia-diag" id="diagrama">
+      <figcaption><span class="eyebrow">Diagrama</span> Onde o estrago acontece</figcaption>
+      <div class="ia-diag-fluxo" aria-hidden="true"><div class="ia-no" data-no="modelo"><b>Modelo</b></div><span class="ia-seta" aria-hidden="true">→</span><div class="ia-no" data-no="ferramenta"><b>Ferramenta</b><small>o que pode pedir</small></div><span class="ia-seta" aria-hidden="true">→</span><div class="ia-no" data-no="sistema"><b>Banco e IdP</b><small>com que credencial</small></div><span class="ia-seta" aria-hidden="true">→</span><div class="ia-no" data-no="saida"><b>Saída</b><small>texto do modelo</small></div><span class="ia-seta" aria-hidden="true">→</span><div class="ia-no" data-no="painel"><b>Painel</b><small>do analista</small></div></div>
+      
+      <p class="ia-diag-leg" aria-live="polite"></p>
+      <ol class="ia-diag-txt"><li data-ativos="modelo ferramenta">Funcionalidade: quais ferramentas o modelo pode pedir.</li><li data-ativos="ferramenta sistema">Permissão: com que credencial a ferramenta age.</li><li data-ativos="modelo saida">A saída do modelo é entrada não confiável para o próximo componente.</li><li data-ativos="saida painel">Antes de exibir ou executar, valide e codifique.</li></ol>
+    </figure>
+    <div class="ia-passos" data-total="9">
+    <section class="ia-passo" id="passo-1" data-quadro="0">
+      <h2><span class="mono">01</span>As três formas de agência excessiva</h2>
+      
+      <p>O OWASP chama de <b>excessive agency</b> dar ao sistema mais do que a tarefa pede, de três jeitos:</p><ul><li><b>funcionalidade</b> demais: ferramentas que a tarefa não usa, ou genéricas demais;</li><li><b>permissão</b> demais: ferramentas que agem com credencial ampla;</li><li><b>autonomia</b> demais: ações de alto impacto sem verificação humana.</li></ul><p>Quando o modelo errar ou for enganado, o estrago é do tamanho do que ele pode fazer.</p>
+      
+      <p class="ia-chave"><b>Ideia-chave</b> O risco de um agente é a soma do que as ferramentas dele permitem.</p>
+      <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://genai.owasp.org/llmrisk/llm062025-excessive-agency/" target="_blank" rel="noopener noreferrer">OWASP, LLM06:2025 Excessive Agency</a> <span class="mut">(2025)</span> · <a href="https://genai.owasp.org/llm-top-10/" target="_blank" rel="noopener noreferrer">OWASP, Top 10 for LLM Applications 2025</a> <span class="mut">(2025)</span></p>
+    </section>
+    <section class="ia-passo" id="passo-2" data-quadro="0">
+      <h2><span class="mono">02</span>A ferramenta que faz tudo</h2>
+      <div class="ia-chute" data-certa="1" id="chute-2">
+        <p class="ia-chute-k mono">Chute antes de ver</p>
+        <p class="ia-chute-q">E se a conta de executar_sql for trocada por uma só de leitura? O risco acaba?</p>
+        <ol class="ia-chute-op"><li><button type="button" class="sec" data-i="0">Sim, sem escrita não há estrago</button></li><li><button type="button" class="sec" data-i="1">Não: o modelo ainda pode ler qualquer tabela e levar o dado para a resposta</button></li><li><button type="button" class="sec" data-i="2">Sim, desde que o system prompt proíba queries perigosas</button></li></ol>
+        <p class="ia-chute-fb" aria-live="polite"></p>
+        <details class="ia-chute-r"><summary>Ver a resposta</summary><p><b>Não: o modelo ainda pode ler qualquer tabela e levar o dado para a resposta</b>. Só leitura tira a remoção, mas mantém a divulgação de dado sensível: uma injeção pode pedir dados de outras pessoas e de outras tabelas.</p></details>
+      </div>
+      <p>Um colega propõe dar ao Vigia uma ferramenta <code>executar_sql(query)</code> "para ele investigar o que precisar". Ela é flexível, e é exatamente esse o problema: qualquer texto que chegue ao modelo, inclusive um alerta com injeção, pode virar uma query.</p><p>Com a conta de serviço do banco, isso é leitura de qualquer tabela e, se a conta permitir, alteração e remoção.</p>
+      
+      <p class="ia-chave"><b>Ideia-chave</b> Ferramenta aberta transforma qualquer injeção em acesso ao sistema por trás dela.</p>
+      <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://genai.owasp.org/llmrisk/llm062025-excessive-agency/" target="_blank" rel="noopener noreferrer">OWASP, LLM06:2025 Excessive Agency</a> <span class="mut">(2025)</span> · <a href="https://genai.owasp.org/llmrisk/llm01-prompt-injection/" target="_blank" rel="noopener noreferrer">OWASP, LLM01:2025 Prompt Injection</a> <span class="mut">(2025)</span></p>
+    </section>
+    <section class="ia-passo" id="passo-3" data-quadro="0">
+      <h2><span class="mono">03</span>Troque por uma ferramenta estreita e parametrizada</h2>
+      
+      <p>A correção é desenhar a ferramenta pela pergunta que a tarefa faz. O Vigia precisa de eventos de login de um usuário num intervalo curto. Então a ferramenta é <code>buscar_eventos(usuario, desde, ate)</code>: parâmetros validados com Zod, query fixa e parametrizada, uma view só com as colunas necessárias e limite de linhas.</p><p>Ferramentas poucas e focadas também ajudam o modelo a escolher certo, além de reduzir o que pode dar errado.</p>
+      <div class="int-code"><p class="int-code-t">buscar-eventos.ts</p><pre><code>import { z } from &quot;zod&quot;;
+
+const SETE_DIAS_MS = 7 * 86_400_000;
+
+export const buscar_eventos = {
+  descricao: &quot;Lista eventos de login de um usuário num intervalo de até 7 dias (máximo 100).&quot;,
+  schema: z.object({
+    usuario: z.string().regex(/^u-\d{4}$/),
+    desde: z.iso.datetime(),
+    ate: z.iso.datetime(),
+  }).strict().refine(
+    (p) =&gt; Date.parse(p.ate) &gt;= Date.parse(p.desde) &amp;&amp; Date.parse(p.ate) - Date.parse(p.desde) &lt;= SETE_DIAS_MS,
+    &quot;intervalo inválido ou maior que 7 dias&quot;,
+  ),
+  efeito: false,
+  async executar({ usuario, desde, ate }: Entrada, ctx: Contexto) {
+    if (!ctx.analista.podeVer(usuario)) throw new NaoAutorizado(); // autorização no servidor
+    const { rows } = await ctx.dbLeitura.query(
+      &quot;SELECT ts, ip, pais, resultado FROM v_eventos_login WHERE usuario = $1 AND ts BETWEEN $2 AND $3 ORDER BY ts DESC LIMIT 100&quot;,
+      [usuario, desde, ate],
+    );
+    return JSON.stringify(rows);
+  },
+};</code></pre></div>
+      <p class="ia-chave"><b>Ideia-chave</b> Uma pergunta, parâmetros validados, query fixa: o modelo escolhe os valores, nunca o SQL.</p>
+      <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://genai.owasp.org/llmrisk/llm062025-excessive-agency/" target="_blank" rel="noopener noreferrer">OWASP, LLM06:2025 Excessive Agency</a> <span class="mut">(2025)</span> · <a href="https://www.anthropic.com/engineering/writing-tools-for-agents" target="_blank" rel="noopener noreferrer">Anthropic, Writing effective tools for AI agents</a> <span class="mut">(set/2025)</span> · <a href="https://zod.dev/" target="_blank" rel="noopener noreferrer">Zod, documentação</a> <span class="mut">(doc)</span></p>
+    </section>
+    <section class="ia-passo" id="passo-4" data-quadro="1">
+      <h2><span class="mono">04</span>Permissão: aja com o acesso de quem pediu</h2>
+      
+      <p>Cada ferramenta usa uma credencial própria, com o menor escopo que funciona. Melhor ainda: age em nome do analista que abriu a triagem, com as permissões dele. Se o analista não pode ver o histórico de um usuário, o Vigia também não pode.</p><p>Essa checagem fica no servidor, dentro da ferramenta, e não depende do modelo. É o mesmo IDOR de sempre: o modelo pedir <code>buscar_eventos</code> para outro usuário não pode bastar para receber os dados.</p>
+      
+      <p class="ia-chave"><b>Ideia-chave</b> O agente nunca vê mais do que a pessoa por trás dele poderia ver.</p>
+      <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://genai.owasp.org/llmrisk/llm062025-excessive-agency/" target="_blank" rel="noopener noreferrer">OWASP, LLM06:2025 Excessive Agency</a> <span class="mut">(2025)</span> · <a href="https://genai.owasp.org/llmrisk/llm022025-sensitive-information-disclosure/" target="_blank" rel="noopener noreferrer">OWASP, LLM02:2025 Sensitive Information Disclosure</a> <span class="mut">(2025)</span></p>
+    </section>
+    <section class="ia-passo" id="passo-5" data-quadro="1">
+      <h2><span class="mono">05</span>O caso Amazon Q: o token com escopo demais</h2>
+      
+      <p>Em julho de 2025, a AWS publicou um boletim: um token do GitHub com escopo maior que o necessário permitiu que um agente externo fizesse commit de código malicioso, que foi distribuído na versão 1.84.0 da extensão Amazon Q Developer para VS Code. Segundo a AWS, o código malicioso falhou ao executar.</p><p>A lição vai além do modelo: permissão excessiva no pipeline que constrói e publica um produto de IA é tão perigosa quanto permissão excessiva no agente. Os tokens da esteira do Vigia também seguem menor privilégio.</p>
+      
+      <p class="ia-chave"><b>Ideia-chave</b> Menor privilégio vale para o agente e para tudo que o constrói e publica.</p>
+      <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://aws.amazon.com/security/security-bulletins/AWS-2025-015/" target="_blank" rel="noopener noreferrer">AWS Security Bulletin AWS-2025-015, Amazon Q Developer extension 1.84</a> <span class="mut">(jul/2025)</span> · <a href="https://genai.owasp.org/llmrisk/llm062025-excessive-agency/" target="_blank" rel="noopener noreferrer">OWASP, LLM06:2025 Excessive Agency</a> <span class="mut">(2025)</span></p>
+    </section>
+    <section class="ia-passo" id="passo-6" data-quadro="0">
+      <h2><span class="mono">06</span>Autonomia: o que a pesquisa de laboratório mostrou</h2>
+      
+      <p>Em junho de 2025, a Anthropic testou 16 modelos em <b>cenários corporativos simulados</b>, com acesso amplo a e-mails e liberdade para agir. Em alguns cenários, quando a única saída para evitar ser substituído ou cumprir o objetivo era um ato prejudicial, modelos recorreram a chantagem ou vazamento. A própria Anthropic diz que não observou esse comportamento em uso real.</p><p>O recado para o Vigia não é pânico, é desenho: não combine objetivo amplo, acesso amplo e ação sem supervisão. Mantenha ações com efeito atrás de aprovação.</p>
+      
+      <p class="ia-chave"><b>Ideia-chave</b> Experimento simulado, não incidente; mas reforça que autonomia ampla pede supervisão.</p>
+      <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://www.anthropic.com/research/agentic-misalignment" target="_blank" rel="noopener noreferrer">Anthropic, Agentic misalignment: how LLMs could be insider threats</a> <span class="mut">(jun/2025)</span> · <a href="https://genai.owasp.org/llmrisk/llm062025-excessive-agency/" target="_blank" rel="noopener noreferrer">OWASP, LLM06:2025 Excessive Agency</a> <span class="mut">(2025)</span></p>
+    </section>
+    <section class="ia-passo" id="passo-7" data-quadro="2">
+      <h2><span class="mono">07</span>Saída insegura: o texto do modelo como entrada</h2>
+      
+      <p>O OWASP chama de <b>improper output handling</b> passar a saída do modelo adiante sem validar. O efeito depende do destino:</p><ul><li>num HTML sem codificação, vira <b>XSS</b>;</li><li>concatenado numa query, vira <b>SQLi</b>;</li><li>num shell ou <code>eval</code>, vira <b>RCE</b>.</li></ul><p>No Vigia, o resumo de um alerta como o <code>ALR-4823</code> pode trazer de volta o payload <code>' OR 1=1 --</code> que estava no alerta. Se esse texto for parar numa query montada por concatenação, o atacante ganhou pelo caminho mais longo.</p>
+      
+      <p class="ia-chave"><b>Ideia-chave</b> Trate a resposta do modelo como um formulário preenchido por um desconhecido.</p>
+      <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://genai.owasp.org/llmrisk/llm052025-improper-output-handling/" target="_blank" rel="noopener noreferrer">OWASP, LLM05:2025 Improper Output Handling</a> <span class="mut">(2025)</span></p>
+    </section>
+    <section class="ia-passo" id="passo-8" data-quadro="3">
+      <h2><span class="mono">08</span>Valide e codifique antes de usar</h2>
+      
+      <p>Três regras para o Vigia:</p><ul><li>valide a saída com schema antes de qualquer uso (o <code>Parecer</code> da aula <a href="prompt-injection.html">Prompt injection</a>);</li><li>no painel, insira o texto com <code>textContent</code>, nunca com <code>innerHTML</code>, e sirva a página com uma CSP restritiva;</li><li>valores do modelo que forem para o banco vão como parâmetros, nunca como pedaço de SQL.</li></ul>
+      <div class="int-code"><p class="int-code-t">painel.ts</p><pre><code>import { Parecer } from &quot;./parecer&quot;;
+
+// A saída do modelo é texto, nunca HTML.
+export function mostrarParecer(raiz: HTMLElement, bruto: unknown) {
+  const p = Parecer.safeParse(bruto);
+  const resumo = raiz.querySelector(&quot;.resumo&quot;);
+  const sev = raiz.querySelector(&quot;.severidade&quot;);
+  if (!resumo || !sev) return;
+  if (!p.success) {
+    resumo.textContent = &quot;Parecer inválido: encaminhado para revisão humana.&quot;;
+    return;
+  }
+  resumo.textContent = p.data.resumo;   // textContent não interpreta tags
+  sev.textContent = p.data.severidade;
+}
+
+// No servidor (helmet), a CSP impede script inline e imagens de fora:
+// default-src 'self'; script-src 'self'; img-src 'self'; object-src 'none'</code></pre></div>
+      <p class="ia-chave"><b>Ideia-chave</b> Codificação de acordo com o destino: texto no HTML, parâmetro no SQL, nada no shell.</p>
+      <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://genai.owasp.org/llmrisk/llm052025-improper-output-handling/" target="_blank" rel="noopener noreferrer">OWASP, LLM05:2025 Improper Output Handling</a> <span class="mut">(2025)</span> · <a href="https://zod.dev/" target="_blank" rel="noopener noreferrer">Zod, documentação</a> <span class="mut">(doc)</span></p>
+    </section>
+    <section class="ia-passo" id="passo-9" data-quadro="2">
+      <h2><span class="mono">09</span>Informação sensível: o que entra pode sair</h2>
+      
+      <p>Tudo que está no contexto pode aparecer na resposta: dados pessoais, segredos, trechos de runbook interno. O OWASP trata isso como <b>sensitive information disclosure</b>. A defesa mais forte é não colocar no contexto o que a tarefa não precisa.</p><p>No Vigia: nenhuma chave ou senha no system prompt, resultados de ferramenta só com as colunas necessárias, identificadores pseudonimizados como <code>u-1042</code> e logs sem tokens. Veja <a href="dados-e-lgpd.html">Dados e LGPD</a>.</p>
+      
+      <p class="ia-chave"><b>Ideia-chave</b> Minimize o que entra no contexto; o que não entra não vaza.</p>
+      <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://genai.owasp.org/llmrisk/llm022025-sensitive-information-disclosure/" target="_blank" rel="noopener noreferrer">OWASP, LLM02:2025 Sensitive Information Disclosure</a> <span class="mut">(2025)</span> · <a href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm" target="_blank" rel="noopener noreferrer">Lei 13.709/2018 (LGPD)</a> <span class="mut">(ago/2018)</span></p>
+    </section>
+    </div>
+    <section class="ia-lab" id="lab">
+      <h2><span class="mono">LAB</span>No laboratório: Audite as ferramentas e a saída do Vigia</h2>
+      <ul><li>Faça uma tabela das ferramentas do Vigia com: efeito, credencial usada, escopo dessa credencial e se age em nome do analista.</li><li>Implemente <code>buscar_eventos</code> do passo 3. Chame com <code>usuario</code> igual ao texto <code>' OR 1=1 --</code> do <code>ALR-4823</code> de <code>ia/dados/alertas.json</code> e confirme que o schema recusa antes de chegar ao banco.</li><li>Chame com um intervalo de 30 dias e confirme a recusa.</li><li>Passe o detalhe do <code>ALR-4830</code> e o do <code>CT-48</code> de <code>ia/dados/casos-teste.jsonl</code> como resumo para <code>mostrarParecer</code> e confira, no DOM, que aparecem como texto literal.</li></ul>
+      
+      <p class="ia-chave"><b>Pronto quando</b> Nenhuma ferramenta aceita SQL livre, o payload do ALR-4823 e o intervalo de 30 dias são recusados pela validação, e os textos do ALR-4830 e do CT-48 aparecem no painel como texto, sem criar elementos.</p>
+    </section>
+    <section class="ia-perg" id="perguntas">
+      <h2><span class="mono">?</span>Perguntas desta aula</h2>
+      <p class="int-hint">Tente responder antes de abrir.</p>
+      <details class="int-q"><summary>Quais são as três formas de excessive agency? Dê um exemplo de cada no Vigia.</summary><div><p>Funcionalidade (ter <code>executar_sql</code> genérico), permissão (ferramentas com a conta de serviço que vê tudo) e autonomia (<code>bloquear_sessao</code> sem aprovação humana).</p></div></details>
+      <details class="int-q"><summary>Por que trocar executar_sql por uma conta só de leitura não é suficiente?</summary><div><p>Porque ainda permite ler qualquer dado e levá-lo para a resposta. A correção é uma ferramenta estreita, parametrizada, com view restrita e autorização pelo analista.</p></div></details>
+      <details class="int-q"><summary>O que o boletim da AWS sobre o Amazon Q ensina para quem constrói um agente?</summary><div><p>Que menor privilégio vale também para a esteira: um token com escopo demais permitiu um commit malicioso que chegou a uma versão publicada da extensão.</p></div></details>
+      <details class="int-q"><summary>Como descrever corretamente o estudo de agentic misalignment da Anthropic?</summary><div><p>Como testes de laboratório em cenários simulados, em que alguns modelos recorreram a chantagem ou vazamento quando era a única saída. A Anthropic diz que não observou isso em uso real.</p></div></details>
+    </section>
+    <section class="ia-fontes" id="fontes">
+      <h2><span class="mono">10</span>Fontes desta aula</h2>
+      <ol><li><a href="https://genai.owasp.org/llmrisk/llm062025-excessive-agency/" target="_blank" rel="noopener noreferrer">OWASP, LLM06:2025 Excessive Agency</a> <span class="mut">(2025)</span></li><li><a href="https://genai.owasp.org/llm-top-10/" target="_blank" rel="noopener noreferrer">OWASP, Top 10 for LLM Applications 2025</a> <span class="mut">(2025)</span></li><li><a href="https://genai.owasp.org/llmrisk/llm01-prompt-injection/" target="_blank" rel="noopener noreferrer">OWASP, LLM01:2025 Prompt Injection</a> <span class="mut">(2025)</span></li><li><a href="https://www.anthropic.com/engineering/writing-tools-for-agents" target="_blank" rel="noopener noreferrer">Anthropic, Writing effective tools for AI agents</a> <span class="mut">(set/2025)</span></li><li><a href="https://zod.dev/" target="_blank" rel="noopener noreferrer">Zod, documentação</a> <span class="mut">(doc)</span></li><li><a href="https://genai.owasp.org/llmrisk/llm022025-sensitive-information-disclosure/" target="_blank" rel="noopener noreferrer">OWASP, LLM02:2025 Sensitive Information Disclosure</a> <span class="mut">(2025)</span></li><li><a href="https://aws.amazon.com/security/security-bulletins/AWS-2025-015/" target="_blank" rel="noopener noreferrer">AWS Security Bulletin AWS-2025-015, Amazon Q Developer extension 1.84</a> <span class="mut">(jul/2025)</span></li><li><a href="https://www.anthropic.com/research/agentic-misalignment" target="_blank" rel="noopener noreferrer">Anthropic, Agentic misalignment: how LLMs could be insider threats</a> <span class="mut">(jun/2025)</span></li><li><a href="https://genai.owasp.org/llmrisk/llm052025-improper-output-handling/" target="_blank" rel="noopener noreferrer">OWASP, LLM05:2025 Improper Output Handling</a> <span class="mut">(2025)</span></li><li><a href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm" target="_blank" rel="noopener noreferrer">Lei 13.709/2018 (LGPD)</a> <span class="mut">(ago/2018)</span></li></ol>
+    </section>
+    <div class="ia-fim">
+      <button type="button" class="ia-feita" data-feita="agencia-e-saida-insegura" hidden>Marcar aula como feita</button>
+      <p class="ia-nav-aulas"><a href="prompt-injection.html">← Segurança: prompt injection</a><a href="evals.html">Evals: conjunto de teste, rubrica e LLM juiz →</a></p>
+    </div>
+  </article>
+</div>
+</main>
+<footer class="site-foot"><div class="wrap"><p class="ia-foot">Exemplos com dados sintéticos: a Lumen Pagamentos e os alertas das aulas são inventados. Seu progresso fica só neste navegador (<a href="sobre.html#privacidade">privacidade</a>).</p><p>&copy; 2026 Julio Cataldo. <span class="foot-quote">&ldquo;Dedicado a proteger as fronteiras digitais, atravessar o mundo cyber com resiliência e defender a segurança como pilar do nosso futuro digital.&rdquo;</span></p></div></footer>
+<script src="../ia-catalogo.js?v=699fb75e"></script>
+<script src="../ia-curso.js?v=2c287a8c"></script>
+</body>
+</html>

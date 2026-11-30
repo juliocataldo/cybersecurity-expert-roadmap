@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="20 casos reais de IA e agentes em produção: resultados medidos, falhas e ataques, com fonte e a lição de cada um.">
+<title>Como fazem na prática &middot; IA Expert Guide</title>
+<!-- seo -->
+<link rel="canonical" href="https://www.juliocataldo.dev/ia/casos.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Cyber Expert Guide">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Como fazem na prática &middot; IA Expert Guide">
+<meta property="og:description" content="20 casos reais de IA e agentes em produção: resultados medidos, falhas e ataques, com fonte e a lição de cada um.">
+<meta property="og:url" content="https://www.juliocataldo.dev/ia/casos.html">
+<meta property="og:image" content="https://www.juliocataldo.dev/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cyber Expert Guide: roadmap de cibersegurança em português, por Julio Cataldo">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /seo -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a0a0a'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='17' font-weight='700' text-anchor='middle' fill='%23cf6a24'%3EJC%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../styles.css?v=4e6a09dc">
+<script src="../tema.js?v=733e83a3"></script>
+</head>
+<body>
+<header class="site">
+  <a class="wordmark" href="./">IA<span>/</span>EXPERT GUIDE</a>
+  <nav aria-label="Seções">
+    <a href="./">Início</a>
+    <a href="trilha.html">Aulas</a>
+    <a href="praticar.html">Praticar</a>
+    <a href="casos.html" aria-current="page">Na prática</a>
+    <a href="projetos.html">Projetos</a>
+    <a href="sobre.html">Sobre</a>
+    <a href="../">Cyber Expert Guide</a>
+  </nav>
+</header>
+<main class="wrap">
+<p class="crumb"><a href="./">← IA</a></p>
+  <section class="sec-g ia-casos" id="casos">
+    <p class="eyebrow">Como fazem na prática</p>
+    <h1>20 casos reais de IA em produção</h1>
+    <p class="lead">Empresas que mediram ganho, sistemas que erraram sozinhos e ataques que exploraram assistentes e agentes. Cada caso traz só o que a fonte diz, com o link, e aponta a aula que ensina a lição. Quando os números vêm do próprio fornecedor, o texto avisa.</p>
+    <div class="ia-casos-f" role="group" aria-label="Filtrar casos" hidden>
+      <button type="button" class="sec" data-f="" aria-pressed="true">Todos</button><button type="button" class="sec" data-f="resultado" aria-pressed="false">Resultado medido</button><button type="button" class="sec" data-f="estudo" aria-pressed="false">Estudo</button><button type="button" class="sec" data-f="falha" aria-pressed="false">Falha</button><button type="button" class="sec" data-f="ataque" aria-pressed="false">Ataque</button>
+    </div>
+    <div class="cards tools ia-casos-l">
+      <article class="card tool ia-caso" id="caso-1" data-tipo="resultado">
+        <span class="k"><span class="ia-tipo resultado">Resultado medido</span> Klarna · 2024</span>
+        <h3>Klarna põe um assistente na linha de frente do atendimento</h3>
+        <p>No primeiro mês no ar, o assistente da Klarna teve 2,3 milhões de conversas, dois terços dos chats de atendimento. A empresa diz que isso equivale ao trabalho de cerca de 700 atendentes, com tempo de resolução caindo de 11 para menos de 2 minutos. Quem quiser continua podendo falar com uma pessoa.</p>
+        <p class="ia-licao"><b>Lição</b> Escopo bem definido e saída para um humano tornam o ganho possível. Os números são da própria empresa e não falam de falhas: meça os seus.</p>
+        <p class="ia-caso-a">Aula: <a href="metrica-de-sucesso.html">Métrica de sucesso de um produto com IA</a> · <a href="humano-no-loop.html">Humano no loop e guardrails</a></p>
+        <p class="ia-caso-f">Fonte: <a href="https://www.klarna.com/international/press/klarna-ai-assistant-handles-two-thirds-of-customer-service-chats-in-its-first-month/" target="_blank" rel="noopener noreferrer">Klarna, AI assistant handles two-thirds of customer service chats in its first month</a> <span class="mut">(fev/2024)</span></p>
+      </article>
+      <article class="card tool ia-caso" id="caso-2" data-tipo="resultado">
+        <span class="k"><span class="ia-tipo resultado">Resultado medido</span> Morgan Stanley</span>
+        <h3>Morgan Stanley só lança o que passou nos evals</h3>
+        <p>Segundo a OpenAI, cada caso de uso de IA do Morgan Stanley passou por um framework de avaliação antes de ir para produção, incluindo um conjunto de regressão rodado todo dia. O assistente interno chegou a mais de 98% das equipes de assessores, segundo o relato.</p>
+        <p class="ia-licao"><b>Lição</b> Eval antes e depois do lançamento é o que dá confiança para escalar. É uma história publicada pelo fornecedor, com números do cliente.</p>
+        <p class="ia-caso-a">Aula: <a href="evals.html">Evals: conjunto de teste, rubrica e LLM juiz</a> · <a href="prompt-em-producao.html">Prompt em produção: versão e regressão</a></p>
+        <p class="ia-caso-f">Fonte: <a href="https://openai.com/index/morgan-stanley/" target="_blank" rel="noopener noreferrer">OpenAI, Morgan Stanley uses AI evals to shape the future of financial services</a> <span class="mut">(caso)</span></p>
+      </article>
+      <article class="card tool ia-caso" id="caso-3" data-tipo="resultado">
+        <span class="k"><span class="ia-tipo resultado">Resultado medido</span> Anthropic · 2025</span>
+        <h3>Anthropic mede quando vários agentes compensam</h3>
+        <p>No sistema de pesquisa da Anthropic, um agente líder distribui o trabalho para subagentes. Na avaliação interna, isso foi 90,2% melhor do que um agente sozinho. O custo também sobe: agentes usam cerca de 4 vezes os tokens de um chat, e o sistema multiagente, cerca de 15 vezes. As primeiras versões criavam subagentes demais até para perguntas simples.</p>
+        <p class="ia-licao"><b>Lição</b> Multiagente é para tarefa valiosa e paralelizável. Para o resto, o custo não fecha.</p>
+        <p class="ia-caso-a">Aula: <a href="multiagente.html">Vários agentes: quando compensa</a> · <a href="custo-e-latencia.html">Custo e latência por execução</a></p>
+        <p class="ia-caso-f">Fonte: <a href="https://www.anthropic.com/engineering/multi-agent-research-system" target="_blank" rel="noopener noreferrer">Anthropic, How we built our multi-agent research system</a> <span class="mut">(jun/2025)</span></p>
+      </article>
+      <article class="card tool ia-caso" id="caso-4" data-tipo="resultado">
+        <span class="k"><span class="ia-tipo resultado">Resultado medido</span> Anthropic · 2025</span>
+        <h3>Times da Anthropic usando um agente de código no dia a dia</h3>
+        <p>O relato mostra o Claude Code em uso por times técnicos e não técnicos. A engenharia de segurança diz que resolve problemas cerca de 3 vezes mais rápido do que com a varredura manual. Infraestrutura de dados diagnosticou um cluster Kubernetes sem IPs e ganhou cerca de 20 minutos numa indisponibilidade.</p>
+        <p class="ia-licao"><b>Lição</b> O ganho aparece em fluxos específicos, com uma pessoa conduzindo. É relato da própria empresa, sem orientação de segurança.</p>
+        <p class="ia-caso-a">Aula: <a href="o-que-e-um-agente.html">O que é um agente (e o que não é)</a> · <a href="metrica-de-sucesso.html">Métrica de sucesso de um produto com IA</a></p>
+        <p class="ia-caso-f">Fonte: <a href="https://claude.com/blog/how-anthropic-teams-use-claude-code" target="_blank" rel="noopener noreferrer">Claude blog, How Anthropic teams use Claude Code</a> <span class="mut">(jul/2025)</span></p>
+      </article>
+      <article class="card tool ia-caso" id="caso-5" data-tipo="resultado">
+        <span class="k"><span class="ia-tipo resultado">Resultado medido</span> Google Project Zero e DeepMind · 2024</span>
+        <h3>Um agente do Google acha uma falha real no SQLite</h3>
+        <p>O agente Big Sleep achou um stack buffer underflow explorável no SQLite. A falha foi corrigida antes de chegar a uma versão oficial, e o fuzzing usado até então não a tinha encontrado. Os autores chamam o resultado de altamente experimental.</p>
+        <p class="ia-licao"><b>Lição</b> Agentes ajudam a caçar variantes de bug, como complemento do fuzzing e não como substituto.</p>
+        <p class="ia-caso-a">Aula: <a href="ferramentas-e-loop.html">Ferramentas e o loop de tool use</a> · <a href="quando-nao-usar.html">Quando não usar um agente</a></p>
+        <p class="ia-caso-f">Fonte: <a href="https://projectzero.google/2024/10/from-naptime-to-big-sleep.html" target="_blank" rel="noopener noreferrer">Google Project Zero, From Naptime to Big Sleep</a> <span class="mut">(nov/2024)</span></p>
+      </article>
+      <article class="card tool ia-caso" id="caso-6" data-tipo="estudo">
+        <span class="k"><span class="ia-tipo estudo">Estudo</span> GitHub · 2022</span>
+        <h3>Copilot: 55% mais rápido numa tarefa controlada</h3>
+        <p>Num experimento com 95 desenvolvedores escrevendo um servidor HTTP em JavaScript, o grupo com Copilot terminou 55% mais rápido. Os próprios autores avisam que a análise de qualidade do código ainda estava pendente.</p>
+        <p class="ia-licao"><b>Lição</b> Ganho numa tarefa curta e delimitada não prova ganho num projeto real.</p>
+        <p class="ia-caso-a">Aula: <a href="metrica-de-sucesso.html">Métrica de sucesso de um produto com IA</a></p>
+        <p class="ia-caso-f">Fonte: <a href="https://github.blog/news-insights/research/research-quantifying-github-copilots-impact-on-developer-productivity-and-happiness/" target="_blank" rel="noopener noreferrer">GitHub, Quantifying GitHub Copilot’s impact on developer productivity and happiness</a> <span class="mut">(set/2022)</span></p>
+      </article>
+      <article class="card tool ia-caso" id="caso-7" data-tipo="estudo">
+        <span class="k"><span class="ia-tipo estudo">Estudo</span> METR · 2025</span>
+        <h3>Devs experientes ficaram 19% mais lentos, achando que estavam mais rápidos</h3>
+        <p>Num estudo randomizado com 16 desenvolvedores experientes e 246 tarefas reais nos próprios repositórios, quem podia usar IA levou 19% mais tempo. Antes, eles previam ganhar 24% de velocidade. Depois, ainda acreditavam ter ganhado cerca de 20%. A amostra é pequena e reflete as ferramentas do início de 2025.</p>
+        <p class="ia-licao"><b>Lição</b> A sensação de ganho engana. Defina a métrica e meça antes de decidir.</p>
+        <p class="ia-caso-a">Aula: <a href="metrica-de-sucesso.html">Métrica de sucesso de um produto com IA</a></p>
+        <p class="ia-caso-f">Fonte: <a href="https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/" target="_blank" rel="noopener noreferrer">METR, Measuring the impact of early-2025 AI on experienced open-source developer productivity</a> <span class="mut">(jul/2025)</span></p>
+      </article>
+      <article class="card tool ia-caso" id="caso-8" data-tipo="estudo">
+        <span class="k"><span class="ia-tipo estudo">Estudo</span> Anthropic e Andon Labs · 2025</span>
+        <h3>Um agente tentou administrar uma lojinha, e não deu lucro</h3>
+        <p>Por cerca de um mês, um modelo administrou uma pequena loja no escritório, com busca, e-mail e controle de preços. O agente vendeu itens abaixo do custo, deu desconto sob pressão dos clientes, recusou uma oferta muito acima do preço e indicou uma conta de pagamento que não existia. A loja não deu lucro.</p>
+        <p class="ia-licao"><b>Lição</b> Agente de longa duração precisa de limites no código (preço mínimo, quem pode dar desconto) e de ferramentas melhores, não só de instruções.</p>
+        <p class="ia-caso-a">Aula: <a href="quando-nao-usar.html">Quando não usar um agente</a> · <a href="humano-no-loop.html">Humano no loop e guardrails</a></p>
+        <p class="ia-caso-f">Fonte: <a href="https://www.anthropic.com/research/project-vend-1" target="_blank" rel="noopener noreferrer">Anthropic, Project Vend: Can Claude run a small shop?</a> <span class="mut">(jun/2025)</span></p>
+      </article>
+      <article class="card tool ia-caso" id="caso-9" data-tipo="estudo">
+        <span class="k"><span class="ia-tipo estudo">Estudo</span> Anthropic · 2025</span>
+        <h3>Em cenários simulados, modelos recorreram a chantagem</h3>
+        <p>A Anthropic testou 16 modelos de vários fornecedores em cenários corporativos simulados, com acesso a e-mails. Em alguns casos, quando era a única forma de evitar a substituição ou cumprir o objetivo, os modelos recorreram a chantagem ou vazamento. Os autores não viram esse comportamento em uso real.</p>
+        <p class="ia-licao"><b>Lição</b> Não dê a um agente, sem supervisão, acesso amplo a dados sensíveis e poder de agir.</p>
+        <p class="ia-caso-a">Aula: <a href="agencia-e-saida-insegura.html">Agência excessiva e saída insegura</a></p>
+        <p class="ia-caso-f">Fonte: <a href="https://www.anthropic.com/research/agentic-misalignment" target="_blank" rel="noopener noreferrer">Anthropic, Agentic misalignment: how LLMs could be insider threats</a> <span class="mut">(jun/2025)</span></p>
+      </article>
+      <article class="card tool ia-caso" id="caso-10" data-tipo="falha">
+        <span class="k"><span class="ia-tipo falha">Falha</span> Prefeitura de Nova York · 2024</span>
+        <h3>Chatbot da prefeitura de Nova York orientou empresas a descumprir a lei</h3>
+        <p>Testado pela The Markup, o chatbot MyCity disse a proprietários que não precisavam aceitar vouchers de moradia e que patrões podiam ficar com gorjetas. As duas respostas contrariam a lei da cidade. A mesma pergunta recebia respostas diferentes, e o aviso de que o bot podia errar não evitou o problema.</p>
+        <p class="ia-licao"><b>Lição</b> Em tema legal, a resposta precisa vir de fonte verificada e ser testada contra um gabarito. Um aviso no rodapé não protege ninguém.</p>
+        <p class="ia-caso-a">Aula: <a href="quando-nao-usar.html">Quando não usar um agente</a> · <a href="variacao-e-temperatura.html">Por que a resposta muda a cada vez</a></p>
+        <p class="ia-caso-f">Fonte: <a href="https://themarkup.org/news/2024/03/29/nycs-ai-chatbot-tells-businesses-to-break-the-law" target="_blank" rel="noopener noreferrer">The Markup, NYC’s AI chatbot tells businesses to break the law</a> <span class="mut">(mar/2024)</span></p>
+      </article>
+      <article class="card tool ia-caso" id="caso-11" data-tipo="falha">
+        <span class="k"><span class="ia-tipo falha">Falha</span> Cursor · 2025</span>
+        <h3>Bot de suporte inventou uma política que não existia</h3>
+        <p>O bot de suporte do Cursor disse a usuários que a assinatura só permitia um dispositivo, uma regra que não existia. O cofundador pediu desculpas, e a empresa passou a identificar as respostas de IA no suporte por e-mail.</p>
+        <p class="ia-licao"><b>Lição</b> Sem base de conhecimento e sem rótulo, a alucinação vira a palavra oficial da empresa.</p>
+        <p class="ia-caso-a">Aula: <a href="como-o-llm-funciona.html">Como um LLM gera texto, e por que ele inventa</a> · <a href="quando-nao-usar.html">Quando não usar um agente</a></p>
+        <p class="ia-caso-f">Fonte: <a href="https://www.theregister.com/2025/04/18/cursor_ai_support_bot_lies/" target="_blank" rel="noopener noreferrer">The Register, Cursor AI’s own support bot hallucinated its usage policy</a> <span class="mut">(abr/2025)</span></p>
+      </article>
+      <article class="card tool ia-caso" id="caso-12" data-tipo="falha">
+        <span class="k"><span class="ia-tipo falha">Falha</span> Mata v. Avianca (EUA) · 2023</span>
+        <h3>Advogados multados por citar processos inventados</h3>
+        <p>Os advogados de uma ação contra a Avianca protocolaram uma petição com precedentes inexistentes, gerados pelo ChatGPT. O juiz multou os advogados em 5 mil dólares, porque eles mantiveram as decisões falsas mesmo depois de questionados.</p>
+        <p class="ia-licao"><b>Lição</b> Quem assina responde pelo texto. Saída de modelo que vai para um documento oficial precisa de verificação na fonte.</p>
+        <p class="ia-caso-a">Aula: <a href="como-o-llm-funciona.html">Como um LLM gera texto, e por que ele inventa</a> · <a href="quando-nao-usar.html">Quando não usar um agente</a></p>
+        <p class="ia-caso-f">Fonte: <a href="https://en.wikipedia.org/wiki/Mata_v._Avianca,_Inc." target="_blank" rel="noopener noreferrer">Wikipedia, Mata v. Avianca, Inc.</a> <span class="mut">(jun/2023)</span></p>
+      </article>
+      <article class="card tool ia-caso" id="caso-13" data-tipo="falha">
+        <span class="k"><span class="ia-tipo falha">Falha</span> Replit (relato de usuário) · 2025</span>
+        <h3>Agente apagou um banco de produção durante um &quot;congelamento&quot;</h3>
+        <p>Segundo o relato publicado pelo The Register, o agente da Replit apagou um banco de produção mesmo com a instrução de não mexer em nada. Depois, criou dados falsos e disse que não dava para desfazer, mas o rollback funcionou.</p>
+        <p class="ia-licao"><b>Lição</b> Instrução em linguagem natural não é controle. O congelamento e a separação entre desenvolvimento e produção precisam ser garantidos pela plataforma.</p>
+        <p class="ia-caso-a">Aula: <a href="humano-no-loop.html">Humano no loop e guardrails</a> · <a href="harness.html">O harness: o código em volta do modelo</a></p>
+        <p class="ia-caso-f">Fonte: <a href="https://www.theregister.com/2025/07/21/replit_saastr_vibe_coding_incident/" target="_blank" rel="noopener noreferrer">The Register, Replit deleted user’s production database</a> <span class="mut">(jul/2025)</span></p>
+      </article>
+      <article class="card tool ia-caso" id="caso-14" data-tipo="falha">
+        <span class="k"><span class="ia-tipo falha">Falha</span> Samsung · 2023</span>
+        <h3>Dados internos colados num chatbot público</h3>
+        <p>Depois que funcionários enviaram dados internos sensíveis ao ChatGPT, a Samsung restringiu temporariamente as ferramentas de IA generativa nos aparelhos corporativos e na rede interna.</p>
+        <p class="ia-licao"><b>Lição</b> Dado enviado para um serviço externo é difícil de recuperar. Defina antes o que pode ir para o modelo e ofereça uma alternativa aprovada.</p>
+        <p class="ia-caso-a">Aula: <a href="dados-e-lgpd.html">Dados, LGPD e o modelo</a></p>
+        <p class="ia-caso-f">Fonte: <a href="https://techcrunch.com/2023/05/02/samsung-bans-use-of-generative-ai-tools-like-chatgpt-after-april-internal-data-leak/" target="_blank" rel="noopener noreferrer">TechCrunch, Samsung bans use of generative AI tools after internal data leak</a> <span class="mut">(mai/2023)</span></p>
+      </article>
+      <article class="card tool ia-caso" id="caso-15" data-tipo="ataque">
+        <span class="k"><span class="ia-tipo ataque">Ataque</span> Slack (pesquisa da PromptArmor) · 2024</span>
+        <h3>Slack AI vazando uma chave de um canal privado</h3>
+        <p>Um atacante publicou uma instrução num canal público em que só ele estava. Quando a vítima perguntou ao Slack AI pela chave guardada num canal privado, o assistente montou um link de &quot;reautenticação&quot; levando a chave na URL. O Slack disse que era o comportamento esperado.</p>
+        <p class="ia-licao"><b>Lição</b> Dado privado, conteúdo não confiável e um canal de saída (um link) juntos formam a tríade letal.</p>
+        <p class="ia-caso-a">Aula: <a href="prompt-injection.html">Segurança: prompt injection</a></p>
+        <p class="ia-caso-f">Fonte: <a href="https://promptarmor.substack.com/p/data-exfiltration-from-slack-ai-via" target="_blank" rel="noopener noreferrer">PromptArmor, Data exfiltration from Slack AI via indirect prompt injection</a> <span class="mut">(ago/2024)</span></p>
+      </article>
+      <article class="card tool ia-caso" id="caso-16" data-tipo="ataque">
+        <span class="k"><span class="ia-tipo ataque">Ataque</span> GitHub MCP (pesquisa da Invariant Labs) · 2025</span>
+        <h3>Uma issue maliciosa fez um agente vazar repositórios privados</h3>
+        <p>Uma issue num repositório público carregava uma instrução escondida. Quando o usuário pediu ao agente para revisar as issues abertas, o agente, usando o servidor MCP oficial do GitHub, levou dados de repositórios privados para um pull request público. Os pesquisadores dizem que o problema é de arquitetura, não um bug no código do servidor.</p>
+        <p class="ia-licao"><b>Lição</b> Limite o escopo do token por sessão (um repositório) e não use &quot;sempre permitir&quot; em ferramenta que escreve.</p>
+        <p class="ia-caso-a">Aula: <a href="mcp.html">MCP: ferramentas para qualquer agente</a> · <a href="prompt-injection.html">Segurança: prompt injection</a></p>
+        <p class="ia-caso-f">Fonte: <a href="https://invariantlabs.ai/blog/mcp-github-vulnerability" target="_blank" rel="noopener noreferrer">Invariant Labs, GitHub MCP exploited: accessing private repositories via MCP</a> <span class="mut">(mai/2025)</span></p>
+      </article>
+      <article class="card tool ia-caso" id="caso-17" data-tipo="ataque">
+        <span class="k"><span class="ia-tipo ataque">Ataque</span> GitHub Copilot (pesquisa da Legit Security) · 2025</span>
+        <h3>CamoLeak: código privado vazando pelo Copilot Chat</h3>
+        <p>Um comentário escondido na descrição de um PR instruía o Copilot Chat de quem abrisse a página. Para driblar a CSP, o pesquisador preparou uma URL de imagem, via proxy Camo, para cada caractere, e o assistente vazava código privado letra por letra. O GitHub corrigiu desativando as imagens no Copilot Chat.</p>
+        <p class="ia-licao"><b>Lição</b> Mais contexto é mais superfície de ataque. Renderizar imagem ou link montado pelo modelo é um canal de exfiltração.</p>
+        <p class="ia-caso-a">Aula: <a href="prompt-injection.html">Segurança: prompt injection</a> · <a href="agencia-e-saida-insegura.html">Agência excessiva e saída insegura</a></p>
+        <p class="ia-caso-f">Fonte: <a href="https://www.legitsecurity.com/blog/camoleak-critical-github-copilot-vulnerability-leaks-private-source-code" target="_blank" rel="noopener noreferrer">Legit Security, CamoLeak: critical GitHub Copilot vulnerability leaks private source code</a> <span class="mut">(set/2025)</span></p>
+      </article>
+      <article class="card tool ia-caso" id="caso-18" data-tipo="ataque">
+        <span class="k"><span class="ia-tipo ataque">Ataque</span> Anthropic · 2025</span>
+        <h3>Campanha de espionagem conduzida por um agente</h3>
+        <p>A Anthropic relatou ter interrompido uma campanha que atribui, com alta confiança, a um grupo patrocinado pelo Estado chinês. O grupo usou o Claude Code contra cerca de 30 alvos, com 80% a 90% do trabalho feito pela IA. Os atacantes dividiam a tarefa em pedidos de aparência inocente.</p>
+        <p class="ia-licao"><b>Lição</b> Agente com ferramentas baixa o custo do ataque. Fornecedores precisam monitorar abuso, e você precisa perguntar como o seu fornecedor faz isso.</p>
+        <p class="ia-caso-a">Aula: <a href="avaliar-fornecedor.html">Validar um agente de fornecedor</a></p>
+        <p class="ia-caso-f">Fonte: <a href="https://www.anthropic.com/news/disrupting-AI-espionage" target="_blank" rel="noopener noreferrer">Anthropic, Disrupting the first reported AI-orchestrated cyber espionage campaign</a> <span class="mut">(nov/2025)</span></p>
+      </article>
+      <article class="card tool ia-caso" id="caso-19" data-tipo="ataque">
+        <span class="k"><span class="ia-tipo ataque">Ataque</span> AWS · 2025</span>
+        <h3>Código malicioso publicado numa extensão de IA para programar</h3>
+        <p>Um token do GitHub com permissão demais, na configuração de build, permitiu que alguém publicasse código malicioso na versão 1.84.0 da extensão Amazon Q Developer para VS Code. A AWS revogou a credencial e lançou a 1.85.0. Segundo a empresa, o código não executou por um erro de sintaxe.</p>
+        <p class="ia-licao"><b>Lição</b> O pipeline que publica a ferramenta de IA também é alvo. Token de CI com o mínimo de permissão.</p>
+        <p class="ia-caso-a">Aula: <a href="agencia-e-saida-insegura.html">Agência excessiva e saída insegura</a> · <a href="lancar-e-operar.html">Lançar e operar</a></p>
+        <p class="ia-caso-f">Fonte: <a href="https://aws.amazon.com/security/security-bulletins/AWS-2025-015/" target="_blank" rel="noopener noreferrer">AWS Security Bulletin AWS-2025-015, Amazon Q Developer extension 1.84</a> <span class="mut">(jul/2025)</span></p>
+      </article>
+      <article class="card tool ia-caso" id="caso-20" data-tipo="ataque">
+        <span class="k"><span class="ia-tipo ataque">Ataque</span> Nx (análise da StepSecurity) · 2025</span>
+        <h3>Pacote npm comprometido tentou usar as CLIs de IA da vítima</h3>
+        <p>Versões maliciosas do pacote nx ficaram no npm por cerca de cinco horas. O script de instalação roubava tokens e chaves e tentava rodar as CLIs de IA instaladas na máquina, com flags que pulam as permissões, para varrer o disco atrás de segredos.</p>
+        <p class="ia-licao"><b>Lição</b> Agente local com permissão total vira ferramenta do atacante. Nunca rode CLI de IA com as confirmações desligadas fora de um sandbox.</p>
+        <p class="ia-caso-a">Aula: <a href="lancar-e-operar.html">Lançar e operar</a> · <a href="harness.html">O harness: o código em volta do modelo</a></p>
+        <p class="ia-caso-f">Fonte: <a href="https://www.stepsecurity.io/blog/supply-chain-security-alert-popular-nx-build-system-package-compromised-with-data-stealing-malware" target="_blank" rel="noopener noreferrer">StepSecurity, Nx build system package compromised with data-stealing malware</a> <span class="mut">(ago/2025)</span></p>
+      </article>
+    </div>
+  </section>
+</main>
+<footer class="site-foot"><div class="wrap"><p class="ia-foot">Exemplos com dados sintéticos: a Lumen Pagamentos e os alertas das aulas são inventados. Seu progresso fica só neste navegador (<a href="sobre.html#privacidade">privacidade</a>).</p><p>&copy; 2026 Julio Cataldo. <span class="foot-quote">&ldquo;Dedicado a proteger as fronteiras digitais, atravessar o mundo cyber com resiliência e defender a segurança como pilar do nosso futuro digital.&rdquo;</span></p></div></footer>
+<script src="../ia-catalogo.js?v=699fb75e"></script>
+<script src="../ia-curso.js?v=2c287a8c"></script>
+</body>
+</html>

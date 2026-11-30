@@ -47,7 +47,7 @@ for (const [, de, para] of readFileSync(RAIZ + '404.js', 'utf8').matchAll(/'(\/[
 }
 
 // geradores precisam aplicar o bloco, senão o Action apaga o preview na próxima rodada
-for (const g of ['build-notas', 'build-artigos', 'build-noticias', 'build-radar', 'build-radar-brasil', 'build-eventos']) {
+for (const g of ['build-notas', 'build-artigos', 'build-noticias', 'build-radar', 'build-radar-brasil', 'build-eventos', 'build-ia']) {
   ok(/aplicarSeo\(/.test(readFileSync(`${RAIZ}tools/${g}.mjs`, 'utf8')), `tools/${g}.mjs não chama aplicarSeo()`);
 }
 

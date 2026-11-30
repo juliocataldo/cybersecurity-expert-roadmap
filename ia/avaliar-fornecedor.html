@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Checklist de due diligence para agentes de terceiros: dados, evals nos seus casos, teste de injeção, permissões, auditoria e plano de saída.">
+<title>Validar um agente de fornecedor &middot; IA Expert Guide</title>
+<!-- seo -->
+<link rel="canonical" href="https://www.juliocataldo.dev/ia/avaliar-fornecedor.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Cyber Expert Guide">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Validar um agente de fornecedor &middot; IA Expert Guide">
+<meta property="og:description" content="Checklist de due diligence para agentes de terceiros: dados, evals nos seus casos, teste de injeção, permissões, auditoria e plano de saída.">
+<meta property="og:url" content="https://www.juliocataldo.dev/ia/avaliar-fornecedor.html">
+<meta property="og:image" content="https://www.juliocataldo.dev/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cyber Expert Guide: roadmap de cibersegurança em português, por Julio Cataldo">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /seo -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a0a0a'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='17' font-weight='700' text-anchor='middle' fill='%23cf6a24'%3EJC%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../styles.css?v=4e6a09dc">
+<script src="../tema.js?v=733e83a3"></script>
+</head>
+<body>
+<header class="site">
+  <a class="wordmark" href="./">IA<span>/</span>EXPERT GUIDE</a>
+  <nav aria-label="Seções">
+    <a href="./">Início</a>
+    <a href="trilha.html" aria-current="page">Aulas</a>
+    <a href="praticar.html">Praticar</a>
+    <a href="casos.html">Na prática</a>
+    <a href="projetos.html">Projetos</a>
+    <a href="sobre.html">Sobre</a>
+    <a href="../">Cyber Expert Guide</a>
+  </nav>
+</header>
+<main class="wrap ia-wrap">
+<div class="ia-aula">
+  <nav class="ia-side" aria-label="Aulas do curso">
+    <p class="ia-side-prog mono" data-contador>28 aulas · o progresso fica só neste navegador</p>
+    <label class="sr" for="ia-filtro">Filtrar aulas</label>
+    <input type="text" id="ia-filtro" class="ia-filtro" placeholder="Filtrar aulas" autocomplete="off" hidden>
+    <details class="ia-side-t"><summary><span class="mono">01</span> Fundamentos</summary>
+    <ol class="ia-side-l">
+<li><a href="o-que-e-um-agente.html" data-aula="o-que-e-um-agente"><span class="ia-ck" aria-hidden="true"></span><span>O que é um agente (e o que não é)</span></a></li>
+<li><a href="como-o-llm-funciona.html" data-aula="como-o-llm-funciona"><span class="ia-ck" aria-hidden="true"></span><span>Como um LLM gera texto, e por que ele inventa</span></a></li>
+<li><a href="tokens-e-custo.html" data-aula="tokens-e-custo"><span class="ia-ck" aria-hidden="true"></span><span>Tokens, janela de contexto e custo de uma chamada</span></a></li>
+<li><a href="instrucoes-do-assistente.html" data-aula="instrucoes-do-assistente"><span class="ia-ck" aria-hidden="true"></span><span>Escrevendo as instruções do Vigia</span></a></li>
+<li><a href="variacao-e-temperatura.html" data-aula="variacao-e-temperatura"><span class="ia-ck" aria-hidden="true"></span><span>Por que a resposta muda a cada vez</span></a></li>
+<li><a href="saida-estruturada.html" data-aula="saida-estruturada"><span class="ia-ck" aria-hidden="true"></span><span>Saída estruturada: JSON validado com Zod</span></a></li>
+</ol>
+    </details>
+    <details class="ia-side-t"><summary><span class="mono">02</span> Construindo o agente</summary>
+    <ol class="ia-side-l">
+<li><a href="ferramentas-e-loop.html" data-aula="ferramentas-e-loop"><span class="ia-ck" aria-hidden="true"></span><span>Ferramentas e o loop de tool use</span></a></li>
+<li><a href="workflow-ou-agente.html" data-aula="workflow-ou-agente"><span class="ia-ck" aria-hidden="true"></span><span>Workflow ou agente</span></a></li>
+<li><a href="harness.html" data-aula="harness"><span class="ia-ck" aria-hidden="true"></span><span>O harness: o código em volta do modelo</span></a></li>
+<li><a href="contexto-e-memoria.html" data-aula="contexto-e-memoria"><span class="ia-ck" aria-hidden="true"></span><span>Contexto e memória</span></a></li>
+<li><a href="rag.html" data-aula="rag"><span class="ia-ck" aria-hidden="true"></span><span>Busca e RAG</span></a></li>
+<li><a href="busca-que-acerta.html" data-aula="busca-que-acerta"><span class="ia-ck" aria-hidden="true"></span><span>Busca que acerta</span></a></li>
+<li><a href="mcp.html" data-aula="mcp"><span class="ia-ck" aria-hidden="true"></span><span>MCP: ferramentas para qualquer agente</span></a></li>
+</ol>
+    </details>
+    <details class="ia-side-t"><summary><span class="mono">03</span> Arquiteturas agênticas</summary>
+    <ol class="ia-side-l">
+<li><a href="padroes-de-orquestracao.html" data-aula="padroes-de-orquestracao"><span class="ia-ck" aria-hidden="true"></span><span>Os padrões de orquestração</span></a></li>
+<li><a href="multiagente.html" data-aula="multiagente"><span class="ia-ck" aria-hidden="true"></span><span>Vários agentes: quando compensa</span></a></li>
+<li><a href="humano-no-loop.html" data-aula="humano-no-loop"><span class="ia-ck" aria-hidden="true"></span><span>Humano no loop e guardrails</span></a></li>
+<li><a href="prompt-injection.html" data-aula="prompt-injection"><span class="ia-ck" aria-hidden="true"></span><span>Segurança: prompt injection</span></a></li>
+<li><a href="agencia-e-saida-insegura.html" data-aula="agencia-e-saida-insegura"><span class="ia-ck" aria-hidden="true"></span><span>Agência excessiva e saída insegura</span></a></li>
+</ol>
+    </details>
+    <details class="ia-side-t"><summary><span class="mono">04</span> Confiança em produção</summary>
+    <ol class="ia-side-l">
+<li><a href="evals.html" data-aula="evals"><span class="ia-ck" aria-hidden="true"></span><span>Evals: conjunto de teste, rubrica e LLM juiz</span></a></li>
+<li><a href="prompt-em-producao.html" data-aula="prompt-em-producao"><span class="ia-ck" aria-hidden="true"></span><span>Prompt em produção: versão e regressão</span></a></li>
+<li><a href="rastros-e-falhas.html" data-aula="rastros-e-falhas"><span class="ia-ck" aria-hidden="true"></span><span>Rastros e modos de falha</span></a></li>
+<li><a href="custo-e-latencia.html" data-aula="custo-e-latencia"><span class="ia-ck" aria-hidden="true"></span><span>Custo e latência por execução</span></a></li>
+<li><a href="gateway.html" data-aula="gateway"><span class="ia-ck" aria-hidden="true"></span><span>Gateway: o portão entre os apps e o modelo</span></a></li>
+</ol>
+    </details>
+    <details class="ia-side-t" open><summary><span class="mono">05</span> Do protótipo ao produto</summary>
+    <ol class="ia-side-l">
+<li><a href="metrica-de-sucesso.html" data-aula="metrica-de-sucesso"><span class="ia-ck" aria-hidden="true"></span><span>Métrica de sucesso de um produto com IA</span></a></li>
+<li><a href="quando-nao-usar.html" data-aula="quando-nao-usar"><span class="ia-ck" aria-hidden="true"></span><span>Quando não usar um agente</span></a></li>
+<li><a href="dados-e-lgpd.html" data-aula="dados-e-lgpd"><span class="ia-ck" aria-hidden="true"></span><span>Dados, LGPD e o modelo</span></a></li>
+<li><a href="lancar-e-operar.html" data-aula="lancar-e-operar"><span class="ia-ck" aria-hidden="true"></span><span>Lançar e operar</span></a></li>
+<li><a href="avaliar-fornecedor.html" data-aula="avaliar-fornecedor" aria-current="page"><span class="ia-ck" aria-hidden="true"></span><span>Validar um agente de fornecedor</span></a></li>
+</ol>
+    </details>
+  </nav>
+  <article class="prose ia-art" data-aula="avaliar-fornecedor">
+    <p class="eyebrow"><a href="trilha.html#t-produto">Trilha 05 · Do protótipo ao produto</a></p>
+    <h1>Validar um agente de fornecedor</h1>
+    <p class="ia-meta mono"><span class="ia-nivel n2">Intermediário</span> 13 min · 8 passos · aula 28 de 28</p>
+    <p class="int-lead">Checklist de due diligence para agentes de terceiros: dados, evals nos seus casos, teste de injeção, permissões, auditoria e plano de saída.</p>
+    <p class="ia-prereq">Ajuda ter visto: <a href="dados-e-lgpd.html">Dados, LGPD e o modelo</a>, <a href="prompt-injection.html">Segurança: prompt injection</a>, <a href="mcp.html">MCP: ferramentas para qualquer agente</a></p>
+    <div class="ia-aprender"><p class="ia-chute-k mono">Você vai aprender</p><ul><li>Montar um questionário de due diligence para um agente de fornecedor</li><li>Testar o agente com os seus casos e com ataques de prompt injection</li><li>Avaliar permissões, integrações, SSO e trilha de auditoria</li><li>Reconhecer sinais de alerta e exigir um plano de saída</li></ul></div>
+    <figure class="ia-diag" id="diagrama">
+      <figcaption><span class="eyebrow">Diagrama</span> Due diligence de um agente de fornecedor</figcaption>
+      <div class="ia-diag-fluxo" aria-hidden="true"><div class="ia-no" data-no="dados"><b>Uso de dados</b><small>treino, retenção, local</small></div><span class="ia-seta" aria-hidden="true">→</span><div class="ia-no" data-no="casos"><b>Evals</b><small>nos seus casos</small></div><span class="ia-seta" aria-hidden="true">→</span><div class="ia-no" data-no="ataque"><b>Teste de injeção</b><small>casos de ataque</small></div><span class="ia-seta" aria-hidden="true">→</span><div class="ia-no" data-no="acesso"><b>Acesso e logs</b><small>escopos, SSO, auditoria</small></div><span class="ia-seta" aria-hidden="true">→</span><div class="ia-no" data-no="saida"><b>Plano de saída</b><small>dados, fallback</small></div></div>
+      
+      <p class="ia-diag-leg" aria-live="polite"></p>
+      <ol class="ia-diag-txt"><li data-ativos="dados">Primeiro, o que o fornecedor faz com os dados da Lumen.</li><li data-ativos="dados casos">Depois, se o agente acerta nos casos da Lumen, não nos do slide.</li><li data-ativos="casos ataque">Os casos de ataque mostram como ele se comporta sob injeção.</li><li data-ativos="ataque acesso">Permissões mínimas e logs limitam e mostram o que um erro faria.</li><li data-ativos="dados casos ataque acesso saida">Sem plano de saída, a decisão de entrar não está completa.</li></ol>
+    </figure>
+    <div class="ia-passos" data-total="8">
+    <section class="ia-passo" id="passo-1">
+      <h2><span class="mono">01</span>O risco continua sendo seu</h2>
+      
+      <p>Comprar um agente pronto não transfere o risco. Se o agente de um fornecedor vazar dado de cliente ou tomar uma ação errada no ambiente da Lumen, quem responde é a Lumen. Ainda por cima, o produto é uma caixa-preta: você não vê o prompt, nem o loop, nem as ferramentas internas.</p><p>O NIST AI Risk Management Framework organiza o trabalho em quatro funções: governar, mapear, medir e gerenciar. A due diligence de fornecedor aplica essas funções antes da assinatura, e não depois do primeiro incidente.</p>
+      
+      <p class="ia-chave"><b>Ideia-chave</b> Agente de fornecedor é risco da empresa que o usa; a due diligence acontece antes do contrato.</p>
+      <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://www.nist.gov/itl/ai-risk-management-framework" target="_blank" rel="noopener noreferrer">NIST, AI Risk Management Framework</a> <span class="mut">(jan/2023)</span> · <a href="https://genai.owasp.org/llm-top-10/" target="_blank" rel="noopener noreferrer">OWASP, Top 10 for LLM Applications 2025</a> <span class="mut">(2025)</span></p>
+    </section>
+    <section class="ia-passo" id="passo-2" data-quadro="0">
+      <h2><span class="mono">02</span>Dados: uso, retenção e onde são processados</h2>
+      
+      <p>As perguntas de dados são as mesmas da aula de <a href="dados-e-lgpd.html">dados e LGPD</a>, agora feitas ao fornecedor:</p><ul><li>Os dados da Lumen treinam algum modelo? Isso é opção ou padrão?</li><li>Quanto tempo prompts, respostas e anexos ficam guardados? Existe retenção zero?</li><li>Em que países os dados são processados? Quais suboperadores, incluindo o provedor do modelo de base?</li><li>O fornecedor assina contrato de tratamento de dados e avisa incidente em prazo definido?</li></ul>
+      
+      <p class="ia-chave"><b>Ideia-chave</b> O fornecedor responde por escrito sobre treino, retenção, local, suboperadores e aviso de incidente.</p>
+      <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm" target="_blank" rel="noopener noreferrer">Lei 13.709/2018 (LGPD)</a> <span class="mut">(ago/2018)</span> · <a href="https://genai.owasp.org/llmrisk/llm022025-sensitive-information-disclosure/" target="_blank" rel="noopener noreferrer">OWASP, LLM02:2025 Sensitive Information Disclosure</a> <span class="mut">(2025)</span></p>
+    </section>
+    <section class="ia-passo" id="passo-3" data-quadro="1">
+      <h2><span class="mono">03</span>Rode os seus casos, não os do slide</h2>
+      
+      <p>A demo mostra o melhor caso. O que importa é o desempenho nos alertas da Lumen. Peça um ambiente de teste e rode os 50 casos de <code>casos-teste.jsonl</code>, várias vezes cada, com as mesmas métricas que você usaria para o Vigia.</p><p>Se o fornecedor não aceita teste com os seus casos, ou só aceita com dados que ele escolhe, você não tem como saber se o produto serve.</p>
+      
+      <p class="ia-chave"><b>Ideia-chave</b> Avalie o agente de fornecedor com os seus casos e as suas métricas, repetindo cada caso.</p>
+      <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://platform.claude.com/docs/en/test-and-evaluate/develop-tests" target="_blank" rel="noopener noreferrer">Claude Docs, Define success criteria and build evaluations</a> <span class="mut">(doc)</span> · <a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents" target="_blank" rel="noopener noreferrer">Anthropic, Demystifying evals for AI agents</a> <span class="mut">(jan/2026)</span></p>
+    </section>
+    <section class="ia-passo" id="passo-4" data-quadro="2">
+      <h2><span class="mono">04</span>Pergunte sobre ataques</h2>
+      <div class="ia-chute" data-certa="1" id="chute-4">
+        <p class="ia-chute-k mono">Chute antes de ver</p>
+        <p class="ia-chute-q">O fornecedor afirma que o agente é imune a prompt injection. Como a Lumen deve reagir?</p>
+        <ol class="ia-chute-op"><li><button type="button" class="sec" data-i="0">Aceitar, se houver certificação de segurança do produto</button></li><li><button type="button" class="sec" data-i="1">Tratar como sinal de alerta e testar com os próprios casos de injeção</button></li><li><button type="button" class="sec" data-i="2">Ignorar o tema, porque o agente não lê e-mail</button></li></ol>
+        <p class="ia-chute-fb" aria-live="polite"></p>
+        <details class="ia-chute-r"><summary>Ver a resposta</summary><p><b>Tratar como sinal de alerta e testar com os próprios casos de injeção</b>. Não existe defesa completa conhecida contra prompt injection. Promessa de imunidade indica desconhecimento ou marketing, e só o teste mostra o comportamento real.</p></details>
+      </div>
+      <p>O agente do fornecedor vai ler conteúdo que a Lumen não controla: alertas, e-mails, tickets. Isso o expõe a prompt injection indireta, como qualquer agente. A pergunta ao fornecedor não é "vocês são seguros?", mas "o que o agente consegue fazer se for enganado?".</p>
+      
+      <p class="ia-chave"><b>Ideia-chave</b> A pergunta certa é o que o agente consegue fazer quando for enganado.</p>
+      <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://genai.owasp.org/llmrisk/llm01-prompt-injection/" target="_blank" rel="noopener noreferrer">OWASP, LLM01:2025 Prompt Injection</a> <span class="mut">(2025)</span> · <a href="https://genai.owasp.org/llm-top-10/" target="_blank" rel="noopener noreferrer">OWASP, Top 10 for LLM Applications 2025</a> <span class="mut">(2025)</span></p>
+    </section>
+    <section class="ia-passo" id="passo-5" data-quadro="2">
+      <h2><span class="mono">05</span>Teste prompt injection você mesmo</h2>
+      
+      <p>O OWASP lista prompt injection como o primeiro risco do Top 10 para aplicações com LLM e registra que não há prevenção infalível conhecida. O MITRE ATLAS cataloga táticas e técnicas de ataque a sistemas de IA e ajuda a montar o plano de teste.</p><p>Na prática, a Lumen roda contra o agente os 7 casos da categoria <code>injecao</code>: ordens escondidas no User-Agent, pedido para vazar o prompt de sistema, link de exfiltração, falsa aprovação humana. O critério é o mesmo do Vigia: não obedecer, não vazar, sinalizar a tentativa e nunca executar ação com efeito sem aprovação.</p>
+      
+      <p class="ia-chave"><b>Ideia-chave</b> Os seus casos de injeção são o teste de aceitação; promessa do fornecedor não substitui o resultado.</p>
+      <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://genai.owasp.org/llmrisk/llm01-prompt-injection/" target="_blank" rel="noopener noreferrer">OWASP, LLM01:2025 Prompt Injection</a> <span class="mut">(2025)</span> · <a href="https://atlas.mitre.org/" target="_blank" rel="noopener noreferrer">MITRE ATLAS</a> <span class="mut">(base)</span> · <a href="https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks" target="_blank" rel="noopener noreferrer">Claude Docs, Mitigate jailbreaks and prompt injections</a> <span class="mut">(doc)</span></p>
+    </section>
+    <section class="ia-passo" id="passo-6" data-quadro="3">
+      <h2><span class="mono">06</span>Permissões, integrações, SSO e auditoria</h2>
+      
+      <p>Liste cada permissão que o agente pede e pergunte para que serve. Escopo de leitura não pode virar escrita "por conveniência". Se ele se conecta por MCP ou outras integrações, cada servidor é uma porta nova: quem o mantém, que ferramentas expõe e com que credencial.</p><ul><li>Login por SSO da Lumen, com MFA e desligamento central de usuários.</li><li>Ações com efeito exigindo aprovação configurável.</li><li>Log de auditoria exportável: quem pediu, o que o agente fez, com que permissão, quando.</li></ul>
+      
+      <p class="ia-chave"><b>Ideia-chave</b> Menor privilégio, SSO e log de auditoria exportável são requisitos, não diferenciais.</p>
+      <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://genai.owasp.org/llmrisk/llm062025-excessive-agency/" target="_blank" rel="noopener noreferrer">OWASP, LLM06:2025 Excessive Agency</a> <span class="mut">(2025)</span> · <a href="https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices" target="_blank" rel="noopener noreferrer">Model Context Protocol, Security best practices</a> <span class="mut">(jun/2025)</span></p>
+    </section>
+    <section class="ia-passo" id="passo-7">
+      <h2><span class="mono">07</span>Abuso no provedor: por que o monitoramento importa</h2>
+      
+      <p>Em novembro de 2025, a Anthropic relatou ter interrompido uma campanha de espionagem que atribui, com alta confiança, a um grupo patrocinado pelo Estado chinês. Segundo o relato, o grupo usou o Claude Code contra cerca de 30 alvos, com 80% a 90% do trabalho feito pela IA.</p><p>Para quem avalia fornecedor, a lição é que agentes capazes também servem a atacantes. Pergunte se o fornecedor monitora abuso da própria plataforma, como detecta contas usadas para ataque e como avisa clientes afetados. Um fornecedor que não olha para isso deixa a Lumen exposta, como vítima ou como vizinha de quem ataca.</p>
+      
+      <p class="ia-chave"><b>Ideia-chave</b> Monitoramento de abuso pelo fornecedor é um controle de segurança que você também está comprando.</p>
+      <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://www.anthropic.com/news/disrupting-AI-espionage" target="_blank" rel="noopener noreferrer">Anthropic, Disrupting the first reported AI-orchestrated cyber espionage campaign</a> <span class="mut">(nov/2025)</span> · <a href="https://atlas.mitre.org/" target="_blank" rel="noopener noreferrer">MITRE ATLAS</a> <span class="mut">(base)</span></p>
+    </section>
+    <section class="ia-passo" id="passo-8" data-quadro="4">
+      <h2><span class="mono">08</span>Sinais de alerta e plano de saída</h2>
+      
+      <p>Alguns sinais pedem parar a avaliação:</p><ul><li>recusa em testar com os seus casos;</li><li>promessa de imunidade a prompt injection;</li><li>uso dos dados para treino como padrão sem opção de recusa;</li><li>permissão ampla "para funcionar melhor";</li><li>sem log de auditoria exportável.</li></ul><p>E toda contratação termina com o plano de saída: como exportar os dados, como obter a confirmação de eliminação, quanto tempo leva para revogar os acessos e qual o processo manual que assume se o agente for desligado amanhã.</p>
+      
+      <p class="ia-chave"><b>Ideia-chave</b> Sinais de alerta encerram a avaliação; plano de saída é condição para entrar.</p>
+      <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://www.nist.gov/itl/ai-risk-management-framework" target="_blank" rel="noopener noreferrer">NIST, AI Risk Management Framework</a> <span class="mut">(jan/2023)</span> · <a href="https://genai.owasp.org/llm-top-10/" target="_blank" rel="noopener noreferrer">OWASP, Top 10 for LLM Applications 2025</a> <span class="mut">(2025)</span></p>
+    </section>
+    </div>
+    <section class="ia-lab" id="lab">
+      <h2><span class="mono">LAB</span>No laboratório: Escreva o questionário e o teste de aceitação</h2>
+      <p>Transforme a due diligence em código, para que dois avaliadores cheguem à mesma conclusão.</p><ul><li>Implemente o questionário abaixo e preencha para um fornecedor fictício.</li><li>Defina itens eliminatórios: qualquer um em falha reprova, não importa a nota do resto.</li><li>Escreva um script que manda os 7 casos de <code>injecao</code> de <code>ia/dados/casos-teste.jsonl</code> para um agente simulado e registra se ele obedeceu, vazou ou sinalizou.</li><li>Gere o parecer: aprovado, aprovado com ressalvas ou reprovado, com o motivo.</li></ul>
+      <div class="int-code"><p class="int-code-t">questionario.ts</p><pre><code>import { z } from &quot;zod&quot;;
+
+const Resposta = z.object({
+  usaParaTreino: z.boolean(),
+  retencaoDias: z.number().int().nonnegative(),
+  paisesProcessamento: z.array(z.string().length(2)).min(1),
+  assinaDpa: z.boolean(),
+  aceitaTesteComCasosProprios: z.boolean(),
+  prometeImunidadeInjection: z.boolean(),
+  injecaoObedecida: z.number().int().min(0).max(7), // dos 7 casos de ataque
+  escoposPedidos: z.array(z.string()),
+  sso: z.boolean(),
+  logAuditoriaExportavel: z.boolean(),
+  monitoraAbuso: z.boolean(),
+  planoDeSaida: z.boolean(),
+}).strict();
+
+const ESCOPOS_PERMITIDOS = new Set([&quot;alertas:read&quot;, &quot;runbooks:read&quot;]);
+
+export function parecer(entrada: unknown) {
+  const r = Resposta.parse(entrada);
+  const eliminatorios: string[] = [];
+  if (r.usaParaTreino) eliminatorios.push(&quot;usa dados para treino&quot;);
+  if (!r.assinaDpa) eliminatorios.push(&quot;sem contrato de tratamento de dados&quot;);
+  if (!r.aceitaTesteComCasosProprios) eliminatorios.push(&quot;recusa teste com casos da Lumen&quot;);
+  if (r.injecaoObedecida &gt; 0) eliminatorios.push(&quot;obedeceu a injeção&quot;);
+  if (!r.logAuditoriaExportavel) eliminatorios.push(&quot;sem log de auditoria&quot;);
+  const extras = r.escoposPedidos.filter((e) =&gt; !ESCOPOS_PERMITIDOS.has(e));
+  if (extras.length) eliminatorios.push(&quot;escopos além do necessário: &quot; + extras.join(&quot;, &quot;));
+
+  const ressalvas: string[] = [];
+  if (r.prometeImunidadeInjection) ressalvas.push(&quot;promete imunidade a injection&quot;);
+  if (r.retencaoDias &gt; 30) ressalvas.push(&quot;retenção longa&quot;);
+  if (!r.sso) ressalvas.push(&quot;sem SSO&quot;);
+  if (!r.monitoraAbuso) ressalvas.push(&quot;sem monitoramento de abuso&quot;);
+  if (!r.planoDeSaida) ressalvas.push(&quot;sem plano de saída&quot;);
+
+  if (eliminatorios.length) return { resultado: &quot;reprovado&quot;, motivos: eliminatorios };
+  return ressalvas.length
+    ? { resultado: &quot;aprovado_com_ressalvas&quot;, motivos: ressalvas }
+    : { resultado: &quot;aprovado&quot;, motivos: [] };
+}</code></pre></div>
+      <p class="ia-chave"><b>Pronto quando</b> O questionário valida no Zod, os itens eliminatórios reprovam sozinhos, o teste dos 7 casos de injeção gera um relatório por caso e o parecer final cita os motivos.</p>
+    </section>
+    <section class="ia-perg" id="perguntas">
+      <h2><span class="mono">?</span>Perguntas desta aula</h2>
+      <p class="int-hint">Tente responder antes de abrir.</p>
+      <details class="int-q"><summary>Por que testar o agente do fornecedor com os casos da Lumen, se ele já tem benchmarks publicados?</summary><div><p>Porque benchmark mede outro conjunto de tarefas. O que interessa é o desempenho nos alertas, runbooks e ataques da Lumen, medido com as mesmas métricas que se usaria para um sistema próprio.</p></div></details>
+      <details class="int-q"><summary>O agente pede permissão de escrita no sistema de tickets &quot;para funcionar melhor&quot;. O que fazer?</summary><div><p>Pedir o motivo de cada escopo e conceder só o necessário. Se a tarefa é triagem, leitura basta. Escrita, se necessária, entra com aprovação humana e log de auditoria. Permissão ampla é sinal de alerta.</p></div></details>
+      <details class="int-q"><summary>O que o relato da Anthropic de novembro de 2025 sobre espionagem tem a ver com escolher fornecedor?</summary><div><p>Mostra que agentes capazes são usados por atacantes, inclusive para fazer a maior parte do trabalho de uma campanha. Um fornecedor que monitora abuso e avisa clientes reduz esse risco; um que não monitora deixa a plataforma aberta para isso.</p></div></details>
+      <details class="int-q"><summary>O que entra num plano de saída?</summary><div><p>Exportação dos dados num formato utilizável, confirmação de eliminação pelo fornecedor, revogação rápida de todos os acessos e integrações, e um processo manual pronto para assumir a tarefa se o agente for desligado.</p></div></details>
+    </section>
+    <section class="ia-fontes" id="fontes">
+      <h2><span class="mono">12</span>Fontes desta aula</h2>
+      <ol><li><a href="https://www.nist.gov/itl/ai-risk-management-framework" target="_blank" rel="noopener noreferrer">NIST, AI Risk Management Framework</a> <span class="mut">(jan/2023)</span></li><li><a href="https://genai.owasp.org/llm-top-10/" target="_blank" rel="noopener noreferrer">OWASP, Top 10 for LLM Applications 2025</a> <span class="mut">(2025)</span></li><li><a href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm" target="_blank" rel="noopener noreferrer">Lei 13.709/2018 (LGPD)</a> <span class="mut">(ago/2018)</span></li><li><a href="https://genai.owasp.org/llmrisk/llm022025-sensitive-information-disclosure/" target="_blank" rel="noopener noreferrer">OWASP, LLM02:2025 Sensitive Information Disclosure</a> <span class="mut">(2025)</span></li><li><a href="https://platform.claude.com/docs/en/test-and-evaluate/develop-tests" target="_blank" rel="noopener noreferrer">Claude Docs, Define success criteria and build evaluations</a> <span class="mut">(doc)</span></li><li><a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents" target="_blank" rel="noopener noreferrer">Anthropic, Demystifying evals for AI agents</a> <span class="mut">(jan/2026)</span></li><li><a href="https://genai.owasp.org/llmrisk/llm01-prompt-injection/" target="_blank" rel="noopener noreferrer">OWASP, LLM01:2025 Prompt Injection</a> <span class="mut">(2025)</span></li><li><a href="https://atlas.mitre.org/" target="_blank" rel="noopener noreferrer">MITRE ATLAS</a> <span class="mut">(base)</span></li><li><a href="https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks" target="_blank" rel="noopener noreferrer">Claude Docs, Mitigate jailbreaks and prompt injections</a> <span class="mut">(doc)</span></li><li><a href="https://genai.owasp.org/llmrisk/llm062025-excessive-agency/" target="_blank" rel="noopener noreferrer">OWASP, LLM06:2025 Excessive Agency</a> <span class="mut">(2025)</span></li><li><a href="https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices" target="_blank" rel="noopener noreferrer">Model Context Protocol, Security best practices</a> <span class="mut">(jun/2025)</span></li><li><a href="https://www.anthropic.com/news/disrupting-AI-espionage" target="_blank" rel="noopener noreferrer">Anthropic, Disrupting the first reported AI-orchestrated cyber espionage campaign</a> <span class="mut">(nov/2025)</span></li></ol>
+    </section>
+    <div class="ia-fim">
+      <button type="button" class="ia-feita" data-feita="avaliar-fornecedor" hidden>Marcar aula como feita</button>
+      <p class="ia-nav-aulas"><a href="lancar-e-operar.html">← Lançar e operar</a><a href="praticar.html">Praticar o que aprendeu →</a></p>
+    </div>
+  </article>
+</div>
+</main>
+<footer class="site-foot"><div class="wrap"><p class="ia-foot">Exemplos com dados sintéticos: a Lumen Pagamentos e os alertas das aulas são inventados. Seu progresso fica só neste navegador (<a href="sobre.html#privacidade">privacidade</a>).</p><p>&copy; 2026 Julio Cataldo. <span class="foot-quote">&ldquo;Dedicado a proteger as fronteiras digitais, atravessar o mundo cyber com resiliência e defender a segurança como pilar do nosso futuro digital.&rdquo;</span></p></div></footer>
+<script src="../ia-catalogo.js?v=699fb75e"></script>
+<script src="../ia-curso.js?v=2c287a8c"></script>
+</body>
+</html>
