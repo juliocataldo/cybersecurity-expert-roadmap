@@ -1,4 +1,4 @@
-// Menu "Guias" no cabeçalho dos três sites (Cyber, DevSecOps e IA): troca de guia com um clique, de qualquer página.
+// Menu "Expert Guides" no cabeçalho dos três sites (Cyber, DevSecOps e IA): troca de guia com um clique, de qualquer página.
 // Entra em toda página pelo aplicarSeo() (seo-lib.mjs), que todos os geradores já chamam antes de gravar; para as
 // páginas estáticas, rode node tools/seo.mjs. O bloco fica entre <!-- guias --> e <!-- /guias -->, no fim do <nav>.
 export const GUIAS = [
@@ -19,7 +19,7 @@ export function menuGuias(caminho) {
   const raiz = caminho === '404.html' ? '/' : caminho.includes('/') ? '../' : '';
   const atual = guiaDe(caminho);
   const itens = GUIAS.map(g => `        <a href="${raiz}${g.dir}"${g.id === atual ? ' aria-current="true"' : ''}><b>${g.nome}<span>/</span>EXPERT GUIDE</b><small>${g.id === atual ? 'Você está aqui · ' : ''}${g.desc}</small></a>`);
-  return ['    <!-- guias -->', '    <details class="nav-group nav-guias">', '      <summary>Guias</summary>', '      <div class="nav-menu">', ...itens, '      </div>', '    </details>', '    <!-- /guias -->', ''].join('\n');
+  return ['    <!-- guias -->', '    <details class="nav-group nav-guias">', '      <summary>Expert Guides</summary>', '      <div class="nav-menu">', ...itens, '      </div>', '    </details>', '    <!-- /guias -->', ''].join('\n');
 }
 
 /** Insere (ou atualiza) o menu no fim do <nav> do cabeçalho. Página sem cabeçalho do site fica como está. */
