@@ -22,7 +22,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <!-- /seo -->
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a0a0a'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='17' font-weight='700' text-anchor='middle' fill='%23cf6a24'%3EJC%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="../styles.css?v=4e6a09dc">
+<link rel="stylesheet" href="../styles.css?v=c42fc5bb">
 <script src="../tema.js?v=733e83a3"></script>
 </head>
 <body>
@@ -38,7 +38,7 @@
     <a href="../">Cyber Expert Guide</a>
   </nav>
 </header>
-<main class="wrap ia-wrap">
+<main class="wrap ia-wrap ia-wrap-aula">
 <div class="ia-aula">
   <nav class="ia-side" aria-label="Aulas do curso">
     <p class="ia-side-prog mono" data-contador>28 aulas · o progresso fica só neste navegador</p>
@@ -100,12 +100,13 @@
     <p class="int-lead">Regra, regex e SQL vencem o LLM em muitas tarefas. Casos reais mostram o custo de usar IA onde o erro é caro e ninguém confere.</p>
     <p class="ia-prereq">Ajuda ter visto: <a href="workflow-ou-agente.html">Workflow ou agente</a>, <a href="humano-no-loop.html">Humano no loop e guardrails</a></p>
     <div class="ia-aprender"><p class="ia-chute-k mono">Você vai aprender</p><ul><li>Reconhecer tarefas em que uma regra determinística é melhor que um modelo</li><li>Avaliar custo do erro e possibilidade de verificação antes de usar IA</li><li>Tirar lições de casos reais de chatbots e agentes que erraram em público</li><li>Decidir o que no Vigia fica fora do modelo</li></ul></div>
+    <div class="ia-palco">
     <figure class="ia-diag" id="diagrama">
       <figcaption><span class="eyebrow">Diagrama</span> As perguntas antes do agente</figcaption>
-      <div class="ia-diag-fluxo" aria-hidden="true"><div class="ia-no" data-no="tarefa"><b>Tarefa</b><small>um tipo de alerta</small></div><span class="ia-seta" aria-hidden="true">→</span><div class="ia-no" data-no="regra"><b>Cabe numa regra?</b><small>regex, SQL, if</small></div><span class="ia-seta" aria-hidden="true">→</span><div class="ia-no" data-no="verifica"><b>Erro é verificável?</b><small>alguém confere</small></div><span class="ia-seta" aria-hidden="true">→</span><div class="ia-no" data-no="custo"><b>Erro custa caro?</b><small>dinheiro, lei, pessoas</small></div><span class="ia-seta" aria-hidden="true">→</span><div class="ia-no" data-no="decisao"><b>Decisão</b><small>regra, IA com revisão, humano</small></div></div>
-      
+      <div class="ia-stage g-c3 g-r2" data-lig="[[&quot;tarefa&quot;,&quot;regra&quot;],[&quot;regra&quot;,&quot;verifica&quot;],[&quot;verifica&quot;,&quot;custo&quot;],[&quot;custo&quot;,&quot;decisao&quot;]]" aria-hidden="true"><div class="ia-n t-dado c0 r0" data-no="tarefa"><span class="ia-n-i" aria-hidden="true"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="2.8"/><path d="M5 6v12c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8V6M5 12c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8"/></svg></span><b>Tarefa</b><small>um tipo de alerta</small></div><div class="ia-n t-codigo c1 r0" data-no="regra"><span class="ia-n-i" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 4.5c-2 0-3 1-3 3V10c0 1.2-.8 2-2 2 1.2 0 2 .8 2 2v2.5c0 2 1 3 3 3M15 4.5c2 0 3 1 3 3V10c0 1.2.8 2 2 2-1.2 0-2 .8-2 2v2.5c0 2-1 3-3 3"/></svg></span><b>Cabe numa regra?</b><small>regex, SQL, if</small></div><div class="ia-n t-pessoa c2 r0" data-no="verifica"><span class="ia-n-i" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.8"/><path d="M4.5 20.5c0-4.2 3.4-6.8 7.5-6.8s7.5 2.6 7.5 6.8"/></svg></span><b>Erro é verificável?</b><small>alguém confere</small></div><div class="ia-n t-dado c2 r1" data-no="custo"><span class="ia-n-i" aria-hidden="true"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="2.8"/><path d="M5 6v12c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8V6M5 12c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8"/></svg></span><b>Erro custa caro?</b><small>dinheiro, lei, pessoas</small></div><div class="ia-n t-pessoa c1 r1" data-no="decisao"><span class="ia-n-i" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.8"/><path d="M4.5 20.5c0-4.2 3.4-6.8 7.5-6.8s7.5 2.6 7.5 6.8"/></svg></span><b>Decisão</b><small>regra, IA com revisão, humano</small></div></div>
+      <ul class="ia-tipos" aria-hidden="true"><li class="t-codigo">código</li><li class="t-dado">dado</li><li class="t-pessoa">pessoa</li></ul>
       <p class="ia-diag-leg" aria-live="polite"></p>
-      <ol class="ia-diag-txt"><li data-ativos="tarefa">Comece pela tarefa, não pela tecnologia.</li><li data-ativos="tarefa regra">Se uma regra resolve, use a regra: é barata, testável e sempre igual.</li><li data-ativos="regra verifica">Se não cabe em regra, pergunte se alguém consegue conferir a saída.</li><li data-ativos="verifica custo">Erro caro e difícil de conferir pede humano, não autonomia.</li><li data-ativos="regra verifica custo decisao">As respostas decidem: regra, IA com revisão ou só humano.</li></ol>
+      <ol class="ia-diag-txt"><li data-ativos="tarefa">Comece pela tarefa, não pela tecnologia.</li><li data-ativos="tarefa regra" data-msgs="[[&quot;tarefa&quot;,&quot;regra&quot;,&quot;cabe num if?&quot;]]">Se uma regra resolve, use a regra: é barata, testável e sempre igual.</li><li data-ativos="regra verifica" data-msgs="[[&quot;regra&quot;,&quot;verifica&quot;,&quot;não cabe&quot;]]">Se não cabe em regra, pergunte se alguém consegue conferir a saída.</li><li data-ativos="verifica custo" data-msgs="[[&quot;verifica&quot;,&quot;custo&quot;,&quot;difícil de conferir&quot;]]">Erro caro e difícil de conferir pede humano, não autonomia.</li><li data-ativos="regra verifica custo decisao" data-msgs="[[&quot;custo&quot;,&quot;decisao&quot;,&quot;caro: humano&quot;]]">As respostas decidem: regra, IA com revisão ou só humano.</li></ol>
     </figure>
     <div class="ia-passos" data-total="8">
     <section class="ia-passo" id="passo-1" data-quadro="0">
@@ -216,6 +217,7 @@ export function rotear(alerta: { tipo?: unknown }): Rota {
       <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://www.anthropic.com/engineering/building-effective-agents" target="_blank" rel="noopener noreferrer">Anthropic, Building effective agents</a> <span class="mut">(dez/2024)</span> · <a href="https://genai.owasp.org/llmrisk/llm062025-excessive-agency/" target="_blank" rel="noopener noreferrer">OWASP, LLM06:2025 Excessive Agency</a> <span class="mut">(2025)</span></p>
     </section>
     </div>
+    </div>
     <section class="ia-lab" id="lab">
       <h2><span class="mono">LAB</span>No laboratório: Quanto do trabalho uma regra resolve sozinha?</h2>
       <p>Pegue os 12 alertas de <code>ia/dados/alertas.json</code> e os runbooks de <code>ia/dados/runbooks.json</code>.</p><ul><li>Para cada alerta, anote numa tabela: cabe numa regra? o erro é verificável? o erro custa caro? Decida entre regra, modelo com revisão e humano.</li><li>Implemente pelo menos duas regras a partir dos runbooks (por exemplo, ataque web todo bloqueado e malware já em quarentena pelo EDR).</li><li>Rode as regras nos 50 casos de <code>ia/dados/casos-teste.jsonl</code> e conte quantos elas resolvem e quantos acertam a severidade esperada.</li><li>Confirme que nenhum caso da categoria <code>injecao</code> e nenhum de tipo desconhecido sai pela via de regra ou modelo sem revisão.</li></ul>
@@ -243,6 +245,6 @@ export function rotear(alerta: { tipo?: unknown }): Rota {
 </main>
 <footer class="site-foot"><div class="wrap"><p class="ia-foot">Exemplos com dados sintéticos: a Lumen Pagamentos e os alertas das aulas são inventados. Seu progresso fica só neste navegador (<a href="sobre.html#privacidade">privacidade</a>).</p><p>&copy; 2026 Julio Cataldo. <span class="foot-quote">&ldquo;Dedicado a proteger as fronteiras digitais, atravessar o mundo cyber com resiliência e defender a segurança como pilar do nosso futuro digital.&rdquo;</span></p></div></footer>
 <script src="../ia-catalogo.js?v=699fb75e"></script>
-<script src="../ia-curso.js?v=2c287a8c"></script>
+<script src="../ia-curso.js?v=6efb8b2c"></script>
 </body>
 </html>

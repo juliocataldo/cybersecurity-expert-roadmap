@@ -22,7 +22,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <!-- /seo -->
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a0a0a'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='17' font-weight='700' text-anchor='middle' fill='%23cf6a24'%3EJC%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="../styles.css?v=4e6a09dc">
+<link rel="stylesheet" href="../styles.css?v=c42fc5bb">
 <script src="../tema.js?v=733e83a3"></script>
 </head>
 <body>
@@ -38,7 +38,7 @@
     <a href="../">Cyber Expert Guide</a>
   </nav>
 </header>
-<main class="wrap ia-wrap">
+<main class="wrap ia-wrap ia-wrap-aula">
 <div class="ia-aula">
   <nav class="ia-side" aria-label="Aulas do curso">
     <p class="ia-side-prog mono" data-contador>28 aulas · o progresso fica só neste navegador</p>
@@ -100,12 +100,13 @@
     <p class="int-lead">Meça tokens e voltas por execução, use cache, lote e roteamento, mostre progresso com streaming e ponha teto de gasto por usuário e tarefa.</p>
     <p class="ia-prereq">Ajuda ter visto: <a href="tokens-e-custo.html">Tokens, janela de contexto e custo de uma chamada</a>, <a href="ferramentas-e-loop.html">Ferramentas e o loop de tool use</a></p>
     <div class="ia-aprender"><p class="ia-chute-k mono">Você vai aprender</p><ul><li>Calcular o custo de uma execução inteira, somando todas as voltas do loop</li><li>Aplicar prompt caching e lote onde fazem sentido</li><li>Rotear casos simples para um modelo mais barato sem abrir brecha</li><li>Definir tetos por tarefa e por usuário e medir latência em p50 e p95</li></ul></div>
+    <div class="ia-palco">
     <figure class="ia-diag" id="diagrama">
       <figcaption><span class="eyebrow">Diagrama</span> Onde o custo e a espera são decididos</figcaption>
-      <div class="ia-diag-fluxo" aria-hidden="true"><div class="ia-no" data-no="alerta"><b>Alerta</b><small>entra no Vigia</small></div><span class="ia-seta" aria-hidden="true">→</span><div class="ia-no" data-no="roteador"><b>Roteador</b><small>campos estruturados</small></div><span class="ia-seta" aria-hidden="true">→</span><div class="ia-no" data-no="modelo"><b>Modelo</b><small>com cache do prefixo</small></div><span class="ia-seta" aria-hidden="true">→</span><div class="ia-no" data-no="teto"><b>Teto</b><small>tokens, voltas, cota</small></div><span class="ia-seta" aria-hidden="true">→</span><div class="ia-no" data-no="medida"><b>Medida</b><small>p50, p95, custo</small></div></div>
-      
+      <div class="ia-stage g-c3 g-r2" data-lig="[[&quot;alerta&quot;,&quot;roteador&quot;],[&quot;roteador&quot;,&quot;modelo&quot;],[&quot;modelo&quot;,&quot;teto&quot;],[&quot;teto&quot;,&quot;medida&quot;]]" aria-hidden="true"><div class="ia-n t-dado c0 r0" data-no="alerta"><span class="ia-n-i" aria-hidden="true"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="2.8"/><path d="M5 6v12c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8V6M5 12c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8"/></svg></span><b>Alerta</b><small>entra no Vigia</small></div><div class="ia-n t-codigo c1 r0" data-no="roteador"><span class="ia-n-i" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 4.5c-2 0-3 1-3 3V10c0 1.2-.8 2-2 2 1.2 0 2 .8 2 2v2.5c0 2 1 3 3 3M15 4.5c2 0 3 1 3 3V10c0 1.2.8 2 2 2-1.2 0-2 .8-2 2v2.5c0 2-1 3-3 3"/></svg></span><b>Roteador</b><small>campos estruturados</small></div><div class="ia-n t-llm c2 r0" data-no="modelo"><span class="ia-n-i" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.5l2.4 7.1 7.1 2.4-7.1 2.4-2.4 7.1-2.4-7.1L2.5 12l7.1-2.4z"/></svg></span><b>Modelo</b><small>com cache do prefixo</small></div><div class="ia-n t-codigo c2 r1" data-no="teto"><span class="ia-n-i" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 4.5c-2 0-3 1-3 3V10c0 1.2-.8 2-2 2 1.2 0 2 .8 2 2v2.5c0 2 1 3 3 3M15 4.5c2 0 3 1 3 3V10c0 1.2.8 2 2 2-1.2 0-2 .8-2 2v2.5c0 2-1 3-3 3"/></svg></span><b>Teto</b><small>tokens, voltas, cota</small></div><div class="ia-n t-dado c1 r1" data-no="medida"><span class="ia-n-i" aria-hidden="true"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="2.8"/><path d="M5 6v12c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8V6M5 12c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8"/></svg></span><b>Medida</b><small>p50, p95, custo</small></div></div>
+      <ul class="ia-tipos" aria-hidden="true"><li class="t-llm">LLM</li><li class="t-codigo">código</li><li class="t-dado">dado</li></ul>
       <p class="ia-diag-leg" aria-live="polite"></p>
-      <ol class="ia-diag-txt"><li data-ativos="alerta modelo">Cada volta do loop reenvia o contexto inteiro, e tudo é cobrado como entrada.</li><li data-ativos="modelo">O prefixo estável (sistema e ferramentas) vem do cache nas voltas seguintes.</li><li data-ativos="alerta roteador modelo">Casos simples vão para um modelo mais barato, decidido por campos que o atacante não controla.</li><li data-ativos="modelo teto">Passou do teto de tokens ou de voltas, a execução para e vai para um humano.</li><li data-ativos="teto medida">Custo por execução e latência em percentis mostram se as mudanças funcionaram.</li></ol>
+      <ol class="ia-diag-txt"><li data-ativos="alerta modelo" data-msgs="[[&quot;roteador&quot;,&quot;modelo&quot;,&quot;contexto inteiro&quot;]]">Cada volta do loop reenvia o contexto inteiro, e tudo é cobrado como entrada.</li><li data-ativos="modelo" data-msgs="[[&quot;roteador&quot;,&quot;modelo&quot;,&quot;prefixo do cache&quot;]]">O prefixo estável (sistema e ferramentas) vem do cache nas voltas seguintes.</li><li data-ativos="alerta roteador modelo" data-msgs="[[&quot;alerta&quot;,&quot;roteador&quot;,&quot;tipo, origem&quot;],[&quot;roteador&quot;,&quot;modelo&quot;,&quot;modelo menor&quot;]]">Casos simples vão para um modelo mais barato, decidido por campos que o atacante não controla.</li><li data-ativos="modelo teto" data-msgs="[[&quot;modelo&quot;,&quot;teto&quot;,&quot;passou do teto&quot;]]">Passou do teto de tokens ou de voltas, a execução para e vai para um humano.</li><li data-ativos="teto medida" data-msgs="[[&quot;teto&quot;,&quot;medida&quot;,&quot;p50, p95, custo&quot;]]">Custo por execução e latência em percentis mostram se as mudanças funcionaram.</li></ol>
     </figure>
     <div class="ia-passos" data-total="8">
     <section class="ia-passo" id="passo-1" data-quadro="0">
@@ -273,6 +274,7 @@ export class Orcamento {
       <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://sre.google/sre-book/monitoring-distributed-systems/" target="_blank" rel="noopener noreferrer">Google SRE Book, Monitoring distributed systems</a> <span class="mut">(2017)</span></p>
     </section>
     </div>
+    </div>
     <section class="ia-lab" id="lab">
       <h2><span class="mono">LAB</span>No laboratório: Meça custo e latência do Vigia com e sem cache</h2>
       <p>Rode o Vigia sobre os 12 alertas de <code>ia/dados/alertas.json</code> duas vezes: sem <code>cache_control</code> e com cache no prompt de sistema. Para cada execução, guarde a latência total, o número de voltas e o <code>usage</code> de cada volta.</p>
@@ -319,6 +321,6 @@ console.log(&quot;tokens lidos do cache (soma):&quot;, lidosCache.reduce((s, x) 
 </main>
 <footer class="site-foot"><div class="wrap"><p class="ia-foot">Exemplos com dados sintéticos: a Lumen Pagamentos e os alertas das aulas são inventados. Seu progresso fica só neste navegador (<a href="sobre.html#privacidade">privacidade</a>).</p><p>&copy; 2026 Julio Cataldo. <span class="foot-quote">&ldquo;Dedicado a proteger as fronteiras digitais, atravessar o mundo cyber com resiliência e defender a segurança como pilar do nosso futuro digital.&rdquo;</span></p></div></footer>
 <script src="../ia-catalogo.js?v=699fb75e"></script>
-<script src="../ia-curso.js?v=2c287a8c"></script>
+<script src="../ia-curso.js?v=6efb8b2c"></script>
 </body>
 </html>

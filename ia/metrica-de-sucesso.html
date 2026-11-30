@@ -22,7 +22,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <!-- /seo -->
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a0a0a'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='17' font-weight='700' text-anchor='middle' fill='%23cf6a24'%3EJC%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="../styles.css?v=4e6a09dc">
+<link rel="stylesheet" href="../styles.css?v=c42fc5bb">
 <script src="../tema.js?v=733e83a3"></script>
 </head>
 <body>
@@ -38,7 +38,7 @@
     <a href="../">Cyber Expert Guide</a>
   </nav>
 </header>
-<main class="wrap ia-wrap">
+<main class="wrap ia-wrap ia-wrap-aula">
 <div class="ia-aula">
   <nav class="ia-side" aria-label="Aulas do curso">
     <p class="ia-side-prog mono" data-contador>28 aulas · o progresso fica só neste navegador</p>
@@ -100,12 +100,13 @@
     <p class="int-lead">Acerto no eval não é sucesso do produto. Defina métricas de resultado, linha de base e guardrails antes de ligar o Vigia.</p>
     <p class="ia-prereq">Ajuda ter visto: <a href="evals.html">Evals: conjunto de teste, rubrica e LLM juiz</a></p>
     <div class="ia-aprender"><p class="ia-chute-k mono">Você vai aprender</p><ul><li>Separar métrica do modelo de métrica de resultado do negócio</li><li>Medir a linha de base antes do lançamento</li><li>Escolher guardrail metrics que não podem piorar</li><li>Desconfiar de percepção e de número divulgado por fornecedor</li></ul></div>
+    <div class="ia-palco">
     <figure class="ia-diag" id="diagrama">
       <figcaption><span class="eyebrow">Diagrama</span> Da métrica do modelo à decisão</figcaption>
-      <div class="ia-diag-fluxo" aria-hidden="true"><div class="ia-no" data-no="base"><b>Linha de base</b><small>antes do Vigia</small></div><span class="ia-seta" aria-hidden="true">→</span><div class="ia-no" data-no="modelo"><b>Métrica do modelo</b><small>acerto no eval</small></div><span class="ia-seta" aria-hidden="true">→</span><div class="ia-no" data-no="resultado"><b>Métrica de resultado</b><small>tempo até triagem</small></div><span class="ia-seta" aria-hidden="true">→</span><div class="ia-no" data-no="guarda"><b>Guardrail</b><small>falso negativo crítico</small></div><span class="ia-seta" aria-hidden="true">→</span><div class="ia-no" data-no="decisao"><b>Decisão</b><small>manter, ajustar, desligar</small></div></div>
-      
+      <div class="ia-stage g-c3 g-r2" data-lig="[[&quot;base&quot;,&quot;modelo&quot;],[&quot;modelo&quot;,&quot;resultado&quot;],[&quot;resultado&quot;,&quot;guarda&quot;],[&quot;guarda&quot;,&quot;decisao&quot;],[&quot;base&quot;,&quot;decisao&quot;]]" aria-hidden="true"><div class="ia-n t-dado c0 r0" data-no="base"><span class="ia-n-i" aria-hidden="true"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="2.8"/><path d="M5 6v12c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8V6M5 12c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8"/></svg></span><b>Linha de base</b><small>antes do Vigia</small></div><div class="ia-n t-llm c1 r0" data-no="modelo"><span class="ia-n-i" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.5l2.4 7.1 7.1 2.4-7.1 2.4-2.4 7.1-2.4-7.1L2.5 12l7.1-2.4z"/></svg></span><b>Métrica do modelo</b><small>acerto no eval</small></div><div class="ia-n t-dado c2 r0" data-no="resultado"><span class="ia-n-i" aria-hidden="true"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="2.8"/><path d="M5 6v12c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8V6M5 12c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8"/></svg></span><b>Métrica de resultado</b><small>tempo até triagem</small></div><div class="ia-n t-codigo c2 r1" data-no="guarda"><span class="ia-n-i" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 4.5c-2 0-3 1-3 3V10c0 1.2-.8 2-2 2 1.2 0 2 .8 2 2v2.5c0 2 1 3 3 3M15 4.5c2 0 3 1 3 3V10c0 1.2.8 2 2 2-1.2 0-2 .8-2 2v2.5c0 2-1 3-3 3"/></svg></span><b>Guardrail</b><small>falso negativo crítico</small></div><div class="ia-n t-pessoa c1 r1" data-no="decisao"><span class="ia-n-i" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.8"/><path d="M4.5 20.5c0-4.2 3.4-6.8 7.5-6.8s7.5 2.6 7.5 6.8"/></svg></span><b>Decisão</b><small>manter, ajustar, desligar</small></div></div>
+      <ul class="ia-tipos" aria-hidden="true"><li class="t-llm">LLM</li><li class="t-codigo">código</li><li class="t-dado">dado</li><li class="t-pessoa">pessoa</li></ul>
       <p class="ia-diag-leg" aria-live="polite"></p>
-      <ol class="ia-diag-txt"><li data-ativos="base">Antes de ligar o Vigia, o time mede como a triagem funciona hoje.</li><li data-ativos="modelo">O eval diz se o modelo acerta a severidade nos casos de teste.</li><li data-ativos="modelo resultado">O produto só vale se o resultado do SOC melhora: menos tempo, mais escalonamento certo.</li><li data-ativos="resultado guarda">Guardrails vigiam o que não pode piorar enquanto o resultado melhora.</li><li data-ativos="base resultado guarda decisao">Comparar com a linha de base, sob critério escrito antes, leva à decisão.</li></ol>
+      <ol class="ia-diag-txt"><li data-ativos="base">Antes de ligar o Vigia, o time mede como a triagem funciona hoje.</li><li data-ativos="modelo">O eval diz se o modelo acerta a severidade nos casos de teste.</li><li data-ativos="modelo resultado" data-msgs="[[&quot;modelo&quot;,&quot;resultado&quot;,&quot;acerto não basta&quot;]]">O produto só vale se o resultado do SOC melhora: menos tempo, mais escalonamento certo.</li><li data-ativos="resultado guarda" data-msgs="[[&quot;resultado&quot;,&quot;guarda&quot;,&quot;sem piorar&quot;]]">Guardrails vigiam o que não pode piorar enquanto o resultado melhora.</li><li data-ativos="base resultado guarda decisao" data-msgs="[[&quot;base&quot;,&quot;decisao&quot;,&quot;antes&quot;],[&quot;guarda&quot;,&quot;decisao&quot;,&quot;depois&quot;]]">Comparar com a linha de base, sob critério escrito antes, leva à decisão.</li></ol>
     </figure>
     <div class="ia-passos" data-total="8">
     <section class="ia-passo" id="passo-1" data-quadro="1">
@@ -213,6 +214,7 @@ export function decidir(c: Criterio, medido: {
       <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://platform.claude.com/docs/en/test-and-evaluate/develop-tests" target="_blank" rel="noopener noreferrer">Claude Docs, Define success criteria and build evaluations</a> <span class="mut">(doc)</span> · <a href="https://hamel.dev/blog/posts/evals/" target="_blank" rel="noopener noreferrer">Hamel Husain, Your AI product needs evals</a> <span class="mut">(mar/2024)</span> · <a href="https://zod.dev/" target="_blank" rel="noopener noreferrer">Zod, documentação</a> <span class="mut">(doc)</span></p>
     </section>
     </div>
+    </div>
     <section class="ia-lab" id="lab">
       <h2><span class="mono">LAB</span>No laboratório: Defina métricas e uma linha de base com os casos de teste</h2>
       <p>Use <code>ia/dados/casos-teste.jsonl</code> como se fosse o histórico de triagem humana. O campo <code>esperado.severidade</code> faz o papel da decisão do analista.</p><ul><li>Conte quantos casos são críticos e altos: é o volume que precisa ser escalonado.</li><li>Gere um arquivo <code>vigia.json</code> com a severidade que o seu Vigia deu para cada caso (das aulas anteriores).</li><li>Calcule escalonamento correto, taxa de override (severidade diferente da esperada) e falsos negativos em crítico.</li><li>Preencha o <code>Criterio</code> do passo anterior e rode <code>decidir</code>.</li></ul>
@@ -267,6 +269,6 @@ console.log({
 </main>
 <footer class="site-foot"><div class="wrap"><p class="ia-foot">Exemplos com dados sintéticos: a Lumen Pagamentos e os alertas das aulas são inventados. Seu progresso fica só neste navegador (<a href="sobre.html#privacidade">privacidade</a>).</p><p>&copy; 2026 Julio Cataldo. <span class="foot-quote">&ldquo;Dedicado a proteger as fronteiras digitais, atravessar o mundo cyber com resiliência e defender a segurança como pilar do nosso futuro digital.&rdquo;</span></p></div></footer>
 <script src="../ia-catalogo.js?v=699fb75e"></script>
-<script src="../ia-curso.js?v=2c287a8c"></script>
+<script src="../ia-curso.js?v=6efb8b2c"></script>
 </body>
 </html>

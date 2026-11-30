@@ -22,7 +22,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <!-- /seo -->
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a0a0a'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='17' font-weight='700' text-anchor='middle' fill='%23cf6a24'%3EJC%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="../styles.css?v=4e6a09dc">
+<link rel="stylesheet" href="../styles.css?v=c42fc5bb">
 <script src="../tema.js?v=733e83a3"></script>
 </head>
 <body>
@@ -38,7 +38,7 @@
     <a href="../">Cyber Expert Guide</a>
   </nav>
 </header>
-<main class="wrap ia-wrap">
+<main class="wrap ia-wrap ia-wrap-aula">
 <div class="ia-aula">
   <nav class="ia-side" aria-label="Aulas do curso">
     <p class="ia-side-prog mono" data-contador>28 aulas · o progresso fica só neste navegador</p>
@@ -100,12 +100,13 @@
     <p class="int-lead">Um gateway central guarda a chave do provedor, aplica cota, allowlist de modelos e redação de logs, e dá a cada app só o que ele precisa.</p>
     <p class="ia-prereq">Ajuda ter visto: <a href="custo-e-latencia.html">Custo e latência por execução</a>, <a href="rastros-e-falhas.html">Rastros e modos de falha</a></p>
     <div class="ia-aprender"><p class="ia-chute-k mono">Você vai aprender</p><ul><li>Tirar a chave do provedor dos apps e guardá-la só no gateway, lida do cofre</li><li>Aplicar autenticação, rate limit e cota por app no gateway</li><li>Restringir modelos e parâmetros por app com allowlist</li><li>Avaliar construir ou comprar um gateway e tratá-lo como alvo de alto valor</li></ul></div>
+    <div class="ia-palco">
     <figure class="ia-diag" id="diagrama">
       <figcaption><span class="eyebrow">Diagrama</span> O caminho de uma chamada pelo gateway</figcaption>
-      <div class="ia-diag-fluxo" aria-hidden="true"><div class="ia-no" data-no="apps"><b>Apps</b><small>Vigia e outros</small></div><span class="ia-seta" aria-hidden="true">→</span><div class="ia-no" data-no="gw"><b>Gateway</b><small>autentica e aplica política</small></div><span class="ia-seta" aria-hidden="true">→</span><div class="ia-no" data-no="cofre"><b>Cofre</b><small>chave do provedor</small></div><span class="ia-seta" aria-hidden="true">→</span><div class="ia-no" data-no="provedor"><b>API do modelo</b><small>provedor</small></div><span class="ia-seta" aria-hidden="true">→</span><div class="ia-no" data-no="log"><b>Log redigido</b><small>metadados</small></div></div>
-      
+      <div class="ia-stage g-c3 g-r2" data-lig="[[&quot;apps&quot;,&quot;gw&quot;],[&quot;gw&quot;,&quot;provedor&quot;],[&quot;cofre&quot;,&quot;gw&quot;],[&quot;gw&quot;,&quot;log&quot;]]" aria-hidden="true"><div class="ia-n t-codigo c0 r0" data-no="apps"><span class="ia-n-i" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 4.5c-2 0-3 1-3 3V10c0 1.2-.8 2-2 2 1.2 0 2 .8 2 2v2.5c0 2 1 3 3 3M15 4.5c2 0 3 1 3 3V10c0 1.2.8 2 2 2-1.2 0-2 .8-2 2v2.5c0 2-1 3-3 3"/></svg></span><b>Apps</b><small>Vigia e outros</small></div><div class="ia-n t-codigo c1 r0" data-no="gw"><span class="ia-n-i" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 4.5c-2 0-3 1-3 3V10c0 1.2-.8 2-2 2 1.2 0 2 .8 2 2v2.5c0 2 1 3 3 3M15 4.5c2 0 3 1 3 3V10c0 1.2.8 2 2 2-1.2 0-2 .8-2 2v2.5c0 2-1 3-3 3"/></svg></span><b>Gateway</b><small>autentica e aplica política</small></div><div class="ia-n t-dado c1 r1" data-no="cofre"><span class="ia-n-i" aria-hidden="true"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="2.8"/><path d="M5 6v12c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8V6M5 12c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8"/></svg></span><b>Cofre</b><small>chave do provedor</small></div><div class="ia-n t-llm c2 r0" data-no="provedor"><span class="ia-n-i" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.5l2.4 7.1 7.1 2.4-7.1 2.4-2.4 7.1-2.4-7.1L2.5 12l7.1-2.4z"/></svg></span><b>API do modelo</b><small>provedor</small></div><div class="ia-n t-dado c2 r1" data-no="log"><span class="ia-n-i" aria-hidden="true"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="2.8"/><path d="M5 6v12c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8V6M5 12c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8"/></svg></span><b>Log redigido</b><small>metadados</small></div></div>
+      <ul class="ia-tipos" aria-hidden="true"><li class="t-llm">LLM</li><li class="t-codigo">código</li><li class="t-dado">dado</li></ul>
       <p class="ia-diag-leg" aria-live="polite"></p>
-      <ol class="ia-diag-txt"><li data-ativos="apps gw">O app chama o gateway com um token próprio, que não serve em nenhum outro lugar.</li><li data-ativos="gw">O gateway confere quem é o app, a cota, o modelo pedido e os limites.</li><li data-ativos="cofre gw provedor">Só o gateway tem a chave do provedor, lida do cofre, e faz a chamada.</li><li data-ativos="gw log">Cada chamada gera um registro com app, modelo e tokens, sem conteúdo.</li><li data-ativos="apps gw provedor">Falha no provedor ou na política: o app recebe um erro limpo, nunca um atalho.</li></ol>
+      <ol class="ia-diag-txt"><li data-ativos="apps gw" data-msgs="[[&quot;apps&quot;,&quot;gw&quot;,&quot;token do app&quot;]]">O app chama o gateway com um token próprio, que não serve em nenhum outro lugar.</li><li data-ativos="gw">O gateway confere quem é o app, a cota, o modelo pedido e os limites.</li><li data-ativos="cofre gw provedor" data-msgs="[[&quot;cofre&quot;,&quot;gw&quot;,&quot;chave do provedor&quot;],[&quot;gw&quot;,&quot;provedor&quot;,&quot;chamada&quot;]]">Só o gateway tem a chave do provedor, lida do cofre, e faz a chamada.</li><li data-ativos="gw log" data-msgs="[[&quot;gw&quot;,&quot;log&quot;,&quot;app, modelo, tokens&quot;]]">Cada chamada gera um registro com app, modelo e tokens, sem conteúdo.</li><li data-ativos="apps gw provedor" data-msgs="[[&quot;gw&quot;,&quot;apps&quot;,&quot;erro limpo&quot;]]">Falha no provedor ou na política: o app recebe um erro limpo, nunca um atalho.</li></ol>
     </figure>
     <div class="ia-passos" data-total="8">
     <section class="ia-passo" id="passo-1" data-quadro="0">
@@ -263,6 +264,7 @@ await app.listen({ host: &quot;0.0.0.0&quot;, port: 8080 }); // rede interna, at
       <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm" target="_blank" rel="noopener noreferrer">Lei 13.709/2018 (LGPD)</a> <span class="mut">(ago/2018)</span> · <a href="https://www.nist.gov/itl/ai-risk-management-framework" target="_blank" rel="noopener noreferrer">NIST, AI Risk Management Framework</a> <span class="mut">(jan/2023)</span> · <a href="https://genai.owasp.org/llmrisk/llm102025-unbounded-consumption/" target="_blank" rel="noopener noreferrer">OWASP, LLM10:2025 Unbounded Consumption</a> <span class="mut">(2025)</span></p>
     </section>
     </div>
+    </div>
     <section class="ia-lab" id="lab">
       <h2><span class="mono">LAB</span>No laboratório: Ponha o Vigia atrás de um gateway</h2>
       <p>Suba o <code>gateway.ts</code> localmente com duas políticas: <code>vigia</code> (um modelo, <code>maxTokens</code> 4096) e <code>teste</code> (cota diária baixa). Gere os tokens com <code>crypto.randomBytes(32)</code>, guarde só o sha256 em <code>politicas.json</code> e os tokens em variáveis de ambiente. Aponte o Vigia para o gateway e rode os 12 alertas de <code>ia/dados/alertas.json</code>.</p>
@@ -298,6 +300,6 @@ curl -s -o /dev/null -w &quot;campo extra: %{http_code}\n&quot; -H &quot;x-api-k
 </main>
 <footer class="site-foot"><div class="wrap"><p class="ia-foot">Exemplos com dados sintéticos: a Lumen Pagamentos e os alertas das aulas são inventados. Seu progresso fica só neste navegador (<a href="sobre.html#privacidade">privacidade</a>).</p><p>&copy; 2026 Julio Cataldo. <span class="foot-quote">&ldquo;Dedicado a proteger as fronteiras digitais, atravessar o mundo cyber com resiliência e defender a segurança como pilar do nosso futuro digital.&rdquo;</span></p></div></footer>
 <script src="../ia-catalogo.js?v=699fb75e"></script>
-<script src="../ia-curso.js?v=2c287a8c"></script>
+<script src="../ia-curso.js?v=6efb8b2c"></script>
 </body>
 </html>

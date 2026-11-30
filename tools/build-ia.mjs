@@ -10,7 +10,7 @@ import { versionar } from './bump-css.mjs';
 import { aplicarSeo } from './seo-lib.mjs';
 import { FONTES } from './ia/fontes.mjs';
 import { CASOS } from './ia/casos.mjs';
-import { validarTrilha } from './ia/schema.mjs';
+import { validarTrilha, posicoes, ligacoes, TIPOS_NO } from './ia/schema.mjs';
 
 const RAIZ = fileURLToPath(new URL('..', import.meta.url));
 const DIR = join(RAIZ, 'ia');
@@ -119,14 +119,26 @@ function blocoTrilhas() {
 }
 
 // ---------- aula ----------
+// ícones dos tipos de nó (SVG inline é permitido pela CSP; nada de style)
+const ICONE = {
+  llm: '<svg viewBox="0 0 24 24"><path d="M12 2.5l2.4 7.1 7.1 2.4-7.1 2.4-2.4 7.1-2.4-7.1L2.5 12l7.1-2.4z"/></svg>',
+  codigo: '<svg viewBox="0 0 24 24"><path d="M9 4.5c-2 0-3 1-3 3V10c0 1.2-.8 2-2 2 1.2 0 2 .8 2 2v2.5c0 2 1 3 3 3M15 4.5c2 0 3 1 3 3V10c0 1.2.8 2 2 2-1.2 0-2 .8-2 2v2.5c0 2-1 3-3 3"/></svg>',
+  dado: '<svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="2.8"/><path d="M5 6v12c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8V6M5 12c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8"/></svg>',
+  pessoa: '<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.8"/><path d="M4.5 20.5c0-4.2 3.4-6.8 7.5-6.8s7.5 2.6 7.5 6.8"/></svg>',
+};
+
+// Palco do diagrama: nós numa grade (classes cN/rN, sem estilo inline), ligações e mensagens em data-* para o ia-curso.js
+// desenhar as setas e animar. Sem JS: os nós ficam na grade e a versão em texto aparece.
 function diagrama(d) {
-  const nos = d.nos.map((n, i) => `${i ? '<span class="ia-seta" aria-hidden="true">→</span>' : ''}<div class="ia-no" data-no="${esc(n.id)}"><b>${esc(n.rot)}</b>${n.sub ? `<small>${esc(n.sub)}</small>` : ''}</div>`).join('');
-  const volta = d.volta ? `<p class="ia-volta" aria-hidden="true">↺ volta para <b>${esc(d.nos[1]?.rot || d.nos[0].rot)}</b> até terminar</p>` : '';
-  const quadros = d.quadros.map((q, i) => `<li data-ativos="${esc((q.ativos || []).join(' '))}">${esc(q.legenda)}</li>`).join('');
+  const pos = posicoes(d), lig = ligacoes(d);
+  const cols = Math.max(...Object.values(pos).map(p => p[0])) + 1, rows = Math.max(...Object.values(pos).map(p => p[1])) + 1;
+  const nos = d.nos.map(n => `<div class="ia-n t-${n.tipo} c${pos[n.id][0]} r${pos[n.id][1]}" data-no="${esc(n.id)}"><span class="ia-n-i" aria-hidden="true">${ICONE[n.tipo]}</span><b>${esc(n.rot)}</b>${n.sub ? `<small>${esc(n.sub)}</small>` : ''}</div>`).join('');
+  const tipos = Object.keys(TIPOS_NO).filter(t => d.nos.some(n => n.tipo === t));
+  const quadros = d.quadros.map(q => `<li data-ativos="${esc((q.ativos || []).join(' '))}"${q.msgs?.length ? ` data-msgs="${esc(JSON.stringify(q.msgs))}"` : ''}>${esc(q.legenda)}</li>`).join('');
   return `<figure class="ia-diag" id="diagrama">
       <figcaption><span class="eyebrow">Diagrama</span> ${esc(d.titulo)}</figcaption>
-      <div class="ia-diag-fluxo" aria-hidden="true">${nos}</div>
-      ${volta}
+      <div class="ia-stage g-c${cols} g-r${rows}" data-lig="${esc(JSON.stringify(lig))}" aria-hidden="true">${nos}</div>
+      <ul class="ia-tipos" aria-hidden="true">${tipos.map(t => `<li class="t-${t}">${TIPOS_NO[t]}</li>`).join('')}</ul>
       <p class="ia-diag-leg" aria-live="polite"></p>
       <ol class="ia-diag-txt">${quadros}</ol>
     </figure>`;
@@ -171,9 +183,11 @@ ${TRILHAS.map(tr => `    <details class="ia-side-t"${tr === t ? ' open' : ''}><s
     <p class="int-lead">${esc(a.resumo)}</p>
     ${prereq.length ? `<p class="ia-prereq">Ajuda ter visto: ${prereq.map(x => `<a href="${x.slug}.html">${esc(x.titulo)}</a>`).join(', ')}</p>` : ''}
     <div class="ia-aprender"><p class="ia-chute-k mono">Você vai aprender</p><ul>${a.aprender.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
+    <div class="ia-palco${a.diagrama ? '' : ' sem-diag'}">
     ${a.diagrama ? diagrama(a.diagrama) : ''}
     <div class="ia-passos" data-total="${a.passos.length}">
 ${passos}
+    </div>
     </div>
     <section class="ia-lab" id="lab">
       <h2><span class="mono">LAB</span>No laboratório: ${esc(a.lab.titulo)}</h2>
@@ -196,7 +210,7 @@ ${passos}
     </div>
   </article>
 </div>`;
-  pagina({ arquivo: `${a.slug}.html`, titulo: a.titulo, descricao: a.resumo, atual: 'trilha.html', corpo, wrap: 'wrap ia-wrap' });
+  pagina({ arquivo: `${a.slug}.html`, titulo: a.titulo, descricao: a.resumo, atual: 'trilha.html', corpo, wrap: 'wrap ia-wrap ia-wrap-aula' });
 }
 
 // ---------- páginas ----------
@@ -210,7 +224,7 @@ function home() {
     <div class="hero-main">
       <p class="eyebrow mono">// ia-expert-guide</p>
       <h1>Entenda como um agente de IA funciona por dentro, e construa um.</h1>
-      <p class="lead">${AULAS.length} aulas curtas, de ${Math.min(...AULAS.map(a => a.min))} a ${Math.max(...AULAS.map(a => a.min))} minutos, em ${TRILHAS.length} trilhas. Cada aula anda passo a passo, com uma ideia-chave por passo, um chute antes de ver a resposta, diagrama animado, laboratório e as fontes de cada afirmação. Um mesmo caso atravessa o curso: o <b>Vigia</b>, assistente que faz a triagem de alertas de segurança de uma fintech fictícia.</p>
+      <p class="lead">${AULAS.length} aulas curtas, de ${Math.min(...AULAS.map(a => a.min))} a ${Math.max(...AULAS.map(a => a.min))} minutos, em ${TRILHAS.length} trilhas. Cada aula anda passo a passo, com uma ideia-chave por passo, um chute antes de ver a resposta, um diagrama que acompanha o passo (com as mensagens andando pelas setas), laboratório e as fontes de cada afirmação. Um mesmo caso atravessa o curso: o <b>Vigia</b>, assistente que faz a triagem de alertas de segurança de uma fintech fictícia.</p>
       <a class="byline" href="sobre.html"><img src="../assets/julio-mini.webp" width="44" height="44" alt=""><div><b>Por Julio Cataldo</b><span>Head de Segurança, DevOps e SRE · Instrutor universitário</span></div></a>
       <div class="cta">
         <a class="btn" href="${AULAS[0].slug}.html" id="ia-cta">Começar pela aula 1</a>

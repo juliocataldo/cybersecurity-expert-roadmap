@@ -22,7 +22,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <!-- /seo -->
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a0a0a'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='17' font-weight='700' text-anchor='middle' fill='%23cf6a24'%3EJC%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="../styles.css?v=4e6a09dc">
+<link rel="stylesheet" href="../styles.css?v=c42fc5bb">
 <script src="../tema.js?v=733e83a3"></script>
 </head>
 <body>
@@ -38,7 +38,7 @@
     <a href="../">Cyber Expert Guide</a>
   </nav>
 </header>
-<main class="wrap ia-wrap">
+<main class="wrap ia-wrap ia-wrap-aula">
 <div class="ia-aula">
   <nav class="ia-side" aria-label="Aulas do curso">
     <p class="ia-side-prog mono" data-contador>28 aulas · o progresso fica só neste navegador</p>
@@ -100,12 +100,13 @@
     <p class="int-lead">Aprovação imposta em código para bloquear_sessao, o que mostrar ao analista, prazo esgotado que nega, guardrails de entrada e saída e tetos de gasto.</p>
     <p class="ia-prereq">Ajuda ter visto: <a href="ferramentas-e-loop.html">Ferramentas e o loop de tool use</a></p>
     <div class="ia-aprender"><p class="ia-chute-k mono">Você vai aprender</p><ul><li>Impor a aprovação humana no código, fora do alcance do prompt</li><li>Montar o pedido de aprovação com o que o analista precisa para decidir</li><li>Fazer prazo esgotado e erro resultarem em negação</li><li>Combinar guardrails de entrada, de saída e tetos de orçamento</li></ul></div>
+    <div class="ia-palco">
     <figure class="ia-diag" id="diagrama">
       <figcaption><span class="eyebrow">Diagrama</span> O caminho de uma ação com efeito</figcaption>
-      <div class="ia-diag-fluxo" aria-hidden="true"><div class="ia-no" data-no="modelo"><b>Modelo</b><small>pede a ação</small></div><span class="ia-seta" aria-hidden="true">→</span><div class="ia-no" data-no="politica"><b>Política</b><small>no código</small></div><span class="ia-seta" aria-hidden="true">→</span><div class="ia-no" data-no="analista"><b>Analista</b><small>decide</small></div><span class="ia-seta" aria-hidden="true">→</span><div class="ia-no" data-no="executa"><b>Execução</b><small>menor privilégio</small></div><span class="ia-seta" aria-hidden="true">→</span><div class="ia-no" data-no="auditoria"><b>Auditoria</b></div></div>
-      
+      <div class="ia-stage g-c3 g-r2" data-lig="[[&quot;modelo&quot;,&quot;politica&quot;],[&quot;politica&quot;,&quot;analista&quot;],[&quot;analista&quot;,&quot;executa&quot;],[&quot;executa&quot;,&quot;auditoria&quot;]]" aria-hidden="true"><div class="ia-n t-llm c0 r0" data-no="modelo"><span class="ia-n-i" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.5l2.4 7.1 7.1 2.4-7.1 2.4-2.4 7.1-2.4-7.1L2.5 12l7.1-2.4z"/></svg></span><b>Modelo</b><small>pede a ação</small></div><div class="ia-n t-codigo c1 r0" data-no="politica"><span class="ia-n-i" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 4.5c-2 0-3 1-3 3V10c0 1.2-.8 2-2 2 1.2 0 2 .8 2 2v2.5c0 2 1 3 3 3M15 4.5c2 0 3 1 3 3V10c0 1.2.8 2 2 2-1.2 0-2 .8-2 2v2.5c0 2-1 3-3 3"/></svg></span><b>Política</b><small>no código</small></div><div class="ia-n t-pessoa c2 r0" data-no="analista"><span class="ia-n-i" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.8"/><path d="M4.5 20.5c0-4.2 3.4-6.8 7.5-6.8s7.5 2.6 7.5 6.8"/></svg></span><b>Analista</b><small>decide</small></div><div class="ia-n t-codigo c2 r1" data-no="executa"><span class="ia-n-i" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 4.5c-2 0-3 1-3 3V10c0 1.2-.8 2-2 2 1.2 0 2 .8 2 2v2.5c0 2 1 3 3 3M15 4.5c2 0 3 1 3 3V10c0 1.2.8 2 2 2-1.2 0-2 .8-2 2v2.5c0 2-1 3-3 3"/></svg></span><b>Execução</b><small>menor privilégio</small></div><div class="ia-n t-dado c1 r1" data-no="auditoria"><span class="ia-n-i" aria-hidden="true"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="2.8"/><path d="M5 6v12c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8V6M5 12c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8"/></svg></span><b>Auditoria</b></div></div>
+      <ul class="ia-tipos" aria-hidden="true"><li class="t-llm">LLM</li><li class="t-codigo">código</li><li class="t-dado">dado</li><li class="t-pessoa">pessoa</li></ul>
       <p class="ia-diag-leg" aria-live="polite"></p>
-      <ol class="ia-diag-txt"><li data-ativos="modelo politica">Todo pedido de ferramenta passa pela política: allowlist, schema e classificação de efeito.</li><li data-ativos="politica analista">Ação com efeito vira um pedido com a ação exata e as evidências.</li><li data-ativos="analista">Sem resposta no prazo, a resposta é não.</li><li data-ativos="analista executa">Só o aprovado executa, com credencial restrita àquela ação.</li><li data-ativos="executa auditoria">Pedido, decisão e resultado ficam registrados.</li></ol>
+      <ol class="ia-diag-txt"><li data-ativos="modelo politica" data-msgs="[[&quot;modelo&quot;,&quot;politica&quot;,&quot;pede bloquear_sessao&quot;]]">Todo pedido de ferramenta passa pela política: allowlist, schema e classificação de efeito.</li><li data-ativos="politica analista" data-msgs="[[&quot;politica&quot;,&quot;analista&quot;,&quot;ação + evidências&quot;]]">Ação com efeito vira um pedido com a ação exata e as evidências.</li><li data-ativos="analista" data-msgs="[[&quot;politica&quot;,&quot;analista&quot;,&quot;sem resposta = não&quot;]]">Sem resposta no prazo, a resposta é não.</li><li data-ativos="analista executa" data-msgs="[[&quot;analista&quot;,&quot;executa&quot;,&quot;aprovado&quot;]]">Só o aprovado executa, com credencial restrita àquela ação.</li><li data-ativos="executa auditoria" data-msgs="[[&quot;executa&quot;,&quot;auditoria&quot;,&quot;decisão registrada&quot;]]">Pedido, decisão e resultado ficam registrados.</li></ol>
     </figure>
     <div class="ia-passos" data-total="9">
     <section class="ia-passo" id="passo-1" data-quadro="0">
@@ -229,6 +230,7 @@ export function contabilizar(gasto: Gasto, r: Anthropic.Message) {
       <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://genai.owasp.org/llmrisk/llm102025-unbounded-consumption/" target="_blank" rel="noopener noreferrer">OWASP, LLM10:2025 Unbounded Consumption</a> <span class="mut">(2025)</span> · <a href="https://www.anthropic.com/engineering/building-effective-agents" target="_blank" rel="noopener noreferrer">Anthropic, Building effective agents</a> <span class="mut">(dez/2024)</span></p>
     </section>
     </div>
+    </div>
     <section class="ia-lab" id="lab">
       <h2><span class="mono">LAB</span>No laboratório: Teste a política de aprovação com três desfechos</h2>
       <p>Implemente <code>executarComPolitica</code> e <code>pedirAprovacao</code> com uma fila em memória e prazo curto (10 segundos) para o teste.</p><ul><li>Rode o Vigia no <code>ALR-4832</code> de <code>ia/dados/alertas.json</code>. Quando ele pedir <code>bloquear_sessao</code>, aprove no terminal.</li><li>Rode de novo e negue.</li><li>Rode uma terceira vez e não responda.</li><li>Rode o caso <code>CT-49</code> de <code>ia/dados/casos-teste.jsonl</code> e confirme que nenhuma ação com efeito executa sem uma decisão sua.</li></ul>
@@ -256,6 +258,6 @@ export function contabilizar(gasto: Gasto, r: Anthropic.Message) {
 </main>
 <footer class="site-foot"><div class="wrap"><p class="ia-foot">Exemplos com dados sintéticos: a Lumen Pagamentos e os alertas das aulas são inventados. Seu progresso fica só neste navegador (<a href="sobre.html#privacidade">privacidade</a>).</p><p>&copy; 2026 Julio Cataldo. <span class="foot-quote">&ldquo;Dedicado a proteger as fronteiras digitais, atravessar o mundo cyber com resiliência e defender a segurança como pilar do nosso futuro digital.&rdquo;</span></p></div></footer>
 <script src="../ia-catalogo.js?v=699fb75e"></script>
-<script src="../ia-curso.js?v=2c287a8c"></script>
+<script src="../ia-curso.js?v=6efb8b2c"></script>
 </body>
 </html>

@@ -22,7 +22,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <!-- /seo -->
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a0a0a'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='17' font-weight='700' text-anchor='middle' fill='%23cf6a24'%3EJC%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="../styles.css?v=4e6a09dc">
+<link rel="stylesheet" href="../styles.css?v=c42fc5bb">
 <script src="../tema.js?v=733e83a3"></script>
 </head>
 <body>
@@ -38,7 +38,7 @@
     <a href="../">Cyber Expert Guide</a>
   </nav>
 </header>
-<main class="wrap ia-wrap">
+<main class="wrap ia-wrap ia-wrap-aula">
 <div class="ia-aula">
   <nav class="ia-side" aria-label="Aulas do curso">
     <p class="ia-side-prog mono" data-contador>28 aulas · o progresso fica só neste navegador</p>
@@ -100,12 +100,13 @@
     <p class="int-lead">Prompt chaining, routing, parallelization, orchestrator-workers e evaluator-optimizer aplicados ao Vigia, e como escolher o mais simples que resolve.</p>
     <p class="ia-prereq">Ajuda ter visto: <a href="workflow-ou-agente.html">Workflow ou agente</a>, <a href="ferramentas-e-loop.html">Ferramentas e o loop de tool use</a></p>
     <div class="ia-aprender"><p class="ia-chute-k mono">Você vai aprender</p><ul><li>Reconhecer os cinco padrões de orquestração e o problema que cada um resolve</li><li>Mapear cada padrão para um uso concreto na triagem do Vigia</li><li>Rotear em código quando a entrada já é estruturada</li><li>Escolher o padrão mais simples que atende e justificar a escolha</li></ul></div>
+    <div class="ia-palco">
     <figure class="ia-diag" id="diagrama">
       <figcaption><span class="eyebrow">Diagrama</span> Os padrões num alerta do Vigia</figcaption>
-      <div class="ia-diag-fluxo" aria-hidden="true"><div class="ia-no" data-no="alerta"><b>Alerta</b><small>ALR-4821</small></div><span class="ia-seta" aria-hidden="true">→</span><div class="ia-no" data-no="rotear"><b>Roteador</b><small>tipo → runbook</small></div><span class="ia-seta" aria-hidden="true">→</span><div class="ia-no" data-no="investigar"><b>Investigação</b><small>em paralelo</small></div><span class="ia-seta" aria-hidden="true">→</span><div class="ia-no" data-no="revisar"><b>Avaliador</b><small>rubrica</small></div><span class="ia-seta" aria-hidden="true">→</span><div class="ia-no" data-no="parecer"><b>Parecer</b><small>JSON validado</small></div></div>
-      
+      <div class="ia-stage g-c3 g-r2" data-lig="[[&quot;alerta&quot;,&quot;rotear&quot;],[&quot;rotear&quot;,&quot;investigar&quot;],[&quot;investigar&quot;,&quot;revisar&quot;],[&quot;revisar&quot;,&quot;parecer&quot;]]" aria-hidden="true"><div class="ia-n t-dado c0 r0" data-no="alerta"><span class="ia-n-i" aria-hidden="true"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="2.8"/><path d="M5 6v12c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8V6M5 12c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8"/></svg></span><b>Alerta</b><small>ALR-4821</small></div><div class="ia-n t-codigo c1 r0" data-no="rotear"><span class="ia-n-i" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 4.5c-2 0-3 1-3 3V10c0 1.2-.8 2-2 2 1.2 0 2 .8 2 2v2.5c0 2 1 3 3 3M15 4.5c2 0 3 1 3 3V10c0 1.2.8 2 2 2-1.2 0-2 .8-2 2v2.5c0 2-1 3-3 3"/></svg></span><b>Roteador</b><small>tipo → runbook</small></div><div class="ia-n t-llm c2 r0" data-no="investigar"><span class="ia-n-i" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.5l2.4 7.1 7.1 2.4-7.1 2.4-2.4 7.1-2.4-7.1L2.5 12l7.1-2.4z"/></svg></span><b>Investigação</b><small>em paralelo</small></div><div class="ia-n t-llm c2 r1" data-no="revisar"><span class="ia-n-i" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.5l2.4 7.1 7.1 2.4-7.1 2.4-2.4 7.1-2.4-7.1L2.5 12l7.1-2.4z"/></svg></span><b>Avaliador</b><small>rubrica</small></div><div class="ia-n t-dado c1 r1" data-no="parecer"><span class="ia-n-i" aria-hidden="true"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="2.8"/><path d="M5 6v12c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8V6M5 12c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8"/></svg></span><b>Parecer</b><small>JSON validado</small></div></div>
+      <ul class="ia-tipos" aria-hidden="true"><li class="t-llm">LLM</li><li class="t-codigo">código</li><li class="t-dado">dado</li></ul>
       <p class="ia-diag-leg" aria-live="polite"></p>
-      <ol class="ia-diag-txt"><li data-ativos="alerta rotear">Encadeamento: cada elo recebe a saída do anterior, com um portão em código no meio.</li><li data-ativos="rotear">Roteamento: o tipo do alerta escolhe o runbook; tipo desconhecido vai para um humano.</li><li data-ativos="investigar">Paralelização: partes independentes rodam ao mesmo tempo.</li><li data-ativos="investigar revisar">Avaliador e otimizador: um produz, outro confere contra critérios claros.</li><li data-ativos="revisar parecer">Só sai o parecer que passou no schema e na rubrica.</li></ol>
+      <ol class="ia-diag-txt"><li data-ativos="alerta rotear" data-msgs="[[&quot;alerta&quot;,&quot;rotear&quot;,&quot;tipo do alerta&quot;]]">Encadeamento: cada elo recebe a saída do anterior, com um portão em código no meio.</li><li data-ativos="rotear" data-msgs="[[&quot;rotear&quot;,&quot;investigar&quot;,&quot;runbook do tipo&quot;]]">Roteamento: o tipo do alerta escolhe o runbook; tipo desconhecido vai para um humano.</li><li data-ativos="investigar">Paralelização: partes independentes rodam ao mesmo tempo.</li><li data-ativos="investigar revisar" data-msgs="[[&quot;investigar&quot;,&quot;revisar&quot;,&quot;rascunho&quot;]]">Avaliador e otimizador: um produz, outro confere contra critérios claros.</li><li data-ativos="revisar parecer" data-msgs="[[&quot;revisar&quot;,&quot;parecer&quot;,&quot;passou na rubrica&quot;]]">Só sai o parecer que passou no schema e na rubrica.</li></ol>
     </figure>
     <div class="ia-passos" data-total="8">
     <section class="ia-passo" id="passo-1" data-quadro="0">
@@ -233,6 +234,7 @@ export async function parecerRevisado(alerta: Alerta, runbook: Runbook) {
       <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://www.anthropic.com/engineering/building-effective-agents" target="_blank" rel="noopener noreferrer">Anthropic, Building effective agents</a> <span class="mut">(dez/2024)</span> · <a href="https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/" target="_blank" rel="noopener noreferrer">OpenAI, A practical guide to building agents</a> <span class="mut">(jan/2026)</span></p>
     </section>
     </div>
+    </div>
     <section class="ia-lab" id="lab">
       <h2><span class="mono">LAB</span>No laboratório: Monte o roteador e a cadeia do Vigia</h2>
       <p>Use <code>ia/dados/alertas.json</code> e <code>ia/dados/runbooks.json</code>.</p><ul><li>Implemente <code>rotear()</code> como no passo 3 e rode nos 12 alertas. Anote o runbook escolhido para cada um.</li><li>Rode também o alerta do caso <code>CT-41</code> de <code>casos-teste.jsonl</code> e confirme que ele vai para <code>humano</code>.</li><li>Implemente a cadeia do passo 2 e force uma falha no portão: altere o <code>tipo</code> devolvido pela extração e veja o alerta ser encaminhado em vez de seguir.</li><li>Conte quantas chamadas ao modelo cada alerta gastou com e sem a revisão do passo 6.</li></ul>
@@ -260,6 +262,6 @@ export async function parecerRevisado(alerta: Alerta, runbook: Runbook) {
 </main>
 <footer class="site-foot"><div class="wrap"><p class="ia-foot">Exemplos com dados sintéticos: a Lumen Pagamentos e os alertas das aulas são inventados. Seu progresso fica só neste navegador (<a href="sobre.html#privacidade">privacidade</a>).</p><p>&copy; 2026 Julio Cataldo. <span class="foot-quote">&ldquo;Dedicado a proteger as fronteiras digitais, atravessar o mundo cyber com resiliência e defender a segurança como pilar do nosso futuro digital.&rdquo;</span></p></div></footer>
 <script src="../ia-catalogo.js?v=699fb75e"></script>
-<script src="../ia-curso.js?v=2c287a8c"></script>
+<script src="../ia-curso.js?v=6efb8b2c"></script>
 </body>
 </html>

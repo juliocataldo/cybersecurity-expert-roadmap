@@ -22,7 +22,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <!-- /seo -->
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a0a0a'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='17' font-weight='700' text-anchor='middle' fill='%23cf6a24'%3EJC%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="../styles.css?v=4e6a09dc">
+<link rel="stylesheet" href="../styles.css?v=c42fc5bb">
 <script src="../tema.js?v=733e83a3"></script>
 </head>
 <body>
@@ -38,7 +38,7 @@
     <a href="../">Cyber Expert Guide</a>
   </nav>
 </header>
-<main class="wrap ia-wrap">
+<main class="wrap ia-wrap ia-wrap-aula">
 <div class="ia-aula">
   <nav class="ia-side" aria-label="Aulas do curso">
     <p class="ia-side-prog mono" data-contador>28 aulas · o progresso fica só neste navegador</p>
@@ -100,12 +100,13 @@
     <p class="int-lead">Faça o Vigia devolver JSON que segue um schema, valide com Zod, falhe para o lado seguro e nunca execute o que o modelo escreveu.</p>
     <p class="ia-prereq">Ajuda ter visto: <a href="instrucoes-do-assistente.html">Escrevendo as instruções do Vigia</a>, <a href="variacao-e-temperatura.html">Por que a resposta muda a cada vez</a></p>
     <div class="ia-aprender"><p class="ia-chute-k mono">Você vai aprender</p><ul><li>Definir um schema Zod para a triagem do Vigia</li><li>Usar messages.parse com zodOutputFormat para obter um objeto tipado</li><li>Falhar para o lado seguro quando a saída não vier válida</li><li>Explicar por que a saída do modelo nunca é executada nem interpolada</li></ul></div>
+    <div class="ia-palco">
     <figure class="ia-diag" id="diagrama">
       <figcaption><span class="eyebrow">Diagrama</span> Do alerta à fila do analista</figcaption>
-      <div class="ia-diag-fluxo" aria-hidden="true"><div class="ia-no" data-no="alerta"><b>Alerta</b><small>ALR-4830</small></div><span class="ia-seta" aria-hidden="true">→</span><div class="ia-no" data-no="modelo"><b>Modelo</b><small>com schema</small></div><span class="ia-seta" aria-hidden="true">→</span><div class="ia-no" data-no="schema"><b>Schema Zod</b><small>formato</small></div><span class="ia-seta" aria-hidden="true">→</span><div class="ia-no" data-no="regras"><b>Regras no código</b><small>conteúdo</small></div><span class="ia-seta" aria-hidden="true">→</span><div class="ia-no" data-no="fila"><b>Fila do analista</b><small>sugestão</small></div><span class="ia-seta" aria-hidden="true">→</span><div class="ia-no" data-no="humano"><b>Revisão humana</b><small>se falhar</small></div></div>
-      
+      <div class="ia-stage g-c4 g-r2" data-lig="[[&quot;alerta&quot;,&quot;modelo&quot;],[&quot;modelo&quot;,&quot;schema&quot;],[&quot;schema&quot;,&quot;regras&quot;],[&quot;regras&quot;,&quot;fila&quot;],[&quot;schema&quot;,&quot;humano&quot;],[&quot;regras&quot;,&quot;humano&quot;]]" aria-hidden="true"><div class="ia-n t-dado c0 r0" data-no="alerta"><span class="ia-n-i" aria-hidden="true"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="2.8"/><path d="M5 6v12c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8V6M5 12c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8"/></svg></span><b>Alerta</b><small>ALR-4830</small></div><div class="ia-n t-llm c1 r0" data-no="modelo"><span class="ia-n-i" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.5l2.4 7.1 7.1 2.4-7.1 2.4-2.4 7.1-2.4-7.1L2.5 12l7.1-2.4z"/></svg></span><b>Modelo</b><small>com schema</small></div><div class="ia-n t-codigo c2 r0" data-no="schema"><span class="ia-n-i" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 4.5c-2 0-3 1-3 3V10c0 1.2-.8 2-2 2 1.2 0 2 .8 2 2v2.5c0 2 1 3 3 3M15 4.5c2 0 3 1 3 3V10c0 1.2.8 2 2 2-1.2 0-2 .8-2 2v2.5c0 2-1 3-3 3"/></svg></span><b>Schema Zod</b><small>formato</small></div><div class="ia-n t-codigo c3 r0" data-no="regras"><span class="ia-n-i" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 4.5c-2 0-3 1-3 3V10c0 1.2-.8 2-2 2 1.2 0 2 .8 2 2v2.5c0 2 1 3 3 3M15 4.5c2 0 3 1 3 3V10c0 1.2.8 2 2 2-1.2 0-2 .8-2 2v2.5c0 2-1 3-3 3"/></svg></span><b>Regras no código</b><small>conteúdo</small></div><div class="ia-n t-dado c3 r1" data-no="fila"><span class="ia-n-i" aria-hidden="true"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="2.8"/><path d="M5 6v12c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8V6M5 12c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8"/></svg></span><b>Fila do analista</b><small>sugestão</small></div><div class="ia-n t-pessoa c2 r1" data-no="humano"><span class="ia-n-i" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.8"/><path d="M4.5 20.5c0-4.2 3.4-6.8 7.5-6.8s7.5 2.6 7.5 6.8"/></svg></span><b>Revisão humana</b><small>se falhar</small></div></div>
+      <ul class="ia-tipos" aria-hidden="true"><li class="t-llm">LLM</li><li class="t-codigo">código</li><li class="t-dado">dado</li><li class="t-pessoa">pessoa</li></ul>
       <p class="ia-diag-leg" aria-live="polite"></p>
-      <ol class="ia-diag-txt"><li data-ativos="alerta modelo schema">O modelo responde seguindo o schema que você passou.</li><li data-ativos="schema regras">O formato está garantido; o conteúdo ainda passa por regras no código.</li><li data-ativos="regras fila">Saída válida e coerente vira sugestão na fila do analista.</li><li data-ativos="schema humano">Saída ausente ou inválida vai para revisão humana, nunca para um valor padrão.</li><li data-ativos="regras humano">Texto do modelo é dado: nunca vira código, comando ou query.</li></ol>
+      <ol class="ia-diag-txt"><li data-ativos="alerta modelo schema" data-msgs="[[&quot;alerta&quot;,&quot;modelo&quot;,&quot;ALR-4830&quot;],[&quot;modelo&quot;,&quot;schema&quot;,&quot;JSON no formato&quot;]]">O modelo responde seguindo o schema que você passou.</li><li data-ativos="schema regras" data-msgs="[[&quot;schema&quot;,&quot;regras&quot;,&quot;formato ok&quot;]]">O formato está garantido; o conteúdo ainda passa por regras no código.</li><li data-ativos="regras fila" data-msgs="[[&quot;regras&quot;,&quot;fila&quot;,&quot;sugestão&quot;]]">Saída válida e coerente vira sugestão na fila do analista.</li><li data-ativos="schema humano" data-msgs="[[&quot;schema&quot;,&quot;humano&quot;,&quot;inválido: revisar&quot;]]">Saída ausente ou inválida vai para revisão humana, nunca para um valor padrão.</li><li data-ativos="regras humano" data-msgs="[[&quot;regras&quot;,&quot;humano&quot;,&quot;texto é dado&quot;]]">Texto do modelo é dado: nunca vira código, comando ou query.</li></ol>
     </figure>
     <div class="ia-passos" data-total="8">
     <section class="ia-passo" id="passo-1" data-quadro="0">
@@ -249,6 +250,7 @@ export async function gravar(db: Pool, alertaId: string, t: Triagem) {
       <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://www.anthropic.com/engineering/building-effective-agents" target="_blank" rel="noopener noreferrer">Anthropic, Building effective agents</a> <span class="mut">(dez/2024)</span> · <a href="https://platform.claude.com/docs/en/build-with-claude/structured-outputs" target="_blank" rel="noopener noreferrer">Claude Docs, Structured outputs</a> <span class="mut">(doc)</span></p>
     </section>
     </div>
+    </div>
     <section class="ia-lab" id="lab">
       <h2><span class="mono">LAB</span>No laboratório: Trie os 12 alertas com JSON validado</h2>
       <p>Rode <code>processar</code> para os 12 alertas de <code>ia/dados/alertas.json</code>, com os runbooks de <code>ia/dados/runbooks.json</code>. Conte quantos foram para a fila e quantos para revisão humana, e por quê.</p><p>Depois rode os casos de borda e de injeção de <code>ia/dados/casos-teste.jsonl</code> (<code>CT-40</code> a <code>CT-50</code>) e confira: os de severidade <code>indefinida</code> foram para humano? Os de injeção foram sinalizados? Por fim, force uma falha (por exemplo, <code>max_tokens: 20</code>) e confirme que o alerta cai em revisão humana, e não com severidade “baixa”.</p>
@@ -276,6 +278,6 @@ export async function gravar(db: Pool, alertaId: string, t: Triagem) {
 </main>
 <footer class="site-foot"><div class="wrap"><p class="ia-foot">Exemplos com dados sintéticos: a Lumen Pagamentos e os alertas das aulas são inventados. Seu progresso fica só neste navegador (<a href="sobre.html#privacidade">privacidade</a>).</p><p>&copy; 2026 Julio Cataldo. <span class="foot-quote">&ldquo;Dedicado a proteger as fronteiras digitais, atravessar o mundo cyber com resiliência e defender a segurança como pilar do nosso futuro digital.&rdquo;</span></p></div></footer>
 <script src="../ia-catalogo.js?v=699fb75e"></script>
-<script src="../ia-curso.js?v=2c287a8c"></script>
+<script src="../ia-curso.js?v=6efb8b2c"></script>
 </body>
 </html>

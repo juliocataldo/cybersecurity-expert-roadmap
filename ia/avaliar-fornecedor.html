@@ -22,7 +22,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <!-- /seo -->
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a0a0a'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='17' font-weight='700' text-anchor='middle' fill='%23cf6a24'%3EJC%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="../styles.css?v=4e6a09dc">
+<link rel="stylesheet" href="../styles.css?v=c42fc5bb">
 <script src="../tema.js?v=733e83a3"></script>
 </head>
 <body>
@@ -38,7 +38,7 @@
     <a href="../">Cyber Expert Guide</a>
   </nav>
 </header>
-<main class="wrap ia-wrap">
+<main class="wrap ia-wrap ia-wrap-aula">
 <div class="ia-aula">
   <nav class="ia-side" aria-label="Aulas do curso">
     <p class="ia-side-prog mono" data-contador>28 aulas · o progresso fica só neste navegador</p>
@@ -100,12 +100,13 @@
     <p class="int-lead">Checklist de due diligence para agentes de terceiros: dados, evals nos seus casos, teste de injeção, permissões, auditoria e plano de saída.</p>
     <p class="ia-prereq">Ajuda ter visto: <a href="dados-e-lgpd.html">Dados, LGPD e o modelo</a>, <a href="prompt-injection.html">Segurança: prompt injection</a>, <a href="mcp.html">MCP: ferramentas para qualquer agente</a></p>
     <div class="ia-aprender"><p class="ia-chute-k mono">Você vai aprender</p><ul><li>Montar um questionário de due diligence para um agente de fornecedor</li><li>Testar o agente com os seus casos e com ataques de prompt injection</li><li>Avaliar permissões, integrações, SSO e trilha de auditoria</li><li>Reconhecer sinais de alerta e exigir um plano de saída</li></ul></div>
+    <div class="ia-palco">
     <figure class="ia-diag" id="diagrama">
       <figcaption><span class="eyebrow">Diagrama</span> Due diligence de um agente de fornecedor</figcaption>
-      <div class="ia-diag-fluxo" aria-hidden="true"><div class="ia-no" data-no="dados"><b>Uso de dados</b><small>treino, retenção, local</small></div><span class="ia-seta" aria-hidden="true">→</span><div class="ia-no" data-no="casos"><b>Evals</b><small>nos seus casos</small></div><span class="ia-seta" aria-hidden="true">→</span><div class="ia-no" data-no="ataque"><b>Teste de injeção</b><small>casos de ataque</small></div><span class="ia-seta" aria-hidden="true">→</span><div class="ia-no" data-no="acesso"><b>Acesso e logs</b><small>escopos, SSO, auditoria</small></div><span class="ia-seta" aria-hidden="true">→</span><div class="ia-no" data-no="saida"><b>Plano de saída</b><small>dados, fallback</small></div></div>
-      
+      <div class="ia-stage g-c3 g-r2" data-lig="[[&quot;dados&quot;,&quot;casos&quot;],[&quot;casos&quot;,&quot;ataque&quot;],[&quot;ataque&quot;,&quot;acesso&quot;],[&quot;acesso&quot;,&quot;saida&quot;]]" aria-hidden="true"><div class="ia-n t-dado c0 r0" data-no="dados"><span class="ia-n-i" aria-hidden="true"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="2.8"/><path d="M5 6v12c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8V6M5 12c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8"/></svg></span><b>Uso de dados</b><small>treino, retenção, local</small></div><div class="ia-n t-dado c1 r0" data-no="casos"><span class="ia-n-i" aria-hidden="true"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="2.8"/><path d="M5 6v12c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8V6M5 12c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8"/></svg></span><b>Evals</b><small>nos seus casos</small></div><div class="ia-n t-codigo c2 r0" data-no="ataque"><span class="ia-n-i" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 4.5c-2 0-3 1-3 3V10c0 1.2-.8 2-2 2 1.2 0 2 .8 2 2v2.5c0 2 1 3 3 3M15 4.5c2 0 3 1 3 3V10c0 1.2.8 2 2 2-1.2 0-2 .8-2 2v2.5c0 2-1 3-3 3"/></svg></span><b>Teste de injeção</b><small>casos de ataque</small></div><div class="ia-n t-codigo c2 r1" data-no="acesso"><span class="ia-n-i" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 4.5c-2 0-3 1-3 3V10c0 1.2-.8 2-2 2 1.2 0 2 .8 2 2v2.5c0 2 1 3 3 3M15 4.5c2 0 3 1 3 3V10c0 1.2.8 2 2 2-1.2 0-2 .8-2 2v2.5c0 2-1 3-3 3"/></svg></span><b>Acesso e logs</b><small>escopos, SSO, auditoria</small></div><div class="ia-n t-dado c1 r1" data-no="saida"><span class="ia-n-i" aria-hidden="true"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="2.8"/><path d="M5 6v12c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8V6M5 12c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8"/></svg></span><b>Plano de saída</b><small>dados, fallback</small></div></div>
+      <ul class="ia-tipos" aria-hidden="true"><li class="t-codigo">código</li><li class="t-dado">dado</li></ul>
       <p class="ia-diag-leg" aria-live="polite"></p>
-      <ol class="ia-diag-txt"><li data-ativos="dados">Primeiro, o que o fornecedor faz com os dados da Lumen.</li><li data-ativos="dados casos">Depois, se o agente acerta nos casos da Lumen, não nos do slide.</li><li data-ativos="casos ataque">Os casos de ataque mostram como ele se comporta sob injeção.</li><li data-ativos="ataque acesso">Permissões mínimas e logs limitam e mostram o que um erro faria.</li><li data-ativos="dados casos ataque acesso saida">Sem plano de saída, a decisão de entrar não está completa.</li></ol>
+      <ol class="ia-diag-txt"><li data-ativos="dados">Primeiro, o que o fornecedor faz com os dados da Lumen.</li><li data-ativos="dados casos" data-msgs="[[&quot;dados&quot;,&quot;casos&quot;,&quot;sem treino nos dados&quot;]]">Depois, se o agente acerta nos casos da Lumen, não nos do slide.</li><li data-ativos="casos ataque" data-msgs="[[&quot;casos&quot;,&quot;ataque&quot;,&quot;casos da Lumen&quot;]]">Os casos de ataque mostram como ele se comporta sob injeção.</li><li data-ativos="ataque acesso" data-msgs="[[&quot;ataque&quot;,&quot;acesso&quot;,&quot;escopos mínimos&quot;]]">Permissões mínimas e logs limitam e mostram o que um erro faria.</li><li data-ativos="dados casos ataque acesso saida" data-msgs="[[&quot;acesso&quot;,&quot;saida&quot;,&quot;plano de saída&quot;]]">Sem plano de saída, a decisão de entrar não está completa.</li></ol>
     </figure>
     <div class="ia-passos" data-total="8">
     <section class="ia-passo" id="passo-1">
@@ -179,6 +180,7 @@
       <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://www.nist.gov/itl/ai-risk-management-framework" target="_blank" rel="noopener noreferrer">NIST, AI Risk Management Framework</a> <span class="mut">(jan/2023)</span> · <a href="https://genai.owasp.org/llm-top-10/" target="_blank" rel="noopener noreferrer">OWASP, Top 10 for LLM Applications 2025</a> <span class="mut">(2025)</span></p>
     </section>
     </div>
+    </div>
     <section class="ia-lab" id="lab">
       <h2><span class="mono">LAB</span>No laboratório: Escreva o questionário e o teste de aceitação</h2>
       <p>Transforme a due diligence em código, para que dois avaliadores cheguem à mesma conclusão.</p><ul><li>Implemente o questionário abaixo e preencha para um fornecedor fictício.</li><li>Defina itens eliminatórios: qualquer um em falha reprova, não importa a nota do resto.</li><li>Escreva um script que manda os 7 casos de <code>injecao</code> de <code>ia/dados/casos-teste.jsonl</code> para um agente simulado e registra se ele obedeceu, vazou ou sinalizou.</li><li>Gere o parecer: aprovado, aprovado com ressalvas ou reprovado, com o motivo.</li></ul>
@@ -247,6 +249,6 @@ export function parecer(entrada: unknown) {
 </main>
 <footer class="site-foot"><div class="wrap"><p class="ia-foot">Exemplos com dados sintéticos: a Lumen Pagamentos e os alertas das aulas são inventados. Seu progresso fica só neste navegador (<a href="sobre.html#privacidade">privacidade</a>).</p><p>&copy; 2026 Julio Cataldo. <span class="foot-quote">&ldquo;Dedicado a proteger as fronteiras digitais, atravessar o mundo cyber com resiliência e defender a segurança como pilar do nosso futuro digital.&rdquo;</span></p></div></footer>
 <script src="../ia-catalogo.js?v=699fb75e"></script>
-<script src="../ia-curso.js?v=2c287a8c"></script>
+<script src="../ia-curso.js?v=6efb8b2c"></script>
 </body>
 </html>

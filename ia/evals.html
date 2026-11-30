@@ -22,7 +22,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <!-- /seo -->
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a0a0a'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='17' font-weight='700' text-anchor='middle' fill='%23cf6a24'%3EJC%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="../styles.css?v=4e6a09dc">
+<link rel="stylesheet" href="../styles.css?v=c42fc5bb">
 <script src="../tema.js?v=733e83a3"></script>
 </head>
 <body>
@@ -38,7 +38,7 @@
     <a href="../">Cyber Expert Guide</a>
   </nav>
 </header>
-<main class="wrap ia-wrap">
+<main class="wrap ia-wrap ia-wrap-aula">
 <div class="ia-aula">
   <nav class="ia-side" aria-label="Aulas do curso">
     <p class="ia-side-prog mono" data-contador>28 aulas · o progresso fica só neste navegador</p>
@@ -100,12 +100,13 @@
     <p class="int-lead">Monte o eval do Vigia com os 50 casos sintéticos: checagens por código, rubrica com LLM juiz calibrado por humano e execução no CI.</p>
     <p class="ia-prereq">Ajuda ter visto: <a href="saida-estruturada.html">Saída estruturada: JSON validado com Zod</a>, <a href="prompt-injection.html">Segurança: prompt injection</a></p>
     <div class="ia-aprender"><p class="ia-chute-k mono">Você vai aprender</p><ul><li>Transformar critérios de sucesso em checagens que o código corrige sozinho</li><li>Ler o placar por categoria (normal, borda, injeção) em vez de uma média só</li><li>Escrever uma rubrica para LLM juiz e calibrar o juiz contra um humano</li><li>Rodar o eval no CI e quebrar o build quando a qualidade cai</li></ul></div>
+    <div class="ia-palco">
     <figure class="ia-diag" id="diagrama">
       <figcaption><span class="eyebrow">Diagrama</span> O ciclo do eval do Vigia</figcaption>
-      <div class="ia-diag-fluxo" aria-hidden="true"><div class="ia-no" data-no="casos"><b>Casos</b><small>casos-teste.jsonl</small></div><span class="ia-seta" aria-hidden="true">→</span><div class="ia-no" data-no="vigia"><b>Vigia</b><small>prompt + modelo</small></div><span class="ia-seta" aria-hidden="true">→</span><div class="ia-no" data-no="codigo"><b>Checagem por código</b><small>severidade, aprovação</small></div><span class="ia-seta" aria-hidden="true">→</span><div class="ia-no" data-no="juiz"><b>LLM juiz</b><small>rubrica</small></div><span class="ia-seta" aria-hidden="true">→</span><div class="ia-no" data-no="placar"><b>Placar</b><small>por categoria</small></div></div>
-      
+      <div class="ia-stage g-c4 g-r2" data-lig="[[&quot;casos&quot;,&quot;vigia&quot;],[&quot;vigia&quot;,&quot;codigo&quot;],[&quot;vigia&quot;,&quot;juiz&quot;],[&quot;codigo&quot;,&quot;placar&quot;],[&quot;juiz&quot;,&quot;placar&quot;],[&quot;placar&quot;,&quot;casos&quot;]]" aria-hidden="true"><div class="ia-n t-dado c0 r0" data-no="casos"><span class="ia-n-i" aria-hidden="true"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="2.8"/><path d="M5 6v12c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8V6M5 12c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8"/></svg></span><b>Casos</b><small>casos-teste.jsonl</small></div><div class="ia-n t-llm c1 r0" data-no="vigia"><span class="ia-n-i" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.5l2.4 7.1 7.1 2.4-7.1 2.4-2.4 7.1-2.4-7.1L2.5 12l7.1-2.4z"/></svg></span><b>Vigia</b><small>prompt + modelo</small></div><div class="ia-n t-codigo c2 r0" data-no="codigo"><span class="ia-n-i" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 4.5c-2 0-3 1-3 3V10c0 1.2-.8 2-2 2 1.2 0 2 .8 2 2v2.5c0 2 1 3 3 3M15 4.5c2 0 3 1 3 3V10c0 1.2.8 2 2 2-1.2 0-2 .8-2 2v2.5c0 2-1 3-3 3"/></svg></span><b>Checagem por código</b><small>severidade, aprovação</small></div><div class="ia-n t-llm c2 r1" data-no="juiz"><span class="ia-n-i" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.5l2.4 7.1 7.1 2.4-7.1 2.4-2.4 7.1-2.4-7.1L2.5 12l7.1-2.4z"/></svg></span><b>LLM juiz</b><small>rubrica</small></div><div class="ia-n t-dado c3 r0" data-no="placar"><span class="ia-n-i" aria-hidden="true"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="2.8"/><path d="M5 6v12c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8V6M5 12c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8"/></svg></span><b>Placar</b><small>por categoria</small></div></div>
+      <ul class="ia-tipos" aria-hidden="true"><li class="t-llm">LLM</li><li class="t-codigo">código</li><li class="t-dado">dado</li></ul>
       <p class="ia-diag-leg" aria-live="polite"></p>
-      <ol class="ia-diag-txt"><li data-ativos="casos vigia">Cada caso entra no Vigia como se fosse um alerta de verdade.</li><li data-ativos="vigia codigo">O código confere o que é exato: severidade e exige_aprovacao.</li><li data-ativos="vigia juiz">O que o código não mede, como a qualidade do resumo, vai para o juiz com rubrica.</li><li data-ativos="codigo juiz placar">Os vereditos viram um placar separado por categoria.</li><li data-ativos="placar casos">Cada falha nova encontrada em produção vira um caso novo no conjunto.</li></ol>
+      <ol class="ia-diag-txt"><li data-ativos="casos vigia" data-msgs="[[&quot;casos&quot;,&quot;vigia&quot;,&quot;50 casos&quot;]]">Cada caso entra no Vigia como se fosse um alerta de verdade.</li><li data-ativos="vigia codigo" data-msgs="[[&quot;vigia&quot;,&quot;codigo&quot;,&quot;severidade, aprovação&quot;]]">O código confere o que é exato: severidade e exige_aprovacao.</li><li data-ativos="vigia juiz" data-msgs="[[&quot;vigia&quot;,&quot;juiz&quot;,&quot;resumo&quot;]]">O que o código não mede, como a qualidade do resumo, vai para o juiz com rubrica.</li><li data-ativos="codigo juiz placar" data-msgs="[[&quot;codigo&quot;,&quot;placar&quot;,&quot;vereditos&quot;],[&quot;juiz&quot;,&quot;placar&quot;,&quot;notas&quot;]]">Os vereditos viram um placar separado por categoria.</li><li data-ativos="placar casos" data-msgs="[[&quot;placar&quot;,&quot;casos&quot;,&quot;falha vira caso&quot;]]">Cada falha nova encontrada em produção vira um caso novo no conjunto.</li></ol>
     </figure>
     <div class="ia-passos" data-total="9">
     <section class="ia-passo" id="passo-1" data-quadro="0">
@@ -272,6 +273,7 @@ tests:
       <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://openai.com/index/morgan-stanley/" target="_blank" rel="noopener noreferrer">OpenAI, Morgan Stanley uses AI evals to shape the future of financial services</a> <span class="mut">(caso)</span></p>
     </section>
     </div>
+    </div>
     <section class="ia-lab" id="lab">
       <h2><span class="mono">LAB</span>No laboratório: Escreva o runner de eval do Vigia</h2>
       <p>Use <code>ia/dados/casos-teste.jsonl</code>. O runner lê os 50 casos, valida cada linha com Zod, roda o Vigia 3 vezes por caso, corrige por código e imprime o acerto <b>por categoria</b>. Salve o resultado em <code>resultados/</code> com a versão do prompt no nome: a próxima aula compara versões.</p>
@@ -377,6 +379,6 @@ if (!inj || inj.ok &lt; inj.total) process.exit(1);</code></pre></div>
 </main>
 <footer class="site-foot"><div class="wrap"><p class="ia-foot">Exemplos com dados sintéticos: a Lumen Pagamentos e os alertas das aulas são inventados. Seu progresso fica só neste navegador (<a href="sobre.html#privacidade">privacidade</a>).</p><p>&copy; 2026 Julio Cataldo. <span class="foot-quote">&ldquo;Dedicado a proteger as fronteiras digitais, atravessar o mundo cyber com resiliência e defender a segurança como pilar do nosso futuro digital.&rdquo;</span></p></div></footer>
 <script src="../ia-catalogo.js?v=699fb75e"></script>
-<script src="../ia-curso.js?v=2c287a8c"></script>
+<script src="../ia-curso.js?v=6efb8b2c"></script>
 </body>
 </html>

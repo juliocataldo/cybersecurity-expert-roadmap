@@ -51,13 +51,22 @@ export default {
   resumo: 'Até 155 caracteres; vira a meta description e o texto do cartão.',
   prereq: ['saida-estruturada'],      // "Ajuda ter visto": slugs de aulas anteriores (opcional)
   aprender: ['3 a 4 itens curtos do que a pessoa vai saber fazer'],
-  diagrama: {                          // diagrama animado (opcional, mas quase toda aula deve ter)
+  diagrama: {                          // palco animado (opcional, mas quase toda aula deve ter)
     titulo: 'O loop do agente',
-    nos: [ { id: 'tarefa', rot: 'Tarefa', sub: 'alerta ALR-4821' }, { id: 'modelo', rot: 'Modelo' }, ... ],  // 3 a 6 caixas, desenhadas em fila com setas
-    volta: true,                       // desenha a seta de volta do último para o segundo nó (loops)
-    quadros: [                         // 3 a 7 quadros; o play percorre um a um
-      { ativos: ['tarefa', 'modelo'], legenda: 'Frase curta sobre o que acontece neste quadro.' },
+    nos: [                             // 3 a 6 nós; tipo dá cor e ícone: llm, codigo, dado ou pessoa
+      { id: 'tarefa', tipo: 'dado', rot: 'Tarefa', sub: 'alerta ALR-4821' },
+      { id: 'modelo', tipo: 'llm', rot: 'Modelo' }, ...
     ],
+    // posição (opcional, em todos os nós ou em nenhum): pos: [coluna 0..3, linha 0..2] em cada nó.
+    // Sem pos, os nós seguem uma serpentina de 3 por linha. No celular a grade é girada (coluna vira linha).
+    // ligacoes (opcional): [['tarefa', 'modelo'], ...]. Sem elas, liga cada nó ao seguinte (e, com volta: true,
+    // o último de volta ao segundo). Seta que passaria por cima de outro nó vira curva sozinha.
+    volta: true,
+    quadros: [                         // 3 a 7 quadros; cada passo da aula escolhe o seu com `quadro`
+      { ativos: ['tarefa', 'modelo'], legenda: 'Frase curta sobre o que acontece neste quadro.',
+        msgs: [['tarefa', 'modelo', 'o que houve?']] },   // mensagens que andam pela seta: [de, para, rótulo de até 24 caracteres]
+    ],
+    // Um nó só aparece no primeiro quadro em que fica ativo ou recebe mensagem ("+ Modelo" no canto do palco).
   },
   passos: [ /* 6 a 9 passos */ ],
   lab: {                               // "No laboratório": prática real com os dados sintéticos

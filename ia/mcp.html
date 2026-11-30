@@ -22,7 +22,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <!-- /seo -->
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a0a0a'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='17' font-weight='700' text-anchor='middle' fill='%23cf6a24'%3EJC%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="../styles.css?v=4e6a09dc">
+<link rel="stylesheet" href="../styles.css?v=c42fc5bb">
 <script src="../tema.js?v=733e83a3"></script>
 </head>
 <body>
@@ -38,7 +38,7 @@
     <a href="../">Cyber Expert Guide</a>
   </nav>
 </header>
-<main class="wrap ia-wrap">
+<main class="wrap ia-wrap ia-wrap-aula">
 <div class="ia-aula">
   <nav class="ia-side" aria-label="Aulas do curso">
     <p class="ia-side-prog mono" data-contador>28 aulas · o progresso fica só neste navegador</p>
@@ -100,12 +100,13 @@
     <p class="int-lead">O que é o Model Context Protocol, como transformar as ferramentas do Vigia num servidor MCP e como avaliar servidores de terceiros.</p>
     <p class="ia-prereq">Ajuda ter visto: <a href="ferramentas-e-loop.html">Ferramentas e o loop de tool use</a></p>
     <div class="ia-aprender"><p class="ia-chute-k mono">Você vai aprender</p><ul><li>Explicar host, cliente e servidor no MCP</li><li>Escrever um servidor com McpServer.registerTool e StdioServerTransport</li><li>Expor as ferramentas de leitura do Vigia sem expor ações com efeito</li><li>Avaliar, fixar e restringir servidores MCP de terceiros</li></ul></div>
+    <div class="ia-palco">
     <figure class="ia-diag" id="diagrama">
       <figcaption><span class="eyebrow">Diagrama</span> O Vigia como servidor MCP</figcaption>
-      <div class="ia-diag-fluxo" aria-hidden="true"><div class="ia-no" data-no="host"><b>Host</b><small>app com o modelo</small></div><span class="ia-seta" aria-hidden="true">→</span><div class="ia-no" data-no="cliente"><b>Cliente MCP</b></div><span class="ia-seta" aria-hidden="true">→</span><div class="ia-no" data-no="servidor"><b>Servidor vigia</b><small>stdio</small></div><span class="ia-seta" aria-hidden="true">→</span><div class="ia-no" data-no="sistemas"><b>Sistemas</b><small>runbooks, threat intel</small></div></div>
-      
+      <div class="ia-stage g-c3 g-r2" data-lig="[[&quot;host&quot;,&quot;cliente&quot;],[&quot;cliente&quot;,&quot;servidor&quot;],[&quot;servidor&quot;,&quot;sistemas&quot;]]" aria-hidden="true"><div class="ia-n t-codigo c0 r0" data-no="host"><span class="ia-n-i" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 4.5c-2 0-3 1-3 3V10c0 1.2-.8 2-2 2 1.2 0 2 .8 2 2v2.5c0 2 1 3 3 3M15 4.5c2 0 3 1 3 3V10c0 1.2.8 2 2 2-1.2 0-2 .8-2 2v2.5c0 2-1 3-3 3"/></svg></span><b>Host</b><small>app com o modelo</small></div><div class="ia-n t-codigo c1 r0" data-no="cliente"><span class="ia-n-i" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 4.5c-2 0-3 1-3 3V10c0 1.2-.8 2-2 2 1.2 0 2 .8 2 2v2.5c0 2 1 3 3 3M15 4.5c2 0 3 1 3 3V10c0 1.2.8 2 2 2-1.2 0-2 .8-2 2v2.5c0 2-1 3-3 3"/></svg></span><b>Cliente MCP</b></div><div class="ia-n t-codigo c2 r0" data-no="servidor"><span class="ia-n-i" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 4.5c-2 0-3 1-3 3V10c0 1.2-.8 2-2 2 1.2 0 2 .8 2 2v2.5c0 2 1 3 3 3M15 4.5c2 0 3 1 3 3V10c0 1.2.8 2 2 2-1.2 0-2 .8-2 2v2.5c0 2-1 3-3 3"/></svg></span><b>Servidor vigia</b><small>stdio</small></div><div class="ia-n t-dado c2 r1" data-no="sistemas"><span class="ia-n-i" aria-hidden="true"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="2.8"/><path d="M5 6v12c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8V6M5 12c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8"/></svg></span><b>Sistemas</b><small>runbooks, threat intel</small></div></div>
+      <ul class="ia-tipos" aria-hidden="true"><li class="t-codigo">código</li><li class="t-dado">dado</li></ul>
       <p class="ia-diag-leg" aria-live="polite"></p>
-      <ol class="ia-diag-txt"><li data-ativos="host cliente">O host abre um cliente MCP para cada servidor configurado.</li><li data-ativos="cliente servidor">O cliente pede a lista de ferramentas e repassa as definições ao modelo.</li><li data-ativos="servidor sistemas">Numa chamada, o servidor valida a entrada e consulta o sistema com a própria credencial.</li><li data-ativos="cliente host">O resultado volta ao host, que o entrega ao modelo como resultado de ferramenta.</li></ol>
+      <ol class="ia-diag-txt"><li data-ativos="host cliente" data-msgs="[[&quot;host&quot;,&quot;cliente&quot;,&quot;um por servidor&quot;]]">O host abre um cliente MCP para cada servidor configurado.</li><li data-ativos="cliente servidor" data-msgs="[[&quot;cliente&quot;,&quot;servidor&quot;,&quot;tools/list&quot;]]">O cliente pede a lista de ferramentas e repassa as definições ao modelo.</li><li data-ativos="servidor sistemas" data-msgs="[[&quot;servidor&quot;,&quot;sistemas&quot;,&quot;credencial própria&quot;]]">Numa chamada, o servidor valida a entrada e consulta o sistema com a própria credencial.</li><li data-ativos="cliente host" data-msgs="[[&quot;cliente&quot;,&quot;host&quot;,&quot;resultado&quot;]]">O resultado volta ao host, que o entrega ao modelo como resultado de ferramenta.</li></ol>
     </figure>
     <div class="ia-passos" data-total="8">
     <section class="ia-passo" id="passo-1" data-quadro="0">
@@ -260,6 +261,7 @@ for (const [nome, f] of Object.entries(FERRAMENTAS)) {
       <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices" target="_blank" rel="noopener noreferrer">Model Context Protocol, Security best practices</a> <span class="mut">(jun/2025)</span> · <a href="https://invariantlabs.ai/blog/mcp-github-vulnerability" target="_blank" rel="noopener noreferrer">Invariant Labs, GitHub MCP exploited: accessing private repositories via MCP</a> <span class="mut">(mai/2025)</span> · <a href="https://genai.owasp.org/llmrisk/llm062025-excessive-agency/" target="_blank" rel="noopener noreferrer">OWASP, LLM06:2025 Excessive Agency</a> <span class="mut">(2025)</span></p>
     </section>
     </div>
+    </div>
     <section class="ia-lab" id="lab">
       <h2><span class="mono">LAB</span>No laboratório: Suba o servidor vigia e chame pelo cliente</h2>
       <p>Monte <code>servidor-mcp.ts</code> com <code>buscar_runbook</code> (lendo <code>ia/dados/runbooks.json</code>) e o laço que registra as ferramentas sem efeito. Use os stubs de <code>sistemas.ts</code> da aula <a href="ferramentas-e-loop.html">ferramentas e loop</a>, que leem <code>ia/dados/alertas.json</code>.</p>
@@ -300,6 +302,6 @@ await client.close();</code></pre></div>
 </main>
 <footer class="site-foot"><div class="wrap"><p class="ia-foot">Exemplos com dados sintéticos: a Lumen Pagamentos e os alertas das aulas são inventados. Seu progresso fica só neste navegador (<a href="sobre.html#privacidade">privacidade</a>).</p><p>&copy; 2026 Julio Cataldo. <span class="foot-quote">&ldquo;Dedicado a proteger as fronteiras digitais, atravessar o mundo cyber com resiliência e defender a segurança como pilar do nosso futuro digital.&rdquo;</span></p></div></footer>
 <script src="../ia-catalogo.js?v=699fb75e"></script>
-<script src="../ia-curso.js?v=2c287a8c"></script>
+<script src="../ia-curso.js?v=6efb8b2c"></script>
 </body>
 </html>

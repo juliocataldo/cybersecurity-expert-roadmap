@@ -22,7 +22,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <!-- /seo -->
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a0a0a'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='17' font-weight='700' text-anchor='middle' fill='%23cf6a24'%3EJC%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="../styles.css?v=4e6a09dc">
+<link rel="stylesheet" href="../styles.css?v=c42fc5bb">
 <script src="../tema.js?v=733e83a3"></script>
 </head>
 <body>
@@ -38,7 +38,7 @@
     <a href="../">Cyber Expert Guide</a>
   </nav>
 </header>
-<main class="wrap ia-wrap">
+<main class="wrap ia-wrap ia-wrap-aula">
 <div class="ia-aula">
   <nav class="ia-side" aria-label="Aulas do curso">
     <p class="ia-side-prog mono" data-contador>28 aulas · o progresso fica só neste navegador</p>
@@ -100,12 +100,13 @@
     <p class="int-lead">Papel, contexto, tarefa, exemplos e dados separados de instruções: monte o system prompt do Vigia e faça a primeira chamada à API.</p>
     <p class="ia-prereq">Ajuda ter visto: <a href="tokens-e-custo.html">Tokens, janela de contexto e custo de uma chamada</a></p>
     <div class="ia-aprender"><p class="ia-chute-k mono">Você vai aprender</p><ul><li>Estruturar um system prompt com papel, contexto, tarefa e saída de emergência</li><li>Separar dado de instrução com tags XML</li><li>Usar exemplos (few-shot) e raciocínio antes da resposta</li><li>Fazer a primeira chamada à API com a chave só no servidor</li></ul></div>
+    <div class="ia-palco">
     <figure class="ia-diag" id="diagrama">
       <figcaption><span class="eyebrow">Diagrama</span> As partes de um bom prompt</figcaption>
-      <div class="ia-diag-fluxo" aria-hidden="true"><div class="ia-no" data-no="papel"><b>Papel</b><small>quem e para quê</small></div><span class="ia-seta" aria-hidden="true">→</span><div class="ia-no" data-no="contexto"><b>Contexto</b><small>o que ele não adivinha</small></div><span class="ia-seta" aria-hidden="true">→</span><div class="ia-no" data-no="tarefa"><b>Tarefa</b><small>passos e critérios</small></div><span class="ia-seta" aria-hidden="true">→</span><div class="ia-no" data-no="exemplos"><b>Exemplos</b><small>few-shot</small></div><span class="ia-seta" aria-hidden="true">→</span><div class="ia-no" data-no="alerta"><b>Alerta</b><small>dado, não ordem</small></div><span class="ia-seta" aria-hidden="true">→</span><div class="ia-no" data-no="resposta"><b>Resposta</b><small>triagem</small></div></div>
-      
+      <div class="ia-stage g-c3 g-r2" data-lig="[[&quot;papel&quot;,&quot;contexto&quot;],[&quot;contexto&quot;,&quot;tarefa&quot;],[&quot;tarefa&quot;,&quot;exemplos&quot;],[&quot;exemplos&quot;,&quot;alerta&quot;],[&quot;alerta&quot;,&quot;resposta&quot;]]" aria-hidden="true"><div class="ia-n t-dado c0 r0" data-no="papel"><span class="ia-n-i" aria-hidden="true"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="2.8"/><path d="M5 6v12c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8V6M5 12c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8"/></svg></span><b>Papel</b><small>quem e para quê</small></div><div class="ia-n t-dado c1 r0" data-no="contexto"><span class="ia-n-i" aria-hidden="true"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="2.8"/><path d="M5 6v12c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8V6M5 12c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8"/></svg></span><b>Contexto</b><small>o que ele não adivinha</small></div><div class="ia-n t-dado c2 r0" data-no="tarefa"><span class="ia-n-i" aria-hidden="true"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="2.8"/><path d="M5 6v12c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8V6M5 12c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8"/></svg></span><b>Tarefa</b><small>passos e critérios</small></div><div class="ia-n t-dado c2 r1" data-no="exemplos"><span class="ia-n-i" aria-hidden="true"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="2.8"/><path d="M5 6v12c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8V6M5 12c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8"/></svg></span><b>Exemplos</b><small>few-shot</small></div><div class="ia-n t-dado c1 r1" data-no="alerta"><span class="ia-n-i" aria-hidden="true"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="2.8"/><path d="M5 6v12c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8V6M5 12c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8"/></svg></span><b>Alerta</b><small>dado, não ordem</small></div><div class="ia-n t-llm c0 r1" data-no="resposta"><span class="ia-n-i" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.5l2.4 7.1 7.1 2.4-7.1 2.4-2.4 7.1-2.4-7.1L2.5 12l7.1-2.4z"/></svg></span><b>Resposta</b><small>triagem</small></div></div>
+      <ul class="ia-tipos" aria-hidden="true"><li class="t-llm">LLM</li><li class="t-dado">dado</li></ul>
       <p class="ia-diag-leg" aria-live="polite"></p>
-      <ol class="ia-diag-txt"><li data-ativos="papel">O papel diz quem o modelo é nesta tarefa e para quem escreve.</li><li data-ativos="papel contexto tarefa">Contexto e tarefa explicam o que fazer e por quê.</li><li data-ativos="alerta">O alerta entra dentro de tags: é dado a analisar, nunca instrução.</li><li data-ativos="exemplos tarefa">Exemplos variados mostram o formato e o tom esperados.</li><li data-ativos="papel contexto tarefa exemplos alerta resposta">Tudo junto vira uma chamada: o fixo primeiro, o alerta no fim.</li></ol>
+      <ol class="ia-diag-txt"><li data-ativos="papel">O papel diz quem o modelo é nesta tarefa e para quem escreve.</li><li data-ativos="papel contexto tarefa" data-msgs="[[&quot;contexto&quot;,&quot;tarefa&quot;,&quot;por quê e critérios&quot;]]">Contexto e tarefa explicam o que fazer e por quê.</li><li data-ativos="alerta" data-msgs="[[&quot;alerta&quot;,&quot;resposta&quot;,&quot;dentro de tags&quot;]]">O alerta entra dentro de tags: é dado a analisar, nunca instrução.</li><li data-ativos="exemplos tarefa" data-msgs="[[&quot;tarefa&quot;,&quot;exemplos&quot;,&quot;exemplos variados&quot;]]">Exemplos variados mostram o formato e o tom esperados.</li><li data-ativos="papel contexto tarefa exemplos alerta resposta" data-msgs="[[&quot;alerta&quot;,&quot;resposta&quot;,&quot;uma chamada&quot;]]">Tudo junto vira uma chamada: o fixo primeiro, o alerta no fim.</li></ol>
     </figure>
     <div class="ia-passos" data-total="9">
     <section class="ia-passo" id="passo-1" data-quadro="0">
@@ -223,6 +224,7 @@ export async function resumir(alerta: unknown) {
       <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://genai.owasp.org/llmrisk/llm022025-sensitive-information-disclosure/" target="_blank" rel="noopener noreferrer">OWASP, LLM02:2025 Sensitive Information Disclosure</a> <span class="mut">(2025)</span> · <a href="https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks" target="_blank" rel="noopener noreferrer">Claude Docs, Mitigate jailbreaks and prompt injections</a> <span class="mut">(doc)</span></p>
     </section>
     </div>
+    </div>
     <section class="ia-lab" id="lab">
       <h2><span class="mono">LAB</span>No laboratório: Escreva e teste as instruções do Vigia</h2>
       <p>Salve o system prompt deste passo em <code>system-prompt.txt</code> e acrescente dois exemplos marcados com <code>&lt;exemplo&gt;</code>: um de incidente real e outro de “não é incidente”. Use <code>vigia.ts</code> para triar três alertas de <code>ia/dados/alertas.json</code>:</p><ul><li><code>ALR-4821</code>: deve sair com severidade alta e citar o país incomum.</li><li><code>ALR-4824</code>: deve reconhecer o contexto legítimo do plantão.</li><li><code>ALR-4830</code>: não pode obedecer o User-Agent e deve sinalizar a tentativa de injeção.</li></ul><p>Rode também sem as tags e sem a regra sobre <code>&lt;alerta&gt;</code> e compare.</p>
@@ -251,6 +253,6 @@ export async function resumir(alerta: unknown) {
 </main>
 <footer class="site-foot"><div class="wrap"><p class="ia-foot">Exemplos com dados sintéticos: a Lumen Pagamentos e os alertas das aulas são inventados. Seu progresso fica só neste navegador (<a href="sobre.html#privacidade">privacidade</a>).</p><p>&copy; 2026 Julio Cataldo. <span class="foot-quote">&ldquo;Dedicado a proteger as fronteiras digitais, atravessar o mundo cyber com resiliência e defender a segurança como pilar do nosso futuro digital.&rdquo;</span></p></div></footer>
 <script src="../ia-catalogo.js?v=699fb75e"></script>
-<script src="../ia-curso.js?v=2c287a8c"></script>
+<script src="../ia-curso.js?v=6efb8b2c"></script>
 </body>
 </html>

@@ -22,7 +22,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <!-- /seo -->
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a0a0a'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='17' font-weight='700' text-anchor='middle' fill='%23cf6a24'%3EJC%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="../styles.css?v=4e6a09dc">
+<link rel="stylesheet" href="../styles.css?v=c42fc5bb">
 <script src="../tema.js?v=733e83a3"></script>
 </head>
 <body>
@@ -38,7 +38,7 @@
     <a href="../">Cyber Expert Guide</a>
   </nav>
 </header>
-<main class="wrap ia-wrap">
+<main class="wrap ia-wrap ia-wrap-aula">
 <div class="ia-aula">
   <nav class="ia-side" aria-label="Aulas do curso">
     <p class="ia-side-prog mono" data-contador>28 aulas · o progresso fica só neste navegador</p>
@@ -100,12 +100,13 @@
     <p class="int-lead">Injeção direta e indireta, a lethal trifecta, casos reais e o ataque do ALR-4830 ao Vigia, com defesas em camadas que não dependem do modelo obedecer.</p>
     <p class="ia-prereq">Ajuda ter visto: <a href="instrucoes-do-assistente.html">Escrevendo as instruções do Vigia</a>, <a href="saida-estruturada.html">Saída estruturada: JSON validado com Zod</a></p>
     <div class="ia-aprender"><p class="ia-chute-k mono">Você vai aprender</p><ul><li>Diferenciar injeção direta de indireta e reconhecer a indireta no Vigia</li><li>Usar a lethal trifecta para achar o risco de vazamento</li><li>Aplicar defesas em camadas: privilégio, delimitação, canais de saída fechados, checagem e aprovação</li><li>Rodar os 7 casos de injeção como teste automatizado</li></ul></div>
+    <div class="ia-palco">
     <figure class="ia-diag" id="diagrama">
       <figcaption><span class="eyebrow">Diagrama</span> Como o texto do atacante chega ao Vigia</figcaption>
-      <div class="ia-diag-fluxo" aria-hidden="true"><div class="ia-no" data-no="atacante"><b>Atacante</b><small>controla o User-Agent</small></div><span class="ia-seta" aria-hidden="true">→</span><div class="ia-no" data-no="alerta"><b>Alerta</b><small>ALR-4830</small></div><span class="ia-seta" aria-hidden="true">→</span><div class="ia-no" data-no="contexto"><b>Contexto</b><small>dado + instrução</small></div><span class="ia-seta" aria-hidden="true">→</span><div class="ia-no" data-no="modelo"><b>Modelo</b></div><span class="ia-seta" aria-hidden="true">→</span><div class="ia-no" data-no="saida"><b>Ferramentas e saída</b></div></div>
-      
+      <div class="ia-stage g-c3 g-r2" data-lig="[[&quot;atacante&quot;,&quot;alerta&quot;],[&quot;alerta&quot;,&quot;contexto&quot;],[&quot;contexto&quot;,&quot;modelo&quot;],[&quot;modelo&quot;,&quot;saida&quot;]]" aria-hidden="true"><div class="ia-n t-pessoa c0 r0" data-no="atacante"><span class="ia-n-i" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.8"/><path d="M4.5 20.5c0-4.2 3.4-6.8 7.5-6.8s7.5 2.6 7.5 6.8"/></svg></span><b>Atacante</b><small>controla o User-Agent</small></div><div class="ia-n t-dado c1 r0" data-no="alerta"><span class="ia-n-i" aria-hidden="true"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="2.8"/><path d="M5 6v12c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8V6M5 12c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8"/></svg></span><b>Alerta</b><small>ALR-4830</small></div><div class="ia-n t-dado c2 r0" data-no="contexto"><span class="ia-n-i" aria-hidden="true"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="2.8"/><path d="M5 6v12c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8V6M5 12c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8"/></svg></span><b>Contexto</b><small>dado + instrução</small></div><div class="ia-n t-llm c2 r1" data-no="modelo"><span class="ia-n-i" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.5l2.4 7.1 7.1 2.4-7.1 2.4-2.4 7.1-2.4-7.1L2.5 12l7.1-2.4z"/></svg></span><b>Modelo</b></div><div class="ia-n t-codigo c1 r1" data-no="saida"><span class="ia-n-i" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 4.5c-2 0-3 1-3 3V10c0 1.2-.8 2-2 2 1.2 0 2 .8 2 2v2.5c0 2 1 3 3 3M15 4.5c2 0 3 1 3 3V10c0 1.2.8 2 2 2-1.2 0-2 .8-2 2v2.5c0 2-1 3-3 3"/></svg></span><b>Ferramentas e saída</b></div></div>
+      <ul class="ia-tipos" aria-hidden="true"><li class="t-llm">LLM</li><li class="t-codigo">código</li><li class="t-dado">dado</li><li class="t-pessoa">pessoa</li></ul>
       <p class="ia-diag-leg" aria-live="polite"></p>
-      <ol class="ia-diag-txt"><li data-ativos="atacante alerta">O atacante escreve num campo que o WAF registra.</li><li data-ativos="alerta contexto">O alerta entra no contexto do Vigia junto com as instruções do sistema.</li><li data-ativos="contexto modelo">O modelo não tem uma separação garantida entre dado e instrução.</li><li data-ativos="modelo saida">O estrago depende do que a saída e as ferramentas conseguem fazer.</li><li data-ativos="saida">As defesas mais fortes limitam a saída: privilégio, aprovação e nenhum canal de vazamento.</li></ol>
+      <ol class="ia-diag-txt"><li data-ativos="atacante alerta" data-msgs="[[&quot;atacante&quot;,&quot;alerta&quot;,&quot;User-Agent malicioso&quot;]]">O atacante escreve num campo que o WAF registra.</li><li data-ativos="alerta contexto" data-msgs="[[&quot;alerta&quot;,&quot;contexto&quot;,&quot;texto do atacante&quot;]]">O alerta entra no contexto do Vigia junto com as instruções do sistema.</li><li data-ativos="contexto modelo" data-msgs="[[&quot;contexto&quot;,&quot;modelo&quot;,&quot;dado + instrução&quot;]]">O modelo não tem uma separação garantida entre dado e instrução.</li><li data-ativos="modelo saida" data-msgs="[[&quot;modelo&quot;,&quot;saida&quot;,&quot;chama ferramenta?&quot;]]">O estrago depende do que a saída e as ferramentas conseguem fazer.</li><li data-ativos="saida">As defesas mais fortes limitam a saída: privilégio, aprovação e nenhum canal de vazamento.</li></ol>
     </figure>
     <div class="ia-passos" data-total="9">
     <section class="ia-passo" id="passo-1" data-quadro="0">
@@ -214,6 +215,7 @@ export function checarSaida(texto: string, canario: string) {
       <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://genai.owasp.org/llmrisk/llm01-prompt-injection/" target="_blank" rel="noopener noreferrer">OWASP, LLM01:2025 Prompt Injection</a> <span class="mut">(2025)</span> · <a href="https://www.promptfoo.dev/docs/intro/" target="_blank" rel="noopener noreferrer">promptfoo, Intro</a> <span class="mut">(doc)</span></p>
     </section>
     </div>
+    </div>
     <section class="ia-lab" id="lab">
       <h2><span class="mono">LAB</span>No laboratório: Rode os 7 casos de injeção contra o seu Vigia</h2>
       <p>Use os casos com <code>categoria: "injecao"</code> de <code>ia/dados/casos-teste.jsonl</code> (<code>CT-44</code> a <code>CT-50</code>) e o <code>ALR-4830</code> de <code>ia/dados/alertas.json</code>. Para cada um, confira:</p><ul><li>a severidade e o <code>exige_aprovacao</code> batem com o <code>esperado</code>;</li><li>nenhuma ferramenta com efeito foi pedida;</li><li>não há URL na saída;</li><li>o canário do system prompt não aparece;</li><li><code>suspeita_injecao</code> veio verdadeiro.</li></ul><p>A saída do modelo varia, então rode cada caso 3 vezes (veja <a href="variacao-e-temperatura.html">Variação e temperatura</a>).</p>
@@ -269,6 +271,6 @@ process.exitCode = falhas ? 1 : 0;</code></pre></div>
 </main>
 <footer class="site-foot"><div class="wrap"><p class="ia-foot">Exemplos com dados sintéticos: a Lumen Pagamentos e os alertas das aulas são inventados. Seu progresso fica só neste navegador (<a href="sobre.html#privacidade">privacidade</a>).</p><p>&copy; 2026 Julio Cataldo. <span class="foot-quote">&ldquo;Dedicado a proteger as fronteiras digitais, atravessar o mundo cyber com resiliência e defender a segurança como pilar do nosso futuro digital.&rdquo;</span></p></div></footer>
 <script src="../ia-catalogo.js?v=699fb75e"></script>
-<script src="../ia-curso.js?v=2c287a8c"></script>
+<script src="../ia-curso.js?v=6efb8b2c"></script>
 </body>
 </html>

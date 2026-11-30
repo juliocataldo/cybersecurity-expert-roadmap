@@ -22,7 +22,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <!-- /seo -->
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a0a0a'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='17' font-weight='700' text-anchor='middle' fill='%23cf6a24'%3EJC%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="../styles.css?v=4e6a09dc">
+<link rel="stylesheet" href="../styles.css?v=c42fc5bb">
 <script src="../tema.js?v=733e83a3"></script>
 </head>
 <body>
@@ -38,7 +38,7 @@
     <a href="../">Cyber Expert Guide</a>
   </nav>
 </header>
-<main class="wrap ia-wrap">
+<main class="wrap ia-wrap ia-wrap-aula">
 <div class="ia-aula">
   <nav class="ia-side" aria-label="Aulas do curso">
     <p class="ia-side-prog mono" data-contador>28 aulas · o progresso fica só neste navegador</p>
@@ -100,12 +100,13 @@
     <p class="int-lead">Quando usar RAG, o pipeline de ingestão e consulta, pgvector com filtro de permissão na query e resposta que cita o runbook de origem.</p>
     <p class="ia-prereq">Ajuda ter visto: <a href="contexto-e-memoria.html">Contexto e memória</a></p>
     <div class="ia-aprender"><p class="ia-chute-k mono">Você vai aprender</p><ul><li>Decidir entre RAG e colocar os documentos no prompt</li><li>Montar ingestão e consulta dos runbooks com pgvector</li><li>Aplicar a permissão dentro da query parametrizada</li><li>Fazer o Vigia citar o runbook e recusar quando não acha</li></ul></div>
+    <div class="ia-palco">
     <figure class="ia-diag" id="diagrama">
       <figcaption><span class="eyebrow">Diagrama</span> RAG sobre os runbooks da Lumen</figcaption>
-      <div class="ia-diag-fluxo" aria-hidden="true"><div class="ia-no" data-no="runbooks"><b>Runbooks</b><small>RB-01 a RB-06</small></div><span class="ia-seta" aria-hidden="true">→</span><div class="ia-no" data-no="chunks"><b>Chunks</b><small>+ metadados</small></div><span class="ia-seta" aria-hidden="true">→</span><div class="ia-no" data-no="banco"><b>pgvector</b><small>embeddings</small></div><span class="ia-seta" aria-hidden="true">→</span><div class="ia-no" data-no="busca"><b>Busca</b><small>filtro por grupo</small></div><span class="ia-seta" aria-hidden="true">→</span><div class="ia-no" data-no="resposta"><b>Resposta</b><small>cita o RB</small></div></div>
-      
+      <div class="ia-stage g-c3 g-r2" data-lig="[[&quot;runbooks&quot;,&quot;chunks&quot;],[&quot;chunks&quot;,&quot;banco&quot;],[&quot;banco&quot;,&quot;busca&quot;],[&quot;busca&quot;,&quot;resposta&quot;]]" aria-hidden="true"><div class="ia-n t-dado c0 r0" data-no="runbooks"><span class="ia-n-i" aria-hidden="true"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="2.8"/><path d="M5 6v12c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8V6M5 12c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8"/></svg></span><b>Runbooks</b><small>RB-01 a RB-06</small></div><div class="ia-n t-codigo c1 r0" data-no="chunks"><span class="ia-n-i" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 4.5c-2 0-3 1-3 3V10c0 1.2-.8 2-2 2 1.2 0 2 .8 2 2v2.5c0 2 1 3 3 3M15 4.5c2 0 3 1 3 3V10c0 1.2.8 2 2 2-1.2 0-2 .8-2 2v2.5c0 2-1 3-3 3"/></svg></span><b>Chunks</b><small>+ metadados</small></div><div class="ia-n t-dado c2 r0" data-no="banco"><span class="ia-n-i" aria-hidden="true"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="2.8"/><path d="M5 6v12c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8V6M5 12c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8"/></svg></span><b>pgvector</b><small>embeddings</small></div><div class="ia-n t-codigo c2 r1" data-no="busca"><span class="ia-n-i" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 4.5c-2 0-3 1-3 3V10c0 1.2-.8 2-2 2 1.2 0 2 .8 2 2v2.5c0 2 1 3 3 3M15 4.5c2 0 3 1 3 3V10c0 1.2.8 2 2 2-1.2 0-2 .8-2 2v2.5c0 2-1 3-3 3"/></svg></span><b>Busca</b><small>filtro por grupo</small></div><div class="ia-n t-llm c1 r1" data-no="resposta"><span class="ia-n-i" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.5l2.4 7.1 7.1 2.4-7.1 2.4-2.4 7.1-2.4-7.1L2.5 12l7.1-2.4z"/></svg></span><b>Resposta</b><small>cita o RB</small></div></div>
+      <ul class="ia-tipos" aria-hidden="true"><li class="t-llm">LLM</li><li class="t-codigo">código</li><li class="t-dado">dado</li></ul>
       <p class="ia-diag-leg" aria-live="polite"></p>
-      <ol class="ia-diag-txt"><li data-ativos="runbooks chunks">Na ingestão, cada runbook vira um chunk com código, título e grupo que pode ver.</li><li data-ativos="chunks banco">Cada chunk ganha um embedding e é gravado no Postgres com pgvector.</li><li data-ativos="busca banco">Na consulta, a pergunta vira embedding e a query filtra pelos grupos do analista.</li><li data-ativos="busca resposta">Só os trechos permitidos chegam ao modelo, com o código do runbook.</li><li data-ativos="resposta">A resposta cita o RB usado. Sem trecho relevante, ela diz que não encontrou.</li></ol>
+      <ol class="ia-diag-txt"><li data-ativos="runbooks chunks" data-msgs="[[&quot;runbooks&quot;,&quot;chunks&quot;,&quot;RB-01 a RB-06&quot;]]">Na ingestão, cada runbook vira um chunk com código, título e grupo que pode ver.</li><li data-ativos="chunks banco" data-msgs="[[&quot;chunks&quot;,&quot;banco&quot;,&quot;embedding + grupo&quot;]]">Cada chunk ganha um embedding e é gravado no Postgres com pgvector.</li><li data-ativos="busca banco" data-msgs="[[&quot;banco&quot;,&quot;busca&quot;,&quot;filtro por grupo&quot;]]">Na consulta, a pergunta vira embedding e a query filtra pelos grupos do analista.</li><li data-ativos="busca resposta" data-msgs="[[&quot;busca&quot;,&quot;resposta&quot;,&quot;trechos permitidos&quot;]]">Só os trechos permitidos chegam ao modelo, com o código do runbook.</li><li data-ativos="resposta">A resposta cita o RB usado. Sem trecho relevante, ela diz que não encontrou.</li></ol>
     </figure>
     <div class="ia-passos" data-total="8">
     <section class="ia-passo" id="passo-1">
@@ -267,6 +268,7 @@ export function conferirCitacao(texto: string, trechos: { codigo: string }[]) {
       <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations" target="_blank" rel="noopener noreferrer">Claude Docs, Reduce hallucinations</a> <span class="mut">(doc)</span> · <a href="https://genai.owasp.org/llmrisk/llm092025-misinformation/" target="_blank" rel="noopener noreferrer">OWASP, LLM09:2025 Misinformation</a> <span class="mut">(2025)</span></p>
     </section>
     </div>
+    </div>
     <section class="ia-lab" id="lab">
       <h2><span class="mono">LAB</span>No laboratório: Indexe os runbooks e teste a permissão</h2>
       <p>Suba um Postgres com pgvector, crie o <code>schema.sql</code> e rode <code>ingestao.ts</code> sobre <code>ia/dados/runbooks.json</code>.</p>
@@ -297,6 +299,6 @@ export function conferirCitacao(texto: string, trechos: { codigo: string }[]) {
 </main>
 <footer class="site-foot"><div class="wrap"><p class="ia-foot">Exemplos com dados sintéticos: a Lumen Pagamentos e os alertas das aulas são inventados. Seu progresso fica só neste navegador (<a href="sobre.html#privacidade">privacidade</a>).</p><p>&copy; 2026 Julio Cataldo. <span class="foot-quote">&ldquo;Dedicado a proteger as fronteiras digitais, atravessar o mundo cyber com resiliência e defender a segurança como pilar do nosso futuro digital.&rdquo;</span></p></div></footer>
 <script src="../ia-catalogo.js?v=699fb75e"></script>
-<script src="../ia-curso.js?v=2c287a8c"></script>
+<script src="../ia-curso.js?v=6efb8b2c"></script>
 </body>
 </html>

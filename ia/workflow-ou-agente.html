@@ -22,7 +22,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <!-- /seo -->
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a0a0a'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='17' font-weight='700' text-anchor='middle' fill='%23cf6a24'%3EJC%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="../styles.css?v=4e6a09dc">
+<link rel="stylesheet" href="../styles.css?v=c42fc5bb">
 <script src="../tema.js?v=733e83a3"></script>
 </head>
 <body>
@@ -38,7 +38,7 @@
     <a href="../">Cyber Expert Guide</a>
   </nav>
 </header>
-<main class="wrap ia-wrap">
+<main class="wrap ia-wrap ia-wrap-aula">
 <div class="ia-aula">
   <nav class="ia-side" aria-label="Aulas do curso">
     <p class="ia-side-prog mono" data-contador>28 aulas · o progresso fica só neste navegador</p>
@@ -100,12 +100,13 @@
     <p class="int-lead">Quando o seu código deve definir o caminho e quando vale deixar o modelo decidir, pesando custo, latência e testabilidade.</p>
     <p class="ia-prereq">Ajuda ter visto: <a href="ferramentas-e-loop.html">Ferramentas e o loop de tool use</a></p>
     <div class="ia-aprender"><p class="ia-chute-k mono">Você vai aprender</p><ul><li>Diferenciar workflow (caminho no código) de agente (caminho decidido pelo modelo)</li><li>Comparar custo, latência e testabilidade das duas formas</li><li>Montar o relatório noturno do Vigia como workflow</li><li>Reconhecer quando um agente compensa</li></ul></div>
+    <div class="ia-palco">
     <figure class="ia-diag" id="diagrama">
       <figcaption><span class="eyebrow">Diagrama</span> O relatório noturno como workflow</figcaption>
-      <div class="ia-diag-fluxo" aria-hidden="true"><div class="ia-no" data-no="alertas"><b>Alertas do dia</b><small>alertas.json</small></div><span class="ia-seta" aria-hidden="true">→</span><div class="ia-no" data-no="agrupar"><b>Agrupar</b><small>código</small></div><span class="ia-seta" aria-hidden="true">→</span><div class="ia-no" data-no="resumir"><b>Resumir</b><small>modelo</small></div><span class="ia-seta" aria-hidden="true">→</span><div class="ia-no" data-no="conferir"><b>Conferir</b><small>código + Zod</small></div><span class="ia-seta" aria-hidden="true">→</span><div class="ia-no" data-no="relatorio"><b>Relatório</b><small>formato fixo</small></div></div>
-      
+      <div class="ia-stage g-c3 g-r2" data-lig="[[&quot;alertas&quot;,&quot;agrupar&quot;],[&quot;agrupar&quot;,&quot;resumir&quot;],[&quot;resumir&quot;,&quot;conferir&quot;],[&quot;conferir&quot;,&quot;relatorio&quot;]]" aria-hidden="true"><div class="ia-n t-dado c0 r0" data-no="alertas"><span class="ia-n-i" aria-hidden="true"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="2.8"/><path d="M5 6v12c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8V6M5 12c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8"/></svg></span><b>Alertas do dia</b><small>alertas.json</small></div><div class="ia-n t-codigo c1 r0" data-no="agrupar"><span class="ia-n-i" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 4.5c-2 0-3 1-3 3V10c0 1.2-.8 2-2 2 1.2 0 2 .8 2 2v2.5c0 2 1 3 3 3M15 4.5c2 0 3 1 3 3V10c0 1.2.8 2 2 2-1.2 0-2 .8-2 2v2.5c0 2-1 3-3 3"/></svg></span><b>Agrupar</b><small>código</small></div><div class="ia-n t-llm c2 r0" data-no="resumir"><span class="ia-n-i" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.5l2.4 7.1 7.1 2.4-7.1 2.4-2.4 7.1-2.4-7.1L2.5 12l7.1-2.4z"/></svg></span><b>Resumir</b><small>modelo</small></div><div class="ia-n t-codigo c2 r1" data-no="conferir"><span class="ia-n-i" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 4.5c-2 0-3 1-3 3V10c0 1.2-.8 2-2 2 1.2 0 2 .8 2 2v2.5c0 2 1 3 3 3M15 4.5c2 0 3 1 3 3V10c0 1.2.8 2 2 2-1.2 0-2 .8-2 2v2.5c0 2-1 3-3 3"/></svg></span><b>Conferir</b><small>código + Zod</small></div><div class="ia-n t-dado c1 r1" data-no="relatorio"><span class="ia-n-i" aria-hidden="true"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="2.8"/><path d="M5 6v12c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8V6M5 12c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8"/></svg></span><b>Relatório</b><small>formato fixo</small></div></div>
+      <ul class="ia-tipos" aria-hidden="true"><li class="t-llm">LLM</li><li class="t-codigo">código</li><li class="t-dado">dado</li></ul>
       <p class="ia-diag-leg" aria-live="polite"></p>
-      <ol class="ia-diag-txt"><li data-ativos="alertas agrupar">O código lê os alertas e agrupa por tipo. Nenhum modelo envolvido.</li><li data-ativos="resumir">Uma chamada ao modelo por grupo, em paralelo. Número de chamadas conhecido de antemão.</li><li data-ativos="conferir">O código valida o JSON com Zod e confere se cada ID citado existe.</li><li data-ativos="relatorio">O relatório sai sempre no mesmo formato, pronto para comparar entre noites.</li></ol>
+      <ol class="ia-diag-txt"><li data-ativos="alertas agrupar" data-msgs="[[&quot;alertas&quot;,&quot;agrupar&quot;,&quot;12 alertas&quot;]]">O código lê os alertas e agrupa por tipo. Nenhum modelo envolvido.</li><li data-ativos="resumir" data-msgs="[[&quot;agrupar&quot;,&quot;resumir&quot;,&quot;um grupo por chamada&quot;]]">Uma chamada ao modelo por grupo, em paralelo. Número de chamadas conhecido de antemão.</li><li data-ativos="conferir" data-msgs="[[&quot;resumir&quot;,&quot;conferir&quot;,&quot;JSON por grupo&quot;]]">O código valida o JSON com Zod e confere se cada ID citado existe.</li><li data-ativos="relatorio" data-msgs="[[&quot;conferir&quot;,&quot;relatorio&quot;,&quot;formato fixo&quot;]]">O relatório sai sempre no mesmo formato, pronto para comparar entre noites.</li></ol>
     </figure>
     <div class="ia-passos" data-total="8">
     <section class="ia-passo" id="passo-1">
@@ -220,6 +221,7 @@ for (const s of secoes) console.log(&quot;## &quot; + s.tipo + &quot; (&quot; + 
       <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://platform.claude.com/docs/en/test-and-evaluate/develop-tests" target="_blank" rel="noopener noreferrer">Claude Docs, Define success criteria and build evaluations</a> <span class="mut">(doc)</span> · <a href="https://hamel.dev/blog/posts/evals/" target="_blank" rel="noopener noreferrer">Hamel Husain, Your AI product needs evals</a> <span class="mut">(mar/2024)</span></p>
     </section>
     </div>
+    </div>
     <section class="ia-lab" id="lab">
       <h2><span class="mono">LAB</span>No laboratório: Compare workflow e agente no mesmo relatório</h2>
       <p>Rode <code>relatorio.ts</code> sobre <code>ia/dados/alertas.json</code> três vezes. Some <code>usage.input_tokens</code> e <code>usage.output_tokens</code> de cada chamada e meça o tempo total.</p>
@@ -247,6 +249,6 @@ for (const s of secoes) console.log(&quot;## &quot; + s.tipo + &quot; (&quot; + 
 </main>
 <footer class="site-foot"><div class="wrap"><p class="ia-foot">Exemplos com dados sintéticos: a Lumen Pagamentos e os alertas das aulas são inventados. Seu progresso fica só neste navegador (<a href="sobre.html#privacidade">privacidade</a>).</p><p>&copy; 2026 Julio Cataldo. <span class="foot-quote">&ldquo;Dedicado a proteger as fronteiras digitais, atravessar o mundo cyber com resiliência e defender a segurança como pilar do nosso futuro digital.&rdquo;</span></p></div></footer>
 <script src="../ia-catalogo.js?v=699fb75e"></script>
-<script src="../ia-curso.js?v=2c287a8c"></script>
+<script src="../ia-curso.js?v=6efb8b2c"></script>
 </body>
 </html>

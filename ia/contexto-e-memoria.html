@@ -22,7 +22,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <!-- /seo -->
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a0a0a'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='17' font-weight='700' text-anchor='middle' fill='%23cf6a24'%3EJC%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="../styles.css?v=4e6a09dc">
+<link rel="stylesheet" href="../styles.css?v=c42fc5bb">
 <script src="../tema.js?v=733e83a3"></script>
 </head>
 <body>
@@ -38,7 +38,7 @@
     <a href="../">Cyber Expert Guide</a>
   </nav>
 </header>
-<main class="wrap ia-wrap">
+<main class="wrap ia-wrap ia-wrap-aula">
 <div class="ia-aula">
   <nav class="ia-side" aria-label="Aulas do curso">
     <p class="ia-side-prog mono" data-contador>28 aulas · o progresso fica só neste navegador</p>
@@ -100,12 +100,13 @@
     <p class="int-lead">O que entra em cada volta do Vigia, como compactar o histórico, a diferença entre memória curta e longa e por que memória é dado não confiável.</p>
     <p class="ia-prereq">Ajuda ter visto: <a href="harness.html">O harness: o código em volta do modelo</a></p>
     <div class="ia-aprender"><p class="ia-chute-k mono">Você vai aprender</p><ul><li>Listar o que vai no contexto a cada chamada</li><li>Compactar resultados antigos sem quebrar os pares tool_use e tool_result</li><li>Separar memória de curto e de longo prazo</li><li>Guardar memória como dado, validada e sem PII desnecessária</li></ul></div>
+    <div class="ia-palco">
     <figure class="ia-diag" id="diagrama">
       <figcaption><span class="eyebrow">Diagrama</span> O que entra na janela a cada volta</figcaption>
-      <div class="ia-diag-fluxo" aria-hidden="true"><div class="ia-no" data-no="instrucoes"><b>Instruções</b><small>system + tools</small></div><span class="ia-seta" aria-hidden="true">→</span><div class="ia-no" data-no="historico"><b>Histórico</b><small>curto prazo</small></div><span class="ia-seta" aria-hidden="true">→</span><div class="ia-no" data-no="memoria"><b>Memória</b><small>longo prazo</small></div><span class="ia-seta" aria-hidden="true">→</span><div class="ia-no" data-no="janela"><b>Janela</b><small>contexto</small></div><span class="ia-seta" aria-hidden="true">→</span><div class="ia-no" data-no="modelo"><b>Modelo</b></div></div>
-      
+      <div class="ia-stage g-c3 g-r2" data-lig="[[&quot;instrucoes&quot;,&quot;janela&quot;],[&quot;historico&quot;,&quot;janela&quot;],[&quot;memoria&quot;,&quot;janela&quot;],[&quot;janela&quot;,&quot;modelo&quot;]]" aria-hidden="true"><div class="ia-n t-dado c0 r0" data-no="instrucoes"><span class="ia-n-i" aria-hidden="true"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="2.8"/><path d="M5 6v12c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8V6M5 12c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8"/></svg></span><b>Instruções</b><small>system + tools</small></div><div class="ia-n t-dado c1 r0" data-no="historico"><span class="ia-n-i" aria-hidden="true"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="2.8"/><path d="M5 6v12c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8V6M5 12c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8"/></svg></span><b>Histórico</b><small>curto prazo</small></div><div class="ia-n t-dado c2 r0" data-no="memoria"><span class="ia-n-i" aria-hidden="true"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="2.8"/><path d="M5 6v12c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8V6M5 12c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8"/></svg></span><b>Memória</b><small>longo prazo</small></div><div class="ia-n t-codigo c1 r1" data-no="janela"><span class="ia-n-i" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 4.5c-2 0-3 1-3 3V10c0 1.2-.8 2-2 2 1.2 0 2 .8 2 2v2.5c0 2 1 3 3 3M15 4.5c2 0 3 1 3 3V10c0 1.2.8 2 2 2-1.2 0-2 .8-2 2v2.5c0 2-1 3-3 3"/></svg></span><b>Janela</b><small>contexto</small></div><div class="ia-n t-llm c2 r1" data-no="modelo"><span class="ia-n-i" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.5l2.4 7.1 7.1 2.4-7.1 2.4-2.4 7.1-2.4-7.1L2.5 12l7.1-2.4z"/></svg></span><b>Modelo</b></div></div>
+      <ul class="ia-tipos" aria-hidden="true"><li class="t-llm">LLM</li><li class="t-codigo">código</li><li class="t-dado">dado</li></ul>
       <p class="ia-diag-leg" aria-live="polite"></p>
-      <ol class="ia-diag-txt"><li data-ativos="instrucoes janela">Instruções e definições de ferramentas entram em toda chamada.</li><li data-ativos="historico janela">O histórico cresce a cada volta: pedidos, resultados e textos do modelo.</li><li data-ativos="janela">Resultados antigos viram um marcador curto. A janela volta a ter espaço para o que importa.</li><li data-ativos="memoria janela">Notas de casos anteriores entram como dado, dentro de tags, só quando são relevantes.</li><li data-ativos="janela modelo">O modelo vê só a janela montada pelo harness. Nada mais.</li></ol>
+      <ol class="ia-diag-txt"><li data-ativos="instrucoes janela" data-msgs="[[&quot;instrucoes&quot;,&quot;janela&quot;,&quot;system + tools&quot;]]">Instruções e definições de ferramentas entram em toda chamada.</li><li data-ativos="historico janela" data-msgs="[[&quot;historico&quot;,&quot;janela&quot;,&quot;cresce a cada volta&quot;]]">O histórico cresce a cada volta: pedidos, resultados e textos do modelo.</li><li data-ativos="janela" data-msgs="[[&quot;historico&quot;,&quot;janela&quot;,&quot;antigo vira marcador&quot;]]">Resultados antigos viram um marcador curto. A janela volta a ter espaço para o que importa.</li><li data-ativos="memoria janela" data-msgs="[[&quot;memoria&quot;,&quot;janela&quot;,&quot;nota relevante&quot;]]">Notas de casos anteriores entram como dado, dentro de tags, só quando são relevantes.</li><li data-ativos="janela modelo" data-msgs="[[&quot;janela&quot;,&quot;modelo&quot;,&quot;só o que foi montado&quot;]]">O modelo vê só a janela montada pelo harness. Nada mais.</li></ol>
     </figure>
     <div class="ia-passos" data-total="8">
     <section class="ia-passo" id="passo-1" data-quadro="4">
@@ -232,6 +233,7 @@ export async function notasRelevantes(tenant: string, usuario?: string, ip?: str
       <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm" target="_blank" rel="noopener noreferrer">Lei 13.709/2018 (LGPD)</a> <span class="mut">(ago/2018)</span> · <a href="https://genai.owasp.org/llmrisk/llm022025-sensitive-information-disclosure/" target="_blank" rel="noopener noreferrer">OWASP, LLM02:2025 Sensitive Information Disclosure</a> <span class="mut">(2025)</span></p>
     </section>
     </div>
+    </div>
     <section class="ia-lab" id="lab">
       <h2><span class="mono">LAB</span>No laboratório: Meça o contexto e use uma nota</h2>
       <p>No agente com harness, imprima <code>response.usage.input_tokens</code> em cada volta da triagem do <code>ALR-4821</code> (de <code>ia/dados/alertas.json</code>). Depois aplique <code>limparResultadosAntigos</code> antes de cada chamada, com <code>manter = 2</code>, e rode de novo.</p>
@@ -260,6 +262,6 @@ export async function notasRelevantes(tenant: string, usuario?: string, ip?: str
 </main>
 <footer class="site-foot"><div class="wrap"><p class="ia-foot">Exemplos com dados sintéticos: a Lumen Pagamentos e os alertas das aulas são inventados. Seu progresso fica só neste navegador (<a href="sobre.html#privacidade">privacidade</a>).</p><p>&copy; 2026 Julio Cataldo. <span class="foot-quote">&ldquo;Dedicado a proteger as fronteiras digitais, atravessar o mundo cyber com resiliência e defender a segurança como pilar do nosso futuro digital.&rdquo;</span></p></div></footer>
 <script src="../ia-catalogo.js?v=699fb75e"></script>
-<script src="../ia-curso.js?v=2c287a8c"></script>
+<script src="../ia-curso.js?v=6efb8b2c"></script>
 </body>
 </html>

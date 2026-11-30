@@ -22,7 +22,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <!-- /seo -->
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a0a0a'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='17' font-weight='700' text-anchor='middle' fill='%23cf6a24'%3EJC%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="../styles.css?v=4e6a09dc">
+<link rel="stylesheet" href="../styles.css?v=c42fc5bb">
 <script src="../tema.js?v=733e83a3"></script>
 </head>
 <body>
@@ -38,7 +38,7 @@
     <a href="../">Cyber Expert Guide</a>
   </nav>
 </header>
-<main class="wrap ia-wrap">
+<main class="wrap ia-wrap ia-wrap-aula">
 <div class="ia-aula">
   <nav class="ia-side" aria-label="Aulas do curso">
     <p class="ia-side-prog mono" data-contador>28 aulas · o progresso fica só neste navegador</p>
@@ -100,12 +100,13 @@
     <p class="int-lead">Trate prompt e modelo como código: versão no repositório, revisão, eval de regressão a cada mudança, canário e rollback rápido.</p>
     <p class="ia-prereq">Ajuda ter visto: <a href="evals.html">Evals: conjunto de teste, rubrica e LLM juiz</a>, <a href="instrucoes-do-assistente.html">Escrevendo as instruções do Vigia</a></p>
     <div class="ia-aprender"><p class="ia-chute-k mono">Você vai aprender</p><ul><li>Versionar o prompt do Vigia no repositório e revisar como código</li><li>Reconhecer o que conta como mudança: prompt, modelo, ferramentas e parâmetros</li><li>Comparar uma versão nova com a anterior por categoria antes de subir</li><li>Subir por canário e voltar atrás com uma troca de configuração</li></ul></div>
+    <div class="ia-palco">
     <figure class="ia-diag" id="diagrama">
       <figcaption><span class="eyebrow">Diagrama</span> Da mudança à produção</figcaption>
-      <div class="ia-diag-fluxo" aria-hidden="true"><div class="ia-no" data-no="pr"><b>Mudança</b><small>PR com prompt ou modelo</small></div><span class="ia-seta" aria-hidden="true">→</span><div class="ia-no" data-no="eval"><b>Eval no CI</b><small>contra a versão atual</small></div><span class="ia-seta" aria-hidden="true">→</span><div class="ia-no" data-no="canario"><b>Canário</b><small>fatia do tráfego</small></div><span class="ia-seta" aria-hidden="true">→</span><div class="ia-no" data-no="prod"><b>Produção</b><small>todo o tráfego</small></div><span class="ia-seta" aria-hidden="true">→</span><div class="ia-no" data-no="rollback"><b>Rollback</b><small>volta a versão</small></div></div>
-      
+      <div class="ia-stage g-c4 g-r2" data-lig="[[&quot;pr&quot;,&quot;eval&quot;],[&quot;eval&quot;,&quot;canario&quot;],[&quot;canario&quot;,&quot;prod&quot;],[&quot;canario&quot;,&quot;rollback&quot;]]" aria-hidden="true"><div class="ia-n t-pessoa c0 r0" data-no="pr"><span class="ia-n-i" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.8"/><path d="M4.5 20.5c0-4.2 3.4-6.8 7.5-6.8s7.5 2.6 7.5 6.8"/></svg></span><b>Mudança</b><small>PR com prompt ou modelo</small></div><div class="ia-n t-codigo c1 r0" data-no="eval"><span class="ia-n-i" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 4.5c-2 0-3 1-3 3V10c0 1.2-.8 2-2 2 1.2 0 2 .8 2 2v2.5c0 2 1 3 3 3M15 4.5c2 0 3 1 3 3V10c0 1.2.8 2 2 2-1.2 0-2 .8-2 2v2.5c0 2-1 3-3 3"/></svg></span><b>Eval no CI</b><small>contra a versão atual</small></div><div class="ia-n t-codigo c2 r0" data-no="canario"><span class="ia-n-i" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 4.5c-2 0-3 1-3 3V10c0 1.2-.8 2-2 2 1.2 0 2 .8 2 2v2.5c0 2 1 3 3 3M15 4.5c2 0 3 1 3 3V10c0 1.2.8 2 2 2-1.2 0-2 .8-2 2v2.5c0 2-1 3-3 3"/></svg></span><b>Canário</b><small>fatia do tráfego</small></div><div class="ia-n t-codigo c3 r0" data-no="prod"><span class="ia-n-i" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 4.5c-2 0-3 1-3 3V10c0 1.2-.8 2-2 2 1.2 0 2 .8 2 2v2.5c0 2 1 3 3 3M15 4.5c2 0 3 1 3 3V10c0 1.2.8 2 2 2-1.2 0-2 .8-2 2v2.5c0 2-1 3-3 3"/></svg></span><b>Produção</b><small>todo o tráfego</small></div><div class="ia-n t-codigo c2 r1" data-no="rollback"><span class="ia-n-i" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 4.5c-2 0-3 1-3 3V10c0 1.2-.8 2-2 2 1.2 0 2 .8 2 2v2.5c0 2 1 3 3 3M15 4.5c2 0 3 1 3 3V10c0 1.2.8 2 2 2-1.2 0-2 .8-2 2v2.5c0 2-1 3-3 3"/></svg></span><b>Rollback</b><small>volta a versão</small></div></div>
+      <ul class="ia-tipos" aria-hidden="true"><li class="t-codigo">código</li><li class="t-pessoa">pessoa</li></ul>
       <p class="ia-diag-leg" aria-live="polite"></p>
-      <ol class="ia-diag-txt"><li data-ativos="pr eval">Toda mudança abre um PR e roda o eval contra a versão em produção.</li><li data-ativos="eval canario">Sem regressão em nenhuma categoria, a versão nova recebe uma fatia pequena do tráfego.</li><li data-ativos="canario prod">Métricas do canário iguais ou melhores: a versão é promovida para todos.</li><li data-ativos="canario rollback">Piorou? Uma troca de configuração devolve a versão anterior.</li></ol>
+      <ol class="ia-diag-txt"><li data-ativos="pr eval" data-msgs="[[&quot;pr&quot;,&quot;eval&quot;,&quot;prompt novo&quot;]]">Toda mudança abre um PR e roda o eval contra a versão em produção.</li><li data-ativos="eval canario" data-msgs="[[&quot;eval&quot;,&quot;canario&quot;,&quot;sem regressão&quot;]]">Sem regressão em nenhuma categoria, a versão nova recebe uma fatia pequena do tráfego.</li><li data-ativos="canario prod" data-msgs="[[&quot;canario&quot;,&quot;prod&quot;,&quot;métricas ok&quot;]]">Métricas do canário iguais ou melhores: a versão é promovida para todos.</li><li data-ativos="canario rollback" data-msgs="[[&quot;canario&quot;,&quot;rollback&quot;,&quot;piorou&quot;]]">Piorou? Uma troca de configuração devolve a versão anterior.</li></ol>
     </figure>
     <div class="ia-passos" data-total="8">
     <section class="ia-passo" id="passo-1" data-quadro="0">
@@ -226,6 +227,7 @@ export function versaoPara(alertaId: string): string {
       <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://genai.owasp.org/llm-top-10/" target="_blank" rel="noopener noreferrer">OWASP, Top 10 for LLM Applications 2025</a> <span class="mut">(2025)</span> · <a href="https://genai.owasp.org/llmrisk/llm022025-sensitive-information-disclosure/" target="_blank" rel="noopener noreferrer">OWASP, LLM02:2025 Sensitive Information Disclosure</a> <span class="mut">(2025)</span></p>
     </section>
     </div>
+    </div>
     <section class="ia-lab" id="lab">
       <h2><span class="mono">LAB</span>No laboratório: Monte o gate de regressão entre duas versões de prompt</h2>
       <p>Crie <code>prompts/triagem-v1.md</code> e uma <code>triagem-v2.md</code> com uma mudança pequena, por exemplo uma regra a mais sobre alertas sem detalhe. Rode o runner da aula <a href="evals.html">Evals</a> com <code>PROMPT_VERSION=triagem-v1</code> e depois com <code>triagem-v2</code>, sobre <code>ia/dados/casos-teste.jsonl</code>.</p>
@@ -257,6 +259,6 @@ npx tsx comparar.ts triagem-v1 triagem-v2</code></pre></div>
 </main>
 <footer class="site-foot"><div class="wrap"><p class="ia-foot">Exemplos com dados sintéticos: a Lumen Pagamentos e os alertas das aulas são inventados. Seu progresso fica só neste navegador (<a href="sobre.html#privacidade">privacidade</a>).</p><p>&copy; 2026 Julio Cataldo. <span class="foot-quote">&ldquo;Dedicado a proteger as fronteiras digitais, atravessar o mundo cyber com resiliência e defender a segurança como pilar do nosso futuro digital.&rdquo;</span></p></div></footer>
 <script src="../ia-catalogo.js?v=699fb75e"></script>
-<script src="../ia-curso.js?v=2c287a8c"></script>
+<script src="../ia-curso.js?v=6efb8b2c"></script>
 </body>
 </html>

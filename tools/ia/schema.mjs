@@ -5,6 +5,20 @@ import { resolve } from 'node:path';
 import { FONTES } from './fontes.mjs';
 
 const NIVEIS = new Set(['Iniciante', 'Intermediário', 'Avançado']);
+export const TIPOS_NO = { llm: 'LLM', codigo: 'código', dado: 'dado', pessoa: 'pessoa' };
+
+/** Posição [coluna, linha] de cada nó: a do autor (pos) ou uma serpentina de 3 por linha, que mantém vizinhos lado a lado. */
+export function posicoes(d) {
+  if (d.nos.every(n => Array.isArray(n.pos))) return Object.fromEntries(d.nos.map(n => [n.id, n.pos]));
+  return Object.fromEntries(d.nos.map((n, i) => { const r = Math.floor(i / 3), c = i % 3; return [n.id, [r % 2 ? 2 - c : c, r]]; }));
+}
+/** Ligações [de, para]: as do autor ou a cadeia na ordem dos nós (mais a volta do último para o segundo, em loops). */
+export function ligacoes(d) {
+  if (d.ligacoes) return d.ligacoes;
+  const l = d.nos.slice(1).map((n, i) => [d.nos[i].id, n.id]);
+  if (d.volta && d.nos.length > 2) l.push([d.nos[d.nos.length - 1].id, d.nos[1].id]);
+  return l;
+}
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const RESERVADOS = new Set(['index', 'trilha', 'sobre', 'projetos', 'casos', 'praticar', 'fundamentos', 'prompts', 'agentes', 'producao']);
 
@@ -43,6 +57,28 @@ export function validarTrilha(t, slugs = null) {
       ok(ids.size >= 2 && ids.size <= 7, `${onde}: diagrama precisa de 2 a 7 nós`);
       ok(nq >= 2, `${onde}: diagrama precisa de 2+ quadros`);
       for (const q of a.diagrama.quadros || []) { ok(q.legenda, `${onde}: quadro sem legenda`); for (const x of q.ativos || []) ok(ids.has(x), `${onde}: quadro ativa nó inexistente "${x}"`); }
+      // palco: tipo de cada nó, grade de até 4 colunas e 3 linhas sem sobreposição, mensagens só em ligações que existem
+      for (const n of a.diagrama.nos || []) ok(TIPOS_NO[n.tipo], `${onde}: nó "${n.id}" sem tipo (${Object.keys(TIPOS_NO).join(', ')})`);
+      const comPos = (a.diagrama.nos || []).filter(n => n.pos).length;
+      ok(comPos === 0 || comPos === ids.size, `${onde}: dê pos a todos os nós ou a nenhum`);
+      if (ids.size && !e.some(x => x.startsWith(`${t.id}: ${onde}: nó`))) {
+        const pos = Object.values(posicoes(a.diagrama));
+        ok(pos.every(([c, r]) => Number.isInteger(c) && Number.isInteger(r) && c >= 0 && c <= 3 && r >= 0 && r <= 2), `${onde}: pos fora da grade (coluna 0..3, linha 0..2)`);
+        ok(new Set(pos.map(p => p.join())).size === pos.length, `${onde}: dois nós na mesma posição`);
+        const lig = ligacoes(a.diagrama), par = (x, y) => [x, y].sort().join('|');
+        for (const [x, y] of lig) ok(ids.has(x) && ids.has(y) && x !== y, `${onde}: ligação inválida ${x} → ${y}`);
+        const pares = new Set(lig.map(([x, y]) => par(x, y)));
+        for (const q of a.diagrama.quadros || []) {
+          const usados = new Set();
+          for (const m of q.msgs || []) {
+            ok(Array.isArray(m) && m.length === 3 && ids.has(m[0]) && ids.has(m[1]), `${onde}: mensagem inválida ${JSON.stringify(m)}`);
+            ok(pares.has(par(m[0], m[1])), `${onde}: mensagem ${m[0]} → ${m[1]} sem ligação entre os dois`);
+            ok(typeof m[2] === 'string' && m[2].length >= 2 && m[2].length <= 24 && !/—/.test(m[2]), `${onde}: rótulo de mensagem com 2 a 24 caracteres, sem travessão: "${m[2]}"`);
+            ok(!usados.has(par(m[0], m[1])), `${onde}: duas mensagens na mesma ligação no mesmo quadro`);
+            usados.add(par(m[0], m[1]));
+          }
+        }
+      }
     }
     ok(Array.isArray(a.passos) && a.passos.length >= 5 && a.passos.length <= 12, `${onde}: precisa de 5 a 12 passos`);
     let chutes = 0;

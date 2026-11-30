@@ -66,34 +66,156 @@
     });
   }
 
-  /* ---------- diagrama animado ---------- */
-  var diag = null;
+  /* ---------- palco do diagrama ----------
+     Os nós vêm prontos do HTML, numa grade. Aqui: setas (SVG), mensagens andando pelas setas, peças que entram aos
+     poucos (um nó aparece no primeiro quadro em que participa) e os controles. O quadro segue o passo da aula. */
+  var diag = null, SVGNS = "http://www.w3.org/2000/svg";
+  function jsonAttr(el, nome) { try { var v = JSON.parse(el.getAttribute(nome) || "[]"); return Array.isArray(v) ? v : []; } catch (e) { return []; } }
+  function svgEl(tag, attrs) { var e = document.createElementNS(SVGNS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); return e; }
   function montarDiagrama() {
-    var fig = $(".ia-diag"); if (!fig) return;
-    var quadros = $$(".ia-diag-txt li", fig), leg = $(".ia-diag-leg", fig), nos = $$(".ia-no", fig);
-    var i = 0, timer = null, emTexto = false;
+    var fig = $(".ia-diag"), stage = fig && $(".ia-stage", fig); if (!stage) return;
+    var quadros = $$(".ia-diag-txt li", fig), leg = $(".ia-diag-leg", fig), nos = {}, ordem = [];
+    $$(".ia-n", stage).forEach(function (n) { nos[n.getAttribute("data-no")] = n; ordem.push(n.getAttribute("data-no")); });
+    var lig = jsonAttr(stage, "data-lig").filter(function (l) { return nos[l[0]] && nos[l[1]]; });
+    var Q = quadros.map(function (q) {
+      return {
+        ativos: (q.getAttribute("data-ativos") || "").split(" ").filter(function (x) { return nos[x]; }),
+        msgs: jsonAttr(q, "data-msgs").filter(function (m) { return nos[m[0]] && nos[m[1]] && typeof m[2] === "string"; })
+      };
+    });
+    // quadro em que cada nó entra: o primeiro em que aparece ativo ou numa mensagem
+    var entra = {};
+    ordem.forEach(function (id) { entra[id] = 0; });
+    var visto = {};
+    Q.forEach(function (q, k) {
+      q.ativos.concat(q.msgs.map(function (m) { return m[0]; }), q.msgs.map(function (m) { return m[1]; })).forEach(function (id) { if (!visto[id]) { visto[id] = true; entra[id] = k; } });
+    });
+
+    var i = 0, pausado = reduz, tour = null, emTexto = false, raf = 0, t0 = 0, anim = [];
     fig.classList.add("js");
+    // camadas: setas atrás dos nós, mensagens na frente
+    var svg = svgEl("svg", { "class": "ia-svg", "aria-hidden": "true" });
+    var defs = svgEl("defs", {});
+    ["", "-on"].forEach(function (s) {
+      var mk = svgEl("marker", { id: "ia-pt" + s, viewBox: "0 0 10 10", refX: "9", refY: "5", markerWidth: "7", markerHeight: "7", orient: "auto-start-reverse", "class": "ia-pt" + s });
+      mk.appendChild(svgEl("path", { d: "M0 0L10 5L0 10z" })); defs.appendChild(mk);
+    });
+    svg.appendChild(defs);
+    var gLig = svgEl("g", {}), gDot = svgEl("g", {});
+    svg.appendChild(gLig); svg.appendChild(gDot);
+    stage.insertBefore(svg, stage.firstChild);
+    var camada = document.createElement("div"); camada.className = "ia-msgs"; stage.appendChild(camada);
+    var chips = document.createElement("ul"); chips.className = "ia-chips"; chips.setAttribute("aria-hidden", "true");
+    stage.appendChild(chips);
+
+    // controles
     var bar = document.createElement("div"); bar.className = "ia-diag-ctl";
-    var bPlay = document.createElement("button"); bPlay.type = "button"; bPlay.className = "sec";
-    var bTxt = document.createElement("button"); bTxt.type = "button"; bTxt.className = "sec"; bTxt.textContent = "Ver em texto"; bTxt.setAttribute("aria-pressed", "false");
-    var cont = document.createElement("span"); cont.className = "mono mut";
-    bar.appendChild(bPlay); bar.appendChild(bTxt); bar.appendChild(cont);
-    fig.insertBefore(bar, $(".ia-diag-fluxo", fig));
-    function mostra(k) {
-      i = (k + quadros.length) % quadros.length;
-      var ativos = (quadros[i].getAttribute("data-ativos") || "").split(" ");
-      nos.forEach(function (n) { n.classList.toggle("on", ativos.indexOf(n.getAttribute("data-no")) >= 0); });
-      quadros.forEach(function (q, j) { q.classList.toggle("on", j === i); });
-      leg.textContent = quadros[i].textContent;
-      cont.textContent = (i + 1) + "/" + quadros.length;
+    function botao(txt, rot) { var b = document.createElement("button"); b.type = "button"; b.className = "sec"; b.textContent = txt; if (rot) { b.setAttribute("aria-label", rot); b.title = rot; } bar.appendChild(b); return b; }
+    var bTour = botao("▶ Percorrer"), bTxt = botao("Ver em texto"), bRep = botao("↻", "Repetir a animação (R)"), bPausa = botao("", "");
+    var bLink = $(".ia-passos") && navigator.clipboard ? botao("Copiar link", "Copiar o link deste passo") : null;
+    var cont = document.createElement("span"); cont.className = "mono mut ia-diag-n"; bar.appendChild(cont);
+    bTxt.setAttribute("aria-pressed", "false");
+    fig.appendChild(bar);
+
+    function centro(el, base) { var r = el.getBoundingClientRect(); return { x: r.left - base.left + r.width / 2, y: r.top - base.top + r.height / 2, w: r.width / 2 + 5, h: r.height / 2 + 5 }; }
+    // ponto onde a reta que sai do centro do nó na direção (dx, dy) cruza a borda dele
+    function borda(c, dx, dy) { var t = Math.min(dx ? c.w / Math.abs(dx) : 1e9, dy ? c.h / Math.abs(dy) : 1e9); return { x: c.x + dx * t, y: c.y + dy * t }; }
+    function cruza(a, b, c) { // o segmento a-b passa por dentro do retângulo c?
+      for (var s = 0.15; s <= 0.85; s += 0.05) { var x = a.x + (b.x - a.x) * s, y = a.y + (b.y - a.y) * s; if (Math.abs(x - c.x) < c.w && Math.abs(y - c.y) < c.h) return true; }
+      return false;
     }
-    function rotulo() { bPlay.textContent = timer ? "❚❚ Pausar" : "▶ Animar"; bPlay.setAttribute("aria-label", timer ? "Pausar a animação" : "Animar o diagrama"); }
-    function play() { if (timer) return; timer = setInterval(function () { mostra(i + 1); }, 2600); rotulo(); }
-    function pausa() { clearInterval(timer); timer = null; rotulo(); }
-    bPlay.addEventListener("click", function () { if (timer) pausa(); else play(); });
-    bTxt.addEventListener("click", function () { emTexto = !emTexto; fig.classList.toggle("texto", emTexto); bTxt.setAttribute("aria-pressed", String(emTexto)); bTxt.textContent = emTexto ? "Ver animado" : "Ver em texto"; if (emTexto) pausa(); });
-    mostra(0); rotulo(); if (!reduz) play();
-    diag = { ir: function (k) { pausa(); mostra(k); }, repetir: function () { mostra(0); pausa(); if (!reduz) play(); }, alternar: function () { if (timer) pausa(); else play(); } };
+    function caminho(de, para, base, vis) {
+      var a = centro(nos[de], base), b = centro(nos[para], base), meio = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
+      var bloqueia = ordem.some(function (id) { return id !== de && id !== para && vis[id] && cruza(a, b, centro(nos[id], base)); });
+      if (!bloqueia) { var p1 = borda(a, b.x - a.x, b.y - a.y), p2 = borda(b, a.x - b.x, a.y - b.y); return "M" + p1.x + " " + p1.y + "L" + p2.x + " " + p2.y; }
+      // curva por fora: o ponto de controle vai para o lado oposto ao centro do palco
+      var dx = b.x - a.x, dy = b.y - a.y, len = Math.sqrt(dx * dx + dy * dy) || 1, nx = -dy / len, ny = dx / len;
+      var meioPalco = { x: base.width / 2, y: base.height / 2 };
+      if ((meio.x - meioPalco.x) * nx + (meio.y - meioPalco.y) * ny < 0) { nx = -nx; ny = -ny; }
+      var k = Math.max(60, len * 0.35), c = { x: meio.x + nx * k, y: meio.y + ny * k };
+      var q1 = borda(a, c.x - a.x, c.y - a.y), q2 = borda(b, c.x - b.x, c.y - b.y);
+      return "M" + q1.x + " " + q1.y + "Q" + c.x + " " + c.y + " " + q2.x + " " + q2.y;
+    }
+    function desenha() {
+      var base = stage.getBoundingClientRect(); if (!base.width) return;
+      var q = Q[i], vis = {};
+      ordem.forEach(function (id) { vis[id] = entra[id] <= i; });
+      gLig.textContent = ""; gDot.textContent = ""; camada.textContent = ""; anim = [];
+      svg.setAttribute("viewBox", "0 0 " + base.width + " " + base.height);
+      var chave = function (x, y) { return [x, y].sort().join("|"); }, emMsg = {};
+      q.msgs.forEach(function (m) { emMsg[chave(m[0], m[1])] = m; });
+      lig.forEach(function (l) {
+        if (!vis[l[0]] || !vis[l[1]]) return;
+        var m = emMsg[chave(l[0], l[1])], on = !!m;
+        var p = svgEl("path", { d: caminho(l[0], l[1], base, vis), "class": "ia-lig" + (on ? " on" : ""), "marker-end": "url(#ia-pt" + (on ? "-on" : "") + ")" });
+        gLig.appendChild(p);
+        if (!m) return;
+        var tam = p.getTotalLength(), meio = p.getPointAtLength(tam / 2), ida = m[0] === l[0];
+        var pill = document.createElement("span"); pill.className = "ia-msg"; pill.textContent = m[2];
+        pill.style.left = meio.x + "px"; pill.style.top = meio.y + "px"; var r0 = p.getPointAtLength(0), r1 = p.getPointAtLength(tam), deitada = Math.abs(r1.x - r0.x) > Math.abs(r1.y - r0.y);
+        pill.style.maxWidth = (deitada ? Math.max(88, Math.min(170, tam - 6)) : 170) + "px"; // na horizontal, cabe no vão entre os nós
+        camada.appendChild(pill);
+        var meia = pill.offsetWidth / 2 + 4; // não deixa o rótulo sair do palco
+        if (meia * 2 < base.width) pill.style.left = Math.min(base.width - meia, Math.max(meia, meio.x)) + "px";
+        var dot = svgEl("circle", { r: "4.5", "class": "ia-dot" }); gDot.appendChild(dot);
+        anim.push({ p: p, tam: tam, ida: ida, dot: dot });
+      });
+      if (!anim.length || pausado) parado(); else if (!raf) { t0 = 0; raf = requestAnimationFrame(passo); }
+    }
+    function poe(a, s) { var pt = a.p.getPointAtLength(a.tam * (a.ida ? s : 1 - s)); a.dot.setAttribute("cx", pt.x); a.dot.setAttribute("cy", pt.y); }
+    function parado() { cancelAnimationFrame(raf); raf = 0; anim.forEach(function (a) { poe(a, 0.62); }); }
+    function passo(t) {
+      if (!t0) t0 = t;
+      var s = ((t - t0) % 1700) / 1700;
+      anim.forEach(function (a) { poe(a, s); });
+      raf = anim.length && !pausado ? requestAnimationFrame(passo) : 0;
+    }
+    function mostra(k) {
+      i = (k + Q.length) % Q.length;
+      var q = Q[i];
+      ordem.forEach(function (id) {
+        var n = nos[id];
+        n.classList.toggle("fora", entra[id] > i);
+        n.classList.toggle("on", q.ativos.indexOf(id) >= 0 || q.msgs.some(function (m) { return m[0] === id || m[1] === id; }));
+        n.classList.remove("novo"); if (entra[id] === i && i > 0 && !reduz) { void n.offsetWidth; n.classList.add("novo"); }
+      });
+      chips.textContent = "";
+      ordem.filter(function (id) { return entra[id] === i; }).forEach(function (id) {
+        var li = document.createElement("li"); li.textContent = "+ " + $("b", nos[id]).textContent; chips.appendChild(li);
+      });
+      quadros.forEach(function (x, j) { x.classList.toggle("on", j === i); });
+      leg.textContent = quadros[i].textContent;
+      cont.textContent = "quadro " + (i + 1) + "/" + Q.length;
+      desenha();
+    }
+    function rotulos() {
+      bPausa.textContent = pausado ? "▶" : "❚❚";
+      bPausa.setAttribute("aria-label", pausado ? "Continuar a animação (espaço)" : "Pausar a animação (espaço)"); bPausa.title = bPausa.getAttribute("aria-label");
+      bTour.textContent = tour ? "■ Parar" : "▶ Percorrer"; bTour.setAttribute("aria-pressed", String(!!tour));
+    }
+    function paraTour() { clearInterval(tour); tour = null; rotulos(); }
+    function alternar() { pausado = !pausado; if (pausado) { paraTour(); parado(); } else desenha(); rotulos(); }
+    bPausa.addEventListener("click", alternar);
+    bTour.addEventListener("click", function () {
+      if (tour) return paraTour();
+      if (pausado) { pausado = false; }
+      mostra(i + 1); tour = setInterval(function () { mostra(i + 1); }, 3200); rotulos();
+    });
+    bRep.addEventListener("click", function () { diag.repetir(); });
+    bTxt.addEventListener("click", function () {
+      emTexto = !emTexto; fig.classList.toggle("texto", emTexto); bTxt.setAttribute("aria-pressed", String(emTexto));
+      bTxt.textContent = emTexto ? "Ver animado" : "Ver em texto"; if (emTexto) paraTour(); else desenha();
+    });
+    if (bLink) bLink.addEventListener("click", function () {
+      navigator.clipboard.writeText(location.href).then(function () { bLink.textContent = "Link copiado"; setTimeout(function () { bLink.textContent = "Copiar link"; }, 1800); }, function () { /* sem permissão: nada a fazer */ });
+    });
+    if (window.ResizeObserver) new ResizeObserver(function () { desenha(); }).observe(stage); else window.addEventListener("resize", desenha);
+    mostra(0); rotulos();
+    diag = {
+      ir: function (k) { paraTour(); mostra(k); },
+      repetir: function () { var k = i; ordem.forEach(function (id) { nos[id].classList.remove("novo"); }); mostra(k); t0 = 0; if (pausado) { pausado = false; desenha(); rotulos(); } },
+      alternar: alternar
+    };
   }
 
   /* ---------- "chute antes de ver" (aulas) e exercícios de escolha/bug (prática) ---------- */
@@ -123,8 +245,17 @@
 
     var ctl = document.createElement("div"); ctl.className = "ia-ctl";
     ctl.innerHTML = '<button type="button" class="sec" data-a="ant">← Voltar</button><span class="ia-ctl-n mono" aria-live="polite"></span><button type="button" data-a="prox">Próximo →</button>' +
-      '<div class="ia-ctl-b"><button type="button" class="sec ia-ctl-int" aria-pressed="false">A aula inteira em texto</button><span class="mut small">← → passos · R repete o diagrama · espaço pausa</span></div>';
-    var barra = document.createElement("div"); barra.className = "ia-barra"; barra.innerHTML = "<span></span>";
+      '<div class="ia-ctl-b"><button type="button" class="sec ia-ctl-int" aria-pressed="false">A aula inteira em texto</button><span class="mut small">← → passos · R repete a animação · espaço pausa</span></div>';
+    // barra de passos com nome: cada segmento leva direto ao passo
+    var barra = document.createElement("ol"); barra.className = "ia-seg"; barra.setAttribute("aria-label", "Passos desta aula");
+    var segs = passos.map(function (p, j) {
+      var li = document.createElement("li"), b = document.createElement("button"), nn = document.createElement("span"), tt = document.createElement("span");
+      var h = $("h2", p), titulo = h ? h.textContent.replace(/^\s*\d+\s*/, "") : "Passo " + (j + 1);
+      b.type = "button"; b.title = titulo; nn.className = "n mono"; nn.textContent = j + 1; tt.className = "t"; tt.textContent = titulo;
+      b.appendChild(nn); b.appendChild(tt); li.appendChild(b); barra.appendChild(li);
+      b.addEventListener("click", function () { mostra(j, true); });
+      return b;
+    });
     wrap.parentNode.insertBefore(barra, wrap);
     wrap.parentNode.insertBefore(ctl, wrap.nextSibling);
     var bAnt = $('[data-a="ant"]', ctl), bProx = $('[data-a="prox"]', ctl), lbl = $(".ia-ctl-n", ctl), bInt = $(".ia-ctl-int", ctl);
@@ -134,7 +265,7 @@
       atual = Math.max(0, Math.min(n - 1, k));
       passos.forEach(function (p, j) { p.hidden = !inteira && j !== atual; });
       lbl.textContent = "Passo " + (atual + 1) + " de " + n;
-      $("span", barra).style.width = ((atual + 1) / n * 100) + "%";
+      segs.forEach(function (b, j) { b.classList.toggle("feito", j < atual); if (j === atual) b.setAttribute("aria-current", "step"); else b.removeAttribute("aria-current"); });
       bAnt.disabled = atual === 0;
       bProx.textContent = atual === n - 1 ? "Concluir aula ✓" : "Próximo →";
       var q = passos[atual].getAttribute("data-quadro");

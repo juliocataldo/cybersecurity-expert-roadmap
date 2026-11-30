@@ -22,7 +22,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <!-- /seo -->
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a0a0a'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='17' font-weight='700' text-anchor='middle' fill='%23cf6a24'%3EJC%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="../styles.css?v=4e6a09dc">
+<link rel="stylesheet" href="../styles.css?v=c42fc5bb">
 <script src="../tema.js?v=733e83a3"></script>
 </head>
 <body>
@@ -38,7 +38,7 @@
     <a href="../">Cyber Expert Guide</a>
   </nav>
 </header>
-<main class="wrap ia-wrap">
+<main class="wrap ia-wrap ia-wrap-aula">
 <div class="ia-aula">
   <nav class="ia-side" aria-label="Aulas do curso">
     <p class="ia-side-prog mono" data-contador>28 aulas · o progresso fica só neste navegador</p>
@@ -100,12 +100,13 @@
     <p class="int-lead">Registre cada execução do Vigia como um rastro sem dado sensível e aprenda a ler rastros para achar e classificar as falhas reais.</p>
     <p class="ia-prereq">Ajuda ter visto: <a href="ferramentas-e-loop.html">Ferramentas e o loop de tool use</a>, <a href="evals.html">Evals: conjunto de teste, rubrica e LLM juiz</a></p>
     <div class="ia-aprender"><p class="ia-chute-k mono">Você vai aprender</p><ul><li>Instrumentar cada execução com spans seguindo as convenções de GenAI do OpenTelemetry</li><li>Separar o que vai para o rastro do que nunca vai: PII, segredos e conteúdo bruto</li><li>Classificar falhas lendo rastros: ferramenta errada, loop, campo inventado, recusa, injeção</li><li>Transformar cada falha encontrada em caso de eval</li></ul></div>
+    <div class="ia-palco">
     <figure class="ia-diag" id="diagrama">
       <figcaption><span class="eyebrow">Diagrama</span> Da execução ao caso de eval</figcaption>
-      <div class="ia-diag-fluxo" aria-hidden="true"><div class="ia-no" data-no="exec"><b>Execução</b><small>alerta ALR-4821</small></div><span class="ia-seta" aria-hidden="true">→</span><div class="ia-no" data-no="spans"><b>Spans</b><small>modelo e ferramentas</small></div><span class="ia-seta" aria-hidden="true">→</span><div class="ia-no" data-no="redacao"><b>Redação</b><small>sem PII nem segredo</small></div><span class="ia-seta" aria-hidden="true">→</span><div class="ia-no" data-no="leitura"><b>Leitura</b><small>análise de erros</small></div><span class="ia-seta" aria-hidden="true">→</span><div class="ia-no" data-no="taxonomia"><b>Modos de falha</b><small>vira caso de eval</small></div></div>
-      
+      <div class="ia-stage g-c3 g-r2" data-lig="[[&quot;exec&quot;,&quot;spans&quot;],[&quot;spans&quot;,&quot;redacao&quot;],[&quot;redacao&quot;,&quot;leitura&quot;],[&quot;leitura&quot;,&quot;taxonomia&quot;]]" aria-hidden="true"><div class="ia-n t-codigo c0 r0" data-no="exec"><span class="ia-n-i" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 4.5c-2 0-3 1-3 3V10c0 1.2-.8 2-2 2 1.2 0 2 .8 2 2v2.5c0 2 1 3 3 3M15 4.5c2 0 3 1 3 3V10c0 1.2.8 2 2 2-1.2 0-2 .8-2 2v2.5c0 2-1 3-3 3"/></svg></span><b>Execução</b><small>alerta ALR-4821</small></div><div class="ia-n t-dado c1 r0" data-no="spans"><span class="ia-n-i" aria-hidden="true"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="2.8"/><path d="M5 6v12c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8V6M5 12c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8"/></svg></span><b>Spans</b><small>modelo e ferramentas</small></div><div class="ia-n t-codigo c2 r0" data-no="redacao"><span class="ia-n-i" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 4.5c-2 0-3 1-3 3V10c0 1.2-.8 2-2 2 1.2 0 2 .8 2 2v2.5c0 2 1 3 3 3M15 4.5c2 0 3 1 3 3V10c0 1.2.8 2 2 2-1.2 0-2 .8-2 2v2.5c0 2-1 3-3 3"/></svg></span><b>Redação</b><small>sem PII nem segredo</small></div><div class="ia-n t-pessoa c2 r1" data-no="leitura"><span class="ia-n-i" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.8"/><path d="M4.5 20.5c0-4.2 3.4-6.8 7.5-6.8s7.5 2.6 7.5 6.8"/></svg></span><b>Leitura</b><small>análise de erros</small></div><div class="ia-n t-dado c1 r1" data-no="taxonomia"><span class="ia-n-i" aria-hidden="true"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="2.8"/><path d="M5 6v12c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8V6M5 12c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8"/></svg></span><b>Modos de falha</b><small>vira caso de eval</small></div></div>
+      <ul class="ia-tipos" aria-hidden="true"><li class="t-codigo">código</li><li class="t-dado">dado</li><li class="t-pessoa">pessoa</li></ul>
       <p class="ia-diag-leg" aria-live="polite"></p>
-      <ol class="ia-diag-txt"><li data-ativos="exec spans">Cada execução gera um rastro, com um span por chamada ao modelo e por ferramenta.</li><li data-ativos="spans">O span guarda modelo, tokens, motivo de parada, ferramenta e versão do prompt.</li><li data-ativos="spans redacao">Antes de sair do processo, o que é sensível fica de fora ou é mascarado.</li><li data-ativos="redacao leitura">Uma pessoa lê rastros reais e anota o que deu errado.</li><li data-ativos="leitura taxonomia">As anotações viram categorias de falha, e cada uma vira caso de eval.</li></ol>
+      <ol class="ia-diag-txt"><li data-ativos="exec spans" data-msgs="[[&quot;exec&quot;,&quot;spans&quot;,&quot;um span por chamada&quot;]]">Cada execução gera um rastro, com um span por chamada ao modelo e por ferramenta.</li><li data-ativos="spans">O span guarda modelo, tokens, motivo de parada, ferramenta e versão do prompt.</li><li data-ativos="spans redacao" data-msgs="[[&quot;spans&quot;,&quot;redacao&quot;,&quot;tokens, parada&quot;]]">Antes de sair do processo, o que é sensível fica de fora ou é mascarado.</li><li data-ativos="redacao leitura" data-msgs="[[&quot;redacao&quot;,&quot;leitura&quot;,&quot;rastro sem PII&quot;]]">Uma pessoa lê rastros reais e anota o que deu errado.</li><li data-ativos="leitura taxonomia" data-msgs="[[&quot;leitura&quot;,&quot;taxonomia&quot;,&quot;anotações&quot;]]">As anotações viram categorias de falha, e cada uma vira caso de eval.</li></ol>
     </figure>
     <div class="ia-passos" data-total="8">
     <section class="ia-passo" id="passo-1" data-quadro="0">
@@ -264,6 +265,7 @@ export function modosDeFalha(spans: Span[]): string[] {
       <p class="ia-fp"><span>Fontes deste passo:</span> <a href="https://hamel.dev/blog/posts/evals/" target="_blank" rel="noopener noreferrer">Hamel Husain, Your AI product needs evals</a> <span class="mut">(mar/2024)</span> · <a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents" target="_blank" rel="noopener noreferrer">Anthropic, Demystifying evals for AI agents</a> <span class="mut">(jan/2026)</span></p>
     </section>
     </div>
+    </div>
     <section class="ia-lab" id="lab">
       <h2><span class="mono">LAB</span>No laboratório: Instrumente o Vigia e classifique as falhas</h2>
       <p>Rode o Vigia sobre os 12 alertas de <code>ia/dados/alertas.json</code> com o OpenTelemetry exportando para um arquivo local (um exporter de console redirecionado para <code>rastros.jsonl</code> basta). Use <code>comRastro</code> em cada chamada e registre ferramentas, argumentos pseudonimizados e motivo de parada.</p>
@@ -296,6 +298,6 @@ echo &quot;OK: rastros sem IP nem usuario em claro&quot;</code></pre></div>
 </main>
 <footer class="site-foot"><div class="wrap"><p class="ia-foot">Exemplos com dados sintéticos: a Lumen Pagamentos e os alertas das aulas são inventados. Seu progresso fica só neste navegador (<a href="sobre.html#privacidade">privacidade</a>).</p><p>&copy; 2026 Julio Cataldo. <span class="foot-quote">&ldquo;Dedicado a proteger as fronteiras digitais, atravessar o mundo cyber com resiliência e defender a segurança como pilar do nosso futuro digital.&rdquo;</span></p></div></footer>
 <script src="../ia-catalogo.js?v=699fb75e"></script>
-<script src="../ia-curso.js?v=2c287a8c"></script>
+<script src="../ia-curso.js?v=6efb8b2c"></script>
 </body>
 </html>
