@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Ferramentas open source de observabilidade e SRE, um lab com a pilha LGTM inteira no seu computador, exercícios por capítulo, cheat-sheet de PromQL, LogQL e TraceQL e um glossário em português.">
+<title>Ferramentas, labs e glossário &middot; SRE Expert Guide</title>
+<!-- seo -->
+<link rel="canonical" href="https://www.juliocataldo.dev/sre/ferramentas.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Cyber Expert Guide">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Ferramentas, labs e glossário &middot; SRE Expert Guide">
+<meta property="og:description" content="Ferramentas open source de observabilidade e SRE, um lab com a pilha LGTM inteira no seu computador, exercícios por capítulo, cheat-sheet de PromQL, LogQL e TraceQL e um glossário em português.">
+<meta property="og:url" content="https://www.juliocataldo.dev/sre/ferramentas.html">
+<meta property="og:image" content="https://www.juliocataldo.dev/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cyber Expert Guide: roadmap de cibersegurança em português, por Julio Cataldo">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /seo -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a0a0a'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='17' font-weight='700' text-anchor='middle' fill='%23cf6a24'%3EJC%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../styles.css?v=e8262826">
+<script src="../tema.js?v=733e83a3"></script>
+</head>
+<body>
+<header class="site">
+  <a class="wordmark" href="./">SRE<span>/</span>EXPERT GUIDE</a>
+  <nav aria-label="Seções">
+    <a href="./">Início</a>
+    <a href="fundamentos.html">Fundamentos</a>
+    <a href="arquitetura.html">Arquitetura</a>
+    <details class="nav-group">
+      <summary>Capítulos</summary>
+      <div class="nav-menu">
+        <a href="fundamentos.html">01 · Fundamentos de SRE</a>
+        <a href="arquitetura.html">02 · Arquitetura de referência</a>
+        <a href="opentelemetry.html">03 · OpenTelemetry na aplicação</a>
+        <a href="collector.html">04 · O Collector a fundo</a>
+        <a href="backends.html">05 · Loki, Tempo e Mimir</a>
+        <a href="ingestao.html">06 · O que coletar e como medir</a>
+        <a href="saas-ou-self-hosted.html">07 · SaaS ou self-hosted</a>
+        <a href="operacao.html">08 · Operar a plataforma</a>
+        <a href="seguranca.html">09 · Segurança da telemetria</a>
+        <a href="caso-migracao.html">10 · Estudo de caso</a>
+      </div>
+    </details>
+    <a href="caso-migracao.html">Estudo de caso</a>
+    <a href="ferramentas.html" aria-current="page">Ferramentas</a>
+    <!-- guias -->
+    <details class="nav-group nav-guias">
+      <summary>Expert Guides</summary>
+      <div class="nav-menu">
+        <a href="../"><b>CYBER<span>/</span>EXPERT GUIDE</b><small>Carreira em segurança: guia, trilhas, ferramentas e radar</small></a>
+        <a href="../devsecops/"><b>DEVSECOPS<span>/</span>EXPERT GUIDE</b><small>Segurança dentro do pipeline, do requisito ao deploy</small></a>
+        <a href="../sre/" aria-current="true"><b>SRE<span>/</span>EXPERT GUIDE</b><small>Você está aqui · Observabilidade e confiabilidade em produção</small></a>
+        <a href="../ia/"><b>IA<span>/</span>EXPERT GUIDE</b><small>Curso de IA e agentes, aula a aula</small></a>
+      </div>
+    </details>
+    <!-- /guias -->
+  </nav>
+</header>
+<main class="wrap">
+<p class="crumb"><a href="./">← SRE Expert Guide</a></p>
+  <article class="sec-g prose int">
+    <p class="eyebrow"><a href="./">SRE</a> · Ferramentas</p>
+    <h1>Ferramentas, labs e glossário</h1>
+    <p class="int-lead">Tudo o que o guia usa, com link para o repositório oficial, um lab para rodar a pilha inteira no seu computador e exercícios para cada capítulo. No fim, as consultas mais usadas e um glossário.</p>
+    <nav class="ancoras" aria-label="Nesta página">
+      <a href="#f-ferramentas">Ferramentas</a><a href="#lab-local">Lab local</a><a href="#f-exercicios">Exercícios</a><a href="#f-labs">Outros labs</a><a href="#f-cheat">Cheat-sheet</a><a href="#f-glossario">Glossário</a>
+    </nav>
+
+    <section class="int-blk" id="f-ferramentas">
+      <h3><span>01</span>Ferramentas</h3>
+      <p>Open source, salvo indicação. Fixe sempre a versão e acompanhe os avisos de segurança de cada uma.</p>
+      <div class="cards dso-cards">
+        <a class="card" href="https://github.com/open-telemetry/opentelemetry-collector-contrib" target="_blank" rel="noopener noreferrer"><span class="k">Coleta</span><h3>OpenTelemetry Collector</h3><p>Recebe, processa e envia logs, métricas e traces para qualquer backend. O centro dos capítulos 04 e 06.</p><span class="go">Repositório ↗</span></a>
+        <a class="card" href="https://github.com/open-telemetry/opentelemetry-operator" target="_blank" rel="noopener noreferrer"><span class="k">Instrumentação</span><h3>OpenTelemetry Operator</h3><p>Gerencia collectors no Kubernetes e injeta auto-instrumentação por anotação no pod.</p><span class="go">Repositório ↗</span></a>
+        <a class="card" href="https://github.com/grafana/alloy" target="_blank" rel="noopener noreferrer"><span class="k">Coleta</span><h3>Grafana Alloy</h3><p>Distribuição do Collector da Grafana Labs, com linguagem de configuração própria. Alternativa ao Collector.</p><span class="go">Repositório ↗</span></a>
+        <a class="card" href="https://github.com/prometheus/prometheus" target="_blank" rel="noopener noreferrer"><span class="k">Métricas</span><h3>Prometheus</h3><p>Coleta por scrape e guarda métricas, com PromQL para consultas e regras de alerta.</p><span class="go">Repositório ↗</span></a>
+        <a class="card" href="https://github.com/prometheus/alertmanager" target="_blank" rel="noopener noreferrer"><span class="k">Alertas</span><h3>Alertmanager</h3><p>Agrupa, silencia e roteia os alertas do Prometheus para o on-call.</p><span class="go">Repositório ↗</span></a>
+        <a class="card" href="https://github.com/grafana/grafana" target="_blank" rel="noopener noreferrer"><span class="k">Consulta</span><h3>Grafana</h3><p>Painéis, exploração e alertas sobre vários backends ao mesmo tempo.</p><span class="go">Repositório ↗</span></a>
+        <a class="card" href="https://github.com/grafana/loki" target="_blank" rel="noopener noreferrer"><span class="k">Logs</span><h3>Grafana Loki</h3><p>Logs indexados só pelos labels, guardados em object storage.</p><span class="go">Repositório ↗</span></a>
+        <a class="card" href="https://github.com/grafana/tempo" target="_blank" rel="noopener noreferrer"><span class="k">Traces</span><h3>Grafana Tempo</h3><p>Traces em larga escala em object storage, com TraceQL e geração de span metrics.</p><span class="go">Repositório ↗</span></a>
+        <a class="card" href="https://github.com/grafana/mimir" target="_blank" rel="noopener noreferrer"><span class="k">Métricas</span><h3>Grafana Mimir</h3><p>Prometheus distribuído, com multitenancy e retenção longa em object storage.</p><span class="go">Repositório ↗</span></a>
+        <a class="card" href="https://github.com/jaegertracing/jaeger" target="_blank" rel="noopener noreferrer"><span class="k">Traces</span><h3>Jaeger</h3><p>Projeto da CNCF para coletar e visualizar traces distribuídos.</p><span class="go">Repositório ↗</span></a>
+        <a class="card" href="https://github.com/grafana/pyroscope" target="_blank" rel="noopener noreferrer"><span class="k">Profiles</span><h3>Grafana Pyroscope</h3><p>Profiling contínuo: onde o código gasta CPU e memória em produção.</p><span class="go">Repositório ↗</span></a>
+        <a class="card" href="https://github.com/grafana/k6" target="_blank" rel="noopener noreferrer"><span class="k">Carga e sintéticos</span><h3>Grafana k6</h3><p>Testes de carga e checks de vários passos escritos em JavaScript.</p><span class="go">Repositório ↗</span></a>
+        <a class="card" href="https://github.com/getsentry/sentry" target="_blank" rel="noopener noreferrer"><span class="k">Erros de cliente · licença própria</span><h3>Sentry</h3><p>Crashes, exceções e release health de web e mobile. SaaS ou self-hosted; a fronteira está no capítulo 02.</p><span class="go">Repositório ↗</span></a>
+      </div>
+    </section>
+
+    <section class="int-blk" id="lab-local">
+      <h3><span>02</span>Lab: a pilha LGTM no seu computador</h3>
+      <p>A imagem <code>grafana/otel-lgtm</code> junta Collector, Loki, Tempo, Mimir (ou Prometheus) e Grafana num contêiner só, já ligados entre si. É feita para estudo e testes, não para produção.</p>
+      <div class="int-code">
+        <p class="int-code-t">compose.yaml <span>Docker Compose</span></p>
+        <pre><code># escolha uma versão em hub.docker.com/r/grafana/otel-lgtm/tags e rode:
+#   LGTM_TAG=&lt;versão&gt; docker compose up -d
+services:
+  lgtm:
+    image: grafana/otel-lgtm:${LGTM_TAG:?defina LGTM_TAG com uma versão fixa}
+    ports:
+      - "127.0.0.1:3000:3000"   # Grafana, só na sua máquina
+      - "127.0.0.1:4317:4317"   # OTLP gRPC
+      - "127.0.0.1:4318:4318"   # OTLP HTTP</code></pre>
+      </div>
+      <p>Com o contêiner de pé, aponte uma aplicação para <code>http://localhost:4318</code> (a de Node.js do <a href="opentelemetry.html#otel-instr">capítulo 03</a> serve) ou gere telemetria sintética com o <code>telemetrygen</code>, do próprio projeto OpenTelemetry:</p>
+      <div class="int-code">
+        <p class="int-code-t">gerar traces de teste <span>shell</span></p>
+        <pre><code># no Docker Desktop, o host é host.docker.internal; no Linux, use --network host e localhost
+# troque latest por uma versão fixa, como no compose acima
+docker run --rm ghcr.io/open-telemetry/opentelemetry-collector-contrib/telemetrygen:latest \
+  traces --otlp-endpoint host.docker.internal:4317 --otlp-insecure --duration 60s --rate 20</code></pre>
+      </div>
+      <p>Abra <code>http://localhost:3000</code>, vá em Explore e procure os traces no Tempo, as span metrics no Prometheus e os logs no Loki.</p>
+      <p class="int-note">As portas ficam presas a <code>127.0.0.1</code> de propósito: um Grafana de estudo com senha padrão exposto na rede da faculdade ou do escritório é exatamente o risco do <a href="seguranca.html#seg-riscos">capítulo 09</a>.</p>
+    </section>
+
+    <section class="int-blk" id="f-exercicios">
+      <h3><span>03</span>Exercícios por capítulo</h3>
+      <ul class="int-req">
+        <li><b>01 · Fundamentos</b> Escreva o SLI de latência de um serviço ("% de requisições abaixo de 500 ms") com <code>traces_spanmetrics_latency_bucket</code>: divida o bucket <code>le="0.5"</code> pelo <code>+Inf</code>. Antes, confira se o histograma está em segundos ou milissegundos.</li>
+        <li><b>02 · Arquitetura</b> Desenhe de memória a arquitetura do seu ambiente (ou do lab) nas quatro camadas, marcando onde cada sinal pode ser perdido.</li>
+        <li><b>03 · OpenTelemetry</b> Instrumente uma API com auto-instrumentação, depois crie um span manual num trecho de regra de negócio e veja os dois no Tempo.</li>
+        <li><b>04 · Collector</b> Monte um Collector com o desenho de tail sampling do capítulo e prove, com uma consulta, que a taxa de requisições é a mesma antes e depois da amostragem.</li>
+        <li><b>05 · Backends</b> Crie de propósito um label com um ID único por requisição e meça o efeito nas séries ativas. Depois, corrija com <code>transform</code> no Collector.</li>
+        <li><b>06 · Ingestão</b> Escreva um <code>filter</code> que descarte health checks e logs 2xx de um proxy, e meça a redução com <code>bytes_over_time</code>.</li>
+        <li><b>07 · SaaS ou self-hosted</b> Monte a conta honesta do capítulo com os preços públicos de um fornecedor e os custos de nuvem da sua região, nos dois cenários: contrato e uso real.</li>
+        <li><b>08 · Operação</b> Crie as três regras "parou de chegar" e derrube o Collector para vê-las disparar. Depois, faça o backtest de uma regra sobre os últimos dias.</li>
+        <li><b>09 · Segurança</b> Envie logs com um CPF e um e-mail fictícios, aplique o <code>transform/redige</code> do capítulo e confirme no Loki que eles chegam mascarados.</li>
+        <li><b>10 · Estudo de caso</b> Escreva o plano de oito paradas para migrar o lab de um backend para outro, com o gate numérico de cada dia.</li>
+      </ul>
+    </section>
+
+    <section class="int-blk" id="f-labs">
+      <h3><span>04</span>Outros labs e leitura</h3>
+      <div class="cards dso-cards">
+        <a class="card" href="https://github.com/open-telemetry/opentelemetry-demo" target="_blank" rel="noopener noreferrer"><span class="k">Lab</span><h3>OpenTelemetry Demo</h3><p>Uma loja com microsserviços em várias linguagens, já instrumentada, e cenários de falha para investigar.</p><span class="go">Repositório ↗</span></a>
+        <a class="card" href="https://sadservers.com/" target="_blank" rel="noopener noreferrer"><span class="k">Lab · freemium</span><h3>SadServers</h3><p>Servidores Linux quebrados de verdade, no navegador, para diagnosticar e consertar contra o relógio. Treino de troubleshooting e de plantão.</p><span class="go">Abrir ↗</span></a>
+        <a class="card" href="https://github.com/juliocataldo/sre-observability-lab" target="_blank" rel="noopener noreferrer"><span class="k">Lab</span><h3>SRE &amp; Observability Lab</h3><p>Curso prático de SRE e observabilidade que uso com as turmas, com exercícios passo a passo.</p><span class="go">Repositório ↗</span></a>
+        <a class="card" href="https://sre.google/books/" target="_blank" rel="noopener noreferrer"><span class="k">Leitura</span><h3>Livros de SRE do Google</h3><p>Site Reliability Engineering e The Site Reliability Workbook, gratuitos para ler online.</p><span class="go">Abrir ↗</span></a>
+        <a class="card" href="https://opentelemetry.io/docs/" target="_blank" rel="noopener noreferrer"><span class="k">Leitura</span><h3>Documentação do OpenTelemetry</h3><p>Collector, OTTL, SDKs e semantic conventions, na fonte.</p><span class="go">Abrir ↗</span></a>
+      </div>
+    </section>
+
+    <section class="int-blk" id="f-cheat">
+      <h3><span>05</span>Cheat-sheet</h3>
+      <div class="int-code">
+        <p class="int-code-t">PromQL <span>RED a partir de span metrics e cardinalidade</span></p>
+        <pre><code>sum by (service) (rate(traces_spanmetrics_calls_total{span_kind="SPAN_KIND_SERVER"}[5m]))            # taxa
+sum by (service) (rate(traces_spanmetrics_calls_total{status_code="STATUS_CODE_ERROR"}[5m]))
+  / sum by (service) (rate(traces_spanmetrics_calls_total[5m]))                                    # % de erro
+histogram_quantile(0.95, sum by (le, service) (rate(traces_spanmetrics_latency_bucket[5m])))     # p95
+topk(10, sum by (cluster, job) (scrape_samples_post_metric_relabeling))                         # quem gera séries
+count by (cluster) (up)                                                                          # quem está enviando</code></pre>
+      </div>
+      <div class="int-code">
+        <p class="int-code-t">LogQL <span>volume, níveis e erros</span></p>
+        <pre><code>topk(10, sum by (namespace) (bytes_over_time({namespace=~".+"}[1h])))
+sum by (level) (count_over_time({service_name="checkout"}[5m]))
+{service_name="checkout"} | json | level="error" | line_format "{{.message}}"</code></pre>
+      </div>
+      <div class="int-code">
+        <p class="int-code-t">TraceQL <span>carga e erros</span></p>
+        <pre><code>{ resource.cluster = "prd-a" } | rate() by (resource.service.name)
+{ status = error &amp;&amp; resource.service.name = "checkout" }
+{ span.http.response.status_code &gt;= 500 } | count_over_time() by (resource.service.name)</code></pre>
+      </div>
+    </section>
+
+    <section class="int-blk" id="f-glossario">
+      <h3><span>06</span>Glossário</h3>
+      <ul class="int-req">
+        <li><b>Active series</b> Série de métrica que recebeu amostra recentemente. Unidade de custo de métricas.</li>
+        <li><b>ApplicationSet</b> Recurso do ArgoCD que gera várias Applications a partir de um modelo.</li>
+        <li><b>Backtest de alerta</b> Rodar a regra sobre um período passado e contar os disparos antes de ativá-la.</li>
+        <li><b>Burn rate</b> Velocidade de consumo do error budget. 1 consome o budget exatamente até o fim da janela.</li>
+        <li><b>Cardinalidade</b> Número de combinações únicas de labels.</li>
+        <li><b>Connector</b> Componente do Collector que é exporter de um pipeline e receiver de outro.</li>
+        <li><b>Dual-write (envio duplo)</b> Mandar o mesmo dado para dois backends. Ferramenta de migração, com data para acabar.</li>
+        <li><b>Eviction (despejo)</b> O kubelet matando pods quando o nó fica sem memória, começando por quem mais excede o request.</li>
+        <li><b>Exemplar</b> Um <code>trace_id</code> guardado junto a um ponto de métrica, para pular do gráfico para o trace.</li>
+        <li><b>ExternalSecret</b> Recurso que sincroniza um segredo de um cofre externo para um Secret do Kubernetes.</li>
+        <li><b>Gate</b> Conjunto de critérios numéricos lidos depois de uma mudança para decidir seguir ou reverter.</li>
+        <li><b>Head (Mimir)</b> A parte em memória do ingester, que vira bloco a cada ~2 horas.</li>
+        <li><b>OTLP</b> O protocolo de envio do OpenTelemetry, em gRPC (4317) ou HTTP (4318).</li>
+        <li><b>OTTL</b> A linguagem de transformação do Collector.</li>
+        <li><b>Paridade</b> Mudança que só remove o destino antigo, sem alterar o que o destino novo recebe.</li>
+        <li><b>RF (replication factor)</b> Em quantas réplicas cada dado é gravado.</li>
+        <li><b>Service graph</b> Métricas de quem chama quem, derivadas dos spans.</li>
+        <li><b>Span metrics</b> Métricas RED derivadas dos spans.</li>
+        <li><b>Stream (Loki)</b> Conjunto de linhas com a mesma combinação de labels.</li>
+        <li><b>Tail sampling</b> Decidir guardar um trace depois de vê-lo inteiro.</li>
+        <li><b>Vigia</b> Script que lê a plataforma em intervalos e manda parar tudo ao passar de um limiar.</li>
+      </ul>
+    </section>
+
+    <nav class="sre-pag" aria-label="Capítulos">
+      <a class="ant" href="caso-migracao.html"><span>Anterior · 10</span>Estudo de caso</a>
+      <a class="prox" href="./"><span>Voltar</span>Início do SRE Expert Guide</a>
+    </nav>
+    <p class="art-meta art-foot">Conteúdo próprio. Os links apontam para os repositórios e as documentações oficiais. Sentiu falta de algo? Conte na página de <a href="../sugestoes.html">Sugestões</a>.</p>
+  </article>
+</main>
+<footer class="site-foot"><div class="wrap"><p>&copy; 2026 Julio Cataldo. <span class="foot-quote">&ldquo;Dedicado a proteger as fronteiras digitais, atravessar o mundo cyber com resiliência e defender a segurança como pilar do nosso futuro digital.&rdquo;</span></p></div></footer>
+</body>
+</html>

@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Loki, Tempo e Mimir por dentro: labels e structured metadata, LogQL, TraceQL, span metrics e service graph, cardinalidade, limites, replicação, retenção em object storage e onde rodar os componentes com estado.">
+<title>Loki, Tempo e Mimir por dentro &middot; SRE Expert Guide</title>
+<!-- seo -->
+<link rel="canonical" href="https://www.juliocataldo.dev/sre/backends.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Cyber Expert Guide">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Loki, Tempo e Mimir por dentro &middot; SRE Expert Guide">
+<meta property="og:description" content="Loki, Tempo e Mimir por dentro: labels e structured metadata, LogQL, TraceQL, span metrics e service graph, cardinalidade, limites, replicação, retenção em object storage e onde rodar os componentes com estado.">
+<meta property="og:url" content="https://www.juliocataldo.dev/sre/backends.html">
+<meta property="og:image" content="https://www.juliocataldo.dev/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cyber Expert Guide: roadmap de cibersegurança em português, por Julio Cataldo">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /seo -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a0a0a'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='17' font-weight='700' text-anchor='middle' fill='%23cf6a24'%3EJC%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../styles.css?v=e8262826">
+<script src="../tema.js?v=733e83a3"></script>
+</head>
+<body>
+<header class="site">
+  <a class="wordmark" href="./">SRE<span>/</span>EXPERT GUIDE</a>
+  <nav aria-label="Seções">
+    <a href="./">Início</a>
+    <a href="fundamentos.html">Fundamentos</a>
+    <a href="arquitetura.html">Arquitetura</a>
+    <details class="nav-group">
+      <summary class="cur">Capítulos</summary>
+      <div class="nav-menu">
+        <a href="fundamentos.html">01 · Fundamentos de SRE</a>
+        <a href="arquitetura.html">02 · Arquitetura de referência</a>
+        <a href="opentelemetry.html">03 · OpenTelemetry na aplicação</a>
+        <a href="collector.html">04 · O Collector a fundo</a>
+        <a href="backends.html" aria-current="page">05 · Loki, Tempo e Mimir</a>
+        <a href="ingestao.html">06 · O que coletar e como medir</a>
+        <a href="saas-ou-self-hosted.html">07 · SaaS ou self-hosted</a>
+        <a href="operacao.html">08 · Operar a plataforma</a>
+        <a href="seguranca.html">09 · Segurança da telemetria</a>
+        <a href="caso-migracao.html">10 · Estudo de caso</a>
+      </div>
+    </details>
+    <a href="caso-migracao.html">Estudo de caso</a>
+    <a href="ferramentas.html">Ferramentas</a>
+    <!-- guias -->
+    <details class="nav-group nav-guias">
+      <summary>Expert Guides</summary>
+      <div class="nav-menu">
+        <a href="../"><b>CYBER<span>/</span>EXPERT GUIDE</b><small>Carreira em segurança: guia, trilhas, ferramentas e radar</small></a>
+        <a href="../devsecops/"><b>DEVSECOPS<span>/</span>EXPERT GUIDE</b><small>Segurança dentro do pipeline, do requisito ao deploy</small></a>
+        <a href="../sre/" aria-current="true"><b>SRE<span>/</span>EXPERT GUIDE</b><small>Você está aqui · Observabilidade e confiabilidade em produção</small></a>
+        <a href="../ia/"><b>IA<span>/</span>EXPERT GUIDE</b><small>Curso de IA e agentes, aula a aula</small></a>
+      </div>
+    </details>
+    <!-- /guias -->
+  </nav>
+</header>
+<main class="wrap">
+<p class="crumb"><a href="./">← SRE Expert Guide</a></p>
+  <article class="sec-g prose int">
+    <p class="eyebrow"><a href="./">SRE</a> · Capítulo 05</p>
+    <h1>Loki, Tempo e Mimir por dentro</h1>
+    <p class="int-lead">Os três backends da pilha LGTM compartilham a mesma ideia: componentes sem estado na frente, componentes com estado no meio e tudo persistido em object storage barato. Conhecer como cada um indexa (ou não indexa) o dado é o que separa uma plataforma estável de uma que cai no primeiro pico.</p>
+    <nav class="ancoras" aria-label="Nesta página">
+      <a href="#bk-loki">Loki</a><a href="#bk-tempo">Tempo</a><a href="#bk-mimir">Mimir</a><a href="#bk-card">Cardinalidade</a><a href="#bk-ret">Retenção</a><a href="#bk-estado">Componentes com estado</a>
+    </nav>
+
+    <section class="int-blk" id="bk-loki">
+      <h3><span>01</span>Loki: índice só nos labels</h3>
+      <p>O Loki indexa <b>só os labels</b>. O conteúdo da linha fica comprimido em chunks no object storage. Cada combinação única de labels é um <b>stream</b>: poucos streams grandes são baratos; muitos streams pequenos destroem a performance.</p>
+      <div class="table-scroll">
+        <table class="cert">
+          <thead><tr><th>Onde o dado fica</th><th>Indexado?</th><th>Use para</th></tr></thead>
+          <tbody>
+            <tr><td><b>Label</b></td><td>Sim</td><td>Selecionar streams, com poucos valores: <code>cluster</code>, <code>namespace</code>, <code>service_name</code>, <code>level</code></td></tr>
+            <tr><td><b>Structured metadata</b></td><td>Não (vai anexado à linha)</td><td>Filtrar sem criar stream: <code>trace_id</code>, <code>pod</code></td></tr>
+            <tr><td><b>Corpo</b></td><td>Não</td><td>Parse na hora da consulta: <code>| json</code>, <code>| logfmt</code>, <code>| pattern</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p><code>trace_id</code>, id de usuário, IP e caminho de URL nunca viram label: cada valor criaria um stream. E um label com identificador de usuário é, ao mesmo tempo, problema de cardinalidade e de LGPD.</p>
+      <div class="int-code">
+        <p class="int-code-t">LogQL essencial <span>Loki</span></p>
+        <pre><code># erros de um serviço, com parse do JSON na consulta
+{service_name="checkout", level="error"} | json | status &gt;= 500
+
+# taxa de erro por serviço: métrica a partir de log
+sum by (service_name) (rate({namespace="loja"} |= "ERROR" [5m]))
+
+# quem mais gera volume na última hora
+topk(10, sum by (service_name) (bytes_over_time({service_name=~".+"}[1h])))
+
+# log de acesso de um proxy, separando método, rota e status
+{namespace="gateway"} | pattern `&lt;_&gt; "&lt;method&gt; &lt;path&gt; &lt;_&gt;" &lt;status&gt; &lt;_&gt;` | status &gt;= 400</code></pre>
+      </div>
+      <ul class="int-req">
+        <li><b>Modo simple scalable</b> Três grupos: <b>write</b> (distributor e ingester: recebe, agrupa por stream, grava chunks), <b>read</b> (querier e query-frontend: fatia e paraleliza consultas) e <b>backend</b> (compactor, que aplica a retenção, ruler e index gateway). Um gateway na frente e caches de chunks e de resultados.</li>
+        <li><b>Linha gigante</b> Configure o Loki para cortar linhas acima do limite em vez de rejeitá-las; senão, o log mais importante (um stack trace enorme) é justamente o que se perde.</li>
+      </ul>
+    </section>
+
+    <section class="int-blk" id="bk-tempo">
+      <h3><span>02</span>Tempo: traces e as métricas que saem deles</h3>
+      <p>Um trace é uma árvore de spans. Cada span tem <code>trace_id</code>, <code>span_id</code>, o id do pai, nome, kind (SERVER, CLIENT, PRODUCER, CONSUMER, INTERNAL), início, duração, atributos, eventos e status (UNSET, OK, ERROR).</p>
+      <div class="int-code">
+        <p class="int-code-t">TraceQL <span>Tempo</span></p>
+        <pre><code># erros de um serviço
+{ resource.service.name = "checkout" &amp;&amp; status = error }
+
+# chamadas lentas ao banco que descendem de um serviço
+{ resource.service.name = "checkout" } &gt;&gt; { span.db.system != nil &amp;&amp; duration &gt; 500ms }
+
+# p95 por rota, calculado sobre os traces (TraceQL metrics)
+{ resource.service.name = "checkout" } | quantile_over_time(duration, .95) by (span.http.route)
+
+# quem mais gera spans por cluster: o primeiro alvo para reduzir carga
+{ resource.cluster = "prd-a" } | rate() by (resource.service.name)</code></pre>
+      </div>
+      <p>O <b>metrics-generator</b> do Tempo (ou os connectors <code>spanmetrics</code> e <code>servicegraph</code> do Collector) cria, a partir dos spans:</p>
+      <ul class="int-req">
+        <li><b>Span metrics</b> <code>traces_spanmetrics_calls_total</code> (taxa e erros, pelo <code>status_code</code>) e <code>traces_spanmetrics_latency_bucket</code> (duração). É o RED de todos os serviços instrumentados, sem cada um expor métrica.</li>
+        <li><b>Service graph</b> <code>traces_service_graph_request_total</code> e <code>_failed_total</code>: o mapa de quem chama quem, incluindo bancos e filas.</li>
+      </ul>
+      <p class="int-note"><b>Operando o Tempo:</b> o limite de traces ativos (<code>max_traces_per_user</code>) vale <b>por ingester</b>, então vigie o máximo entre os ingesters, não a soma. Ajustes que mudam sempre (limites por tenant) ficam nos overrides de runtime, que não reiniciam nada; mudanças na configuração principal costumam reiniciar todos os componentes. E nome de span com ID dobra a cardinalidade: vira uma série de span metrics por ID e estoura o limite por métrica do Mimir. Normalize no Collector, antes do gerador (<a href="collector.html#col-ottl">capítulo 04</a>).</p>
+    </section>
+
+    <section class="int-blk" id="bk-mimir">
+      <h3><span>03</span>Mimir: Prometheus em escala</h3>
+      <ul class="int-req">
+        <li><b>Pull e push</b> O Prometheus raspa <code>/metrics</code> (pull), descobrindo alvos por ServiceMonitor e PodMonitor; o Collector recebe OTLP (push). Os dois chegam ao Mimir: o Prometheus por <code>remote_write</code>, o Collector pelo exporter <code>prometheusremotewrite</code> ou por OTLP.</li>
+        <li><b>Caminho de escrita</b> distributor (valida e distribui pelo hash ring) → ingester (memória e WAL; corta um bloco a cada ~2 horas e envia ao object storage).</li>
+        <li><b>Caminho de leitura</b> query-frontend (fatia e guarda cache) → querier → ingesters para o recente e store-gateway para os blocos antigos.</li>
+        <li><b>Manutenção</b> O compactor junta blocos e aplica a retenção; o ruler roda recording rules e regras de alerta.</li>
+      </ul>
+      <div class="table-scroll">
+        <table class="cert">
+          <thead><tr><th>Tipo</th><th>Uso</th><th>PromQL típico</th></tr></thead>
+          <tbody>
+            <tr><td>Counter</td><td>Só cresce (requisições)</td><td><code>rate()</code>, <code>increase()</code></td></tr>
+            <tr><td>Gauge</td><td>Sobe e desce (memória)</td><td><code>avg_over_time()</code></td></tr>
+            <tr><td>Histogram</td><td>Distribuição (latência)</td><td><code>histogram_quantile(0.95, sum by (le) (rate(x_bucket[5m])))</code></td></tr>
+            <tr><td>Summary</td><td>Quantis prontos na origem</td><td>Não agrega entre instâncias: prefira histogram</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <details class="int-q"><summary>Mimir com fator de replicação 1: um ingester reinicia sem WAL íntegro. O que se perde?</summary><div><p>Até ~2 horas das séries que estavam só na memória daquele ingester, ainda não enviadas ao object storage. Com fator 3, o dado sobrevive à perda de um ingester, ao custo de triplicar memória e escrita. É uma escolha consciente entre custo de nó e janela de perda aceitável, e deve estar escrita.</p></div></details>
+    </section>
+
+    <section class="int-blk" id="bk-card">
+      <h3><span>04</span>Cardinalidade: medir, limitar e ler a serra</h3>
+      <p>Séries ativas são as combinações únicas de nome e labels que receberam amostra recentemente. Um label com mil valores multiplica tudo por mil. É o principal fator de custo num SaaS e de memória num Mimir próprio.</p>
+      <ul class="int-req">
+        <li><b>Medir antes de cortar</b> A API de cardinalidade do Mimir (<code>/api/v1/cardinality/label_names</code> e <code>/api/v1/cardinality/active_series</code>, que precisa ser habilitada) mostra séries por métrica e por label. No Prometheus, <code>topk(10, scrape_samples_post_metric_relabeling)</code> mostra quais alvos mais geram. Toda estimativa de "quantas séries este PR traz" sai de medição.</li>
+        <li><b>Limites como cinto de segurança</b> <code>max_global_series_per_user</code> protege o tenant inteiro; <code>max_global_series_per_metric</code> impede uma métrica sozinha de explodir. Ao bater o limite, só a série nova é recusada; as existentes seguem. Descarte por limite é alarme para corrigir na origem.</li>
+        <li><b>A serra da compactação</b> As séries ativas sobem até o ingester cortar o bloco e caem depois. Compare números lidos no mesmo ponto da serra: um gate lido logo antes da compactação parece pior do que é.</li>
+        <li><b>Memória por série</b> Na prática, cada série ativa custa alguns KB de memória no ingester. Meça a sua (memória do ingester dividida pelas séries que ele guarda): é a conta para dimensionar limites e nós antes do problema.</li>
+        <li><b>Onde cortar</b> No Prometheus, <code>metricRelabelings</code> com <code>action: drop</code> para buckets e métricas que ninguém consulta; no Collector, <code>filter</code> e <code>transform</code>. Proxies, orquestradores de workflow e o próprio kubelet costumam ser os maiores geradores.</li>
+      </ul>
+    </section>
+
+    <section class="int-blk" id="bk-ret">
+      <h3><span>05</span>Retenção: quem apaga o quê</h3>
+      <p>Cada backend aplica a retenção pelo seu compactor. O bucket de object storage pode ter, além disso, uma regra de ciclo de vida que apaga objetos por idade. As duas precisam concordar.</p>
+      <ul class="int-req">
+        <li><b>Bucket apagando por conta própria</b> Se a regra do bucket apaga blocos antes de o backend saber, as consultas a períodos antigos falham com erro de consistência. Ou a retenção fica só no backend, ou a regra do bucket é mais longa que ela, como rede de segurança.</li>
+        <li><b>Retenção configurada não é retenção aplicada</b> Se o compactor está em CrashLoop ou sem memória, nada é apagado e o bucket cresce sem parar. Vigie o tamanho do bucket e os logs de deleção do compactor.</li>
+        <li><b>Prazos por uso</b> Logs de depuração por semanas, traces por algumas semanas, métricas por meses (para comparar tendência e sazonalidade), logs de auditoria e segurança pelo prazo da política. Mais retenção de log com dado pessoal é mais tempo de exposição: alinhe com o encarregado de dados (<a href="seguranca.html">capítulo 09</a>).</li>
+      </ul>
+    </section>
+
+    <section class="int-blk" id="bk-estado">
+      <h3><span>06</span>Onde rodar os componentes com estado</h3>
+      <p>Nós preemptíveis (Spot, por exemplo) são ótimos para os componentes sem estado: distributors, queriers, gateways. Para os que guardam dado ou cache grande, são uma fonte constante de incidentes.</p>
+      <ul class="int-req">
+        <li><b>Pool dedicado sob demanda</b> Ingesters do Loki, do Mimir e do Tempo, store-gateway e compactor num node pool próprio, sob demanda, com taint para só eles entrarem.</li>
+        <li><b>Request realista</b> O Kubernetes empilha pods pelos requests. Um cache com request de 256 MiB que usa 2 GiB é o primeiro a ser despejado quando a memória do nó acaba.</li>
+        <li><b>PodDisruptionBudget</b> Para que manutenção de nó e upgrade não derrubem dois ingesters ao mesmo tempo.</li>
+        <li><b>Disco reanexável</b> Volumes persistentes que voltam com o pod, na mesma zona. Expanda o volume pelo Git, não com patch manual: réplicas novas nascem com o tamanho antigo e a diferença só aparece no pior momento.</li>
+      </ul>
+    </section>
+
+    <nav class="sre-pag" aria-label="Capítulos">
+      <a class="ant" href="collector.html"><span>Anterior · 04</span>O Collector a fundo</a>
+      <a class="prox" href="ingestao.html"><span>Próximo · 06</span>O que coletar e como medir</a>
+    </nav>
+    <p class="art-meta art-foot">Conteúdo próprio, genérico e com exemplos fictícios, com base na documentação do Grafana Loki, Tempo e Mimir e do Prometheus. Sentiu falta de algo? Conte na página de <a href="../sugestoes.html">Sugestões</a>.</p>
+  </article>
+</main>
+<footer class="site-foot"><div class="wrap"><p>&copy; 2026 Julio Cataldo. <span class="foot-quote">&ldquo;Dedicado a proteger as fronteiras digitais, atravessar o mundo cyber com resiliência e defender a segurança como pilar do nosso futuro digital.&rdquo;</span></p></div></footer>
+</body>
+</html>

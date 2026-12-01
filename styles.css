@@ -581,11 +581,13 @@ table.plat td:first-child{font-weight:600;color:var(--tx);white-space:nowrap}
 .nav-guias .nav-menu small{font-size:12.5px;line-height:1.35;color:var(--mut)}
 .nav-guias .nav-menu a[aria-current]{background:var(--s2);box-shadow:inset 2px 0 0 var(--acc)}
 /* celular: o menu se ancora no cabeçalho (sticky = contêiner) e ocupa a largura, onde quer que o botão caia */
-@media(max-width:640px){.site nav .nav-guias{position:static}.nav-guias .nav-menu{left:12px;right:12px;top:calc(100% - 4px);min-width:0}}
+/* celular: todo menu suspenso do cabeçalho abre ancorado no cabeçalho, de borda a borda (o botão pode estar perto da borda direita) */
+@media(max-width:640px){.site nav .nav-group{position:static}.site nav .nav-group .nav-menu{left:12px;right:12px;top:calc(100% - 4px);min-width:0}}
 
-/* home: os três guias */
-.guias-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-@media(max-width:900px){.guias-g{grid-template-columns:minmax(0,1fr)}}
+/* home: os quatro guias (4 colunas no desktop largo, 2 no médio, 1 no celular) */
+.guias-g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+@media(max-width:1200px){.guias-g{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.guias-g{grid-template-columns:minmax(0,1fr)}}
 a.guia-c{display:flex;flex-direction:column;gap:10px;border:1px solid var(--line2);border-radius:var(--r);background:var(--s1);padding:20px;color:var(--tx);text-decoration:none;transition:border-color .2s,transform .2s}
 a.guia-c:hover{border-color:var(--acc);transform:translateY(-2px)}
 .guia-c.aqui{border-color:var(--acc2);background:linear-gradient(180deg,var(--accbg),var(--s1) 60%)}
@@ -1190,3 +1192,39 @@ input[type=text].ia-k-in{border:0;border-bottom:1px solid var(--line);border-rad
 .ia-k-l li[aria-selected=true]{background:var(--accbg2);box-shadow:inset 2px 0 0 var(--acc)}
 .ia-k-dica{margin:0;padding:8px 16px;border-top:1px solid var(--line)}
 .site-foot p.ia-foot{margin-bottom:8px}
+
+/* ===== SRE Expert Guide (sre/) ===== */
+/* cores dos sinais: só nas bolinhas e linhas do diagrama e na legenda */
+:root{--sig-log:#e0a33c;--sig-met:#6fa8ff;--sig-trc:#b794ff}
+:root[data-theme="light"]{--sig-log:#9a5c00;--sig-met:#1d5fae;--sig-trc:#6a3fc0}
+.sre-diag{margin:18px 0;border:1px solid var(--line);border-radius:var(--r);background:var(--s1);padding:12px;overflow-x:auto}
+.sre-diag svg{display:block;width:100%;min-width:760px;height:auto}
+.sd-box{fill:var(--s2);stroke:var(--line2);stroke-width:1.2}
+.sd-grp{fill:none;stroke:var(--line3);stroke-width:1.2;stroke-dasharray:6 5}
+.sd-k{fill:var(--acc);font:600 11px var(--mono);letter-spacing:.08em}
+.sd-t{fill:var(--tx);font:600 13px var(--sans)}
+.sd-s{fill:var(--mut);font:11px var(--sans)}
+.sd-ln{fill:none;stroke:var(--line3);stroke-width:1.4}
+.sd-ln.sd-cq{stroke-dasharray:3 4}
+.sd-ln.log{stroke:var(--sig-log)}.sd-ln.met{stroke:var(--sig-met)}.sd-ln.trc{stroke:var(--sig-trc)}
+.sd-ah{fill:var(--line3)}
+.sd-dot.log{fill:var(--sig-log)}.sd-dot.met{fill:var(--sig-met)}.sd-dot.trc{fill:var(--sig-trc)}
+.sd-legend{display:flex;flex-wrap:wrap;gap:6px 18px;margin:8px 4px 0;font-size:13px;color:var(--mut)}
+.sd-legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:middle}
+.sd-legend i.log{background:var(--sig-log)}.sd-legend i.met{background:var(--sig-met)}.sd-legend i.trc{background:var(--sig-trc)}
+.sd-legend i.sd-q{width:22px;height:0;border-radius:0;border-top:2px dashed var(--line3)}
+@media(prefers-reduced-motion:reduce){.sd-dot{display:none}}
+/* anterior / próximo capítulo */
+.sre-pag{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:36px 0 0}
+.sre-pag a{display:flex;flex-direction:column;gap:2px;padding:12px 16px;border:1px solid var(--line2);border-radius:var(--r);text-decoration:none;color:var(--tx);background:var(--s1)}
+.sre-pag a:hover{border-color:var(--acc)}
+.sre-pag a span{font:600 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+.sre-pag a.prox{grid-column:2;text-align:right}
+@media(max-width:560px){.sre-pag{grid-template-columns:1fr}.sre-pag a.prox{grid-column:auto}}
+/* dias do estudo de caso: um trilho com gate em cada parada */
+.sre-dias{list-style:none;margin:0 0 18px;padding:0 0 0 18px;border-left:2px solid var(--line2);display:grid;gap:14px}
+.sre-dias>li{position:relative;padding:12px 16px;border:1px solid var(--line);border-radius:10px;background:var(--s1)}
+.sre-dias>li::before{content:"";position:absolute;left:-26px;top:16px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--acc)}
+.sre-dias>li>b:first-child{display:block;font:600 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--acc)}
+.sre-dias p{margin:6px 0 0}
+.sre-dias .gate{display:block;margin-top:8px;padding:6px 10px;border:1px dashed var(--line2);border-radius:8px;font-size:14px;color:var(--tx2)}

@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Observabilidade em SaaS ou self-hosted: como o SaaS cobra, um modelo de custo honesto com pessoas e tributos, critérios de alocação, o modelo híbrido, onde hospedar e o que se perde e o que substitui ao sair do SaaS.">
+<title>Observabilidade: SaaS ou self-hosted &middot; SRE Expert Guide</title>
+<!-- seo -->
+<link rel="canonical" href="https://www.juliocataldo.dev/sre/saas-ou-self-hosted.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Cyber Expert Guide">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Observabilidade: SaaS ou self-hosted &middot; SRE Expert Guide">
+<meta property="og:description" content="Observabilidade em SaaS ou self-hosted: como o SaaS cobra, um modelo de custo honesto com pessoas e tributos, critérios de alocação, o modelo híbrido, onde hospedar e o que se perde e o que substitui ao sair do SaaS.">
+<meta property="og:url" content="https://www.juliocataldo.dev/sre/saas-ou-self-hosted.html">
+<meta property="og:image" content="https://www.juliocataldo.dev/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cyber Expert Guide: roadmap de cibersegurança em português, por Julio Cataldo">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /seo -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a0a0a'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='17' font-weight='700' text-anchor='middle' fill='%23cf6a24'%3EJC%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../styles.css?v=e8262826">
+<script src="../tema.js?v=733e83a3"></script>
+</head>
+<body>
+<header class="site">
+  <a class="wordmark" href="./">SRE<span>/</span>EXPERT GUIDE</a>
+  <nav aria-label="Seções">
+    <a href="./">Início</a>
+    <a href="fundamentos.html">Fundamentos</a>
+    <a href="arquitetura.html">Arquitetura</a>
+    <details class="nav-group">
+      <summary class="cur">Capítulos</summary>
+      <div class="nav-menu">
+        <a href="fundamentos.html">01 · Fundamentos de SRE</a>
+        <a href="arquitetura.html">02 · Arquitetura de referência</a>
+        <a href="opentelemetry.html">03 · OpenTelemetry na aplicação</a>
+        <a href="collector.html">04 · O Collector a fundo</a>
+        <a href="backends.html">05 · Loki, Tempo e Mimir</a>
+        <a href="ingestao.html">06 · O que coletar e como medir</a>
+        <a href="saas-ou-self-hosted.html" aria-current="page">07 · SaaS ou self-hosted</a>
+        <a href="operacao.html">08 · Operar a plataforma</a>
+        <a href="seguranca.html">09 · Segurança da telemetria</a>
+        <a href="caso-migracao.html">10 · Estudo de caso</a>
+      </div>
+    </details>
+    <a href="caso-migracao.html">Estudo de caso</a>
+    <a href="ferramentas.html">Ferramentas</a>
+    <!-- guias -->
+    <details class="nav-group nav-guias">
+      <summary>Expert Guides</summary>
+      <div class="nav-menu">
+        <a href="../"><b>CYBER<span>/</span>EXPERT GUIDE</b><small>Carreira em segurança: guia, trilhas, ferramentas e radar</small></a>
+        <a href="../devsecops/"><b>DEVSECOPS<span>/</span>EXPERT GUIDE</b><small>Segurança dentro do pipeline, do requisito ao deploy</small></a>
+        <a href="../sre/" aria-current="true"><b>SRE<span>/</span>EXPERT GUIDE</b><small>Você está aqui · Observabilidade e confiabilidade em produção</small></a>
+        <a href="../ia/"><b>IA<span>/</span>EXPERT GUIDE</b><small>Curso de IA e agentes, aula a aula</small></a>
+      </div>
+    </details>
+    <!-- /guias -->
+  </nav>
+</header>
+<main class="wrap">
+<p class="crumb"><a href="./">← SRE Expert Guide</a></p>
+  <article class="sec-g prose int">
+    <p class="eyebrow"><a href="./">SRE</a> · Capítulo 07</p>
+    <h1>SaaS ou self-hosted</h1>
+    <p class="int-lead">Contratar os backends como serviço ou operá-los no próprio cluster é a decisão de plataforma mais cara de errar. Não existe resposta universal: existe uma conta honesta, que inclui pessoas, tributos e o que se perde, e um critério escrito para cada serviço.</p>
+    <nav class="ancoras" aria-label="Nesta página">
+      <a href="#ss-cobranca">Como o SaaS cobra</a><a href="#ss-conta">A conta honesta</a><a href="#ss-criterio">Critérios</a><a href="#ss-hibrido">Híbrido</a><a href="#ss-onde">Onde hospedar</a><a href="#ss-perde">O que se perde</a>
+    </nav>
+
+    <section class="int-blk" id="ss-cobranca">
+      <h3><span>01</span>Como o SaaS de observabilidade cobra</h3>
+      <ul class="int-req">
+        <li><b>Logs e traces</b> Por GB ingerido, e às vezes por retenção acima do padrão.</li>
+        <li><b>Métricas</b> Por série ativa (ou por pontos por minuto). Cardinalidade vira dinheiro diretamente.</li>
+        <li><b>Usuários</b> Por usuário ativo, com adicional para módulos como on-call. Por isso o acesso costuma ficar restrito, o que contradiz a ideia de todo mundo olhar o próprio serviço.</li>
+        <li><b>Sintéticos e testes de carga</b> Por execução: mais frequência e mais pontos de prova, mais custo.</li>
+        <li><b>Contrato anual com compromisso</b> Um valor mensal mínimo; o que não se usa, se perde. O excedente (overage) é só a parte acima do compromisso, <b>não</b> o gasto total.</li>
+      </ul>
+      <p class="int-note"><b>Pago em moeda estrangeira?</b> Some câmbio e tributos sobre importação de serviço ao valor da fatura. Essa diferença costuma ficar de fora da planilha de quem decidiu, e muda a conclusão.</p>
+    </section>
+
+    <section class="int-blk" id="ss-conta">
+      <h3><span>02</span>A conta honesta, com um exemplo fictício</h3>
+      <p>A comparação certa coloca, dos dois lados, tudo o que se paga. Os números abaixo são <b>inventados e redondos</b>, só para mostrar a estrutura da conta.</p>
+      <div class="table-scroll">
+        <table class="cert">
+          <thead><tr><th>Item mensal</th><th>SaaS</th><th>Self-hosted</th></tr></thead>
+          <tbody>
+            <tr><td>Contrato: US$ 3.000 a R$ 5,00, mais 40% de tributos</td><td>R$ 21.000</td><td>R$ 0</td></tr>
+            <tr><td>Nós sob demanda para os componentes com estado</td><td>R$ 0</td><td>R$ 3.500</td></tr>
+            <tr><td>Nós preemptíveis para os componentes sem estado</td><td>R$ 0</td><td>R$ 1.500</td></tr>
+            <tr><td>Discos, object storage e rede entre zonas</td><td>R$ 0</td><td>R$ 900</td></tr>
+            <tr><td>Pessoas: parte do tempo do time para operar, atualizar e plantão</td><td>R$ 1.000</td><td>R$ 4.000</td></tr>
+            <tr><td><b>Total</b></td><td><b>R$ 22.000</b></td><td><b>R$ 9.900</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ul class="int-req">
+        <li><b>Compare com o uso real, não só com o contrato</b> Se o uso real médio fosse US$ 2.000, o SaaS custaria R$ 14.000 mais pessoas (R$ 15.000), e a diferença cai de R$ 12.100 para R$ 5.100. Esse é o piso do ganho, caso o contrato fosse renegociado para baixo. Apresente os dois cenários.</li>
+        <li><b>Pessoas entram na conta</b> Self-hosted não é de graça: é custo que sai da fatura do fornecedor e vai para o tempo do time. Se ninguém tem tempo para operar, a economia é ilusória.</li>
+        <li><b>Custo de transição</b> Semanas de envio duplo, nós a mais durante a migração, horas de plantão. É pago uma vez, mas precisa aparecer.</li>
+        <li><b>O que o fornecedor descartava volta</b> Se o SaaS descartava ou agregava dado automaticamente, o backend próprio passa a receber tudo até os filtros serem refeitos no Collector. Ponha um pior caso na conta.</li>
+      </ul>
+    </section>
+
+    <section class="int-blk" id="ss-criterio">
+      <h3><span>03</span>Critérios de alocação por serviço</h3>
+      <div class="table-scroll">
+        <table class="cert">
+          <thead><tr><th>Situação</th><th>Tende a</th><th>Por quê</th></tr></thead>
+          <tbody>
+            <tr><td>Volume de ingestão alto (logs de proxy, traces de alto tráfego)</td><td>Self-hosted</td><td>É onde o preço por GB e por série mais pesa</td></tr>
+            <tr><td>Serviço importante com ingestão pequena</td><td>Tanto faz</td><td>Decida pela simplicidade: um lugar só para consultar</td></tr>
+            <tr><td>Depende de recurso exclusivo do fornecedor (detecção por ML, assistente, SLO pronto, sintéticos globais)</td><td>SaaS</td><td>Recriar custa mais que o volume</td></tr>
+            <tr><td>Time pequeno, sem plantão para a plataforma</td><td>SaaS</td><td>Operar backend com estado exige gente e rotina</td></tr>
+            <tr><td>Exigência de residência de dado ou de controle total sobre a telemetria</td><td>Self-hosted</td><td>O dado não sai do seu ambiente</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>A <b>criticidade</b> do serviço (os tiers que priorizam esforço) não define em que stack ele fica. Critério de stack é volume, dependência de recurso e capacidade de operação.</p>
+    </section>
+
+    <section class="int-blk" id="ss-hibrido">
+      <h3><span>04</span>O modelo híbrido</h3>
+      <ul class="int-req">
+        <li><b>Ingerir no próprio, visualizar no SaaS</b> O Grafana contratado consulta um backend seu por um conector privado (um agente no cluster abre um túnel de saída). Você não paga ingestão de métrica e mantém a interface do fornecedor.</li>
+        <li><b>O risco do híbrido</b> Vira permanente. Duas plataformas, dois custos, duas formas de alertar, e ninguém sabe onde está cada coisa. Se escolher o híbrido, escreva a regra de alocação e reveja a cada renovação.</li>
+        <li><b>O conector é uma porta</b> O token do agente do conector privado dá acesso à rede interna a partir do SaaS. Trate como segredo de produção: cofre, rotação, nunca no Git.</li>
+      </ul>
+    </section>
+
+    <section class="int-blk" id="ss-onde">
+      <h3><span>05</span>Se for self-hosted, onde hospedar</h3>
+      <div class="table-scroll">
+        <table class="cert">
+          <thead><tr><th>Opção</th><th>Quando</th><th>Prós e contras</th></tr></thead>
+          <tbody>
+            <tr><td>Num cluster existente, em node pool dedicado</td><td>Para começar rápido</td><td>Aproveita GitOps, rede e identidade que já existem. Mas a plataforma cai junto com o cluster que deveria observar</td></tr>
+            <tr><td>Cluster dedicado de observabilidade, em projeto ou conta própria</td><td>Quando a plataforma estabilizar</td><td>Isola falhas e separa o custo. Mais uma coisa para operar</td></tr>
+            <tr><td>Prometheus gerenciado do provedor de nuvem só para métricas</td><td>Plano B, ou se o Mimir não compensar</td><td>Sem operar o backend de métricas. Volta a ter custo por amostra</td></tr>
+            <tr><td>Outro backend (VictoriaMetrics, SigNoz, OpenObserve...)</td><td>Projeto à parte, com prova de conceito</td><td>Pode ser mais barato de operar. Reescreve consultas e painéis: nunca no meio de outra migração</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="int-note"><b>Uma mudança grande de cada vez:</b> trocar de backend e sair do fornecedor ao mesmo tempo dobra o risco. Primeiro, um destino estável com a mesma tecnologia; depois, se fizer sentido, a troca de tecnologia.</p>
+    </section>
+
+    <section class="int-blk" id="ss-perde">
+      <h3><span>06</span>O que se perde ao sair do SaaS, e o que substitui</h3>
+      <div class="table-scroll">
+        <table class="cert">
+          <thead><tr><th>Recurso do SaaS</th><th>Substituto aberto ou simples</th></tr></thead>
+          <tbody>
+            <tr><td>SLO pronto, com painel e alerta</td><td>Recording rules com burn rate (<a href="fundamentos.html#sre-pratica">capítulo 01</a>), gerados por ferramentas como Sloth ou Pyrra</td></tr>
+            <tr><td>Checks sintéticos globais</td><td>Blackbox exporter, k6 em CronJob ou o uptime check do provedor de nuvem, sempre de fora do cluster</td></tr>
+            <tr><td>Descarte e agregação automáticos</td><td>Filtros no Collector e relabel no Prometheus (<a href="ingestao.html#ing-onde">capítulo 06</a>)</td></tr>
+            <tr><td>Profiling contínuo</td><td>Grafana Pyroscope self-hosted</td></tr>
+            <tr><td>Assistente de investigação</td><td>O servidor MCP do Grafana ligado a um assistente de IA, com acesso só de leitura</td></tr>
+            <tr><td>Histórico guardado no fornecedor</td><td>Não tem substituto: some no fim do contrato. Exporte a configuração (painéis, regras, checks) e decida, antes, se alguma série histórica precisa ser exportada</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <details class="int-q"><summary>A diretoria pergunta: "e se o Grafana sumir amanhã, quem sente?". Como responder?</summary><div><p>Com uma entrevista curta por time: o que vocês olham todo dia, quais alertas acordam alguém, o que fariam sem isso. A resposta separa o que é crítico (alertas de serviço, painéis de plantão) do que é conveniência (painéis antigos que ninguém abre). O crítico define o mínimo da migração; o resto vira arquivo, importado sob demanda.</p></div></details>
+    </section>
+
+    <nav class="sre-pag" aria-label="Capítulos">
+      <a class="ant" href="ingestao.html"><span>Anterior · 06</span>O que coletar e como medir</a>
+      <a class="prox" href="operacao.html"><span>Próximo · 08</span>Operar a plataforma</a>
+    </nav>
+    <p class="art-meta art-foot">Conteúdo próprio e genérico. Os valores do exemplo são fictícios e servem só para mostrar a estrutura da conta; preços de fornecedores mudam, consulte sempre a tabela oficial. Sentiu falta de algo? Conte na página de <a href="../sugestoes.html">Sugestões</a>.</p>
+  </article>
+</main>
+<footer class="site-foot"><div class="wrap"><p>&copy; 2026 Julio Cataldo. <span class="foot-quote">&ldquo;Dedicado a proteger as fronteiras digitais, atravessar o mundo cyber com resiliência e defender a segurança como pilar do nosso futuro digital.&rdquo;</span></p></div></footer>
+</body>
+</html>

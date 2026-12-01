@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Operar uma plataforma de observabilidade: meta-monitoring, alertas de dado que parou de chegar, runbook de dado sumido, estados de regra, backtest de alertas antes de ativar, GitOps com ArgoCD e os três jeitos de perder telemetria no Kubernetes.">
+<title>Operar a plataforma de observabilidade &middot; SRE Expert Guide</title>
+<!-- seo -->
+<link rel="canonical" href="https://www.juliocataldo.dev/sre/operacao.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Cyber Expert Guide">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Operar a plataforma de observabilidade &middot; SRE Expert Guide">
+<meta property="og:description" content="Operar uma plataforma de observabilidade: meta-monitoring, alertas de dado que parou de chegar, runbook de dado sumido, estados de regra, backtest de alertas antes de ativar, GitOps com ArgoCD e os três jeitos de perder telemetria no Kubernetes.">
+<meta property="og:url" content="https://www.juliocataldo.dev/sre/operacao.html">
+<meta property="og:image" content="https://www.juliocataldo.dev/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cyber Expert Guide: roadmap de cibersegurança em português, por Julio Cataldo">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /seo -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a0a0a'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='17' font-weight='700' text-anchor='middle' fill='%23cf6a24'%3EJC%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../styles.css?v=e8262826">
+<script src="../tema.js?v=733e83a3"></script>
+</head>
+<body>
+<header class="site">
+  <a class="wordmark" href="./">SRE<span>/</span>EXPERT GUIDE</a>
+  <nav aria-label="Seções">
+    <a href="./">Início</a>
+    <a href="fundamentos.html">Fundamentos</a>
+    <a href="arquitetura.html">Arquitetura</a>
+    <details class="nav-group">
+      <summary class="cur">Capítulos</summary>
+      <div class="nav-menu">
+        <a href="fundamentos.html">01 · Fundamentos de SRE</a>
+        <a href="arquitetura.html">02 · Arquitetura de referência</a>
+        <a href="opentelemetry.html">03 · OpenTelemetry na aplicação</a>
+        <a href="collector.html">04 · O Collector a fundo</a>
+        <a href="backends.html">05 · Loki, Tempo e Mimir</a>
+        <a href="ingestao.html">06 · O que coletar e como medir</a>
+        <a href="saas-ou-self-hosted.html">07 · SaaS ou self-hosted</a>
+        <a href="operacao.html" aria-current="page">08 · Operar a plataforma</a>
+        <a href="seguranca.html">09 · Segurança da telemetria</a>
+        <a href="caso-migracao.html">10 · Estudo de caso</a>
+      </div>
+    </details>
+    <a href="caso-migracao.html">Estudo de caso</a>
+    <a href="ferramentas.html">Ferramentas</a>
+    <!-- guias -->
+    <details class="nav-group nav-guias">
+      <summary>Expert Guides</summary>
+      <div class="nav-menu">
+        <a href="../"><b>CYBER<span>/</span>EXPERT GUIDE</b><small>Carreira em segurança: guia, trilhas, ferramentas e radar</small></a>
+        <a href="../devsecops/"><b>DEVSECOPS<span>/</span>EXPERT GUIDE</b><small>Segurança dentro do pipeline, do requisito ao deploy</small></a>
+        <a href="../sre/" aria-current="true"><b>SRE<span>/</span>EXPERT GUIDE</b><small>Você está aqui · Observabilidade e confiabilidade em produção</small></a>
+        <a href="../ia/"><b>IA<span>/</span>EXPERT GUIDE</b><small>Curso de IA e agentes, aula a aula</small></a>
+      </div>
+    </details>
+    <!-- /guias -->
+  </nav>
+</header>
+<main class="wrap">
+<p class="crumb"><a href="./">← SRE Expert Guide</a></p>
+  <article class="sec-g prose int">
+    <p class="eyebrow"><a href="./">SRE</a> · Capítulo 08</p>
+    <h1>Operar a plataforma</h1>
+    <p class="int-lead">Uma plataforma de observabilidade é um sistema de produção como qualquer outro, com uma diferença perigosa: quando ela falha, o resto da empresa fica cego e ninguém é avisado. Este capítulo trata de como monitorá-la, como achar o dado que sumiu e como mudar sem quebrar.</p>
+    <nav class="ancoras" aria-label="Nesta página">
+      <a href="#op-meta">Meta-monitoring</a><a href="#op-sumiu">O dado sumiu</a><a href="#op-alertas">Alertas e backtest</a><a href="#op-gitops">GitOps</a><a href="#op-k8s">Perder dado no Kubernetes</a>
+    </nav>
+
+    <section class="int-blk" id="op-meta">
+      <h3><span>01</span>Meta-monitoring: quem monitora o monitor</h3>
+      <ul class="int-req">
+        <li><b>Fora da própria plataforma</b> As métricas dos backends e dos collectors vão para um destino que não dependa deles: outro Prometheus, outro cluster ou um serviço externo. Se o Mimir cai, o alerta de "Mimir caiu" não pode estar no Mimir.</li>
+        <li><b>Check externo do Grafana</b> Um prober fora do cluster (uptime check do provedor ou um blackbox exporter em outro lugar) chama o endpoint de saúde do Grafana e avisa por outro canal.</li>
+        <li><b>Painéis prontos</b> Os mixins oficiais (<code>mimir-mixin</code>, <code>loki-mixin</code>, <code>tempo-mixin</code>) trazem painéis e regras para os próprios backends. Os charts oficiais já expõem ServiceMonitors.</li>
+        <li><b>Alertas iniciais</b> Ingester fora do ring, falha de flush para o object storage, falha do store-gateway, fila do exporter do Collector acima de 80%, <code>otelcol_exporter_send_failed_*</code> maior que zero por 10 minutos e compactor sem rodar.</li>
+      </ul>
+      <p>O alerta mais valioso de todos é o mais simples: <b>"o dado parou de chegar"</b>. Uma regra por cluster e por sinal, que dispara quando não há amostra nova há alguns minutos.</p>
+      <div class="int-code">
+        <p class="int-code-t">parou de chegar · uma regra por sinal <span>PromQL e LogQL</span></p>
+        <pre><code># métricas: algum cluster sumiu do remote_write?
+absent_over_time(up{cluster="prd-a"}[10m])
+
+# traces: o cluster parou de gerar span metrics?
+sum(rate(traces_spanmetrics_calls_total{cluster="prd-a"}[10m])) == 0
+
+# logs (regra no ruler do Loki): nenhuma linha do cluster em 10 minutos
+sum(count_over_time({cluster="prd-a"}[10m])) &lt; 1</code></pre>
+      </div>
+      <p class="int-note">A consulta de logs acima não dispara quando não sobra série nenhuma (o resultado fica vazio, em vez de zero). Para o caso de silêncio total, configure o estado "sem dados" da regra como alerta.</p>
+    </section>
+
+    <section class="int-blk" id="op-sumiu">
+      <h3><span>02</span>Runbook: "o dado do serviço X sumiu"</h3>
+      <ol class="int-req">
+        <li><b>1 · Lugar certo?</b> Você está no Grafana e no datasource certos (produção ou homologação)? Com mais de uma instância, essa é a causa mais comum.</li>
+        <li><b>2 · Nome certo?</b> <code>count by (service) (traces_spanmetrics_calls_total{service=~".*x.*"})</code>. Pode ter havido troca de nome num deploy.</li>
+        <li><b>3 · A aplicação emite?</b> <code>env | grep OTEL</code> no pod. Protocolo e porta batem (4317 gRPC, 4318 HTTP)?</li>
+        <li><b>4 · O Collector recebe?</b> Log do collector do sinal e <code>otelcol_receiver_accepted_*</code>.</li>
+        <li><b>5 · O Collector descarta?</b> <code>filter</code>, <code>tail_sampling</code>, <code>otelcol_processor_dropped_*</code>, <code>memory_limiter</code> recusando.</li>
+        <li><b>6 · O exporter falha?</b> 401 (credencial), 429 (limite do backend), timeout (rede). <code>otelcol_exporter_send_failed_*</code>.</li>
+        <li><b>7 · O backend recusa?</b> Logs do distributor e do ingester: limite de séries, de taxa, de tamanho de linha.</li>
+        <li><b>8 · A consulta falha?</b> Blocos antigos ilegíveis no store-gateway, timeout no query-frontend, 502 no gateway.</li>
+      </ol>
+    </section>
+
+    <section class="int-blk" id="op-alertas">
+      <h3><span>03</span>Alertas: estados, fadiga e backtest</h3>
+      <div class="table-scroll">
+        <table class="cert">
+          <thead><tr><th>Estado</th><th>Significado</th><th>Cuidado</th></tr></thead>
+          <tbody>
+            <tr><td>Normal</td><td>Condição falsa</td><td>Uma regra que nunca sai daqui pode ter filtro que não casa</td></tr>
+            <tr><td>Pending</td><td>Verdadeira, aguardando o período <code>for</code></td><td>Período curto demais vira ruído</td></tr>
+            <tr><td>Firing</td><td>Verdadeira por tempo suficiente: notifica</td><td>Firing contínuo por dias não é incidente: é limite nunca calibrado</td></tr>
+            <tr><td>No data</td><td>A consulta não retornou série</td><td>Serviço morto, troca de nome ou label mudado. Decida se é alerta</td></tr>
+            <tr><td>Error</td><td>A consulta falhou</td><td>Datasource fora ou timeout: é problema da plataforma</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p><b>Backtest antes de ativar.</b> Toda regra nova, ou copiada de outra plataforma, entra pausada. Rode a expressão sobre os últimos 7 ou 14 dias, conte quantas vezes ela teria disparado e compare com o que de fato aconteceu. Só ativa se os disparos forem reais.</p>
+      <ul class="int-req">
+        <li><b>O que o backtest pega</b> Regra que dispara demais (o p99 de um serviço com pouco tráfego oscila o dia inteiro), regra que nunca dispararia (filtro que não casa no datasource novo) e regra "crítica" sem dado nenhum.</li>
+        <li><b>Exemplo fictício</b> Um alerta "p99 acima de 5 s" teria disparado 150 vezes em uma semana. Reescrito como "mais de 5% das requisições acima de 5 s em 15 minutos, com no mínimo 20 requisições", caiu para 4 disparos, todos reais.</li>
+        <li><b>Painel sem "No data"</b> Em painéis de erro, <code>(...) or (sum(rate(...)) * 0)</code> mostra zero em vez de vazio, e um zero verdadeiro deixa de parecer falha.</li>
+        <li><b>Alerting em alta disponibilidade</b> Várias réplicas do Grafana sem o cluster de alerting configurado notificam em duplicidade. Configure os peers antes de ativar regras.</li>
+      </ul>
+    </section>
+
+    <section class="int-blk" id="op-gitops">
+      <h3><span>04</span>GitOps para a plataforma</h3>
+      <p>Collectors, backends e o próprio Grafana chegam ao cluster por GitOps. Um padrão que funciona bem com ArgoCD:</p>
+      <div class="int-code">
+        <p class="int-code-t">infra/observability/ <span>repositório GitOps de um cluster</span></p>
+        <pre><code>infra/observability/
+├── collectors.yaml          # ApplicationSet: gera collector-log, -metric e -trace a partir de um chart
+├── collector-log/
+│   ├── production/values.yaml
+│   └── homologation/values.yaml
+├── collector-metric/...
+├── collector-trace/...
+├── kube-prometheus-stack/   # Prometheus local com remote_write para o Mimir
+└── secrets.yaml             # ExternalSecret: credenciais vêm do cofre, nunca do Git</code></pre>
+      </div>
+      <ul class="int-req">
+        <li><b>"Synced" não quer dizer "com o seu merge"</b> Com mais de uma fonte (chart de um repositório, values de outro), o ArgoCD mostra uma revisão por fonte. Confira se a revisão dos values é o commit do seu merge antes de começar a validar.</li>
+        <li><b>Polling</b> Sem webhook, o ArgoCD consulta o repositório a cada ~3 minutos. Entre o merge e a aplicação há minutos em que o app aparece "Synced" com a versão antiga. Leia o gate a partir do sync, não do merge.</li>
+        <li><b>Diff falso</b> Campos preenchidos pelo cluster aparecem como diferença eterna (OutOfSync). <code>ServerSideDiff</code> e regras de ignore resolvem sem esconder diferença real.</li>
+        <li><b>Rótulos do namespace</b> Se dois apps gerenciam o mesmo namespace com rótulos diferentes, um sync apaga o rótulo do outro, e uma NetworkPolicy baseada nele pode derrubar o tráfego. Um dono por recurso.</li>
+        <li><b>Rollback</b> <code>git revert</code> e sync. Rollback pela interface do ArgoCD só em emergência, e registrado depois em PR.</li>
+      </ul>
+    </section>
+
+    <section class="int-blk" id="op-k8s">
+      <h3><span>05</span>Três jeitos de perder telemetria no Kubernetes sem nenhum erro</h3>
+      <ul class="int-req">
+        <li><b>Request muito abaixo do uso</b> O scheduler empilha pods pelos requests. Quando a memória real do nó acaba, o kubelet despeja primeiro quem mais excede o próprio request. Um cache ou ingester com request de fantasia é sempre o primeiro a sair.</li>
+        <li><b>Nó preemptível</b> A preempção tira o nó com aviso curto; os pods vão para os nós que sobram e empurram o próximo despejo. Componente com estado ou cache grande precisa de nó sob demanda, request realista e PodDisruptionBudget (<a href="backends.html#bk-estado">capítulo 05</a>).</li>
+        <li><b>DaemonSet de coleta sem prioridade</b> Num nó cheio, o pod do agent de logs fica Pending e os logs daquele nó simplesmente não existem. Acontece também no rollout: com <code>maxSurge: 0</code>, o pod antigo sai antes do novo entrar, e se outro pod ocupar a vaga nesse intervalo, o novo não cabe mais. <code>priorityClassName</code> alta (que permite desalojar pods menos importantes) e request explícito resolvem.</li>
+      </ul>
+      <p class="int-note"><b>Ambiente que dorme à noite:</b> clusters de homologação que reduzem nós de madrugada deixam o Prometheus em Pending se ele não puder voltar sozinho. A prova de que a configuração está certa é o Prometheus de pé na manhã seguinte, sem ninguém mexer.</p>
+      <details class="int-q"><summary>Um alerta de taxa de requisições entrou em "No data" logo depois de um deploy. Primeira hipótese?</summary><div><p>Troca de nome: o <code>service.name</code> ou um label mudou no deploy, e a regra procura a série antiga. Confira <code>count by (service) (traces_spanmetrics_calls_total)</code> antes e depois do horário do deploy. Por isso o nome do serviço deve vir de uma fonte única, e não de cada aplicação.</p></div></details>
+    </section>
+
+    <nav class="sre-pag" aria-label="Capítulos">
+      <a class="ant" href="saas-ou-self-hosted.html"><span>Anterior · 07</span>SaaS ou self-hosted</a>
+      <a class="prox" href="seguranca.html"><span>Próximo · 09</span>Segurança da telemetria</a>
+    </nav>
+    <p class="art-meta art-foot">Conteúdo próprio, genérico e com exemplos fictícios, com base na documentação do Grafana, do Prometheus, do ArgoCD e do Kubernetes. Sentiu falta de algo? Conte na página de <a href="../sugestoes.html">Sugestões</a>.</p>
+  </article>
+</main>
+<footer class="site-foot"><div class="wrap"><p>&copy; 2026 Julio Cataldo. <span class="foot-quote">&ldquo;Dedicado a proteger as fronteiras digitais, atravessar o mundo cyber com resiliência e defender a segurança como pilar do nosso futuro digital.&rdquo;</span></p></div></footer>
+</body>
+</html>

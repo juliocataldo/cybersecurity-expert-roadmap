@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="O que coletar e como medir a ingestão de observabilidade: árvore de decisão para descartar, enriquecer, promover a label, fazer parse, redigir e amostrar, coleta de logs com filelog e medição na origem, no Collector, no backend e no consumo.">
+<title>O que coletar e como medir a ingestão &middot; SRE Expert Guide</title>
+<!-- seo -->
+<link rel="canonical" href="https://www.juliocataldo.dev/sre/ingestao.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Cyber Expert Guide">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="O que coletar e como medir a ingestão &middot; SRE Expert Guide">
+<meta property="og:description" content="O que coletar e como medir a ingestão de observabilidade: árvore de decisão para descartar, enriquecer, promover a label, fazer parse, redigir e amostrar, coleta de logs com filelog e medição na origem, no Collector, no backend e no consumo.">
+<meta property="og:url" content="https://www.juliocataldo.dev/sre/ingestao.html">
+<meta property="og:image" content="https://www.juliocataldo.dev/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cyber Expert Guide: roadmap de cibersegurança em português, por Julio Cataldo">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /seo -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a0a0a'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='17' font-weight='700' text-anchor='middle' fill='%23cf6a24'%3EJC%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../styles.css?v=e8262826">
+<script src="../tema.js?v=733e83a3"></script>
+</head>
+<body>
+<header class="site">
+  <a class="wordmark" href="./">SRE<span>/</span>EXPERT GUIDE</a>
+  <nav aria-label="Seções">
+    <a href="./">Início</a>
+    <a href="fundamentos.html">Fundamentos</a>
+    <a href="arquitetura.html">Arquitetura</a>
+    <details class="nav-group">
+      <summary class="cur">Capítulos</summary>
+      <div class="nav-menu">
+        <a href="fundamentos.html">01 · Fundamentos de SRE</a>
+        <a href="arquitetura.html">02 · Arquitetura de referência</a>
+        <a href="opentelemetry.html">03 · OpenTelemetry na aplicação</a>
+        <a href="collector.html">04 · O Collector a fundo</a>
+        <a href="backends.html">05 · Loki, Tempo e Mimir</a>
+        <a href="ingestao.html" aria-current="page">06 · O que coletar e como medir</a>
+        <a href="saas-ou-self-hosted.html">07 · SaaS ou self-hosted</a>
+        <a href="operacao.html">08 · Operar a plataforma</a>
+        <a href="seguranca.html">09 · Segurança da telemetria</a>
+        <a href="caso-migracao.html">10 · Estudo de caso</a>
+      </div>
+    </details>
+    <a href="caso-migracao.html">Estudo de caso</a>
+    <a href="ferramentas.html">Ferramentas</a>
+    <!-- guias -->
+    <details class="nav-group nav-guias">
+      <summary>Expert Guides</summary>
+      <div class="nav-menu">
+        <a href="../"><b>CYBER<span>/</span>EXPERT GUIDE</b><small>Carreira em segurança: guia, trilhas, ferramentas e radar</small></a>
+        <a href="../devsecops/"><b>DEVSECOPS<span>/</span>EXPERT GUIDE</b><small>Segurança dentro do pipeline, do requisito ao deploy</small></a>
+        <a href="../sre/" aria-current="true"><b>SRE<span>/</span>EXPERT GUIDE</b><small>Você está aqui · Observabilidade e confiabilidade em produção</small></a>
+        <a href="../ia/"><b>IA<span>/</span>EXPERT GUIDE</b><small>Curso de IA e agentes, aula a aula</small></a>
+      </div>
+    </details>
+    <!-- /guias -->
+  </nav>
+</header>
+<main class="wrap">
+<p class="crumb"><a href="./">← SRE Expert Guide</a></p>
+  <article class="sec-g prose int">
+    <p class="eyebrow"><a href="./">SRE</a> · Capítulo 06</p>
+    <h1>O que coletar e como medir</h1>
+    <p class="int-lead">Observabilidade não é guardar tudo. É guardar o que ajuda a diagnosticar, com o contexto certo e sem dado pessoal, pelo tempo necessário. Este capítulo dá um critério repetível para cada dado que entra e uma forma de provar, com números, quanto está entrando e onde está sendo perdido.</p>
+    <nav class="ancoras" aria-label="Nesta página">
+      <a href="#ing-arvore">Árvore de decisão</a><a href="#ing-filelog">Coleta de logs do nó</a><a href="#ing-onde">Onde cortar</a><a href="#ing-medir">Medir em 4 camadas</a><a href="#ing-ler">Ler os números</a>
+    </nav>
+
+    <section class="int-blk" id="ing-arvore">
+      <h3><span>01</span>Uma árvore de decisão para cada dado</h3>
+      <ol class="int-req">
+        <li><b>1 · Ajuda a diagnosticar algo?</b> Se não, descarte no <code>filter</code>: health checks, probes de readiness, mensagens "Healthy", logs de acesso 2xx de proxy, ruído de ferramentas de operação.</li>
+        <li><b>2 · Tem campos volumosos e inúteis?</b> Reduza com <code>transform</code>: argumentos de processo, descrição do sistema operacional, cabeçalhos repetidos.</li>
+        <li><b>3 · Falta contexto para filtrar depois?</b> Enriqueça com <code>k8sattributes</code> e <code>resource</code>: cluster, namespace, deployment, versão.</li>
+        <li><b>4 · Vou filtrar sempre por esse campo, e ele tem poucos valores?</b> Promova a label (Loki) ou a dimensão (Mimir). Se tem muitos valores, deixe como structured metadata ou no corpo.</li>
+        <li><b>5 · O formato bruto impede o uso?</b> Só então faça parse na ingestão (formato do runtime de contêiner, timestamp, metadados do caminho do arquivo). O resto fica para a consulta: schema-on-read.</li>
+        <li><b>6 · Tem dado pessoal ou segredo?</b> Redija antes de sair do cluster. Não é opcional: é LGPD (<a href="seguranca.html#seg-redacao">capítulo 09</a>).</li>
+        <li><b>7 · É trace?</b> Amostre: 100% dos erros, dos lentos e dos 4xx e 5xx, uma fração do saudável, com o RED calculado antes (<a href="collector.html#col-tail">capítulo 04</a>).</li>
+      </ol>
+      <details class="int-q"><summary>Por que não fazer parse de tudo na ingestão, já que fica mais fácil consultar?</summary><div><p>Parse na ingestão custa CPU em todo registro, para sempre, e congela o formato: quando o log muda, o parser quebra em silêncio. No Loki, o parse na consulta (<code>| json</code>, <code>| pattern</code>) custa só quando alguém pergunta. A exceção é o que precisa virar label ou ser filtrado e redigido antes de sair.</p></div></details>
+    </section>
+
+    <section class="int-blk" id="ing-filelog">
+      <h3><span>02</span>Coleta de logs do nó com filelog</h3>
+      <p>Aplicações que não falam OTLP escrevem no stdout, e o runtime de contêiner grava em <code>/var/log/pods</code> no nó. Um agent em DaemonSet lê esses arquivos e tira do próprio caminho o namespace, o pod e o contêiner.</p>
+      <div class="int-code">
+        <p class="int-code-t">agent filelog · esquemático <span>OpenTelemetry Collector</span></p>
+        <pre><code>receivers:
+  filelog:
+    include: [ /var/log/pods/*/*/*.log ]
+    exclude: [ /var/log/pods/observability_*/*/*.log ]   # não colete o próprio coletor
+    start_at: end
+    operators:
+      - type: container          # entende os formatos docker, CRI-O e containerd
+      - type: regex_parser       # metadados a partir do caminho do arquivo
+        parse_from: attributes["log.file.path"]
+        regex: '^/var/log/pods/(?P&lt;namespace&gt;[^_]+)_(?P&lt;pod&gt;[^_]+)_(?P&lt;uid&gt;[^/]+)/(?P&lt;container&gt;[^/]+)/(?P&lt;restart&gt;\d+)\.log$'
+processors:
+  resource/cluster:
+    attributes:
+      - { key: cluster, value: prd-a, action: upsert }</code></pre>
+      </div>
+      <ul class="int-req">
+        <li><b>Lista explícita ou curinga?</b> Uma lista explícita de namespaces controla o volume, mas um namespace novo não é coletado e ninguém percebe até precisar do log. Prefira o curinga com exclusões, e corte o ruído no <code>filter</code>.</li>
+        <li><b>Nome truncado</b> O nome do pod no caminho pode vir cortado em nomes longos. Teste a expressão regular com nomes reais do cluster: registro que não casa entra sem metadados e fica impossível de filtrar.</li>
+        <li><b>Prioridade do DaemonSet</b> Num nó cheio, um agent sem <code>priorityClassName</code> e sem request realista fica Pending, e os logs daquele nó simplesmente não existem (<a href="operacao.html#op-k8s">capítulo 08</a>).</li>
+      </ul>
+    </section>
+
+    <section class="int-blk" id="ing-onde">
+      <h3><span>03</span>Onde cortar: na origem, não no fornecedor</h3>
+      <p>Ferramentas de SaaS oferecem descarte e agregação automáticos do lado delas (as "adaptive" de logs, métricas e traces, por exemplo). Ajudam, mas o dado já viajou, já passou pelo Collector e já pesou na rede.</p>
+      <ul class="int-req">
+        <li><b>No Collector, via GitOps</b> É definitivo, revisado em PR e economiza CPU, rede e qualquer backend, próprio ou contratado.</li>
+        <li><b>No fornecedor</b> É paliativo ou rede de segurança. E some no dia em que você trocar de fornecedor: tudo o que ele descartava volta a chegar. Numa migração, refaça esses filtros no Collector <b>antes</b> do corte.</li>
+        <li><b>Na aplicação</b> O melhor corte de todos é o log que nunca foi escrito. Níveis com critério e nada de log de depuração ligado em produção.</li>
+      </ul>
+    </section>
+
+    <section class="int-blk" id="ing-medir">
+      <h3><span>04</span>Medir a ingestão em quatro camadas</h3>
+      <p>Quando alguém pergunta "quanto estamos ingerindo?" ou "o dado do serviço X sumiu", a resposta sai de quatro pontos, nesta ordem:</p>
+      <div class="table-scroll">
+        <table class="cert">
+          <thead><tr><th>Camada</th><th>Pergunta</th><th>Onde olhar</th></tr></thead>
+          <tbody>
+            <tr><td><b>1 · Origem</b></td><td>A aplicação emite? Para o endereço certo, com o nome certo?</td><td>Variáveis <code>OTEL_*</code> no pod, log do SDK</td></tr>
+            <tr><td><b>2 · Collector</b></td><td>Entrou, saiu, foi descartado, falhou?</td><td>Métricas internas na porta 8888</td></tr>
+            <tr><td><b>3 · Backend</b></td><td>Quanto chegou e quanto foi recusado por limite?</td><td>Métricas dos distributors (ou o painel de uso do SaaS)</td></tr>
+            <tr><td><b>4 · Consumo</b></td><td>Alguém usa? Em painel, alerta ou consulta?</td><td>Uso de métricas por painéis e regras, logs de consulta</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="int-code">
+        <p class="int-code-t">métricas internas do Collector <span>PromQL</span></p>
+        <pre><code># o nome pode ganhar o sufixo _total, conforme a versão do Collector
+sum by (receiver)  (rate(otelcol_receiver_accepted_log_records[5m]))     # entrou
+sum by (receiver)  (rate(otelcol_receiver_refused_log_records[5m]))      # recusado (memory_limiter)
+sum by (processor) (rate(otelcol_processor_dropped_log_records[5m]))     # descartado no caminho
+sum by (exporter)  (rate(otelcol_exporter_sent_log_records[5m]))         # saiu
+sum by (exporter)  (rate(otelcol_exporter_send_failed_log_records[5m]))  # falhou (401, 429, timeout)
+max by (exporter)  (otelcol_exporter_queue_size / otelcol_exporter_queue_capacity)  # fila enchendo</code></pre>
+      </div>
+      <div class="int-code">
+        <p class="int-code-t">o que chega aos backends <span>PromQL</span></p>
+        <pre><code>sum(rate(loki_distributor_bytes_received_total[5m]))      # Loki, bytes por segundo
+sum(rate(cortex_distributor_received_samples_total[5m]))  # Mimir (ainda com o prefixo cortex_)
+sum(cortex_ingester_memory_series)                        # séries ativas em memória
+sum(rate(tempo_distributor_spans_received_total[5m]))     # Tempo, spans por segundo</code></pre>
+      </div>
+      <p class="int-note"><b>Essas métricas precisam ir para algum lugar.</b> Um Collector cujas métricas internas só vão para o exporter <code>debug</code> não permite saber se ele está perdendo dado. Raspe todos os collectors e todos os backends, e mande para um destino que não dependa deles (<a href="operacao.html#op-meta">capítulo 08</a>).</p>
+    </section>
+
+    <section class="int-blk" id="ing-ler">
+      <h3><span>05</span>Ler os números sem se enganar</h3>
+      <ul class="int-req">
+        <li><b>Os números diferem, e é normal</b> A origem conta antes do filtro, o Collector depois, o backend em bytes comprimidos ou não. Explique a diferença entre camadas antes de concluir que algo sumiu.</li>
+        <li><b>Volume por quem gera</b> <code>bytes_over_time</code> por namespace no Loki, <code>rate()</code> por serviço no TraceQL e <code>scrape_samples_post_metric_relabeling</code> por alvo no Prometheus mostram onde está o grosso. Quase sempre poucos emissores (proxy, ferramenta de operação, um serviço verborrágico) somam boa parte do total.</li>
+        <li><b>O alvo existe?</b> "Zero recusas em 12 horas" num cluster de homologação desligado à noite não é medição. Confirme que havia tráfego no período lido.</li>
+        <li><b>Paridade não é saúde</b> Dois destinos mostrando o mesmo volume podem estar perdendo o mesmo tanto. Compare com a origem, não só entre eles.</li>
+      </ul>
+      <details class="int-q"><summary>Os logs de acesso de um proxy somam um quarto do volume de logs. O que fazer?</summary><div><p>Medir quanto é 2xx e 3xx (<code>| pattern</code> e <code>count_over_time</code> por status), confirmar com quem usa se os acessos bem-sucedidos são consultados, e então descartar ou amostrar os 2xx e 3xx no Collector, mantendo 100% dos 4xx e 5xx. Se a taxa de requisições do proxy importa, ela pode virar métrica antes do descarte: muito mais barata que o log.</p></div></details>
+    </section>
+
+    <nav class="sre-pag" aria-label="Capítulos">
+      <a class="ant" href="backends.html"><span>Anterior · 05</span>Loki, Tempo e Mimir</a>
+      <a class="prox" href="saas-ou-self-hosted.html"><span>Próximo · 07</span>SaaS ou self-hosted</a>
+    </nav>
+    <p class="art-meta art-foot">Conteúdo próprio, genérico e com exemplos fictícios, com base na documentação do OpenTelemetry Collector e do Grafana Loki, Tempo e Mimir. Sentiu falta de algo? Conte na página de <a href="../sugestoes.html">Sugestões</a>.</p>
+  </article>
+</main>
+<footer class="site-foot"><div class="wrap"><p>&copy; 2026 Julio Cataldo. <span class="foot-quote">&ldquo;Dedicado a proteger as fronteiras digitais, atravessar o mundo cyber com resiliência e defender a segurança como pilar do nosso futuro digital.&rdquo;</span></p></div></footer>
+</body>
+</html>

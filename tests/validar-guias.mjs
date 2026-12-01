@@ -1,4 +1,4 @@
-// Menu Guias: toda página com o cabeçalho do site tem exatamente um menu, em dia, marcando o guia certo, e os links
+// Menu Expert Guides: toda página com o cabeçalho do site tem exatamente um menu, em dia, marcando o guia certo, e os links
 // dele apontam para os três guias. O menu entra pelo aplicarSeo() (validar-seo confere que os geradores o chamam).
 // Se falhar: node tools/seo.mjs
 // Uso: node tests/validar-guias.mjs

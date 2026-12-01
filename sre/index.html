@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="SRE e observabilidade em português, do SLO à plataforma: OpenTelemetry, Collector, Loki, Tempo e Mimir, SaaS ou self-hosted, operação, segurança da telemetria e um estudo de caso de migração em 7 dias.">
+<title>SRE Expert Guide</title>
+<!-- seo -->
+<link rel="canonical" href="https://www.juliocataldo.dev/sre/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Cyber Expert Guide">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="SRE Expert Guide">
+<meta property="og:description" content="SRE e observabilidade em português, do SLO à plataforma: OpenTelemetry, Collector, Loki, Tempo e Mimir, SaaS ou self-hosted, operação, segurança da telemetria e um estudo de caso de migração em 7 dias.">
+<meta property="og:url" content="https://www.juliocataldo.dev/sre/">
+<meta property="og:image" content="https://www.juliocataldo.dev/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cyber Expert Guide: roadmap de cibersegurança em português, por Julio Cataldo">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /seo -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a0a0a'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='17' font-weight='700' text-anchor='middle' fill='%23cf6a24'%3EJC%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../styles.css?v=e8262826">
+<script src="../tema.js?v=733e83a3"></script>
+</head>
+<body>
+<header class="site">
+  <a class="wordmark" href="./">SRE<span>/</span>EXPERT GUIDE</a>
+  <nav aria-label="Seções">
+    <a href="./" aria-current="page">Início</a>
+    <a href="fundamentos.html">Fundamentos</a>
+    <a href="arquitetura.html">Arquitetura</a>
+    <details class="nav-group">
+      <summary>Capítulos</summary>
+      <div class="nav-menu">
+        <a href="fundamentos.html">01 · Fundamentos de SRE</a>
+        <a href="arquitetura.html">02 · Arquitetura de referência</a>
+        <a href="opentelemetry.html">03 · OpenTelemetry na aplicação</a>
+        <a href="collector.html">04 · O Collector a fundo</a>
+        <a href="backends.html">05 · Loki, Tempo e Mimir</a>
+        <a href="ingestao.html">06 · O que coletar e como medir</a>
+        <a href="saas-ou-self-hosted.html">07 · SaaS ou self-hosted</a>
+        <a href="operacao.html">08 · Operar a plataforma</a>
+        <a href="seguranca.html">09 · Segurança da telemetria</a>
+        <a href="caso-migracao.html">10 · Estudo de caso</a>
+      </div>
+    </details>
+    <a href="caso-migracao.html">Estudo de caso</a>
+    <a href="ferramentas.html">Ferramentas</a>
+    <!-- guias -->
+    <details class="nav-group nav-guias">
+      <summary>Expert Guides</summary>
+      <div class="nav-menu">
+        <a href="../"><b>CYBER<span>/</span>EXPERT GUIDE</b><small>Carreira em segurança: guia, trilhas, ferramentas e radar</small></a>
+        <a href="../devsecops/"><b>DEVSECOPS<span>/</span>EXPERT GUIDE</b><small>Segurança dentro do pipeline, do requisito ao deploy</small></a>
+        <a href="../sre/" aria-current="true"><b>SRE<span>/</span>EXPERT GUIDE</b><small>Você está aqui · Observabilidade e confiabilidade em produção</small></a>
+        <a href="../ia/"><b>IA<span>/</span>EXPERT GUIDE</b><small>Curso de IA e agentes, aula a aula</small></a>
+      </div>
+    </details>
+    <!-- /guias -->
+  </nav>
+</header>
+<main class="wrap">
+  <section class="hero hero-tech">
+    <div class="hero-main">
+      <p class="eyebrow mono">// sre-expert-guide</p>
+      <h1>Confiável na medida certa.<br>Observável de ponta a ponta.</h1>
+      <p class="lead">SRE é garantir que o software continue de pé em produção, e observabilidade é o que permite enxergar por quê, quando não está. Aqui você vai do SLO à plataforma inteira: OpenTelemetry, Collector, Loki, Tempo e Mimir, a decisão entre SaaS e self-hosted, como operar e proteger a telemetria, e um estudo de caso de migração em 7 dias. Em português e escrito do zero.</p>
+      <a class="byline" href="../sobre.html"><img src="../assets/julio-mini.webp" width="44" height="44" alt=""><div><b>Por Julio Cataldo</b><span>Head de Segurança, DevOps e SRE · Instrutor universitário</span></div></a>
+      <div class="cta">
+        <a class="btn" href="fundamentos.html">Começar pelos fundamentos</a>
+        <a class="btn sec" href="arquitetura.html">Ver a arquitetura</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>10</b><span>capítulos</span></div>
+        <div class="stat"><b>13</b><span>ferramentas</span></div>
+        <div class="stat"><b>4</b><span>labs</span></div>
+        <div class="stat"><b>1</b><span>estudo de caso</span></div>
+      </div>
+    </div>
+    <aside class="term" aria-hidden="true">
+      <div class="term-bar"><span></span><span></span><span></span></div>
+      <pre class="term-body"><span class="term-p">sre@plantao</span>:<span class="term-d">~</span>$ slo status checkout
+<span class="term-o">[ok]   99,95% · error budget 58%</span>
+<span class="term-p">sre@plantao</span>:<span class="term-d">~</span>$ chegada --cluster prd-a
+<span class="term-o">[ok]   logs     última linha há 4 s</span>
+<span class="term-o">[ok]   métricas última amostra há 15 s</span>
+<span class="term-o">[warn] traces   fila do exporter em 72%</span>
+<span class="term-p">sre@plantao</span>:<span class="term-d">~</span>$ kubectl -n observability scale deploy/collector-trace --replicas=4
+<span class="term-o">[ok]   fila em 18%</span>
+<span class="term-p">sre@plantao</span>:<span class="term-d">~</span>$ <span class="cursor">&#9608;</span></pre>
+    </aside>
+  </section>
+
+  <section class="sec-g" id="capitulos">
+    <div class="sec-h"><h2>A trilha, capítulo a capítulo</h2></div>
+    <p class="sec-intro">Na ordem em que um time costuma precisar: a linguagem comum, o desenho, cada camada da plataforma, as decisões de custo e operação, a segurança e, no fim, tudo junto num estudo de caso.</p>
+    <div class="cards">
+      <a class="card" href="fundamentos.html"><span class="k">Capítulo 01</span><h3>Fundamentos de SRE</h3><p>SLI, SLO e error budget, burn rate, sinais, RED, USE e saturação, incidentes e postmortem.</p><span class="go">Abrir →</span></a>
+      <a class="card" href="arquitetura.html"><span class="k">Capítulo 02</span><h3>Arquitetura de referência</h3><p>Instrumentação, coleta por sinal, armazenamento e consulta num diagrama animado, e a fronteira com o Sentry.</p><span class="go">Abrir →</span></a>
+      <a class="card" href="opentelemetry.html"><span class="k">Capítulo 03</span><h3>OpenTelemetry na aplicação</h3><p>SDK, auto-instrumentação, Operator, portas, semantic conventions, propagação e os erros mais comuns.</p><span class="go">Abrir →</span></a>
+      <a class="card" href="collector.html"><span class="k">Capítulo 04</span><h3>O Collector a fundo</h3><p>Pipelines, ordem dos processors, OTTL, tail sampling com o RED antes e as armadilhas do Helm chart.</p><span class="go">Abrir →</span></a>
+      <a class="card" href="backends.html"><span class="k">Capítulo 05</span><h3>Loki, Tempo e Mimir</h3><p>Labels, LogQL, TraceQL, span metrics, cardinalidade, retenção e onde rodar o que guarda estado.</p><span class="go">Abrir →</span></a>
+      <a class="card" href="ingestao.html"><span class="k">Capítulo 06</span><h3>O que coletar e como medir</h3><p>Árvore de decisão para cada dado, coleta de logs do nó e medição em quatro camadas.</p><span class="go">Abrir →</span></a>
+      <a class="card" href="saas-ou-self-hosted.html"><span class="k">Capítulo 07</span><h3>SaaS ou self-hosted</h3><p>Como o SaaS cobra, a conta honesta com pessoas e tributos, critérios, híbrido e o que se perde.</p><span class="go">Abrir →</span></a>
+      <a class="card" href="operacao.html"><span class="k">Capítulo 08</span><h3>Operar a plataforma</h3><p>Meta-monitoring, alertas de "parou de chegar", runbook, backtest de alertas, GitOps e Kubernetes.</p><span class="go">Abrir →</span></a>
+      <a class="card" href="seguranca.html"><span class="k">Capítulo 09</span><h3>Segurança da telemetria</h3><p>Riscos comuns, redação de dados pessoais no Collector, controles, app do cliente e LGPD.</p><span class="go">Abrir →</span></a>
+      <a class="card" href="caso-migracao.html"><span class="k">Capítulo 10</span><h3>Estudo de caso: 7 dias</h3><p>Uma empresa fictícia sai de um SaaS para a pilha própria, com gates, reversão e as lições de cada parada.</p><span class="go">Abrir →</span></a>
+    </div>
+  </section>
+
+  <section class="sec-g" id="explore">
+    <div class="sec-h"><h2>Por onde você quer ir?</h2></div>
+    <p class="sec-intro">Três caminhos, conforme o que você precisa agora.</p>
+    <div class="journeys">
+      <div class="journey">
+        <span class="j-step">Entender</span>
+        <h3>Quero a base</h3>
+        <p>O vocabulário de SRE e como as peças de uma plataforma se encaixam.</p>
+        <ol>
+          <li><a href="fundamentos.html"><div><b>Fundamentos</b><span>SLO, error budget e os sinais.</span></div></a></li>
+          <li><a href="arquitetura.html"><div><b>Arquitetura</b><span>As quatro camadas num diagrama.</span></div></a></li>
+          <li><a href="opentelemetry.html"><div><b>OpenTelemetry</b><span>Como a telemetria nasce na aplicação.</span></div></a></li>
+        </ol>
+      </div>
+      <div class="journey">
+        <span class="j-step">Construir</span>
+        <h3>Quero montar a plataforma</h3>
+        <p>Da coleta ao armazenamento, com as decisões que mais pesam.</p>
+        <ol>
+          <li><a href="collector.html"><div><b>O Collector</b><span>Pipelines, OTTL e amostragem.</span></div></a></li>
+          <li><a href="backends.html"><div><b>Os backends</b><span>Loki, Tempo e Mimir por dentro.</span></div></a></li>
+          <li><a href="ferramentas.html#lab-local"><div><b>Lab local</b><span>A pilha inteira num contêiner.</span></div></a></li>
+        </ol>
+      </div>
+      <div class="journey">
+        <span class="j-step">Operar</span>
+        <h3>Quero rodar em produção</h3>
+        <p>Custo, operação, segurança e mudança sem deixar ninguém cego.</p>
+        <ol>
+          <li><a href="saas-ou-self-hosted.html"><div><b>SaaS ou self-hosted</b><span>A conta e o critério.</span></div></a></li>
+          <li><a href="operacao.html"><div><b>Operação</b><span>Meta-monitoring, alertas e GitOps.</span></div></a></li>
+          <li><a href="caso-migracao.html"><div><b>Estudo de caso</b><span>Uma migração em 7 dias.</span></div></a></li>
+        </ol>
+      </div>
+    </div>
+    <p class="note">Veio do DevSecOps? Este guia continua de onde o <a href="../devsecops/">DevSecOps Expert Guide</a> para: lá, o software chega à produção com segurança; aqui, ele fica de pé e observável. O estudo de caso é fictício e todos os exemplos são genéricos, sem dados de nenhuma empresa.</p>
+  </section>
+</main>
+<footer class="site-foot"><div class="wrap"><p>&copy; 2026 Julio Cataldo. <span class="foot-quote">&ldquo;Dedicado a proteger as fronteiras digitais, atravessar o mundo cyber com resiliência e defender a segurança como pilar do nosso futuro digital.&rdquo;</span></p></div></footer>
+</body>
+</html>

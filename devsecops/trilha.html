@@ -22,7 +22,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <!-- /seo -->
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a0a0a'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='17' font-weight='700' text-anchor='middle' fill='%23cf6a24'%3EJC%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="../styles.css?v=2fd38c34">
+<link rel="stylesheet" href="../styles.css?v=e8262826">
 <script src="../tema.js?v=733e83a3"></script>
 </head>
 <body>
@@ -35,14 +35,14 @@
     <a href="pipeline.html">Pipeline</a>
     <a href="deploy.html">Deploy</a>
     <a href="ferramentas.html">Ferramentas</a>
-    <a href="sre.html">SRE</a>
     <a href="sobre.html">Sobre</a>
     <!-- guias -->
     <details class="nav-group nav-guias">
       <summary>Expert Guides</summary>
       <div class="nav-menu">
         <a href="../"><b>CYBER<span>/</span>EXPERT GUIDE</b><small>Carreira em segurança: guia, trilhas, ferramentas e radar</small></a>
-        <a href="../devsecops/" aria-current="true"><b>DEVSECOPS<span>/</span>EXPERT GUIDE</b><small>Você está aqui · Segurança e SRE dentro do pipeline</small></a>
+        <a href="../devsecops/" aria-current="true"><b>DEVSECOPS<span>/</span>EXPERT GUIDE</b><small>Você está aqui · Segurança dentro do pipeline, do requisito ao deploy</small></a>
+        <a href="../sre/"><b>SRE<span>/</span>EXPERT GUIDE</b><small>Observabilidade e confiabilidade em produção</small></a>
         <a href="../ia/"><b>IA<span>/</span>EXPERT GUIDE</b><small>Curso de IA e agentes, aula a aula</small></a>
       </div>
     </details>
@@ -128,8 +128,8 @@
       <h3><span>06</span>SRE e observabilidade</h3>
 <p>Em produção, o trabalho muda: manter o sistema confiável na medida certa, enxergar o que acontece nele e responder bem quando falha. É também onde a segurança vê o ataque.</p>
       <ul class="int-req">
-        <li><b>Estude</b> <a href="sre.html#sre-slo">SLI, SLO e error budget</a>, <a href="sre.html#sre-obs">logs, métricas e traces</a>, <a href="sre.html#sre-pratica">alerta por burn rate e coleta sem dados pessoais</a>, <a href="sre.html#sre-incidentes">incidentes e postmortem</a> e <a href="sre.html#sre-seguranca">a ligação com segurança</a>.</li>
-        <li><b>Pratique</b> Instrumente seu projeto com OpenTelemetry, defina um SLO e uma regra de burn rate no Prometheus e monte um painel no Grafana. Investigue falhas no OpenTelemetry Demo e conserte servidores no SadServers (os dois em <a href="sre.html#sre-ferramentas">SRE</a>).</li>
+        <li><b>Estude</b> <a href="../sre/fundamentos.html#sre-slo">SLI, SLO e error budget</a>, <a href="../sre/fundamentos.html#sre-obs">logs, métricas e traces</a>, <a href="../sre/fundamentos.html#sre-pratica">alerta por burn rate</a>, <a href="../sre/seguranca.html#seg-redacao">coleta sem dados pessoais</a>, <a href="../sre/fundamentos.html#sre-incidentes">incidentes e postmortem</a> e <a href="../sre/seguranca.html">a segurança da telemetria</a>. Os links abrem o SRE Expert Guide, o site irmão que aprofunda esta etapa.</li>
+        <li><b>Pratique</b> Instrumente seu projeto com OpenTelemetry, defina um SLO e uma regra de burn rate no Prometheus e monte um painel no Grafana. Investigue falhas no OpenTelemetry Demo e conserte servidores no SadServers (os dois em <a href="../sre/ferramentas.html#f-labs">labs do SRE Expert Guide ↗</a>).</li>
         <li><b>Pronto quando</b> Você calcula o error budget de um SLO de cabeça, o seu alerta dispara pela queima do budget e não por um pico qualquer, os logs não carregam token nem dado pessoal, e você escreve um postmortem sem culpados.</li>
       </ul>
     </section>
@@ -138,7 +138,7 @@
       <h3><span>07</span>Entrevista e próximos passos</h3>
 <p>Revise com perguntas, não relendo. E leve o projeto: ele responde "você já fez isso?" melhor que qualquer certificado.</p>
       <ul class="int-req">
-        <li><b>Revise</b> As perguntas para fixar de cada página: <a href="pipeline.html#dso-perguntas">Pipeline</a>, <a href="deploy.html#dep-perguntas">Deploy</a> e <a href="sre.html#sre-slo">SRE</a>. Explique em voz alta o seu pipeline e por que cada gate está ali.</li>
+        <li><b>Revise</b> As perguntas para fixar de cada página: <a href="pipeline.html#dso-perguntas">Pipeline</a>, <a href="deploy.html#dep-perguntas">Deploy</a> e <a href="../sre/fundamentos.html#sre-slo">SRE ↗</a>. Explique em voz alta o seu pipeline e por que cada gate está ali.</li>
         <li><b>Mostre</b> O repositório do projeto com um README que conta as decisões: o que o pipeline bloqueia, como é o deploy, qual é o SLO. Decisão explicada vale mais que ferramenta listada.</li>
         <li><b>Certificações (opcional)</b> CKA para Kubernetes e CKS para segurança de Kubernetes são as mais pedidas nas vagas da área. Ajudam a passar pelo filtro, mas não substituem o projeto.</li>
         <li><b>Continue</b> Para a entrevista em si, a preparação de <a href="../entrevista-cloud.html">Cloud Security ↗</a> é a mais próxima de DevSecOps. As demais carreiras de segurança estão nas <a href="../trilhas.html">trilhas por função ↗</a>. Os dois links abrem o Cyber Expert Guide, o site irmão.</li>

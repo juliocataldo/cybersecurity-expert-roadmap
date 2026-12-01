@@ -1,9 +1,10 @@
-// Menu "Expert Guides" no cabeçalho dos três sites (Cyber, DevSecOps e IA): troca de guia com um clique, de qualquer página.
+// Menu "Expert Guides" no cabeçalho dos quatro sites (Cyber, DevSecOps, SRE e IA): troca de guia com um clique, de qualquer página.
 // Entra em toda página pelo aplicarSeo() (seo-lib.mjs), que todos os geradores já chamam antes de gravar; para as
 // páginas estáticas, rode node tools/seo.mjs. O bloco fica entre <!-- guias --> e <!-- /guias -->, no fim do <nav>.
 export const GUIAS = [
   { id: 'cyber', dir: '', nome: 'CYBER', desc: 'Carreira em segurança: guia, trilhas, ferramentas e radar' },
-  { id: 'devsecops', dir: 'devsecops/', nome: 'DEVSECOPS', desc: 'Segurança e SRE dentro do pipeline' },
+  { id: 'devsecops', dir: 'devsecops/', nome: 'DEVSECOPS', desc: 'Segurança dentro do pipeline, do requisito ao deploy' },
+  { id: 'sre', dir: 'sre/', nome: 'SRE', desc: 'Observabilidade e confiabilidade em produção' },
   { id: 'ia', dir: 'ia/', nome: 'IA', desc: 'Curso de IA e agentes, aula a aula' },
 ];
 
@@ -12,7 +13,7 @@ const RE_BLOCO = /[ \t]*<!-- guias -->[\s\S]*?<!-- \/guias -->\r?\n?/;
 const RE_ANTIGO = /[ \t]*<a href="\.\.\/">Cyber Expert Guide<\/a>\r?\n/;
 
 /** Guia a que a página pertence, pelo caminho relativo à raiz do site. */
-export const guiaDe = caminho => (caminho.startsWith('ia/') ? 'ia' : caminho.startsWith('devsecops/') ? 'devsecops' : 'cyber');
+export const guiaDe = caminho => GUIAS.find(g => g.dir && caminho.startsWith(g.dir))?.id || 'cyber';
 
 /** HTML do menu para a página `caminho` (a 404 usa caminhos absolutos: ela é servida em qualquer endereço). */
 export function menuGuias(caminho) {

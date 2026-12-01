@@ -12,7 +12,6 @@
   <url><loc>https://www.juliocataldo.dev/devsecops/</loc></url>
   <url><loc>https://www.juliocataldo.dev/devsecops/pipeline.html</loc></url>
   <url><loc>https://www.juliocataldo.dev/devsecops/sobre.html</loc></url>
-  <url><loc>https://www.juliocataldo.dev/devsecops/sre.html</loc></url>
   <url><loc>https://www.juliocataldo.dev/devsecops/trilha.html</loc></url>
   <url><loc>https://www.juliocataldo.dev/entrevista-cloud.html</loc></url>
   <url><loc>https://www.juliocataldo.dev/entrevista-dfir.html</loc></url>
@@ -142,6 +141,18 @@
   <url><loc>https://www.juliocataldo.dev/solucoes-pentest-ia.html</loc></url>
   <url><loc>https://www.juliocataldo.dev/solucoes-secrets.html</loc></url>
   <url><loc>https://www.juliocataldo.dev/solucoes.html</loc></url>
+  <url><loc>https://www.juliocataldo.dev/sre/arquitetura.html</loc></url>
+  <url><loc>https://www.juliocataldo.dev/sre/backends.html</loc></url>
+  <url><loc>https://www.juliocataldo.dev/sre/caso-migracao.html</loc></url>
+  <url><loc>https://www.juliocataldo.dev/sre/collector.html</loc></url>
+  <url><loc>https://www.juliocataldo.dev/sre/ferramentas.html</loc></url>
+  <url><loc>https://www.juliocataldo.dev/sre/fundamentos.html</loc></url>
+  <url><loc>https://www.juliocataldo.dev/sre/</loc></url>
+  <url><loc>https://www.juliocataldo.dev/sre/ingestao.html</loc></url>
+  <url><loc>https://www.juliocataldo.dev/sre/opentelemetry.html</loc></url>
+  <url><loc>https://www.juliocataldo.dev/sre/operacao.html</loc></url>
+  <url><loc>https://www.juliocataldo.dev/sre/saas-ou-self-hosted.html</loc></url>
+  <url><loc>https://www.juliocataldo.dev/sre/seguranca.html</loc></url>
   <url><loc>https://www.juliocataldo.dev/sugestoes.html</loc></url>
   <url><loc>https://www.juliocataldo.dev/teia.html</loc></url>
   <url><loc>https://www.juliocataldo.dev/trilha.html</loc></url>

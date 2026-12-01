@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Estudo de caso fictício: migrar a observabilidade de um SaaS para uma pilha LGTM própria em 7 dias, com envio duplo, gates numéricos, ensaio em homologação, reversão pronta e as lições de cada parada.">
+<title>Estudo de caso: sair de um SaaS de observabilidade em 7 dias &middot; SRE Expert Guide</title>
+<!-- seo -->
+<link rel="canonical" href="https://www.juliocataldo.dev/sre/caso-migracao.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Cyber Expert Guide">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Estudo de caso: sair de um SaaS de observabilidade em 7 dias &middot; SRE Expert Guide">
+<meta property="og:description" content="Estudo de caso fictício: migrar a observabilidade de um SaaS para uma pilha LGTM própria em 7 dias, com envio duplo, gates numéricos, ensaio em homologação, reversão pronta e as lições de cada parada.">
+<meta property="og:url" content="https://www.juliocataldo.dev/sre/caso-migracao.html">
+<meta property="og:image" content="https://www.juliocataldo.dev/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cyber Expert Guide: roadmap de cibersegurança em português, por Julio Cataldo">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /seo -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a0a0a'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='17' font-weight='700' text-anchor='middle' fill='%23cf6a24'%3EJC%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../styles.css?v=e8262826">
+<script src="../tema.js?v=733e83a3"></script>
+</head>
+<body>
+<header class="site">
+  <a class="wordmark" href="./">SRE<span>/</span>EXPERT GUIDE</a>
+  <nav aria-label="Seções">
+    <a href="./">Início</a>
+    <a href="fundamentos.html">Fundamentos</a>
+    <a href="arquitetura.html">Arquitetura</a>
+    <details class="nav-group">
+      <summary>Capítulos</summary>
+      <div class="nav-menu">
+        <a href="fundamentos.html">01 · Fundamentos de SRE</a>
+        <a href="arquitetura.html">02 · Arquitetura de referência</a>
+        <a href="opentelemetry.html">03 · OpenTelemetry na aplicação</a>
+        <a href="collector.html">04 · O Collector a fundo</a>
+        <a href="backends.html">05 · Loki, Tempo e Mimir</a>
+        <a href="ingestao.html">06 · O que coletar e como medir</a>
+        <a href="saas-ou-self-hosted.html">07 · SaaS ou self-hosted</a>
+        <a href="operacao.html">08 · Operar a plataforma</a>
+        <a href="seguranca.html">09 · Segurança da telemetria</a>
+        <a href="caso-migracao.html" aria-current="page">10 · Estudo de caso</a>
+      </div>
+    </details>
+    <a href="caso-migracao.html" aria-current="page">Estudo de caso</a>
+    <a href="ferramentas.html">Ferramentas</a>
+    <!-- guias -->
+    <details class="nav-group nav-guias">
+      <summary>Expert Guides</summary>
+      <div class="nav-menu">
+        <a href="../"><b>CYBER<span>/</span>EXPERT GUIDE</b><small>Carreira em segurança: guia, trilhas, ferramentas e radar</small></a>
+        <a href="../devsecops/"><b>DEVSECOPS<span>/</span>EXPERT GUIDE</b><small>Segurança dentro do pipeline, do requisito ao deploy</small></a>
+        <a href="../sre/" aria-current="true"><b>SRE<span>/</span>EXPERT GUIDE</b><small>Você está aqui · Observabilidade e confiabilidade em produção</small></a>
+        <a href="../ia/"><b>IA<span>/</span>EXPERT GUIDE</b><small>Curso de IA e agentes, aula a aula</small></a>
+      </div>
+    </details>
+    <!-- /guias -->
+  </nav>
+</header>
+<main class="wrap">
+<p class="crumb"><a href="./">← SRE Expert Guide</a></p>
+  <article class="sec-g prose int">
+    <p class="eyebrow"><a href="./">SRE</a> · Capítulo 10 · Estudo de caso</p>
+    <h1>Sair de um SaaS de observabilidade em 7 dias</h1>
+    <p class="int-lead">A Loja Exemplo é uma empresa <b>fictícia</b>. O cenário, os números e os nomes foram inventados para ensinar um método de mudança segura em plataforma, que vale para qualquer migração grande: trocar de backend, de cluster ou de fornecedor sem deixar ninguém cego.</p>
+    <nav class="ancoras" aria-label="Nesta página">
+      <a href="#cm-cenario">O cenário</a><a href="#cm-escopo">7 dias, não 6 meses</a><a href="#cm-principios">Princípios</a><a href="#cm-dias">As oito paradas</a><a href="#cm-riscos">Riscos</a><a href="#cm-licoes">O que deu errado</a><a href="#cm-depois">Para depois</a>
+    </nav>
+
+    <section class="int-blk" id="cm-cenario">
+      <h3><span>01</span>O cenário</h3>
+      <ul class="int-req">
+        <li><b>Ambiente</b> Seis clusters Kubernetes (três de produção e três de homologação) e um sistema legado em máquinas virtuais, com collectors próprios. Todas as aplicações já instrumentadas com OpenTelemetry.</li>
+        <li><b>Onde o dado estava</b> Parte dos clusters mandava tudo para um SaaS de observabilidade. Outra parte já mandava, em dobro, para uma pilha LGTM própria criada tempos antes para conter custo, e que nunca terminou de receber o resto.</li>
+        <li><b>O gatilho</b> O contrato do SaaS terminava em 7 dias, e a decisão foi não renovar. O estudo de custo do <a href="saas-ou-self-hosted.html#ss-conta">capítulo 07</a> mostrou que a economia se pagava mesmo no cenário conservador.</li>
+        <li><b>O objetivo, escrito numa frase</b> No fim do contrato, log, métrica e trace de todos os produtos chegam à pilha própria e são pesquisáveis. Nenhum dado depende do SaaS.</li>
+      </ul>
+    </section>
+
+    <section class="int-blk" id="cm-escopo">
+      <h3><span>02</span>Por que 7 dias, e não 6 meses</h3>
+      <p>Existia um plano tecnicamente correto de 4 a 6 meses. Ele assumia migrar <b>tudo</b>: centenas de regras de alerta, centenas de painéis, SLOs, sintéticos e semanas de paralelo comparando alertas. O plano de 7 dias mudou o objetivo, não a qualidade: migrar a <b>chegada do dado</b>, e tratar o resto como arquivo, importado sob demanda.</p>
+      <div class="table-scroll">
+        <table class="cert">
+          <thead><tr><th>Item</th><th>Plano completo</th><th>Plano de 7 dias</th></tr></thead>
+          <tbody>
+            <tr><td>Estabilizar a pilha própria</td><td>Semanas</td><td>Só o que impede a busca, no dia 1</td></tr>
+            <tr><td>Autenticação, tenant, mTLS, redação</td><td>Tudo antes do corte</td><td>O mínimo (NetworkPolicy, SSO, gateway autenticado); o resto como risco aceito e registrado</td></tr>
+            <tr><td>Painéis</td><td>Recriar todos</td><td>Exportar todos por script; importar quatro pastas no dia 1 e o resto quando alguém pedir</td></tr>
+            <tr><td>Regras de alerta</td><td>Migrar todas</td><td>Uma regra "parou de chegar" por cluster e sinal, mais as pastas dos times críticos, pausadas até o backtest</td></tr>
+            <tr><td>Paralelo</td><td>Semanas comparando alertas</td><td>~48 horas de envio duplo, validadas por um teste automático de chegada</td></tr>
+            <tr><td>Recursos exclusivos do SaaS</td><td>Recriar</td><td>Não migram; substitutos simples (<a href="saas-ou-self-hosted.html#ss-perde">capítulo 07</a>)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Três fatos sustentavam o prazo: o destino já recebia a maior parte do volume; o RED não precisava ser recriado, porque já era gerado a partir dos traces na própria pilha; e a mudança era repetitiva, os mesmos blocos de exporter em dezenas de arquivos de values.</p>
+    </section>
+
+    <section class="int-blk" id="cm-principios">
+      <h3><span>03</span>Os princípios do corte</h3>
+      <ul class="int-req">
+        <li><b>Corte é paridade</b> O PR de corte só remove o destino antigo; nada muda no que o destino novo recebe. Correção, limpeza e melhoria vão em PR separado. Misturar as duas coisas foi o único momento em que a migração precisou ser revertida.</li>
+        <li><b>Medir, não estimar</b> Antes do merge, a linha de base: séries por cluster, linhas de log, spans por segundo. Depois, a mesma medição no mesmo ponto da serra do Mimir (<a href="backends.html#bk-card">capítulo 05</a>). E confirmar que havia tráfego no período lido.</li>
+        <li><b>Gate com número</b> Cada PR traz critérios objetivos: pods Running sem restart, exporters sem falha, séries no máximo X acima da base, teste de chegada aprovado. Lidos 15 a 20 minutos depois do sync, não do merge.</li>
+        <li><b>Vigia ligado e verificado</b> Um script lê a plataforma em intervalos e manda parar tudo ao passar de um limiar. Nenhum merge sem o vigia rodando. E o vigia também erra: se todas as leituras falham juntas, é acesso (token expirado), não parada real; e o limiar precisa estar na unidade do limite real (por ingester, não a soma).</li>
+        <li><b>Script de gate testado antes</b> Um gate com bug reprova ou aprova errado justamente na hora que mais importa.</li>
+        <li><b>Ensaiar em homologação</b> Cada tipo de PR de produção roda antes em homologação, inclusive as armadilhas conhecidas do chart (<a href="collector.html#col-helm">capítulo 04</a>).</li>
+        <li><b>Reversão pronta</b> <code>git revert</code> e sync devolvem o envio ao destino antigo enquanto as credenciais dele valerem. O ponto sem volta (revogar as credenciais) é o último passo, e tem dono.</li>
+      </ul>
+    </section>
+
+    <section class="int-blk" id="cm-dias">
+      <h3><span>04</span>As oito paradas, de domingo a domingo</h3>
+      <p>Cada dia termina num gate. Se o gate falha, o dia seguinte não começa: corrige-se ou aciona-se o plano B.</p>
+      <ol class="sre-dias">
+        <li><b>D0 · Destravar</b><p>Liberar acessos a todos os clusters; revogar qualquer credencial encontrada em texto puro no Git; avisar aprovadores e o dono do legado; exportar por script toda a configuração do SaaS (painéis, regras, contact points, checks), sem segredos.</p><span class="gate">Gate: acesso de leitura nos seis clusters, um PR de teste abre e fecha, e o export está completo.</span></li>
+        <li><b>D1 · Estabilizar o destino</b><p>Nada é repontado enquanto o destino estiver instável. Diagnóstico somente leitura; node pool sob demanda para os componentes com estado; ingesters e caches com request realista; decisão de retenção por sinal.</p><span class="gate">Gate: componentes com estado no pool novo, sem despejo durante a madrugada, e o teste de chegada sem regressão.</span></li>
+        <li><b>D2 · Ensaiar em homologação</b><p>Os três clusters de homologação passam a exportar só para a pilha própria, de uma vez. Ajuste de resiliência do Prometheus e dos DaemonSets de coleta junto.</p><span class="gate">Gate: os três sinais dos três clusters chegam, nenhum collector em CrashLoop, e o Prometheus volta sozinho depois da redução noturna.</span></li>
+        <li><b>D3 · Produção em envio duplo</b><p>Nada é removido. Os clusters que só falavam com o SaaS passam a mandar também para a pilha própria, com o label <code>cluster</code>. Normalização de IDs em nome de span antes de mais traces chegarem. Criação das regras "parou de chegar".</p><span class="gate">Gate: os três sinais de produção aparecem com label <code>cluster</code>, e ingesters e nós ficam estáveis por 12 horas.</span></li>
+        <li><b>D4 · Legado, acesso e sintéticos</b><p>Gateway de ingestão com TLS e autenticação para o legado (lá, muda só endpoint e credencial); SSO e alerting em alta disponibilidade no Grafana; checks sintéticos de fora do cluster; importação pausada das pastas de alerta dos times críticos.</p><span class="gate">Gate: dado do legado nos três sinais, dois usuários entram por SSO e os checks sintéticos estão verdes. Sem credencial, o gateway responde 401.</span></li>
+        <li><b>D5 · Corte do envio ao SaaS</b><p>Go ou no-go com o teste de chegada aprovado, ~40 horas de envio duplo sem lacuna e os gates anteriores fechados. Um PR por cluster, o teste de chegada entre cada um, e os times que não toleram lacuna por último, com confirmação do responsável de cada um.</p><span class="gate">Gate: ingestão no SaaS em zero, teste de chegada aprovado e os times críticos confirmando por escrito.</span></li>
+        <li><b>D6 · Observar e fechar a porta</b><p>Revisão de 24 horas: crescimento dos buckets, memória dos ingesters, filas dos exporters, nós. NetworkPolicy na entrada dos backends, depois de listar quem fala com eles. Login local do Grafana desligado.</p><span class="gate">Gate: 24 horas sem alerta de ingestão e sem intervenção manual.</span></li>
+        <li><b>D7 · Encerrar</b><p>Remover as credenciais do SaaS dos ExternalSecrets e revogá-las: o ponto sem volta. Guardar o export em repositório privado. Relatório final: o que chegou, o que ficou de fora e o backlog.</p><span class="gate">Fim: o contrato termina com nenhum dado dependendo do SaaS.</span></li>
+      </ol>
+    </section>
+
+    <section class="int-blk" id="cm-riscos">
+      <h3><span>05</span>Riscos do prazo</h3>
+      <div class="table-scroll">
+        <table class="cert">
+          <thead><tr><th>Sev.</th><th>Risco</th><th>Mitigação</th></tr></thead>
+          <tbody>
+            <tr><td><b>Alta</b></td><td>O destino não estabiliza no D1</td><td>Diagnóstico antes de mudar; plano B com um backend gerenciado de métricas, com prazo de decisão</td></tr>
+            <tr><td><b>Alta</b></td><td>O legado depende de uma pessoa e de acesso fora do GitOps</td><td>Acionar o dono no D0; mudança mínima (endpoint e credencial)</td></tr>
+            <tr><td><b>Alta</b></td><td>Dezenas de PRs com dois aprovadores em cinco dias úteis</td><td>Aprovadores de plantão, PRs pequenos e iguais entre repositórios, ensaio em homologação</td></tr>
+            <tr><td><b>Média</b></td><td>Explosão de séries ao repontar mais traces para o gerador de métricas</td><td>Limite de séries no gerador e normalização de nome de span antes do D3</td></tr>
+            <tr><td><b>Média</b></td><td>Capacidade dos nós ao absorver a carga nova</td><td>Medir no D1 e ajustar o autoscaling antes do D3</td></tr>
+            <tr><td><b>Média</b></td><td>O histórico guardado no SaaS deixa de existir</td><td>Aceito e comunicado a quem faz análise mensal; o export cobre configuração, não dados</td></tr>
+            <tr><td><b>Baixa</b></td><td>Métricas com nomes diferentes entre o caminho antigo e o novo</td><td>Painéis importados podem pedir ajuste de nome; o RED não é afetado</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="int-blk" id="cm-licoes">
+      <h3><span>06</span>O que deu errado, e o que ensinou</h3>
+      <p class="int-hint">Antes de abrir, tente dizer qual princípio do bloco 03 teria evitado cada problema.</p>
+      <details class="int-q"><summary>O app apareceu "Synced" no ArgoCD, mas sem a mudança</summary><div><p>Com duas fontes (chart e values), o status mostrava a revisão antiga dos values por alguns minutos, até o polling buscar o commit novo. O gate quase foi lido sobre a versão anterior. Lição: conferir a revisão dos values antes de validar, e ler o gate a partir do sync (<a href="operacao.html#op-gitops">capítulo 08</a>).</p></div></details>
+      <details class="int-q"><summary>Um PR de corte também "consertou" uma configuração, e as séries explodiram</summary><div><p>Junto com a remoção do destino antigo, o PR ligou métricas que estavam quebradas havia meses. Vieram centenas de milhares de séries novas e o PR foi revertido. Lição: corte é paridade; correção vai em PR separado, com a própria medição de cardinalidade.</p></div></details>
+      <details class="int-q"><summary>Os dois destinos mostravam o mesmo volume, e mesmo assim faltava dado</summary><div><p>Dois collectors de métricas recusavam a maior parte do que recebiam por falta de memória. Como o SaaS e a pilha própria perdiam o mesmo tanto, a comparação ficava verde. Lição: paridade não é saúde; olhe as métricas internas do Collector (<a href="ingestao.html#ing-ler">capítulo 06</a>).</p></div></details>
+      <details class="int-q"><summary>O Grafana de produção ficou fora do ar por alguns minutos depois de um sync</summary><div><p>Dois apps do ArgoCD gerenciavam o mesmo namespace com rótulos diferentes. Um sync apagou o rótulo de que uma NetworkPolicy dependia, e o tráfego até o Grafana foi bloqueado. Lição: um dono por recurso, e rótulos de namespace iguais em todos os apps que o tocam.</p></div></details>
+      <details class="int-q"><summary>Um cache foi despejado no meio da madrugada</summary><div><p>No nó preemptível da pilha, com quase toda a memória reservada, o cache de um backend usava várias vezes o próprio request e foi o primeiro a sair quando o nó apertou. Lição: componente com cache grande precisa de request realista e de nó sob demanda (<a href="operacao.html#op-k8s">capítulo 08</a>).</p></div></details>
+      <details class="int-q"><summary>Um alerta copiado do SaaS teria disparado 150 vezes por semana</summary><div><p>O backtest pegou antes da ativação: um p99 sobre um serviço de pouco tráfego. Reescrito como percentual de requisições lentas com volume mínimo, ficou com poucos disparos, todos reais. Lição: nenhuma regra migrada entra ativa sem backtest (<a href="operacao.html#op-alertas">capítulo 08</a>).</p></div></details>
+      <details class="int-q"><summary>Removendo um pipeline antigo, o Collector passou a mandar tudo para o debug</summary><div><p>A chave do pipeline padrão foi apagada dos values, e o merge com os padrões do chart o recriou apontando para o exporter <code>debug</code>. O render antes do merge, em homologação, pegou o problema. Lição: <code>logs: null</code> em vez de apagar a chave, e renderizar sempre com o mesmo chart do cluster (<a href="collector.html#col-helm">capítulo 04</a>).</p></div></details>
+    </section>
+
+    <section class="int-blk" id="cm-depois">
+      <h3><span>07</span>O que ficou para depois, de propósito</h3>
+      <ul class="int-req">
+        <li><b>Multitenancy e mTLS</b> Risco aceito e registrado, com a NetworkPolicy como controle mínimo até lá.</li>
+        <li><b>Redação de dados pessoais em todos os collectors</b> Com a retenção de logs maior que a do SaaS, o prazo foi alinhado com o encarregado de dados.</li>
+        <li><b>Cluster dedicado de observabilidade</b> Isolar a plataforma dos clusters que ela observa, num segundo momento.</li>
+        <li><b>SLOs e sintéticos de vários passos</b> Recording rules de burn rate e k6 agendado, recriados por demanda dos times.</li>
+        <li><b>Exemplars e painel de APM</b> O dado já existia; faltava ligar e montar a tela (<a href="arquitetura.html#arq-correlacao">capítulo 02</a>).</li>
+      </ul>
+      <p class="int-note"><b>Exercício:</b> pegue o seu ambiente e escreva o objetivo da migração numa frase, a lista do que <b>não</b> vai migrar e o gate numérico de cada dia. Se o gate de algum dia não couber em uma linha, o dia está grande demais.</p>
+    </section>
+
+    <nav class="sre-pag" aria-label="Capítulos">
+      <a class="ant" href="seguranca.html"><span>Anterior · 09</span>Segurança da telemetria</a>
+      <a class="prox" href="ferramentas.html"><span>Próximo</span>Ferramentas, labs e glossário</a>
+    </nav>
+    <p class="art-meta art-foot">Estudo de caso fictício: empresa, ambiente, números e eventos foram criados para fins didáticos, a partir de padrões comuns em migrações de plataforma. Sentiu falta de algo? Conte na página de <a href="../sugestoes.html">Sugestões</a>.</p>
+  </article>
+</main>
+<footer class="site-foot"><div class="wrap"><p>&copy; 2026 Julio Cataldo. <span class="foot-quote">&ldquo;Dedicado a proteger as fronteiras digitais, atravessar o mundo cyber com resiliência e defender a segurança como pilar do nosso futuro digital.&rdquo;</span></p></div></footer>
+</body>
+</html>
