@@ -154,22 +154,30 @@
     </section>
 
     <section class="int-blk" id="seg-cliente">
-      <h3><span>05</span>No app do cliente</h3>
-      <p>Em web e mobile, o SDK de erros roda no aparelho do usuário. O padrão deve ser não enviar dado pessoal, e propagar contexto só para as suas APIs.</p>
+      <h3><span>05</span>No frontend do cliente</h3>
+      <p>No navegador, o SDK de observabilidade roda na máquina do usuário e vê tudo o que a página vê. O padrão deve ser não enviar dado pessoal, e propagar contexto só para as suas APIs.</p>
       <div class="int-code">
-        <p class="int-code-t">main.dart <span>Flutter · sentry_flutter</span></p>
-        <pre><code>await SentryFlutter.init((o) {
-  o.dsn = const String.fromEnvironment('SENTRY_DSN');   // via --dart-define no pipeline
-  o.environment = const String.fromEnvironment('ENV', defaultValue: 'production');
-  o.sendDefaultPii = false;              // não enviar IP, e-mail, usuário
-  o.tracesSampleRate = 0.1;              // amostrar; 1.0 só em homologação
-  o.tracePropagationTargets.addAll(['api.example.com']);  // traceparent só para domínios seus
-}, appRunner: () =&gt; runApp(const App()));</code></pre>
+        <p class="int-code-t">faro.js <span>Grafana Faro · Web SDK</span></p>
+        <pre><code>import { initializeFaro, getWebInstrumentations } from '@grafana/faro-web-sdk';
+import { TracingInstrumentation } from '@grafana/faro-web-tracing';
+
+initializeFaro({
+  url: 'https://faro.example.com/collect',      // receiver da sua plataforma (Alloy faro.receiver)
+  app: { name: 'loja-web', version: '1.8.2', environment: 'production' },
+  instrumentations: [
+    ...getWebInstrumentations({ captureConsole: false }),   // console pode carregar dado pessoal
+    new TracingInstrumentation({
+      instrumentationOptions: {
+        propagateTraceHeaderCorsUrls: [/^https:\/\/api\.example\.com\//],  // traceparent só para APIs suas
+      },
+    }),
+  ],
+});</code></pre>
       </div>
       <ul class="int-req">
-        <li><b>DSN não é segredo forte</b> Ele identifica o projeto e fica dentro do app. Qualquer um pode enviar eventos para ele: configure limite de taxa e proteção contra picos no projeto.</li>
-        <li><b>Símbolos no pipeline</b> Build com <code>--obfuscate --split-debug-info</code> e envio dos símbolos pelo pipeline, com o token de upload no cofre, nunca no repositório.</li>
-        <li><b>Breadcrumbs e telas</b> Revise o que entra automaticamente (textos de tela, URLs com parâmetros). Replay de sessão exige máscara de campos.</li>
+        <li><b>A URL de coleta é pública</b> Ela fica no JavaScript da página, e qualquer um pode enviar dados para ela. No receiver: limite de taxa e de tamanho, e CORS restrito às suas origens (lembrando que CORS só barra navegador, não script).</li>
+        <li><b>Source maps no pipeline</b> Envie os source maps para a plataforma pelo pipeline, com o token no cofre. Não publique os <code>.map</code> no servidor público: eles entregam o código-fonte.</li>
+        <li><b>Usuário e sessão</b> Identifique o usuário por um ID pseudônimo, nunca por e-mail ou CPF. Use o <code>beforeSend</code> da configuração para remover campos sensíveis antes do envio, e revise URLs com parâmetros.</li>
       </ul>
     </section>
 

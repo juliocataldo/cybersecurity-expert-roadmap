@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<meta name="description" content="Arquitetura de referência de observabilidade: instrumentação com OpenTelemetry, um Collector por sinal, agent e gateway, Loki, Tempo e Mimir em object storage, Grafana, correlação entre sinais e a fronteira com o Sentry.">
+<meta name="description" content="Arquitetura de referência de observabilidade: instrumentação com OpenTelemetry, um Collector por sinal, agent e gateway, Loki, Tempo e Mimir em object storage, Grafana, correlação entre sinais e o frontend com o Grafana Faro.">
 <title>Arquitetura de referência de observabilidade &middot; SRE Expert Guide</title>
 <!-- seo -->
 <link rel="canonical" href="https://www.juliocataldo.dev/sre/arquitetura.html">
@@ -13,7 +13,7 @@
 <meta property="og:site_name" content="Cyber Expert Guide">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:title" content="Arquitetura de referência de observabilidade &middot; SRE Expert Guide">
-<meta property="og:description" content="Arquitetura de referência de observabilidade: instrumentação com OpenTelemetry, um Collector por sinal, agent e gateway, Loki, Tempo e Mimir em object storage, Grafana, correlação entre sinais e a fronteira com o Sentry.">
+<meta property="og:description" content="Arquitetura de referência de observabilidade: instrumentação com OpenTelemetry, um Collector por sinal, agent e gateway, Loki, Tempo e Mimir em object storage, Grafana, correlação entre sinais e o frontend com o Grafana Faro.">
 <meta property="og:url" content="https://www.juliocataldo.dev/sre/arquitetura.html">
 <meta property="og:image" content="https://www.juliocataldo.dev/assets/og.png">
 <meta property="og:image:width" content="1200">
@@ -69,7 +69,7 @@
     <h1>Arquitetura de referência</h1>
     <p class="int-lead">Uma plataforma de observabilidade tem quatro camadas: a <b>instrumentação</b>, que faz a telemetria nascer na aplicação; a <b>coleta</b>, que recebe, limpa e encaminha; o <b>armazenamento</b>, um backend por sinal; e a <b>consulta</b>, onde ficam os painéis e os alertas. Este capítulo desenha as quatro e as decisões que mais pesam em cada uma.</p>
     <nav class="ancoras" aria-label="Nesta página">
-      <a href="#arq-mapa">O mapa</a><a href="#arq-camadas">As camadas</a><a href="#arq-coleta">Agent e gateway</a><a href="#arq-correlacao">Correlação</a><a href="#arq-sentry">Sentry x Grafana</a><a href="#arq-principios">Princípios</a>
+      <a href="#arq-mapa">O mapa</a><a href="#arq-camadas">As camadas</a><a href="#arq-coleta">Agent e gateway</a><a href="#arq-correlacao">Correlação</a><a href="#arq-faro">Frontend com Faro</a><a href="#arq-principios">Princípios</a>
     </nav>
 
     <section class="int-blk" id="arq-mapa">
@@ -78,7 +78,7 @@
       <figure class="sre-diag">
         <svg viewBox="0 0 960 450" role="img" aria-labelledby="arq-t arq-d">
           <title id="arq-t">Arquitetura de referência de observabilidade</title>
-          <desc id="arq-d">Aplicações enviam logs, métricas e traces por OTLP para três collectors gateway, um por sinal. Um agent DaemonSet lê o stdout dos pods e o Prometheus raspa métricas de infraestrutura. Os collectors gravam em Loki, Mimir e Tempo, que persistem em object storage. O Tempo gera métricas RED para o Mimir. O Grafana consulta os três backends e envia alertas ao on-call. À parte, o app no cliente envia crashes ao Sentry.</desc>
+          <desc id="arq-d">Aplicações enviam logs, métricas e traces por OTLP para três collectors gateway, um por sinal. Um agent DaemonSet lê o stdout dos pods e o Prometheus raspa métricas de infraestrutura. Os collectors gravam em Loki, Mimir e Tempo, que persistem em object storage. O Tempo gera métricas RED para o Mimir. O Grafana consulta os três backends e envia alertas ao on-call. O app no navegador usa o Grafana Faro, que envia erros, Web Vitals e traces do frontend a um receiver na plataforma, gravados no Loki e no Tempo.</desc>
           <defs><marker id="arq-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="sd-ah" d="M0,0L10,5L0,10z"/></marker></defs>
           <!-- linhas (desenhadas antes das caixas) -->
           <path id="arq-p-log" class="sd-ln log" d="M200,75 H550"/>
@@ -153,10 +153,10 @@
           <!-- cliente -->
           <rect class="sd-box" x="20" y="392" width="180" height="44" rx="8"/>
           <text class="sd-t" x="34" y="411">App no cliente</text>
-          <text class="sd-s" x="34" y="427">web · Android · iOS</text>
+          <text class="sd-s" x="34" y="427">navegador · web app</text>
           <rect class="sd-box" x="260" y="392" width="210" height="44" rx="8"/>
-          <text class="sd-t" x="274" y="411">Sentry</text>
-          <text class="sd-s" x="274" y="427">crash · release health</text>
+          <text class="sd-t" x="274" y="411">Grafana Faro</text>
+          <text class="sd-s" x="274" y="427">erros · Web Vitals → Loki e Tempo</text>
           <!-- bolinhas andando (SMIL; sem script) -->
           <circle class="sd-dot log" r="5"><animateMotion dur="3.2s" repeatCount="indefinite"><mpath href="#arq-p-log"/></animateMotion></circle>
           <circle class="sd-dot met" r="5"><animateMotion dur="3.2s" begin="-1s" repeatCount="indefinite"><mpath href="#arq-p-met"/></animateMotion></circle>
@@ -209,22 +209,23 @@
       <p class="int-note"><b>APM sem produto novo:</b> com span metrics, service graph (o mapa de quem chama quem, também gerado a partir dos spans) e essas quatro ligações, a pilha aberta entrega o essencial de um APM comercial. Muitas vezes o dado já existe; falta a tela que junta as peças.</p>
     </section>
 
-    <section class="int-blk" id="arq-sentry">
-      <h3><span>05</span>Fronteira: Sentry no cliente, Grafana no backend</h3>
-      <p>Ferramentas de erro de cliente, como o Sentry, e a pilha de observabilidade de backend se complementam. Brigam quando ninguém define a fronteira.</p>
+    <section class="int-blk" id="arq-faro">
+      <h3><span>05</span>Frontend: Grafana Faro no cliente, a mesma pilha no backend</h3>
+      <p>O <b>Grafana Faro</b> é o SDK aberto de observabilidade de frontend da Grafana Labs. Ele roda no navegador e captura erros, Web Vitals, sessões, logs de console (se você ligar) e traces das chamadas que o frontend faz. Envia para um receiver na sua plataforma (o componente <code>faro.receiver</code> do Grafana Alloy, ou o Frontend Observability do Grafana Cloud), que grava os logs no Loki e os traces no Tempo. Cliente e backend ficam na mesma pilha, consultados no mesmo Grafana.</p>
       <div class="table-scroll">
         <table class="cert">
           <thead><tr><th>Pergunta</th><th>Onde olhar</th><th>Por quê</th></tr></thead>
           <tbody>
-            <tr><td>O app travou? Qual tela, versão, aparelho?</td><td>Sentry</td><td>Stack simbolizado, breadcrumbs, release health</td></tr>
-            <tr><td>Crash free rate da versão nova, ANR, Web Vitals</td><td>Sentry</td><td>Métricas que só o cliente vê</td></tr>
-            <tr><td>A API está lenta ou errando para todo mundo?</td><td>Grafana (RED)</td><td>O Sentry só vê o que chegou ao app; requisição que nunca chegou fica de fora</td></tr>
+            <tr><td>A página quebrou? Qual erro, navegador, versão?</td><td>Faro (logs no Loki)</td><td>Stack trace com source maps, sessão e página</td></tr>
+            <tr><td>Web Vitals da versão nova (LCP, INP, CLS)</td><td>Faro</td><td>Medidas que só o navegador vê</td></tr>
+            <tr><td>A API está lenta ou errando para todo mundo?</td><td>Grafana (RED)</td><td>O Faro só vê o que o navegador mediu; requisição que nunca saiu do cliente fica de fora</td></tr>
             <tr><td>Por que essa chamada demorou dentro do backend?</td><td>Grafana (Tempo)</td><td>Trace completo entre serviços, banco e filas</td></tr>
             <tr><td>Disponibilidade, SLO e infraestrutura</td><td>Grafana</td><td>É a fonte dos SLIs</td></tr>
           </tbody>
         </table>
       </div>
-      <p>A ponte entre os dois: o SDK do app propaga o cabeçalho <code>traceparent</code> (W3C) nas chamadas à <b>sua</b> API. O mesmo <code>trace_id</code> aparece no evento do Sentry e no trace do Tempo. No backend, se usar Sentry, use só para erros, sem tracing, para não pagar a mesma telemetria duas vezes.</p>
+      <p>A ponte: a instrumentação de tracing do Faro propaga o cabeçalho <code>traceparent</code> (W3C) nas chamadas às APIs que você listar. O trace começa no clique do usuário e continua pelo backend no Tempo: um trace só, do navegador ao banco. Para não confundir os papéis, a regra continua a mesma: experiência e erros do cliente vêm do frontend, o RED vem do backend.</p>
+      <p class="int-note">O Faro cobre aplicações web. Para apps móveis nativos, use o SDK de mobile da plataforma escolhida com a mesma divisão de papéis, e propague o <code>traceparent</code> só para as suas APIs. As regras de privacidade do SDK estão no <a href="seguranca.html#seg-cliente">capítulo 09</a>.</p>
     </section>
 
     <section class="int-blk" id="arq-principios">
